@@ -1,0 +1,125 @@
+{
+  "schema_version": "path_b_1.0",
+  "protocol_status": "FROZEN_PRIOR_TO_FINAL_AND_FRESH_EVALUATION",
+  "frozen_at": "2026-11-26T22:53:00+05:30",
+  "dev_only_contamination_barrier": "Only split_seed=101 of SPROUT-o3mini and RouterBench-0shot was used for dev tournament selection. FusionBench (train & partial_test), AutoBench-2026-10, LLMRouterQA-NQPopQA, and LLMRouterQA-MultiHop were NEVER evaluated prior to this lock.",
+  "shortlisted_path_b_candidates": {
+    "Agg-Equal-Log": {
+      "expert_names": ["ewma_pm", "bicar_shared"],
+      "agg_rule": "static_equal",
+      "agg_combine": "log_space",
+      "agg_scope": "global",
+      "explore_mode": "none"
+    },
+    "Agg-FS-Global": {
+      "expert_names": ["ewma_pm", "bicar_shared"],
+      "agg_rule": "fixed_share",
+      "agg_combine": "log_space",
+      "agg_scope": "global",
+      "alpha_share": 0.02,
+      "eta_w": 2.0,
+      "explore_mode": "none"
+    },
+    "Agg-FS-PerModel": {
+      "expert_names": ["ewma_pm", "bicar_shared"],
+      "agg_rule": "fixed_share",
+      "agg_combine": "log_space",
+      "agg_scope": "per_model",
+      "alpha_share": 0.02,
+      "eta_w": 2.0,
+      "explore_mode": "none"
+    },
+    "EWMA-BA-Explore": {
+      "expert_names": ["ewma_pm"],
+      "agg_rule": "static_equal",
+      "agg_combine": "log_space",
+      "agg_scope": "global",
+      "stale_gamma": 0.985,
+      "explore_mode": "budget_aware_stale",
+      "stale_threshold": 100,
+      "min_gap": 35,
+      "max_exp_frac": 0.02,
+      "probe_cost_cap": 12.0,
+      "min_q_upside": 0.03,
+      "priority": "upside_stale"
+    },
+    "Agg-FS-PM+Explore": {
+      "expert_names": ["ewma_pm", "bicar_shared"],
+      "agg_rule": "fixed_share",
+      "agg_combine": "log_space",
+      "agg_scope": "per_model",
+      "alpha_share": 0.02,
+      "eta_w": 2.0,
+      "stale_gamma": 0.985,
+      "explore_mode": "budget_aware_stale",
+      "stale_threshold": 100,
+      "min_gap": 35,
+      "max_exp_frac": 0.02,
+      "probe_cost_cap": 12.0,
+      "min_q_upside": 0.03,
+      "priority": "upside_stale"
+    },
+    "EWMA-Periodic40": {
+      "expert_names": ["ewma_pm"],
+      "agg_rule": "static_equal",
+      "agg_combine": "log_space",
+      "agg_scope": "global",
+      "stale_gamma": 0.985,
+      "explore_mode": "periodic_stale",
+      "probe_period": 40
+    }
+  },
+  "existing_and_strong_baselines": [
+    "Static-Lambda",
+    "PD-Base",
+    "RunningAvg-PM",
+    "EWMA-PM",
+    "BiCaR-Shared",
+    "BiCaR-Hier-Clip",
+    "EFRA-Shared",
+    "Receipt-Scalar",
+    "Receipt-IO",
+    "TrueC-PD"
+  ],
+  "shared_backbone_and_pacer_defaults": {
+    "pacer": "pd_base",
+    "eta": 0.02,
+    "gamma_pm": 0.95,
+    "reg_pm": 2.0,
+    "gamma_sh": 0.992,
+    "reg_sh": 30.0,
+    "resolve_every": 5,
+    "clip_y": 3.0,
+    "clip_corr": [-2.2, 2.5],
+    "max_features": 10000,
+    "svd_dim": 48,
+    "ctx_svd_dim": 8,
+    "ridge_alpha_q": 10.0,
+    "ridge_alpha_c": 10.0
+  },
+  "epistemic_dataset_tiers": {
+    "LLMRouterQA-NQPopQA": "FRESH_EXTERNAL_BENCHMARK",
+    "LLMRouterQA-MultiHop": "FRESH_EXTERNAL_BENCHMARK",
+    "FusionBench-PartialTest": "UNTOUCHED_OFFICIAL_TEST_SPLIT",
+    "FusionBench-Train": "SECOND_STAGE_RETROSPECTIVE_EXPOSED",
+    "AutoBench-2026-10": "SECOND_STAGE_RETROSPECTIVE_EXPOSED",
+    "SPROUT-o3mini": "RETROSPECTIVE_DEV_SPLIT_101_EXPOSED",
+    "RouterBench-0shot-5shot": "RETROSPECTIVE_DEV_SPLIT_101_EXPOSED"
+  },
+  "statistical_protocol": {
+    "cluster_units": {
+      "lodo_domains": "domain",
+      "price_shocks": "target_model_or_regime",
+      "fresh_qa": "domain_and_shock_cell"
+    },
+    "tests": ["exact_two_sided_wilcoxon", "exact_sign_flip_permutation", "cluster_bootstrap_10000"],
+    "multiplicity": "Holm-Bonferroni within pre-specified disjoint families PLUS global sensitivity across all primary accuracy tests",
+    "minimum_complexity_selection_rule": {
+      "OPTION_A": "Select Adaptive Aggregation only if Agg-FS-PerModel (or Agg-FS-Global) beats both EWMA-PM and BiCaR-Shared on overall regime coverage without net harm, while exploration fails to improve matched-spend quality.",
+      "OPTION_B": "Select Exploration only if EWMA-BA-Explore beats EWMA-PM on price cuts without degrading non-cut regimes, while aggregation adds no value.",
+      "OPTION_C": "Select Combined Agg + Explore only if Agg-FS-PM+Explore materially outperforms BOTH Agg-FS-PerModel and EWMA-BA-Explore on combined/price-cut suites without unacceptable non-cut tax.",
+      "OPTION_D": "Select a simpler alternative (e.g., Agg-Equal-Log or global Fixed-Share) if statistically indistinguishable from Agg-FS-PerModel within 0.05 pp.",
+      "OPTION_E": "Retain original empirical BiCaR research if Path B fails to show a robust, reproducible improvement."
+    }
+  }
+}

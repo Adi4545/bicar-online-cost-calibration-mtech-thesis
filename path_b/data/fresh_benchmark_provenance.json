@@ -1,0 +1,241 @@
+{
+  "generated_at_utc": "2026-11-26T17:12:00Z",
+  "agent": "Fresh Benchmark Discovery Scientist (Division E, Agent 34 & Contamination Investigator Agent 40)",
+  "contamination_policy": "Inspected ONLY schema, license, row/model/domain counts, missingness, cost/token units, and prompt-hash / 200-char-prefix overlap against data/raw/. Zero routing methods executed; zero quality/cost trade-off performance inspected.",
+  "total_path_b_data_bytes": 1246415,
+  "total_path_b_data_mb": 1.246415,
+  "saved_datasets": {
+    "fusionbench_partial_test_compact.parquet": {
+      "epistemic_classification": "UNTOUCHED_OFFICIAL_TEST_SPLIT",
+      "source_repo": "ulab-ai/FusionBench",
+      "source_file": "partial_test/data-00000-of-00001.parquet",
+      "hf_commit_sha": "3ccab4823df6c633891fec42aad74e75495f2f8b",
+      "license": "Unspecified on HuggingFace cardData/README (academic release: ulab-ai/FusionBench)",
+      "local_path": "path_b/data/fusionbench_partial_test_compact.parquet",
+      "bytes": 383629,
+      "sha256": "1571eb595d975a24df1371391b31d7058f7be1f280f0e35847d51e7b180e2371",
+      "shape": [661, 123],
+      "n_rows": 661,
+      "n_models": 20,
+      "models": [
+        "codegemma-7b",
+        "deepseek-r1",
+        "gemma-2-9b-it",
+        "gemma-7b",
+        "granite-3.0-8b-instruct",
+        "granite-34b-code-instruct",
+        "llama-3.1-70b-instruct",
+        "llama-3.1-8b-instruct",
+        "llama-3.1-nemotron-51b-instruct",
+        "llama-3.3-nemotron-super-49b-v1",
+        "llama3-70b-instruct",
+        "llama3-chatqa-1.5-70b",
+        "llama3-chatqa-1.5-8b",
+        "mistral-7b-instruct-v0.3",
+        "mistral-nemo-12b-instruct",
+        "mixtral-8x22b-instruct-v0.1",
+        "mixtral-8x7b-instruct-v0.1",
+        "palmyra-creative-122b",
+        "qwen2-7b-instruct",
+        "qwen2.5-7b-instruct"
+      ],
+      "n_domains": 14,
+      "domain_counts": {
+        "math": 56,
+        "natural_qa": 50,
+        "trivia_qa": 50,
+        "gsm8k": 50,
+        "commonsense_qa": 50,
+        "hellaswag": 50,
+        "openbook_qa": 49,
+        "mmlu": 48,
+        "arc_challenge": 48,
+        "boolq": 47,
+        "human_eval": 44,
+        "gpqa": 41,
+        "mbpp": 41,
+        "squad": 37
+      },
+      "official_splits": null,
+      "missing_score_cells": 0,
+      "missing_cost_cells": 0,
+      "score_range": [0.0, 1.0],
+      "cost_unit": "micro-USD (divide by 1,000,000 for USD via src/data/loaders.py:load_fusionbench)",
+      "cost_raw_range": [2.1, 5265.0],
+      "filtering_audit": {
+        "raw_partial_test_rows": 27760,
+        "raw_non_think_queries": 694,
+        "raw_think_queries_excluded_different_models": 694,
+        "dropped_prompt_hash_overlap_with_fusionbench_compact": 13,
+        "dropped_additional_prefix200_overlap_with_fusionbench_compact": 20,
+        "final_clean_rows": 661
+      },
+      "overlap_counts": {
+        "sprout_o3mini_compact.parquet": {"prompt_hash": 0, "prefix200": 0},
+        "routerbench_0shot_compact.parquet": {"prompt_hash": 0, "prefix200": 0},
+        "fusionbench_compact.parquet": {"prompt_hash": 0, "prefix200": 0},
+        "autobench_2026_questions.csv": {"prompt_hash": 0, "prefix200": 0},
+        "llmrouter_qa_compact.parquet": {"prompt_hash": 0, "prefix200": 0},
+        "llmrouter_qa_multihop_compact.parquet": {"prompt_hash": 0, "prefix200": 0}
+      }
+    },
+    "llmrouter_qa_compact.parquet": {
+      "epistemic_classification": "FRESH_EXTERNAL_BENCHMARK",
+      "source_repo": "luisrui/LLMRouter-QA-Bench",
+      "source_files": [
+        "nq_1500x6/routing_data/routing_data_train.csv",
+        "nq_1500x6/routing_data/routing_data_test.csv",
+        "nq_1500x6/llm_candidates/nq_pool_llm.json",
+        "popqa_1500x6/routing_data/routing_data_train.csv",
+        "popqa_1500x6/routing_data/routing_data_test.csv",
+        "popqa_1500x6/llm_candidates/popqa_pool_llm.json"
+      ],
+      "hf_commit_sha": "5c2f6ad3cc73e96331ea53276336f83f3fa1ecaa",
+      "license": "Unspecified on HuggingFace cardData (cardData: None); derived from NQ/PopQA/HotpotQA with TogetherAI API logs and *_pool_llm.json pricing",
+      "local_path": "path_b/data/llmrouter_qa_compact.parquet",
+      "bytes": 483135,
+      "sha256": "208fb64ac05070bd411ce481719ba932a6a177ff3faf606f03e1f11048482f0d",
+      "shape": [6313, 36],
+      "n_rows": 6313,
+      "n_models": 5,
+      "models": [
+        "arcee-ai/trinity-mini-base",
+        "llama-3.3-70b-instruct",
+        "llama-4-maverick",
+        "mixtral-8x7b-instruct-v0.1",
+        "muranai/gemma-3n-e4b-it-gguf"
+      ],
+      "n_domains": 3,
+      "domain_counts": {
+        "popqa": 4212,
+        "nq": 1244,
+        "hotpotqa": 857
+      },
+      "official_splits": {
+        "train": 2978,
+        "test": 3335
+      },
+      "missing_score_cells": 0,
+      "missing_cost_cells": 0,
+      "score_range": [0.0, 1.0],
+      "cost_unit": "USD",
+      "cost_formula": "(input_tokens * input_price + output_tokens * output_price) / 1,000,000 using upstream TogetherAI prices in *_pool_llm.json",
+      "cost_raw_range": [8e-07, 0.0005148],
+      "overlap_counts": {
+        "sprout_o3mini_compact.parquet": {"prompt_hash": 0, "prefix200": 0},
+        "routerbench_0shot_compact.parquet": {"prompt_hash": 0, "prefix200": 0},
+        "fusionbench_compact.parquet": {"prompt_hash": 0, "prefix200": 0},
+        "autobench_2026_questions.csv": {"prompt_hash": 0, "prefix200": 0},
+        "fusionbench_partial_test_compact.parquet": {"prompt_hash": 0, "prefix200": 0},
+        "llmrouter_qa_multihop_compact.parquet": {"prompt_hash": 0, "prefix200": 0}
+      }
+    },
+    "llmrouter_qa_multihop_compact.parquet": {
+      "epistemic_classification": "FRESH_EXTERNAL_BENCHMARK",
+      "source_repo": "luisrui/LLMRouter-QA-Bench",
+      "source_files": [
+        "bamboogle_1500x6/routing_data/routing_data_train.csv",
+        "bamboogle_1500x6/routing_data/routing_data_test.csv",
+        "bamboogle_1500x6/llm_candidates/bamboogle_pool_llm.json",
+        "musique_1500x6/routing_data/routing_data_train.csv",
+        "musique_1500x6/routing_data/routing_data_test.csv",
+        "musique_1500x6/llm_candidates/musique_pool_llm.json"
+      ],
+      "hf_commit_sha": "5c2f6ad3cc73e96331ea53276336f83f3fa1ecaa",
+      "license": "Unspecified on HuggingFace cardData (cardData: None); derived from MuSiQue/Bamboogle with TogetherAI API logs and *_pool_llm.json pricing",
+      "local_path": "path_b/data/llmrouter_qa_multihop_compact.parquet",
+      "bytes": 379651,
+      "sha256": "2912df1ab24ab865bb7d95508780d356d86e8fe6038b2af4af37071bd5b80808",
+      "shape": [4036, 36],
+      "n_rows": 4036,
+      "n_models": 5,
+      "models": [
+        "arcee-ai/trinity-mini-base",
+        "kimi-k2",
+        "llama-3.3-70b-instruct",
+        "muranai/gemma-3n-e4b-it-gguf",
+        "qwen2.5-7b-instruct"
+      ],
+      "n_domains": 2,
+      "domain_counts": {
+        "musique": 3911,
+        "bamboogle": 125
+      },
+      "official_splits": {
+        "train": 1599,
+        "test": 2437
+      },
+      "missing_score_cells": 0,
+      "missing_cost_cells": 0,
+      "score_range": [0.0, 1.0],
+      "cost_unit": "USD",
+      "cost_formula": "(input_tokens * input_price + output_tokens * output_price) / 1,000,000 using upstream TogetherAI prices in *_pool_llm.json",
+      "cost_raw_range": [1e-06, 0.0014741],
+      "overlap_counts": {
+        "sprout_o3mini_compact.parquet": {"prompt_hash": 0, "prefix200": 0},
+        "routerbench_0shot_compact.parquet": {"prompt_hash": 0, "prefix200": 0},
+        "fusionbench_compact.parquet": {"prompt_hash": 0, "prefix200": 0},
+        "autobench_2026_questions.csv": {"prompt_hash": 0, "prefix200": 0},
+        "fusionbench_partial_test_compact.parquet": {"prompt_hash": 0, "prefix200": 0},
+        "llmrouter_qa_compact.parquet": {"prompt_hash": 0, "prefix200": 0}
+      }
+    }
+  },
+  "excluded_candidates": [
+    {
+      "source_repo": "ulab-ai/FusionBench",
+      "source_file": "full_test/data-00000-of-00001.parquet",
+      "hf_commit_sha": "3ccab4823df6c633891fec42aad74e75495f2f8b",
+      "epistemic_classification": "EXCLUDED",
+      "bytes_upstream": 16254059,
+      "rows_upstream": 69278,
+      "unique_queries": 61161,
+      "reason": "Prompt-only split with 7 columns (query, task_description, task_name, task_id, ground_truth, metric, task_category) and zero model evaluations (no llm, performance, cost, input_tokens_num, output_tokens_num, input_price, or output_price columns). Also has 96 exact prompt_hash and 103 200-char-prefix overlaps with data/raw/fusionbench_compact.parquet."
+    },
+    {
+      "source_repo": "luisrui/LLMRouter-QA-Bench",
+      "source_file": "hotpotqa_1500x6/* & nq/routing_data/*",
+      "hf_commit_sha": "5c2f6ad3cc73e96331ea53276336f83f3fa1ecaa",
+      "epistemic_classification": "EXCLUDED",
+      "reason": "hotpotqa_1500x6/routing_data_test.csv has all-zero performance (0.0 across 3,000 rows), hotpot_pool_llm.json lists $0.0/$0.0 pricing for 4/6 models, and hotpotqa_1500x6 overlaps 205 prompts with fusionbench_compact.parquet and 177 with sprout_o3mini_compact.parquet. nq/routing_data has all-zero performance (0.0 across all 420 train+test rows)."
+    },
+    {
+      "source_repo": "AutoBench/AutoBench_Results_20_LLMs",
+      "source_file": "20_llm_benchmark_results.csv",
+      "hf_commit_sha": "14ffd7daacf5b822b3482a86af26737c7cea5b4d",
+      "license": "MIT",
+      "epistemic_classification": "EXCLUDED",
+      "bytes_upstream": 13278690,
+      "rows_upstream": 3400,
+      "reason": "Contains 20 LLMs across 170 unique questions and 10 topics with peer-judge ranks and answer_generation_duration, but lacks any token counts, API prices, or monetary cost columns."
+    },
+    {
+      "source_repo": "FloTorch/llm_routing_dataset_with_pubmedqa",
+      "source_file": "data/train-00000-of-00001.parquet & data/test-00000-of-00001.parquet",
+      "hf_commit_sha": "4ae32e2930a3282f86bd4e012a315e9ff67c635a",
+      "license": "Unspecified",
+      "epistemic_classification": "EXCLUDED",
+      "bytes_upstream": 199151,
+      "rows_upstream": 2328,
+      "reason": "Only 2 columns (query, ground_truth_llm string list of capable LLMs); lacks per-model scores, token counts, monetary costs, and domain labels."
+    },
+    {
+      "source_repo": "Lurume/llm-routing-response-bank",
+      "hf_commit_sha": "547beb31ecd8f12b116b87eb4f56feee73edda6c",
+      "license": "ODC-BY-4.0",
+      "epistemic_classification": "EXCLUDED",
+      "reason": "Exceeds <100 MB compact criterion (tasks_eval.jsonl = 4,135.6 MB, responses_eval.jsonl = 942.1 MB; parquet conversion shards total ~3.9 GB) and gpqa_diamond prompts are withheld/hash-only."
+    },
+    {
+      "source_repo": "NPULH/LLMRouterBench / jaycentg/prompt-response-llmrouterbench / GeorgeZhang20/10k-LLM-Router-Training",
+      "epistemic_classification": "EXCLUDED",
+      "reason": "Exceed <100 MB compact threshold (1,283.5 MB / 5,523.6 MB / 533.3 MB)."
+    },
+    {
+      "source_repo": "rawhill/llm-router-arena-coding",
+      "hf_commit_sha": "6a25672408995bd3352e59161d2ed5d827706c52",
+      "epistemic_classification": "EXCLUDED",
+      "reason": "Pairwise arena preference format (model_a, model_b, winner) without complete multi-LLM matrix, token counts, or dollar costs."
+    }
+  ]
+}
