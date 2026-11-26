@@ -1,0 +1,16 @@
+{
+  "locked_at": "2026-11-26T22:53:55+05:30",
+  "git_branch": "path-b-research",
+  "pre_eval_git_commit": "3b263a2f5c1d85a4be4972d34e38d90f96c445e4",
+  "file_sha256": {
+    "path_b/config/frozen_protocol.json": "a3eb85e1576f44c9664ec906bdba94ff76d3da295448e59a43b9aded2cc5d44d",
+    "path_b/experiments/run_final_evaluation.py": "67bc4485fd7669e8441120c8c84264de9209269298e6795384f833601a5a28cb",
+    "path_b/src/aggregation.py": "a05adb73a6af4e1d3ae35e584fd225d9f787772e44fe219efeaa6ae74137be5f",
+    "path_b/src/experts.py": "94912de5fa59904184b0a0b7ffbccee4d9dc06e61cc17e7e172ab207c21352c4",
+    "path_b/src/exploration.py": "f03e9f6e187ae45b6e8238343a76d4c62701dc0f98740cb7abf403f911357c3a",
+    "path_b/src/fresh_loaders.py": "662d8f0fd9596c5a2315643d446d2f94a80432d4acc53fdcb8b0935f252ce9ea",
+    "path_b/src/router.py": "453ffcc27dc10bc190dd36a4961cadb2ad3e71d67d3d240a8fb1e8d7e21f6fdb",
+    "path_b/src/stats.py": "b6e3c265828d53098204ad8cab561b319b6c680919b9bf725d541045225ffb91",
+    "path_b/tests/test_path_b.py": "51091149da9d82f6235f54aba8ef71d5d182bf3ac1402e58b25a0c69530557ac"
+  }
+}
