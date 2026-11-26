@@ -1,0 +1,167 @@
+{
+  "file": "research_paper.md",
+  "raw_total_words": 13165,
+  "prose_words": 8229,
+  "prose_sentences": 503,
+  "sentence_length": {
+    "mean": 16.36,
+    "sd": 10.34,
+    "median": 15,
+    "p90": 30,
+    "max": 58,
+    "pct_gt_35_words": 4.6,
+    "pct_gt_45_words": 1.2
+  },
+  "readability_diagnostics": {
+    "flesch_reading_ease": 31.7,
+    "flesch_kincaid_grade": 12.9,
+    "gunning_fog": 15.9,
+    "passive_sentence_pct": 2.4,
+    "nominalization_per_100_words": 4.06
+  },
+  "ai_cliche_total_hits": 0,
+  "ai_cliche_breakdown": {},
+  "internal_project_jargon_leaks_total": 0,
+  "internal_project_jargon_leaks": {},
+  "abbreviation_ambiguity_FB": {
+    "FB_as_fallback_hits": 0,
+    "FB_as_FusionBench_hits": 0
+  },
+  "top_abbreviations": [
+    [
+      "PD",
+      67
+    ],
+    [
+      "EWMA",
+      60
+    ],
+    [
+      "PM",
+      59
+    ],
+    [
+      "SPROUT",
+      44
+    ],
+    [
+      "OOD",
+      36
+    ],
+    [
+      "ID",
+      34
+    ],
+    [
+      "LLM",
+      32
+    ],
+    [
+      "LODO",
+      30
+    ],
+    [
+      "RLS",
+      22
+    ],
+    [
+      "KKT",
+      17
+    ],
+    [
+      "RB",
+      14
+    ],
+    [
+      "API",
+      12
+    ],
+    [
+      "EMA",
+      12
+    ],
+    [
+      "MBPP",
+      9
+    ],
+    [
+      "MAE",
+      8
+    ]
+  ],
+  "repeated_4grams_ge3": [
+    [
+      "advances in neural information",
+      8
+    ],
+    [
+      "in neural information processing",
+      8
+    ],
+    [
+      "neural information processing systems",
+      8
+    ],
+    [
+      "information processing systems neurips",
+      8
+    ],
+    [
+      "processing systems neurips vol",
+      7
+    ],
+    [
+      "proceedings of the th",
+      6
+    ],
+    [
+      "international conference on machine",
+      4
+    ],
+    [
+      "conference on machine learning",
+      4
+    ],
+    [
+      "on machine learning icml",
+      4
+    ],
+    [
+      "machine learning icml vol",
+      4
+    ]
+  ],
+  "figures_embedded": [
+    "1",
+    "11",
+    "12",
+    "2",
+    "9"
+  ],
+  "figures_mentioned": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8"
+  ],
+  "tables_mentioned": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8"
+  ],
+  "tex_checks": {
+    "lines": 705,
+    "backticks": 0,
+    "cliche_hits": 0,
+    "internal_leaks": {}
+  }
+}

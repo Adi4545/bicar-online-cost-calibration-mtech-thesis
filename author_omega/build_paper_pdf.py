@@ -375,13 +375,21 @@ def build_pdf(md_path: Path, pdf_path: Path) -> dict:
             "--headless=new",
             "--disable-gpu",
             "--no-sandbox",
+            "--no-first-run",
+            "--disable-extensions",
+            "--disable-sync",
+            "--disable-default-apps",
+            "--disable-background-networking",
             "--disable-crash-reporter",
+            "--use-mock-keychain",
+            "--password-store=basic",
+            "--run-all-compositor-stages-before-draw",
             f"--user-data-dir={profile_dir}",
             f"--print-to-pdf={pdf_path.resolve()}",
             "--no-pdf-header-footer",
             html_file.resolve().as_uri(),
         ]
-        subprocess.run(cmd, check=True, timeout=90, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        subprocess.run(cmd, check=True, timeout=60, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
     finally:
         shutil.rmtree(tmpdir, ignore_errors=True)
 

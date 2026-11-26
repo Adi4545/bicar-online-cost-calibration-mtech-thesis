@@ -1,0 +1,20 @@
+\begin{table}[t]
+\centering
+\caption{Unconfounded common-support log-cost MAE and unweighted multi-metric comparison across predictors, price shocks, tail budget compliance, and CPU cost.}
+\label{tab:common_support_tradeoffs}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+Method & S1-Ridge Q & S1-HGB Q & FB-Ridge Q & FB-HGB Q & S2B Post & FB-Sh Post & CS MAE (S1/FB) & Max $B/b$ & Overhead \\
+\midrule
+PD-Base & 0.7288 & 0.7212 & 0.6414 & 0.6263 & 0.7905 & 0.6695 & 0.454 / 0.319 & 1.531$\times$ & 0.022 ms \\
+RunningAvg-PM & 0.7284 & 0.7225 & 0.6451 & 0.6274 & 0.7968 & 0.6724 & 0.493 / 0.345 & 1.391$\times$ & ~0.035 ms \\
+EWMA-PM & 0.7281 & 0.7219 & 0.6443 & 0.6279 & 0.7983 & 0.6719 & 0.466 / 0.319 & 1.623$\times$ & 0.045 ms \\
+BiCaR-Shared & 0.7311 & 0.7235 & 0.6437 & 0.6264 & 0.7916 & 0.6711 & 0.333 / 0.292 & 1.620$\times$ & 0.063 ms \\
+BiCaR-Hier-Clip & 0.7304 & 0.7228 & 0.6447 & 0.6274 & 0.7964 & 0.6715 & 0.332 / 0.293 & 1.686$\times$ & 0.102 ms \\
+TrueC-PD & 0.7391 & 0.7313 & 0.6485 & 0.6275 & 0.8050 & 0.6761 & -- / -- & 1.023$\times$ & Oracle \\
+Static-Lambda & 0.6764 & 0.7101 & 0.6445 & 0.6217 & -- & -- & -- & -- & 0.009 ms \\
+\bottomrule
+\end{tabular}}
+\end{table}

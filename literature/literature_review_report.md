@@ -1,7 +1,7 @@
 # Systematic Literature Review Report (2024–2026 LLM Routing & Classical Adaptive Control Synthesis)
 
 **Canonical Reframed Title:** *Online Cost Calibration for Budget-Constrained Multi-LLM Routing: A Theoretical and Empirical Study of Price Drift, Domain Shift, and Predictor Strength*  
-**Registry Baseline:** `literature/literature_registry.csv` (**82 data rows**: 65 baseline API rows [14 quarantined ID-collision/off-topic rows] + 17 verified 2025–2026 LLM routing & classical adaptive RLS entries)  
+**Registry Baseline:** `literature/literature_registry.csv` (**83 data rows**: 65 baseline API rows [14 quarantined ID-collision/off-topic rows] + 18 verified 2025–2026 LLM routing & classical adaptive RLS entries, `REF067–REF084`)  
 **Verified Bibliography:** `paper/references.bib` (**58 verified cited entries**, mirrored in `paper/references_clean_pool.bib`)  
 **Evidence & Access Integrity Policy:**
 - Every work discussed below is anchored strictly to `literature/literature_registry.csv` and `paper/references.bib` using verified arXiv XML abstracts/metadata, OpenAlex records, Crossref DOIs, or direct publisher bibliographic metadata.
@@ -11,7 +11,7 @@
 
 ## 1. PRISMA Screening Summary & 2026 Frontier Positioning
 
-From `253` raw baseline candidates plus targeted 2025–2026 LLM-routing and classical adaptive filtering expansions (`82` total registry rows, `68` active non-quarantined verified records), the literature divides sharply into four pillars.
+From `253` raw baseline candidates plus targeted 2025–2026 LLM-routing and classical adaptive filtering expansions (`83` total registry rows, `69` active non-quarantined verified records), the literature divides sharply into four pillars.
 
 ### 1.1 Offline & Risk-Calibrated Multi-LLM Routers
 Foundational benchmarks (`RouterBench`, `Hu2024240312031`; `LLMRouterBench`, `Li2026260107206`; `FusionFactory`/`FusionBench`, `Feng2025250710540`) and offline routers (`FrugalGPT`, `Chen2023230505176`; `Hybrid LLM`, `Ding2024240414618`; `RouteLLM`, `Ong2024240618665`; `AutoMix`, `Aggarwal2023231012963`; `Unified Routing & Cascading`, `Dekoninck2024241010347`; `CARROT`, `Somerstep2025250203261`; `EmbedLLM`; `Universal Model Routing`, `Jitkrittum2025250208773`; `OmniRouter`, `Mei2025OA53`; `EquiRouter`, `Lai2026EquiRouter`) sweep static offline cost-quality tradeoffs $\lambda$. Similarly, uncertainty- and risk-calibrated routers (`Self-REF`, `Chuang2024241013284`; `CP-Router`, `Su2025250519970`; `RACER`, `hao2026racer`; `UCCI`, `kotte2026ucci`; `CopRoute`, `Kasa2026261013276`; `MARC`, `Hu2026261120417`) assume supervised calibration sets rather than closed-loop online cumulative dollar pacing under unforeseen billing drift.

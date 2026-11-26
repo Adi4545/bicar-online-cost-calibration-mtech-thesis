@@ -434,5 +434,51 @@
         "status": "completed"
       }
     ]
+  },
+  "omega_inf_agents": {
+    "updated_at": "2026-11-26T22:10:00+05:30",
+    "note": "Genuine autonomous subagents launched via invoke_subagent during Project Omega Absolute Inf Wave 1 & Wave 2 and retired via kill_all upon completion.",
+    "agents": [
+      {
+        "agent_id": "OI-01",
+        "conversation_id": "0a07e103-6aa7-4a60-bb68-b80f88900f5f",
+        "role": "Protocol & Statistical Auditor",
+        "type": "research",
+        "model": "inherit",
+        "stage": "Wave 1",
+        "status": "completed_and_retired",
+        "output_summary": "Audited active Holm tables, global 42-test sensitivity, and APFS protocol amendment chronology."
+      },
+      {
+        "agent_id": "OI-02",
+        "conversation_id": "261dcda0-2b32-4ae3-b0d6-692e56e8493f",
+        "role": "Literature Novelty Destroyer",
+        "type": "research",
+        "model": "inherit",
+        "stage": "Wave 1",
+        "status": "completed_and_retired",
+        "output_summary": "Audited 83-row registry & 58-entry bibliography; caught Long Chen co-author on Lai2026EquiRouter and scoped Prop. 4 as applied control."
+      },
+      {
+        "agent_id": "OI-03",
+        "conversation_id": "45905592-1156-4523-9c77-c4d8675c5f06",
+        "role": "Hostile Peer Reviewer",
+        "type": "research",
+        "model": "inherit",
+        "stage": "Wave 2",
+        "status": "completed_and_retired",
+        "output_summary": "Delivered line-by-line Wave 2 audit across all Option 2 docs & Diag 1-7; identified Section A weakest scientific point, 2 retracted p-value leftovers, lambda_min=0.0333 inversion, BLAS thread-regime precision, and count/latency precision gaps — all remediated."
+      },
+      {
+        "agent_id": "OI-04",
+        "conversation_id": "809c8666-373a-4b44-889a-4cb472ffd2eb",
+        "role": "Clean-Room Reproducer",
+        "type": "self",
+        "model": "inherit",
+        "stage": "Wave 2",
+        "status": "completed_and_retired",
+        "output_summary": "Verified 8/8 SHA-256, 13/13 pytest, 160/160 Diag 2 metrics, 40/40 Diag 3 means, 120/120 Diag 3 paired stats, and Table 13 Part A/B exact parity; caught remaining PDF leaks and stale claim hits prior to Wave 2 remediation."
+      }
+    ]
   }
 }

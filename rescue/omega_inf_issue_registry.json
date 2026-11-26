@@ -1,0 +1,87 @@
+{
+  "schema_version": "omega_inf_issue_registry_v1",
+  "generated_at": "2026-11-26T21:45:00+05:30",
+  "canonical_option": "Option 2: Theoretical and Empirical Study of Price Drift, Domain Shift, and Predictor Strength",
+  "issues": [
+    {
+      "id": "C1_PSEUDOREPLICATION",
+      "severity": "CRITICAL",
+      "criticism": "Stream-level tests (n=450, 280) treated correlated domain/budget/seed runs as independent (ICC1=0.146-0.239, DEFF=5.0-15.6); holm_bonferroni() was dead code.",
+      "status": "CONFIRMED_AND_FIXED",
+      "root_cause": "Multiple seeds and budget fractions nested within 10/8 domains or 5/4 target models.",
+      "actual_fix": "Retracted all stream-level p-values; re-computed exact Wilcoxon/sign/bootstrap tests at independent domain/model clusters with active Holm-Bonferroni in Table 11 (results/tables/table11_master_holm_multilevel.md) plus global 42-test sensitivity in Diag 7.",
+      "verification": "Active Holm tables + Diag 7 JSON verified (p_Holm=0.0469 disjoint FB Ridge; global 42-test p_Holm=0.3281, q_BH=0.1094; unseen-5 FB 5/5 p=0.0625).",
+      "remaining_limitation": "Small independent cluster sizes (n=4,5,8,10) impose exact Wilcoxon floors p_min=2^{1-n}."
+    },
+    {
+      "id": "C2_HIER_SIMPLIFICATION_TRIGGER",
+      "severity": "CRITICAL",
+      "criticism": "BiCaR-Hier-Clip trailed simpler EWMA-PM on tariff shocks (S2B 5/5, S3B 3/4, pooled n=9 p=0.0117) and blind FusionBench Ridge mixed.",
+      "status": "CONFIRMED_AND_REFRAMED",
+      "root_cause": "3.74x slower k=1 (3.40x half-life) response, Gauss-Seidel shared-intercept leakage w_sh*=(75/173)*p1*Delta, and wall-clock vs event-time decay asymmetry (Diag 1 bleed peak 0.7931 vs 0.2005 nats).",
+      "actual_fix": "Retired BiCaR-Hier-Clip as universal winner under Option 2 Two-Regime + Predictor-Capacity reframing; positioned EWMA-PM (tariff drift) and BiCaR-Shared+Ridge (linear prompt drift) cleanly.",
+      "verification": "Diag 1 confirms EWMA-PM 0.85211 > Hier-Clip(fast_m_posthoc) 0.84959 > Hier-Clip 0.84726 on SPROUT 5x shock.",
+      "remaining_limitation": "Exploratory decoupled zero-intercept variant dropped Chinese-Eval (+0.511 -> +0.018 pp) and was not promoted to prospective suites."
+    },
+    {
+      "id": "C3_PREDICTOR_CAPACITY_ATTENUATION",
+      "severity": "CRITICAL",
+      "criticism": "Strong nonlinear HistGBR collapsed blind FusionBench LODO accuracy gains (and oracle TrueC-PD) to statistical null (p_Holm=1.0000); Static-Lambda missing on HistGBR.",
+      "status": "CONFIRMED_AND_QUANTIFIED",
+      "root_cause": "HistGBR halves static prompt residuals and reduces %Q from 79.4% (Ridge) to 33.3% while CoT interaction %E rises to 62.4%; HistGBR however incurs 19.84 ms/q E2E latency vs 1.68-1.73 ms/q Ridge.",
+      "actual_fix": "Executed Diag 2 running exact Static-Lambda on both HistGBR and Ridge across all 10 S1 & 8 FB domains; framed predictor strength as a first-order moderator & speed-accuracy frontier.",
+      "verification": "Diag 2 verified (8,640 S1 rows + 7,680 FB rows): Static-Lambda HistGBR trails online calibrators on S1 (0.71012 vs BiCaR-Shared 0.72352) and FB (0.62167 vs EWMA-PM 0.62787).",
+      "remaining_limitation": "Online calibration provides no proven accuracy gain atop HistGBR on blind FusionBench LODO."
+    },
+    {
+      "id": "M1_EX_ANTE_HARD_CAP_TAIL_OVER_1_0",
+      "severity": "MAJOR",
+      "criticism": "Earlier text claimed strict hard budget cap / max B/b=1.063, contradicted by 1.084x (S2A), 1.106x (S2B), and 1.686x (AutoBench) tails.",
+      "status": "CONFIRMED_AND_FIXED",
+      "root_cause": "Post-call invoice c_t is observed ex-post with heavy reasoning tails (single $0.523 call = 79.4% B on AutoBench); affordability masks use 1.15x slack.",
+      "actual_fix": "Retracted strict-cap claims; formalized Proposition 5 (Ex-Ante Hard-Cap Impossibility); audited tails in Table 12 & Diag 5 exploratory train_p99_guard.",
+      "verification": "Diag 5 shows train_p99_guard lowers AutoBench Hier-Clip max B/b 1.5317x -> 1.0330x (Ridge) and 1.6860x -> 1.1323x (HistGBR).",
+      "remaining_limitation": "Guaranteed cumulative hard caps still require provider-side max_tokens limits."
+    },
+    {
+      "id": "M2_COMMON_SUPPORT_MAE_CONFOUNDING",
+      "severity": "MAJOR",
+      "criticism": "On-policy realized MAE compares methods over different selected arm trajectories.",
+      "status": "CONFIRMED_AND_FIXED",
+      "root_cause": "Calibrators shift which models are invoked.",
+      "actual_fix": "Ran Diag 3 unconfounded common-support MAE evaluation across all M arms at t >= T/5 AND fixed PD-Base arm trajectories.",
+      "verification": "Diag 3 (540 rows): BiCaR-Hier-Clip & BiCaR-Shared beat PD-Base 10/10 (p=0.00195) and EWMA-PM 9/10 (p=0.00977) on S1 Ridge all-arms MAE; EWMA-PM lags unvisited arms.",
+      "remaining_limitation": "None for MAE measurement."
+    },
+    {
+      "id": "M3_RLS_NUMERICAL_AND_PRIOR_ART",
+      "severity": "MAJOR",
+      "criticism": "Needed fuller classical RLS prior-art credit, norm closure for coupled BiCaR-Hier, and Joseph-form / Cholesky comparison at T=5000-6000.",
+      "status": "CONFIRMED_AND_FIXED",
+      "root_cause": "Prior draft compressed classical RLS citations and omitted Joseph/Cholesky controls in T=5000-6000 stress tests.",
+      "actual_fix": "Credited Russac (2019), Salgado (1988), Horita (2004), Lai & Bernstein (2024), Bierman (1977), Sayed (2008) in Proposition 4 + Corollary 4.1 (58-entry references.bib); closed norm bound via BiCaR-Hier-Clip; ran Diag 6 T=5000/6000 Joseph & Chol-Reg-RLS under 1T & MT BLAS.",
+      "verification": "Diag 6 proves Chol-Reg-RLS matches BiCaR-Hier-Clip (0.38347 vs 0.38467 OOD at 1-thread T=6000, lambda_max(P_BG)<=1/mu_sh=0.0333 and lambda_min(A_t+mu_sh*I)>=30.0), while Joseph-Unreg-RLS loses float64 SPD by T=6000 (min_eig=-354.4) and UnbRLS(clip/unclip) crash -8.71 / -12.13 pp (1,304 overflows, min_eig=-1.076e5; vs multi-thread BLAS -2.45 to -13.78 pp, min_eig=-4.58e5).",
+      "remaining_limitation": "Discounted-Gram estimator is explicitly framed as applied engineering, not new estimation theory."
+    },
+    {
+      "id": "M4_DATA_AND_PROTOCOL_ANOMALIES",
+      "severity": "MAJOR",
+      "criticism": "FusionBench deepseek-r1 0.302x tariff mismatch, AutoBench Suite 4A in-sample lam0 leak, S2A passive price-cut blindness, and pre-run protocol amendment chronology.",
+      "status": "CONFIRMED_AND_FIXED",
+      "root_cause": "Stale upstream Together AI pricing columns alongside realized $0.55/$2.19 DeepSeek cost; run_rescue_experiments.py:614 lam0 bug; zero exploration in passive routing.",
+      "actual_fix": "Verified deepseek-r1 to 8.67e-19 USD + leak-free OLS sensitivity (-0.034 -> -0.042 pp); fixed AutoBench in disjoint 50/15/35 run; quantified S2A -0.08 to -0.71 pp blindness; logged APFS timestamps in rescue/protocol_amendment_history.md.",
+      "verification": "All forensic CSVs & 68,416 clean-room entries match at max|diff|=0.000e+00.",
+      "remaining_limitation": "AutoBench N=201 remains small and negatively corr(C,Q)-dominated."
+    },
+    {
+      "id": "M5_THEOREM_HYGIENE_AND_PDF_LEAKS",
+      "severity": "MINOR",
+      "criticism": "Theorem proliferation (1a/1b/2a/2b/3), raw LaTeX leaks in early PDFs, and imprecise latency/Pareto attribution across companion docs.",
+      "status": "CONFIRMED_AND_FIXED",
+      "root_cause": "Legacy numbering and permissive PDF regex / unverified summary copy.",
+      "actual_fix": "Consolidated to 1 Flagship Theorem + 1 Observation + 5 Propositions + Cor. 4.1; upgraded PDF math cleaner & pypdf 0-leak gate; aligned all numbers against table10/v3_summary across paper, thesis, synopsis, guides, and viva.",
+      "verification": "Verified against disk JSONs/CSVs + automated pypdf 0-leak & stale-regex gates.",
+      "remaining_limitation": "Requires live user/supervisor review of institutional placeholders."
+    }
+  ]
+}

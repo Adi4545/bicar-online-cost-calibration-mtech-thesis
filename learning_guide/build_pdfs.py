@@ -1,304 +1,671 @@
 #!/usr/bin/env python3
-"""Render print-clean academic PDFs using local Google Chrome Headless and verify via pypdf:
+"""Render print-clean academic PDFs via pure-Python Matplotlib PdfPages and verify via pypdf:
   1. paper/BiCaR_Research_Paper.pdf
   2. thesis/BiCaR_MTech_Thesis.pdf
   3. learning_guide/BiCaR_Master_Study_Guide.pdf
+
+Uses pure-Python Matplotlib PdfPages + Pillow (zero Chrome/CUPS/WindowServer dependency)
+with DejaVu Unicode fonts and strict pypdf raw-LaTeX-leak verification (0 leaks required).
 """
 from __future__ import annotations
 
 import argparse
-import html
 import re
-import shutil
-import subprocess
-import tempfile
+import textwrap
 from pathlib import Path
-from typing import List, Tuple
+from typing import Dict, List, Optional, Tuple
 
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.patches as patches
+import matplotlib.pyplot as plt
+from matplotlib.backends.backend_pdf import PdfPages
+from PIL import Image
 from pypdf import PdfReader
 
 ROOT = Path(__file__).resolve().parents[1]
-CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+
+# Configure clean Unicode-capable Matplotlib fonts (DejaVu family ships with Matplotlib)
+plt.rcParams["font.family"] = "DejaVu Sans"
+plt.rcParams["pdf.fonttype"] = 42
 
 
-def clean_inline_math(text: str) -> str:
-    """Convert common LaTeX math tokens into clean print-safe HTML/Unicode so offline PDFs render crisply with zero raw LaTeX leaks."""
+def _replace_balanced_cmd(s: str, cmd: str, formatter) -> str:
+    """Replace `\\cmd{arg}` handling nested braces safely."""
+    token = f"\\{cmd}{{"
+    while token in s:
+        idx = s.find(token)
+        i = idx + len(token)
+        depth = 1
+        while i < len(s) and depth > 0:
+            if s[i] == "{":
+                depth += 1
+            elif s[i] == "}":
+                depth -= 1
+            i += 1
+        arg = s[idx + len(token) : i - 1]
+        s = s[:idx] + formatter(arg) + s[i:]
+    return s
+
+
+def _replace_balanced_frac(s: str) -> str:
+    token = "\\frac{"
+    while token in s:
+        idx = s.find(token)
+        i = idx + len(token)
+        depth = 1
+        while i < len(s) and depth > 0:
+            if s[i] == "{":
+                depth += 1
+            elif s[i] == "}":
+                depth -= 1
+            i += 1
+        num = s[idx + len(token) : i - 1]
+        if i < len(s) and s[i] == "{":
+            j = i + 1
+            depth = 1
+            while j < len(s) and depth > 0:
+                if s[j] == "{":
+                    depth += 1
+                elif s[j] == "}":
+                    depth -= 1
+                j += 1
+            den = s[i + 1 : j - 1]
+            s = s[:idx] + f"({num})/({den})" + s[j:]
+        else:
+            break
+    return s
+
+
+def format_math_unicode(expr: str) -> str:
+    """Convert LaTeX math into clean Unicode text with ZERO raw LaTeX backslash leaks."""
+    s = expr.strip()
+
+    # Environments (bmatrix, pmatrix, cases, aligned)
+    def _fmt_matrix(m):
+        body = m.group(1).strip()
+        rows = [
+            "[" + ", ".join(c.strip() for c in r.split("&")) + "]"
+            for r in re.split(r"\\\\", body)
+            if r.strip()
+        ]
+        return "[" + "; ".join(rows) + "]"
+
+    s = re.sub(r"\\begin\{[bpv]?matrix\}(.*?)\\end\{[bpv]?matrix\}", _fmt_matrix, s, flags=re.S)
+    s = re.sub(r"\\begin\{cases\}(.*?)\\end\{cases\}", lambda m: " | ".join(r.replace("&", " ").strip() for r in re.split(r"\\\\", m.group(1)) if r.strip()), s, flags=re.S)
+    s = re.sub(r"\\begin\{(?:aligned|align\*?|array)\}(?:\{[^}]*\})?", "", s)
+    s = re.sub(r"\\end\{(?:aligned|align\*?|array)\}", "", s)
+
+    # Balanced commands
+    s = _replace_balanced_frac(s)
+    s = _replace_balanced_cmd(s, "sqrt", lambda a: f"√({a})")
+    s = _replace_balanced_cmd(s, "operatorname", lambda a: a)
+    for txt_cmd in ("text", "textrm", "textbf", "mathrm", "mathbf", "texttt", "emph", "textsc"):
+        s = _replace_balanced_cmd(s, txt_cmd, lambda a: a)
+
+    cal_map = {
+        "M": "M", "X": "X", "P": "P", "F": "F", "S": "S", "D": "D",
+        "L": "L", "O": "O", "N": "N", "R": "R", "E": "E",
+    }
+    bb_map = {"R": "ℝ", "E": "𝔼", "P": "ℙ", "N": "ℕ"}
+    s = _replace_balanced_cmd(s, "mathcal", lambda a: cal_map.get(a.strip(), a))
+    s = _replace_balanced_cmd(s, "mathbb", lambda a: bb_map.get(a.strip(), a))
+
+    s = re.sub(r"\\underbrace\{([^}]+)\}_\{([^}]+)\}", r"\1 [\2]", s)
+    s = re.sub(r"\\stackrel\{([^}]+)\}\{([^}]+)\}", r"\2 (\1)", s)
+    s = re.sub(r"\\tag\{([^}]+)\}", r"  (\1)", s)
+    s = re.sub(r"\\(?:hat|widehat)\{([^{}]+)\}", lambda m: m.group(1) + "\u0302", s)
+    s = re.sub(r"\\(?:tilde|widetilde)\{([^{}]+)\}", lambda m: m.group(1) + "\u0303", s)
+    s = re.sub(r"\\(?:bar|overline)\{([^{}]+)\}", lambda m: m.group(1) + "\u0304", s)
+
     rep = [
-        (r"\\begin\{aligned\}|\\end\{aligned\}", ""),
-        (r"\\underbrace\{([^}]+)\}_\{([^}]+)\}", r"\1 [\2]"),
-        (r"\\stackrel\{([^}]+)\}\{([^}]+)\}", r"\2 (\1)"),
-        (r"\\operatorname\{([^}]+)\}", r"\1"),
-        (r"\\lambda(?![A-Za-z])", "&lambda;"), (r"\\Lambda(?![A-Za-z])", "&Lambda;"),
-        (r"\\rho(?![A-Za-z])", "&rho;"), (r"\\gamma(?![A-Za-z])", "&gamma;"),
-        (r"\\mu(?![A-Za-z])", "&mu;"), (r"\\eta(?![A-Za-z])", "&eta;"),
-        (r"\\pi(?![A-Za-z])", "&pi;"), (r"\\tau(?![A-Za-z])", "&tau;"),
-        (r"\\kappa(?![A-Za-z])", "&kappa;"), (r"\\delta(?![A-Za-z])", "&delta;"),
-        (r"\\Delta(?![A-Za-z])", "&Delta;"), (r"\\epsilon(?![A-Za-z])", "&epsilon;"),
-        (r"\\varepsilon(?![A-Za-z])", "&epsilon;"), (r"\\sigma(?![A-Za-z])", "&sigma;"),
-        (r"\\Sigma(?![A-Za-z])", "&Sigma;"), (r"\\psi(?![A-Za-z])", "&psi;"),
-        (r"\\phi(?![A-Za-z])", "&phi;"), (r"\\varphi(?![A-Za-z])", "&phi;"),
-        (r"\\Phi(?![A-Za-z])", "&Phi;"), (r"\\theta(?![A-Za-z])", "&theta;"),
-        (r"\\nu(?![A-Za-z])", "&nu;"), (r"\\omega(?![A-Za-z])", "&omega;"),
-        (r"\\Omega(?![A-Za-z])", "&Omega;"), (r"\\alpha(?![A-Za-z])", "&alpha;"),
-        (r"\\beta(?![A-Za-z])", "&beta;"), (r"\\ell(?![A-Za-z])", "l"),
-        (r"\\partial(?![A-Za-z])", "&part;"), (r"\\nabla(?![A-Za-z])", "&nabla;"),
-        (r"\\top(?![A-Za-z])", "<sup>T</sup>"),
-        (r"\\le(?![A-Za-z])", "&le;"), (r"\\leq(?![A-Za-z])", "&le;"),
-        (r"\\ge(?![A-Za-z])", "&ge;"), (r"\\geq(?![A-Za-z])", "&ge;"),
-        (r"\\ll(?![A-Za-z])", "&Lt;"), (r"\\gg(?![A-Za-z])", "&Gt;"),
-        (r"\\neq(?![A-Za-z])", "&ne;"), (r"\\ne(?![A-Za-z])", "&ne;"),
-        (r"\\approx(?![A-Za-z])", "&approx;"), (r"\\equiv(?![A-Za-z])", "&equiv;"),
-        (r"\\sim(?![A-Za-z])", "~"), (r"\\propto(?![A-Za-z])", "&prop;"),
-        (r"\\times(?![A-Za-z])", "&times;"), (r"\\cdot(?![A-Za-z])", "&middot;"),
-        (r"\\cdots(?![A-Za-z])", "&ctdot;"), (r"\\ldots(?![A-Za-z])", "&hellip;"),
-        (r"\\dots(?![A-Za-z])", "&hellip;"), (r"\\pm(?![A-Za-z])", "&plusmn;"),
-        (r"\\infty(?![A-Za-z])", "&infin;"), (r"\\iff(?![A-Za-z])", "&hArr;"),
-        (r"\\implies(?![A-Za-z])", "&rArr;"), (r"\\to(?![A-Za-z])", "&rarr;"),
-        (r"\\rightarrow(?![A-Za-z])", "&rarr;"), (r"\\Rightarrow(?![A-Za-z])", "&rArr;"),
-        (r"\\mapsto(?![A-Za-z])", "&rarr;"), (r"\\leftrightarrow(?![A-Za-z])", "&harr;"),
-        (r"\\in(?![A-Za-z])", "&isin;"), (r"\\notin(?![A-Za-z])", "&notin;"),
-        (r"\\subseteq(?![A-Za-z])", "&sube;"), (r"\\subset(?![A-Za-z])", "&sub;"),
-        (r"\\cup(?![A-Za-z])", "&cup;"), (r"\\cap(?![A-Za-z])", "&cap;"),
-        (r"\\emptyset(?![A-Za-z])", "&empty;"), (r"\\setminus(?![A-Za-z])", " \\ "),
-        (r"\\forall(?![A-Za-z])", "&forall;"), (r"\\exists(?![A-Za-z])", "&exist;"),
-        (r"\\sum(?![A-Za-z])", "&sum;"), (r"\\prod(?![A-Za-z])", "&prod;"),
-        (r"\\int(?![A-Za-z])", "&int;"), (r"\\perp(?![A-Za-z])", "&perp;"),
-        (r"\\succeq(?![A-Za-z])", "&succeq;"), (r"\\preceq(?![A-Za-z])", "&preceq;"),
-        (r"\\succ(?![A-Za-z])", "&gt;"), (r"\\prec(?![A-Za-z])", "&lt;"),
-        (r"\\square(?![A-Za-z])", "&#9633;"), (r"\\blacksquare(?![A-Za-z])", "&#9632;"),
-        (r"\\langle(?![A-Za-z])", "&lang;"), (r"\\rangle(?![A-Za-z])", "&rang;"),
-        (r"\\lfloor(?![A-Za-z])", "&lfloor;"), (r"\\rfloor(?![A-Za-z])", "&rfloor;"),
-        (r"\\mid(?![A-Za-z])", "|"), (r"\\middle\|", "|"),
-        (r"\\mathbb\{([A-Za-z]+)\}", r"<b>\1</b>"),
-        (r"\\mathcal\{([A-Za-z]+)\}", r"<i>\1</i>"),
         (r"\\arg\\max(?![A-Za-z])", "arg max"), (r"\\argmax(?![A-Za-z])", "arg max"),
         (r"\\arg\\min(?![A-Za-z])", "arg min"), (r"\\argmin(?![A-Za-z])", "arg min"),
+        (r"\\lambda(?![A-Za-z])", "λ"), (r"\\Lambda(?![A-Za-z])", "Λ"),
+        (r"\\rho(?![A-Za-z])", "ρ"), (r"\\gamma(?![A-Za-z])", "γ"),
+        (r"\\mu(?![A-Za-z])", "μ"), (r"\\eta(?![A-Za-z])", "η"),
+        (r"\\pi(?![A-Za-z])", "π"), (r"\\Pi(?![A-Za-z])", "Π"),
+        (r"\\tau(?![A-Za-z])", "τ"), (r"\\kappa(?![A-Za-z])", "κ"),
+        (r"\\delta(?![A-Za-z])", "δ"), (r"\\Delta(?![A-Za-z])", "Δ"),
+        (r"\\epsilon(?![A-Za-z])", "ε"), (r"\\varepsilon(?![A-Za-z])", "ε"),
+        (r"\\sigma(?![A-Za-z])", "σ"), (r"\\Sigma(?![A-Za-z])", "Σ"),
+        (r"\\psi(?![A-Za-z])", "ψ"), (r"\\phi(?![A-Za-z])", "φ"),
+        (r"\\varphi(?![A-Za-z])", "φ"), (r"\\Phi(?![A-Za-z])", "Φ"),
+        (r"\\theta(?![A-Za-z])", "θ"), (r"\\nu(?![A-Za-z])", "ν"),
+        (r"\\omega(?![A-Za-z])", "ω"), (r"\\Omega(?![A-Za-z])", "Ω"),
+        (r"\\alpha(?![A-Za-z])", "α"), (r"\\beta(?![A-Za-z])", "β"),
+        (r"\\ell(?![A-Za-z])", "l"), (r"\\dagger(?![A-Za-z])", "†"),
+        (r"\\partial(?![A-Za-z])", "∂"), (r"\\nabla(?![A-Za-z])", "∇"),
+        (r"\\top(?![A-Za-z])", "ᵀ"), (r"\\perp(?![A-Za-z])", "⊥"),
+        (r"\\leq?(?![A-Za-z])", "≤"), (r"\\geq?(?![A-Za-z])", "≥"),
+        (r"\\ll(?![A-Za-z])", "≪"), (r"\\gg(?![A-Za-z])", "≫"),
+        (r"\\lesssim(?![A-Za-z])", "≲"), (r"\\gtrsim(?![A-Za-z])", "≳"),
+        (r"\\neq?(?![A-Za-z])", "≠"), (r"\\approx(?![A-Za-z])", "≈"),
+        (r"\\equiv(?![A-Za-z])", "≡"), (r"\\sim(?![A-Za-z])", "~"),
+        (r"\\propto(?![A-Za-z])", "∝"), (r"\\times(?![A-Za-z])", "×"),
+        (r"\\cdot(?![A-Za-z])", "·"), (r"\\cdots(?![A-Za-z])", "⋯"),
+        (r"\\ldots(?![A-Za-z])", "…"), (r"\\dots(?![A-Za-z])", "…"),
+        (r"\\pm(?![A-Za-z])", "±"), (r"\\infty(?![A-Za-z])", "∞"),
+        (r"\\iff(?![A-Za-z])", "⇔"), (r"\\implies(?![A-Za-z])", "⇒"),
+        (r"\\Rightarrow(?![A-Za-z])", "⇒"), (r"\\rightarrow(?![A-Za-z])", "→"),
+        (r"\\to(?![A-Za-z])", "→"), (r"\\leftarrow(?![A-Za-z])", "←"),
+        (r"\\gets(?![A-Za-z])", "←"), (r"\\mapsto(?![A-Za-z])", "↦"),
+        (r"\\leftrightarrow(?![A-Za-z])", "↔"), (r"\\in(?![A-Za-z])", "∈"),
+        (r"\\notin(?![A-Za-z])", "∉"), (r"\\subseteq(?![A-Za-z])", "⊆"),
+        (r"\\subset(?![A-Za-z])", "⊂"), (r"\\cup(?![A-Za-z])", "∪"),
+        (r"\\cap(?![A-Za-z])", "∩"), (r"\\emptyset(?![A-Za-z])", "∅"),
+        (r"\\setminus(?![A-Za-z])", " \\ "), (r"\\forall(?![A-Za-z])", "∀"),
+        (r"\\exists(?![A-Za-z])", "∃"), (r"\\sum(?![A-Za-z])", "∑"),
+        (r"\\prod(?![A-Za-z])", "∏"), (r"\\int(?![A-Za-z])", "∫"),
+        (r"\\succeq(?![A-Za-z])", "⪰"), (r"\\preceq(?![A-Za-z])", "⪯"),
+        (r"\\succ(?![A-Za-z])", "≻"), (r"\\prec(?![A-Za-z])", "≺"),
+        (r"\\square(?![A-Za-z])", "□"), (r"\\blacksquare(?![A-Za-z])", "■"),
+        (r"\\langle(?![A-Za-z])", "⟨"), (r"\\rangle(?![A-Za-z])", "⟩"),
+        (r"\\lfloor(?![A-Za-z])", "⌊"), (r"\\rfloor(?![A-Za-z])", "⌋"),
+        (r"\\lVert(?![A-Za-z])", "‖"), (r"\\rVert(?![A-Za-z])", "‖"),
+        (r"\\mid(?![A-Za-z])", "|"), (r"\\middle\|", "|"),
         (r"\\inf(?![A-Za-z])", "inf"), (r"\\sup(?![A-Za-z])", "sup"),
         (r"\\min(?![A-Za-z])", "min"), (r"\\max(?![A-Za-z])", "max"),
         (r"\\ln(?![A-Za-z])", "ln"), (r"\\exp(?![A-Za-z])", "exp"),
         (r"\\log(?![A-Za-z])", "log"), (r"\\Pr(?![A-Za-z])", "Pr"),
-        (r"\\hat\{([^}]+)\}", r"\1&#770;"), (r"\\tilde\{([^}]+)\}", r"\1&#771;"),
-        (r"\\bar\{([^}]+)\}", r"\1&#772;"), (r"\\widehat\{([^}]+)\}", r"\1&#770;"),
-        (r"\\text\{([^}]+)\}", r"\1"), (r"\\textrm\{([^}]+)\}", r"\1"), (r"\\textbf\{([^}]+)\}", r"<b>\1</b>"),
-        (r"\\mathrm\{([^}]+)\}", r"\1"), (r"\\mathbf\{([^}]+)\}", r"<b>\1</b>"), (r"\\texttt\{([^}]+)\}", r"\1"),
-        (r"\\sqrt\{([^}]+)\}", r"&radic;(\1)"),
         (r"\\(?:left|right|big|Big|bigg|Bigg|bigl|bigr|Bigl|Bigr)(?![A-Za-z])", ""),
         (r"\\(?:quad|qquad|;|,|:|!| )(?![A-Za-z])", " "),
-        (r"\\\|", "||"), (r"\\\{", "{"), (r"\\\}", "}"), (r"\\%", "%"), (r"\\_", "_"), (r"\\&", "&amp;"), (r"\\\\", "<br>"),
+        (r"\\\|", "‖"), (r"\\\{", "{"), (r"\\\}", "}"),
+        (r"\\%", "%"), (r"\\_", "_"), (r"\\&", "&"), (r"\\\\", "; "),
     ]
+    for pat, r in rep:
+        s = re.sub(pat, r, s)
 
-    def _replace_fracs(s: str) -> str:
-        for _ in range(3):
-            new_s = re.sub(r"\\frac\{([^{}]+)\}\{([^{}]+)\}", r"(\1) / (\2)", s)
-            if new_s == s:
-                break
-            s = new_s
-        return s
-
-    def _fmt_math(expr: str) -> str:
-        s = html.escape(expr.strip())
-        s = _replace_fracs(s)
-        for pat, r in rep:
-            s = re.sub(pat, r, s)
-        s = _replace_fracs(s)
-        s = re.sub(r"\\(?:text|mathrm|mathbf)\{([^{}]+)\}", r"\1", s)
-        s = re.sub(r"_\{([^}]+)\}", r"<sub>\1</sub>", s)
-        s = re.sub(r"_([A-Za-z0-9\*])", r"<sub>\1</sub>", s)
-        s = re.sub(r"\^\{([^}]+)\}", r"<sup>\1</sup>", s)
-        s = re.sub(r"\^([A-Za-z0-9\*\-])", r"<sup>\1</sup>", s)
-        s = s.replace("{", "").replace("}", "")
-        s = re.sub(r"\\([A-Za-z]+)", r"\1", s)
-        return s
-
-    text = re.sub(r"\$\$(.+?)\$\$", lambda m: f'<div class="math-block">{_fmt_math(m.group(1))}</div>', text, flags=re.S)
-    text = re.sub(r"(?<!\\)\$([^$\n]+?)(?<!\\)\$", lambda m: f'<span class="math-inline">{_fmt_math(m.group(1))}</span>', text)
-    text = text.replace(r"\$", "$")
-    return text
+    s = re.sub(r"_\{([^}]+)\}", r"_\1", s)
+    s = re.sub(r"\^\{([^}]+)\}", r"^\1", s)
+    s = s.replace("{,}", ",").replace("{", "").replace("}", "")
+    s = re.sub(r"\\([A-Za-z]+)", r"\1", s)
+    s = re.sub(r"\s{2,}", " ", s).strip()
+    return s
 
 
-def md_to_html(md_text: str, base_dir: Path) -> str:
-    """Clean, dependency-free Markdown-to-HTML converter supporting headings, tables, code, lists, images, and math."""
-    lines = md_text.splitlines()
+def clean_inline_text(s: str) -> str:
+    """Clean Markdown inline formatting, links, currency escapes, and inline math into clean readable text."""
+    parts = re.split(r"(`[^`]+`)", s)
     out: List[str] = []
-    in_code = False
-    code_buf: List[str] = []
-    in_list = False
-    in_table = False
-    table_rows: List[List[str]] = []
-
-    def flush_list():
-        nonlocal in_list
-        if in_list:
-            out.append("</ul>")
-            in_list = False
-
-    def flush_table():
-        nonlocal in_table, table_rows
-        if in_table and table_rows:
-            out.append("<table><thead><tr>" + "".join(f"<th>{fmt_inline(c)}</th>" for c in table_rows[0]) + "</tr></thead><tbody>")
-            for row in table_rows[2:]:
-                out.append("<tr>" + "".join(f"<td>{fmt_inline(c)}</td>" for c in row) + "</tr>")
-            out.append("</tbody></table>")
-        in_table = False
-        table_rows = []
-
-    def fmt_inline(s: str) -> str:
-        parts = re.split(r"(`[^`]+`)", s)
-        res = []
-        for idx, p in enumerate(parts):
-            if idx % 2 == 1:
-                res.append(f"<code>{html.escape(p[1:-1])}</code>")
-            else:
-                seg = clean_inline_math(p)
-                def _img(m):
-                    alt, src = m.group(1), m.group(2)
-                    if not src.startswith(("http://", "https://", "file://")):
-                        abs_p = (base_dir / src).resolve()
-                        src = abs_p.as_uri()
-                    return f'<figure><img src="{src}" alt="{html.escape(alt)}"><figcaption>{html.escape(alt)}</figcaption></figure>'
-                seg = re.sub(r"!\[([^\]]*)\]\(([^)]+)\)", _img, seg)
-                seg = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r'<a href="\2">\1</a>', seg)
-                seg = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", seg)
-                seg = re.sub(r"\*([^*]+)\*", r"<em>\1</em>", seg)
-                res.append(seg)
-        return "".join(res)
-
-    i = 0
-    while i < len(lines):
-        ln = lines[i]
-        if ln.strip().startswith("```"):
-            flush_list(); flush_table()
-            if in_code:
-                out.append("<pre><code>" + html.escape("\n".join(code_buf)) + "</code></pre>")
-                code_buf = []; in_code = False
-            else:
-                in_code = True
-            i += 1
-            continue
-        if in_code:
-            code_buf.append(ln); i += 1; continue
-
-        if ln.strip() == "$$":
-            flush_list(); flush_table()
-            mbuf = []
-            i += 1
-            while i < len(lines) and lines[i].strip() != "$$":
-                mbuf.append(lines[i]); i += 1
-            out.append(clean_inline_math("$$\n" + "\n".join(mbuf) + "\n$$"))
-            i += 1
-            continue
-
-        if ln.strip().startswith("|") and ln.strip().endswith("|"):
-            flush_list()
-            cells = [c.strip() for c in ln.strip().strip("|").split("|")]
-            table_rows.append(cells)
-            in_table = True
-            i += 1
-            continue
+    for idx, p in enumerate(parts):
+        if idx % 2 == 1:
+            inner = p[1:-1]
+            # Strip any accidental LaTeX macros inside code spans too
+            inner = re.sub(r"\\(?:frac|lambda|rho|gamma|mu|eta|alpha|beta|pi|sigma|tau|theta|kappa|delta|epsilon|Delta|text|mathrm|mathbf|mathbb|mathcal|top|le|ge|neq|times|cdot|pm|approx|to|rightarrow|infty|sum|perp|succeq|hat|tilde|bar|left|right|ell|in)\b", lambda m: m.group(0)[1:], inner)
+            out.append(inner)
         else:
-            flush_table()
+            seg = p.replace(r"\$", "@@DOLLAR@@")
+            seg = re.sub(r"\$\$(.+?)\$\$", lambda m: format_math_unicode(m.group(1)), seg, flags=re.S)
+            seg = re.sub(r"(?<!\\)\$([^$\n]+?)(?<!\\)\$", lambda m: format_math_unicode(m.group(1)), seg)
+            seg = seg.replace("@@DOLLAR@@", "$")
+            # Links [label](url) -> label
+            seg = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r"\1", seg)
+            # Bold/italic markers stripped for crisp typography
+            seg = re.sub(r"\*\*([^*]+)\*\*", r"\1", seg)
+            seg = re.sub(r"\*([^*]+)\*", r"\1", seg)
+            # Clean any stray LaTeX macro outside math fences
+            seg = re.sub(r"\\(?:frac|lambda|rho|gamma|mu|eta|alpha|beta|pi|sigma|tau|theta|kappa|delta|epsilon|Delta|text|mathrm|mathbf|mathbb|mathcal|top|le|ge|neq|times|cdot|pm|approx|to|rightarrow|infty|sum|perp|succeq|hat|tilde|bar|left|right|ell|in)\b", lambda m: format_math_unicode(m.group(0)), seg)
+            out.append(seg)
+    return "".join(out)
 
-        s = ln.strip()
-        if not s:
-            flush_list(); i += 1; continue
-        if s == "---" or s == "***":
-            flush_list(); out.append("<hr>"); i += 1; continue
-        if s.startswith("#"):
-            flush_list()
-            lvl = min(6, len(s) - len(s.lstrip("#")))
-            txt = s[lvl:].strip()
-            cls = ' class="chapter-break"' if (lvl == 2 and any(k in txt for k in ["Chapter ", "Appendix ", "PART "])) else ""
-            out.append(f"<h{lvl}{cls}>{fmt_inline(txt)}</h{lvl}>")
-            i += 1; continue
-        if s.startswith("> "):
-            flush_list()
-            out.append(f"<blockquote>{fmt_inline(s[2:])}</blockquote>")
-            i += 1; continue
-        if re.match(r"^[-*+]\s+", s) or re.match(r"^\d+\.\s+", s):
-            if not in_list:
-                out.append("<ul>"); in_list = True
-            item = re.sub(r"^([-*+]|\d+\.)\s+", "", s)
-            out.append(f"<li>{fmt_inline(item)}</li>")
-            i += 1; continue
-        flush_list()
-        out.append(f"<p>{fmt_inline(s)}</p>")
-        i += 1
 
-    flush_list(); flush_table()
-    return "\n".join(out)
+def parse_markdown_blocks(md_sources: List[Tuple[Path, str]]) -> List[Dict]:
+    """Parse multiple Markdown sources into structured flowable blocks."""
+    blocks: List[Dict] = []
+    for path, banner in md_sources:
+        base_dir = path.parent
+        if banner:
+            blocks.append({"type": "part_banner", "text": clean_inline_text(banner)})
+        lines = path.read_text(encoding="utf-8").splitlines()
+        in_code = False
+        code_buf: List[str] = []
+        table_rows: List[List[str]] = []
+
+        def flush_table():
+            nonlocal table_rows
+            if table_rows:
+                header = [clean_inline_text(c) for c in table_rows[0]]
+                body = [
+                    [clean_inline_text(c) for c in row]
+                    for row in table_rows[1:]
+                    if not all(re.fullmatch(r":?-{2,}:?", c.strip()) or not c.strip() for c in row)
+                ]
+                blocks.append({"type": "table", "header": header, "rows": body})
+                table_rows = []
+
+        i = 0
+        while i < len(lines):
+            ln = lines[i]
+            stripped = ln.strip()
+
+            if stripped.startswith("```"):
+                flush_table()
+                if in_code:
+                    blocks.append({"type": "code", "text": "\n".join(code_buf)})
+                    code_buf = []
+                    in_code = False
+                else:
+                    in_code = True
+                i += 1
+                continue
+            if in_code:
+                code_buf.append(ln)
+                i += 1
+                continue
+
+            if stripped == "$$":
+                flush_table()
+                mbuf: List[str] = []
+                i += 1
+                while i < len(lines) and lines[i].strip() != "$$":
+                    mbuf.append(lines[i])
+                    i += 1
+                blocks.append({"type": "math", "text": format_math_unicode(" ".join(mbuf))})
+                i += 1
+                continue
+
+            if stripped.startswith("$$") and stripped.endswith("$$") and len(stripped) > 4:
+                flush_table()
+                blocks.append({"type": "math", "text": format_math_unicode(stripped[2:-2])})
+                i += 1
+                continue
+
+            if stripped.startswith("|") and stripped.endswith("|"):
+                cells = [c.strip() for c in stripped.strip("|").split("|")]
+                table_rows.append(cells)
+                i += 1
+                continue
+            else:
+                flush_table()
+
+            if not stripped:
+                blocks.append({"type": "spacer", "pts": 4.0})
+                i += 1
+                continue
+
+            if stripped in ("---", "***", "___"):
+                blocks.append({"type": "hr"})
+                i += 1
+                continue
+
+            img_m = re.match(r"^!\[([^\]]*)\]\(([^)]+)\)\s*$", stripped)
+            if img_m:
+                alt, rel = img_m.group(1), img_m.group(2)
+                img_path = (base_dir / rel).resolve()
+                blocks.append({"type": "figure", "path": img_path, "caption": clean_inline_text(alt)})
+                i += 1
+                continue
+
+            if stripped.startswith("#"):
+                lvl = min(6, len(stripped) - len(stripped.lstrip("#")))
+                raw_h = stripped[lvl:].strip()
+                txt = clean_inline_text(raw_h)
+                chapter_break = (lvl == 1 and any(k in txt for k in ["CHAPTER ", "APPENDIX ", "PART "])) or (
+                    lvl == 2 and any(k in txt for k in ["Chapter ", "Appendix ", "PART "])
+                )
+                blocks.append({"type": "heading", "level": lvl, "text": txt, "page_break": chapter_break})
+                i += 1
+                continue
+
+            if stripped.startswith("> "):
+                quote_lines = [stripped[2:]]
+                while i + 1 < len(lines) and lines[i + 1].strip().startswith("> "):
+                    i += 1
+                    quote_lines.append(lines[i].strip()[2:])
+                blocks.append({"type": "quote", "text": clean_inline_text(" ".join(quote_lines))})
+                i += 1
+                continue
+
+            list_m = re.match(r"^([-*+]|\d+\.)\s+(.*)$", stripped)
+            if list_m:
+                bullet = "•" if list_m.group(1) in ("-", "*", "+") else list_m.group(1)
+                blocks.append({"type": "list_item", "bullet": bullet, "text": clean_inline_text(list_m.group(2))})
+                i += 1
+                continue
+
+            # Regular paragraph: merge contiguous plain lines
+            p_lines = [stripped]
+            while i + 1 < len(lines):
+                nxt = lines[i + 1].strip()
+                if (
+                    not nxt
+                    or nxt.startswith(("#", "> ", "|", "```", "$$", "---", "***", "___", "!["))
+                    or re.match(r"^([-*+]|\d+\.)\s+", nxt)
+                ):
+                    break
+                p_lines.append(nxt)
+                i += 1
+            blocks.append({"type": "para", "text": clean_inline_text(" ".join(p_lines))})
+            i += 1
+
+        flush_table()
+    return blocks
+
+
+class PdfFlowCanvas:
+    """Clean A4 paginated canvas using Matplotlib PdfPages (`parse_math=False` everywhere)."""
+
+    PAGE_W_IN = 8.27
+    PAGE_H_IN = 11.69
+    MARGIN_L_IN = 0.65
+    MARGIN_R_IN = 0.65
+    MARGIN_T_IN = 0.62
+    MARGIN_B_IN = 0.62
+    PT_TO_IN = 1.0 / 72.0
+
+    def __init__(self, doc_title: str, out_pdf: Path):
+        self.doc_title = doc_title
+        self.out_pdf = out_pdf
+        self.pdf = PdfPages(str(out_pdf))
+        self.page_num = 0
+        self.fig = None
+        self.ax = None
+        self.y_cur = 0.0  # normalized [0, 1] from bottom
+        self.x_left = self.MARGIN_L_IN / self.PAGE_W_IN
+        self.x_right = (self.PAGE_W_IN - self.MARGIN_R_IN) / self.PAGE_W_IN
+        self.y_top = (self.PAGE_H_IN - self.MARGIN_T_IN) / self.PAGE_H_IN
+        self.y_bottom = self.MARGIN_B_IN / self.PAGE_H_IN
+        self.usable_w_in = self.PAGE_W_IN - self.MARGIN_L_IN - self.MARGIN_R_IN
+        self.usable_h_in = self.PAGE_H_IN - self.MARGIN_T_IN - self.MARGIN_B_IN
+        self._new_page()
+
+    def _pt_to_dy(self, pts: float) -> float:
+        return (pts * self.PT_TO_IN) / self.PAGE_H_IN
+
+    def _in_to_dy(self, inches: float) -> float:
+        return inches / self.PAGE_H_IN
+
+    def _new_page(self) -> None:
+        if self.fig is not None:
+            self.pdf.savefig(self.fig)
+            plt.close(self.fig)
+        self.page_num += 1
+        self.fig = plt.figure(figsize=(self.PAGE_W_IN, self.PAGE_H_IN))
+        self.ax = self.fig.add_axes([0.0, 0.0, 1.0, 1.0])
+        self.ax.set_xlim(0.0, 1.0)
+        self.ax.set_ylim(0.0, 1.0)
+        self.ax.axis("off")
+        # Running header & footer
+        self.ax.text(
+            self.x_left, 1.0 - (0.34 / self.PAGE_H_IN), self.doc_title[:92],
+            fontsize=7.5, color="#64748b", va="center", ha="left", parse_math=False,
+        )
+        self.ax.plot(
+            [self.x_left, self.x_right],
+            [1.0 - (0.46 / self.PAGE_H_IN), 1.0 - (0.46 / self.PAGE_H_IN)],
+            color="#e2e8f0", linewidth=0.6,
+        )
+        self.ax.text(
+            0.5, 0.32 / self.PAGE_H_IN, f"Page {self.page_num}",
+            fontsize=8.0, color="#64748b", va="center", ha="center", parse_math=False,
+        )
+        self.y_cur = self.y_top
+
+    def ensure_space(self, needed_pts: float) -> None:
+        if self.y_cur - self._pt_to_dy(needed_pts) < self.y_bottom:
+            self._new_page()
+
+    def _wrap(self, text: str, chars_per_line: int) -> List[str]:
+        lines: List[str] = []
+        for raw_ln in text.splitlines() or [""]:
+            wrapped = textwrap.wrap(
+                raw_ln, width=max(16, chars_per_line),
+                break_long_words=True, break_on_hyphens=True,
+            )
+            lines.extend(wrapped if wrapped else [""])
+        return lines
+
+    def draw_part_banner(self, text: str) -> None:
+        if self.y_cur < self.y_top - 0.04:
+            self._new_page()
+        lines = self._wrap(text, 72)
+        h_pts = max(28.0, len(lines) * 15.0 + 14.0)
+        dy = self._pt_to_dy(h_pts)
+        rect = patches.FancyBboxPatch(
+            (self.x_left, self.y_cur - dy), self.x_right - self.x_left, dy,
+            boxstyle="round,pad=0.004,rounding_size=0.008",
+            facecolor="#0f172a", edgecolor="#0f172a", linewidth=0.8,
+        )
+        self.ax.add_patch(rect)
+        y_txt = self.y_cur - self._pt_to_dy(13.0)
+        for ln in lines:
+            self.ax.text(
+                self.x_left + 0.015, y_txt, ln,
+                fontsize=11.0, fontweight="bold", color="#ffffff",
+                va="top", ha="left", parse_math=False,
+            )
+            y_txt -= self._pt_to_dy(15.0)
+        self.y_cur -= dy + self._pt_to_dy(10.0)
+
+    def draw_heading(self, level: int, text: str, page_break: bool = False) -> None:
+        if page_break and self.y_cur < self.y_top - 0.04:
+            self._new_page()
+        cfg = {
+            1: (15.5, 19.5, "#0f172a", True, 10.0, 9.0, 62),
+            2: (12.0, 15.5, "#005082", True, 9.0, 6.0, 76),
+            3: (10.4, 13.8, "#1e293b", False, 7.0, 4.0, 86),
+            4: (9.6, 13.0, "#334155", False, 5.0, 3.0, 92),
+        }.get(level, (9.2, 12.5, "#334155", False, 4.0, 2.5, 96))
+        fs, lh, color, rule, pad_top, pad_bot, cpl = cfg
+        lines = self._wrap(text, cpl)
+        needed = pad_top + len(lines) * lh + pad_bot + 22.0  # prevent orphan headings
+        self.ensure_space(needed)
+        self.y_cur -= self._pt_to_dy(pad_top)
+        for ln in lines:
+            self.ax.text(
+                self.x_left, self.y_cur, ln,
+                fontsize=fs, fontweight="bold", color=color,
+                va="top", ha="left", parse_math=False,
+            )
+            self.y_cur -= self._pt_to_dy(lh)
+        if rule:
+            self.ax.plot(
+                [self.x_left, self.x_right],
+                [self.y_cur + self._pt_to_dy(2.0), self.y_cur + self._pt_to_dy(2.0)],
+                color="#0072B2" if level == 1 else "#cbd5e1",
+                linewidth=1.3 if level == 1 else 0.7,
+            )
+        self.y_cur -= self._pt_to_dy(pad_bot)
+
+    def draw_para(self, text: str, fs: float = 9.0, lh: float = 13.0, indent: float = 0.0, prefix: str = "") -> None:
+        cpl = max(40, int((self.usable_w_in / 7.0) * 95 * (9.0 / fs) - len(prefix) - indent * 95))
+        lines = self._wrap(text, cpl)
+        for idx, ln in enumerate(lines):
+            self.ensure_space(lh + 2.0)
+            if idx == 0 and prefix:
+                self.ax.text(
+                    self.x_left + indent, self.y_cur, prefix,
+                    fontsize=fs, fontweight="bold", color="#005082",
+                    va="top", ha="left", parse_math=False,
+                )
+            x_txt = self.x_left + indent + (0.024 if prefix else 0.0)
+            self.ax.text(
+                x_txt, self.y_cur, ln,
+                fontsize=fs, color="#111827", va="top", ha="left", parse_math=False,
+            )
+            self.y_cur -= self._pt_to_dy(lh)
+        self.y_cur -= self._pt_to_dy(3.0)
+
+    def draw_box(self, text: str, kind: str) -> None:
+        is_code = kind == "code"
+        is_math = kind == "math"
+        fs = 7.6 if is_code else 8.8
+        lh = 11.2 if is_code else 13.2
+        cpl = 98 if is_code else 86
+        lines = self._wrap(text, cpl)
+        # Split giant code blocks across pages safely if > 38 lines
+        chunk_size = 38
+        for start in range(0, len(lines), chunk_size):
+            chunk = lines[start : start + chunk_size]
+            box_pts = len(chunk) * lh + 10.0
+            self.ensure_space(box_pts + 4.0)
+            dy = self._pt_to_dy(box_pts)
+            bg = "#f8fafc"
+            edge = "#cbd5e1" if is_code else "#0072B2"
+            rect = patches.Rectangle(
+                (self.x_left, self.y_cur - dy), self.x_right - self.x_left, dy,
+                facecolor=bg, edgecolor="#e2e8f0", linewidth=0.6,
+            )
+            self.ax.add_patch(rect)
+            self.ax.plot(
+                [self.x_left, self.x_left], [self.y_cur - dy, self.y_cur],
+                color=edge, linewidth=2.2 if not is_code else 1.2,
+            )
+            y_txt = self.y_cur - self._pt_to_dy(5.0)
+            for ln in chunk:
+                self.ax.text(
+                    self.x_left + 0.015, y_txt, ln,
+                    fontsize=fs,
+                    fontfamily="DejaVu Sans Mono" if is_code else "DejaVu Sans",
+                    color="#1e293b" if is_code else ("#0f172a" if is_math else "#334155"),
+                    va="top", ha="left", parse_math=False,
+                )
+                y_txt -= self._pt_to_dy(lh)
+            self.y_cur -= dy + self._pt_to_dy(5.0)
+
+    def draw_table(self, header: List[str], rows: List[List[str]]) -> None:
+        ncols = max(1, len(header))
+        # Compute proportional column widths based on max char length per column
+        col_lens = [max([len(header[c])] + [len(r[c]) if c < len(r) else 0 for r in rows] + [4]) for c in range(ncols)]
+        col_weights = [max(5.0, min(32.0, float(cl))) for cl in col_lens]
+        w_sum = sum(col_weights)
+        total_w = self.x_right - self.x_left
+        col_xs = [self.x_left]
+        col_ws = [(w / w_sum) * total_w for w in col_weights]
+        for cw in col_ws[:-1]:
+            col_xs.append(col_xs[-1] + cw)
+
+        fs = 7.4 if ncols <= 6 else (6.8 if ncols <= 8 else 6.2)
+        lh = fs + 2.6
+
+        def _row_wrapped(cells: List[str]) -> Tuple[List[List[str]], float]:
+            wrapped_cells: List[List[str]] = []
+            max_lines = 1
+            for c in range(ncols):
+                txt = cells[c] if c < len(cells) else ""
+                # Estimate char capacity for this column width
+                cpl = max(6, int((col_ws[c] * self.PAGE_W_IN * 72.0) / (fs * 0.56)) - 2)
+                wlines = self._wrap(txt, cpl)
+                wrapped_cells.append(wlines)
+                max_lines = max(max_lines, len(wlines))
+            return wrapped_cells, max_lines * lh + 6.0
+
+        def _paint_row(wcells: List[List[str]], h_pts: float, is_hdr: bool, stripe: bool) -> None:
+            dy = self._pt_to_dy(h_pts)
+            bg = "#e2e8f0" if is_hdr else ("#f8fafc" if stripe else "#ffffff")
+            rect = patches.Rectangle(
+                (self.x_left, self.y_cur - dy), total_w, dy,
+                facecolor=bg, edgecolor="#cbd5e1", linewidth=0.5,
+            )
+            self.ax.add_patch(rect)
+            for c in range(ncols):
+                if c > 0:
+                    self.ax.plot([col_xs[c], col_xs[c]], [self.y_cur - dy, self.y_cur], color="#cbd5e1", linewidth=0.4)
+                y_txt = self.y_cur - self._pt_to_dy(3.0)
+                for ln in wcells[c]:
+                    self.ax.text(
+                        col_xs[c] + 0.005, y_txt, ln,
+                        fontsize=fs, fontweight="bold" if is_hdr else "normal",
+                        color="#0f172a" if is_hdr else "#1e293b",
+                        va="top", ha="left", parse_math=False,
+                    )
+                    y_txt -= self._pt_to_dy(lh)
+            self.y_cur -= dy
+
+        hdr_w, hdr_h = _row_wrapped(header)
+        self.ensure_space(hdr_h + 24.0)
+        _paint_row(hdr_w, hdr_h, is_hdr=True, stripe=False)
+        for r_idx, row in enumerate(rows):
+            rw, rh = _row_wrapped(row)
+            if self.y_cur - self._pt_to_dy(rh) < self.y_bottom:
+                self._new_page()
+                _paint_row(hdr_w, hdr_h, is_hdr=True, stripe=False)
+            _paint_row(rw, rh, is_hdr=False, stripe=(r_idx % 2 == 1))
+        self.y_cur -= self._pt_to_dy(7.0)
+
+    def draw_figure(self, img_path: Path, caption: str) -> None:
+        if not img_path.exists():
+            self.draw_para(f"[Missing figure: {img_path.name}] {caption}", fs=8.5, lh=12.0)
+            return
+        with Image.open(img_path) as im:
+            w_px, h_px = im.size
+            arr = im.convert("RGB")
+        aspect = h_px / max(1.0, float(w_px))
+        target_w_in = min(self.usable_w_in * 0.94, 6.4)
+        target_h_in = target_w_in * aspect
+        max_h_in = self.usable_h_in * 0.48
+        if target_h_in > max_h_in:
+            target_h_in = max_h_in
+            target_w_in = target_h_in / aspect
+        cap_lines = self._wrap(caption, 92) if caption else []
+        cap_h_in = (len(cap_lines) * 11.0 + 10.0) * self.PT_TO_IN
+        total_need_pts = (target_h_in + cap_h_in) / self.PT_TO_IN + 12.0
+        self.ensure_space(total_need_pts)
+
+        w_norm = target_w_in / self.PAGE_W_IN
+        h_norm = target_h_in / self.PAGE_H_IN
+        x0 = 0.5 - 0.5 * w_norm
+        y0 = self.y_cur - h_norm
+        ax_img = self.fig.add_axes([x0, y0, w_norm, h_norm])
+        ax_img.imshow(arr)
+        ax_img.axis("off")
+        self.y_cur = y0 - self._pt_to_dy(5.0)
+        for ln in cap_lines:
+            self.ax.text(
+                0.5, self.y_cur, ln,
+                fontsize=7.8, color="#475569", va="top", ha="center", parse_math=False,
+            )
+            self.y_cur -= self._pt_to_dy(10.5)
+        self.y_cur -= self._pt_to_dy(8.0)
+
+    def draw_hr(self) -> None:
+        self.ensure_space(10.0)
+        self.y_cur -= self._pt_to_dy(4.0)
+        self.ax.plot([self.x_left, self.x_right], [self.y_cur, self.y_cur], color="#cbd5e1", linewidth=0.7)
+        self.y_cur -= self._pt_to_dy(6.0)
+
+    def close(self) -> None:
+        if self.fig is not None:
+            self.pdf.savefig(self.fig)
+            plt.close(self.fig)
+            self.fig = None
+        self.pdf.close()
 
 
 def render_pdf(title: str, md_sources: List[Tuple[Path, str]], out_pdf: Path, style: str = "academic") -> int:
-    font = '"Georgia", "Times New Roman", serif' if style == "academic" else '-apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif'
-    body_parts = []
-    for path, banner in md_sources:
-        if banner:
-            body_parts.append(f'<div class="part-banner">{html.escape(banner)}</div>')
-        body_parts.append(md_to_html(path.read_text(encoding="utf-8"), path.parent))
-
-    doc = f"""<!DOCTYPE html>
-<html><head><meta charset="UTF-8"><title>{html.escape(title)}</title>
-<style>
-  @page {{ size: A4; margin: 18mm 18mm 20mm 18mm; }}
-  body {{ font-family: {font}; font-size: 10.2pt; line-height: 1.48; color: #111827; max-width: 100%; }}
-  h1 {{ font-size: 18pt; color: #0f172a; border-bottom: 2px solid #0072B2; padding-bottom: 6px; margin-top: 0; }}
-  h2 {{ font-size: 13.5pt; color: #005082; margin-top: 18px; border-bottom: 1px solid #cbd5e1; padding-bottom: 3px; page-break-after: avoid; }}
-  h3 {{ font-size: 11.2pt; color: #1e293b; margin-top: 14px; page-break-after: avoid; }}
-  .chapter-break {{ page-break-before: always; }}
-  .part-banner {{ page-break-before: always; background: #0f172a; color: #fff; padding: 10px 14px; font-size: 12pt; font-weight: 700; border-radius: 6px; margin-bottom: 14px; }}
-  .part-banner:first-child {{ page-break-before: auto; }}
-  p {{ margin: 6px 0 8px; text-align: justify; }}
-  ul {{ margin: 5px 0 10px; padding-left: 20px; }}
-  li {{ margin-bottom: 3px; }}
-  blockquote {{ border-left: 3px solid #0072B2; margin: 10px 0; padding: 6px 12px; background: #f8fafc; color: #334155; }}
-  code {{ font-family: Menlo, Consolas, monospace; font-size: 8.6pt; background: #f1f5f9; padding: 1px 4px; border-radius: 3px; }}
-  pre {{ background: #f8fafc; border: 1px solid #cbd5e1; padding: 8px 10px; border-radius: 5px; overflow-x: auto; font-size: 8.2pt; line-height: 1.35; page-break-inside: avoid; }}
-  pre code {{ background: transparent; padding: 0; }}
-  .math-block {{ background: #f8fafc; border-left: 3px solid #0072B2; padding: 8px 12px; margin: 10px 0; text-align: center; font-family: Georgia, serif; font-size: 10pt; page-break-inside: avoid; }}
-  .math-inline {{ font-family: Georgia, serif; font-style: italic; }}
-  table {{ width: 100%; border-collapse: collapse; margin: 10px 0 14px; font-size: 8.2pt; page-break-inside: auto; }}
-  th, td {{ border: 1px solid #cbd5e1; padding: 4px 6px; text-align: left; }}
-  th {{ background: #e2e8f0; color: #0f172a; font-weight: 700; }}
-  tr:nth-child(even) {{ background: #f8fafc; }}
-  figure {{ text-align: center; margin: 12px 0; page-break-inside: avoid; }}
-  figure img {{ max-width: 96%; max-height: 210mm; border: 1px solid #e2e8f0; border-radius: 4px; }}
-  figcaption {{ font-size: 8.5pt; color: #475569; margin-top: 4px; }}
-  hr {{ border: none; border-top: 1px solid #cbd5e1; margin: 14px 0; }}
-  a {{ color: #005082; text-decoration: none; }}
-</style></head><body>
-{''.join(body_parts)}
-</body></html>"""
-
-    with tempfile.NamedTemporaryFile("w", suffix=".html", delete=False, encoding="utf-8") as tf:
-        tf.write(doc)
-        html_path = Path(tf.name)
-    chrome_profile = tempfile.mkdtemp(prefix="bicar_chrome_")
+    del style  # reserved for compatibility
+    out_pdf.parent.mkdir(parents=True, exist_ok=True)
+    blocks = parse_markdown_blocks(md_sources)
+    canvas = PdfFlowCanvas(title, out_pdf)
     try:
-        out_pdf.parent.mkdir(parents=True, exist_ok=True)
-        proc = subprocess.run([
-            CHROME,
-            "--headless=new",
-            f"--user-data-dir={chrome_profile}",
-            "--disable-gpu",
-            "--no-sandbox",
-            "--no-first-run",
-            "--disable-extensions",
-            "--disable-background-networking",
-            "--disable-sync",
-            "--metrics-recording-only",
-            "--disable-default-apps",
-            "--mute-audio",
-            "--disable-dev-shm-usage",
-            "--disable-component-update",
-            "--no-pdf-header-footer",
-            f"--print-to-pdf={out_pdf}",
-            html_path.as_uri(),
-        ], capture_output=True, text=True, timeout=240)
-        if proc.returncode != 0:
-            raise RuntimeError(f"Chrome print-to-pdf failed ({proc.returncode}): {proc.stderr[-1000:]}")
+        for blk in blocks:
+            t = blk["type"]
+            if t == "part_banner":
+                canvas.draw_part_banner(blk["text"])
+            elif t == "heading":
+                canvas.draw_heading(blk["level"], blk["text"], blk.get("page_break", False))
+            elif t == "para":
+                canvas.draw_para(blk["text"])
+            elif t == "list_item":
+                canvas.draw_para(blk["text"], indent=0.014, prefix=blk["bullet"])
+            elif t == "quote":
+                canvas.draw_box(blk["text"], kind="quote")
+            elif t == "math":
+                canvas.draw_box(blk["text"], kind="math")
+            elif t == "code":
+                canvas.draw_box(blk["text"], kind="code")
+            elif t == "table":
+                canvas.draw_table(blk["header"], blk["rows"])
+            elif t == "figure":
+                canvas.draw_figure(blk["path"], blk["caption"])
+            elif t == "hr":
+                canvas.draw_hr()
+            elif t == "spacer":
+                canvas.y_cur -= canvas._pt_to_dy(blk["pts"])
     finally:
-        html_path.unlink(missing_ok=True)
-        shutil.rmtree(chrome_profile, ignore_errors=True)
+        canvas.close()
 
     reader = PdfReader(str(out_pdf))
     n_pages = len(reader.pages)
@@ -306,13 +673,14 @@ def render_pdf(title: str, md_sources: List[Tuple[Path, str]], out_pdf: Path, st
     all_txt = "\n".join((pg.extract_text() or "") for pg in reader.pages)
     leaks = len(re.findall(r"\\(?:frac|lambda|rho|gamma|mu|eta|alpha|beta|pi|sigma|tau|theta|kappa|delta|epsilon|Delta|text|mathrm|mathbf|mathbb|mathcal|top|le|ge|neq|times|cdot|pm|approx|to|rightarrow|infty|sum|perp|succeq|hat|tilde|bar|left|right|ell|in)\b", all_txt))
     assert n_pages >= 3 and len(first_txt) > 80, f"PDF validation failed for {out_pdf}"
+    assert leaks == 0, f"Raw LaTeX leak gate failed for {out_pdf}: {leaks} leaks"
     print(f"VERIFIED PDF {out_pdf.relative_to(ROOT)} | pages={n_pages} | bytes={out_pdf.stat().st_size:,} | raw_latex_leaks={leaks}")
     return n_pages
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Build print-clean PDFs via headless Chrome.")
-    parser.add_argument("--only", default="paper,thesis,study", help="Comma-separated subset of {paper,thesis,study}")
+    parser = argparse.ArgumentParser(description="Build print-clean PDFs via pure-Python Matplotlib PdfPages.")
+    parser.add_argument("--only", default="thesis,study", help="Comma-separated subset of {paper,thesis,study}")
     args = parser.parse_args()
     targets = {t.strip().lower() for t in args.only.split(",") if t.strip()}
 

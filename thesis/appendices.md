@@ -102,6 +102,14 @@ All inference aggregates to the highest independent cluster unit ($n=8$ or $n=10
 
 *(Full 44-row method-by-suite table in `results/tables/table12_budget_overrun_tails.md`.)*
 
+## B.3 Post-Review Diagnostics (`Diag 1–7`, Table 13 & Figure 15, `rescue/omega_inf_diagnostics/diagnostics_summary.json`)
+
+- **Unconfounded Common-Support MAE (`Diag 3`, `table11_common_support_and_tradeoffs.md`):** On post-warmup all-$M$-arm counterfactual trajectories, `BiCaR-Hier-Clip` (`0.3317`) and `BiCaR-Shared` (`0.3326`) cut log-cost MAE below `PD-Base` (`0.4536`, `10/10`, $p=0.00195$) and `EWMA-PM` (`0.4663`, `9/10`, $p=0.00977$) on `S1 Ridge`; on `FB HistGBR`, both beat `EWMA-PM` (`7/8`, $p=0.02344$).
+- **Exact `Static-Lambda` Across Backbones (`Diag 2`, `diag2_{s1,fb}_with_static.csv`):** `S1 Ridge`: `0.67642` (`FB 23.68%`); `S1 HistGBR`: `0.71012` (`FB 8.67%`); `FB Ridge`: `0.64448` (`FB 6.58%`, `B/b = 0.9041`); `FB HistGBR`: `0.62167` (`FB 7.29%`, `B/b = 0.9241`).
+- **Exploratory Tail Mitigations (`Diag 5`):** On contextual `AutoBench-2026-10`, `train_p99_guard` lowers `BiCaR-Hier-Clip`'s worst stream $B/b$ from `1.5317x -> 1.0330x` (`>5%` drops `5.0% -> 0.0%`, `Ridge`) and `1.6860x -> 1.1323x` (`>5%` drops `6.88% -> 1.88%`, `HistGBR`).
+- **Joseph-Form & Cholesky RLS (`Diag 6`):** At single-thread $T=6{,}000$, `Chol-Reg-RLS` (`0.38347` OOD) matches `BiCaR-Hier-Clip` (`0.38467`, inverse covariance upper bound $\lambda_{\max}(P_{\text{BG}}) \le 1/\mu_{\text{sh}} = 0.0333$ and Gram spectral floor $\lambda_{\min}(A_t + \mu_{\text{sh}} I) \ge 30.0$), `Joseph-Unreg-RLS(clip)` loses float64 SPD ($\lambda_{\min} = -354.4, \lambda_{\max} = 1.246\times 10^{15}, \|w\|_2 = 76{,}655.5$), and `UnbRLS(clip/unclip)` collapse (`0.29757` [`-8.71 pp`, $\lambda_{\min}=-1.076\times 10^5$] / `0.26340` [`-12.13 pp`], `1,304` overflows). Multi-threaded BLAS at $T=5{,}000$ matches single-thread (`0.36083` clip, `0.35347` unclip, `228` overflows vs. `0.38530`; vs. multi-thread `test_rls_failure_regime.py` `-2.45` to `-13.78 pp`, $\lambda_{\min}=-4.58\times 10^5$).
+- **Strictly Unseen-5 `FusionBench` & Global 42-Test Holm (`Diag 7`):** `BiCaR-Shared + Ridge` wins `5/5` unseen `FB` domains both pooled (`+0.1820 pp`, raw $p=0.0625=2^{1-5}$) and mixed (`+0.2447 pp`, $p=0.0625$); pooling all `42` LODO tests globally sets `p_Holm = 0.3281` (`q_BH = 0.1094`) vs. pre-specified disjoint-family `p_Holm = 0.0469` (`S2B` remains `p_Holm <= 0.00183` globally).
+
 ---
 
 # APPENDIX C: FROZEN CONFIGURATION, ALL 8 SHA-256 DIGESTS & ENVIRONMENT MANIFEST

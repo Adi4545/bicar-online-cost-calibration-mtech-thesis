@@ -349,13 +349,13 @@ Using the exact response formula $f(k; \gamma, \mu) = \frac{1 - \gamma^k}{1 + (1
   - At $k = 10$: $f(10) = \frac{1 - 0.95^{10}}{1.10} = \frac{0.4013}{1.10} = 36.48\%$ ($\hat{\delta}_1 - \hat{\delta}_2 = \mathbf{0.5871}$ nats).
 - **`BiCaR-Hier` Per-Model Block ($\gamma_m = 0.985, \mu_m = 15.0$):**
   - Denominator: $1 + (0.015)(15.0) = 1.225$. Half-life $= \frac{\ln 2}{|\ln 0.985|} = 45.86$ visits (**`3.40x` slower**).
-  - At $k = 1$: uncoupled $f(1) = \frac{0.015}{1.225} = 1.22\%$; coupled relative separation $\hat{\delta}_1 - \hat{\delta}_2 = 0.0196$ nats (**`3.73x` smaller than EWMA-PM!**).
+  - At $k = 1$: uncoupled $f(1) = \frac{0.015}{1.225} = 1.22\%$; coupled relative separation $\hat{\delta}_1 - \hat{\delta}_2 = 0.01958$ nats (**`3.74x` smaller than EWMA-PM's `0.07316` nats!**).
   - At $k = 10$: coupled relative separation $= \mathbf{0.1832}$ nats (**`3.20x` slower than EWMA-PM!**).
 
 ### Step 2: Derive the Exact Steady-State Shared-Intercept Leakage $w_{\mathrm{sh}}^*$
 With exact code constants $c_{\mathrm{sh}} = (1 - 0.992)\cdot 30 = 0.24$ and $c_m = (1 - 0.985)\cdot 15 = 0.225$, the coupled Gauss–Seidel fixed point obeys:
 $$w_{\mathrm{sh}}^* = \frac{c_m}{(1 + c_{\mathrm{sh}})(1 + c_m) - 1}\, p_1 \Delta = \frac{0.225}{1.24 \times 1.225 - 1}\, p_1 \Delta = \frac{0.225}{0.519}\, p_1 \Delta = \frac{75}{173}\, p_1 \Delta \approx \mathbf{0.4335\, p_1 \Delta}.$$
-For $p_1 = 0.25$ and $\Delta = 1.6094$, in steady state $w_{\mathrm{sh}}^* \approx +0.1744$ nats (and at $k=30$ visits in the sequential trace, $w_{\mathrm{sh},0} = +0.2122$ nats $\implies e^{0.2122} = +23.6\%$ fake cost inflation broadcast onto every unshocked model!).
+For $p_1 = 0.25$ and $\Delta = 1.6094$, in steady state $w_{\mathrm{sh}}^* \approx +0.1744$ nats (and at $k=30$ visits in the sequential trace, $w_{\mathrm{sh},0} = +0.2122$ nats $\implies e^{0.2122} = +23.6\%$ fake cost inflation broadcast onto every unshocked model!). Also corroborated numerically in single-thread `Diag 6` (`T=6,000`): even Joseph-form unregularized RLS loses float64 SPD once $\lambda_{\max}(P)$ hits $1.246\times 10^{15}$ ($\lambda_{\min} = -354.4$, $\|w\|_2 = 76{,}655.5$), while `UnbRLS(clip/unclip)` crashes `-8.71 / -12.13 pp` ($\lambda_{\min}=-1.076\times 10^5$, `1,304` overflows; vs. multi-thread BLAS `-2.45` to `-13.78 pp`, $\lambda_{\min}=-4.58\times 10^5$), whereas `Chol-Reg-RLS` (`0.38347`) and Discounted-Gram `BiCaR-Hier-Clip` (`0.38467`) remain unconditionally anchored ($\lambda_{\max}(P_{\text{BG}}) \le 1/\mu_{\text{sh}} = 0.0333$ and $\lambda_{\min}(A_t + \mu_{\text{sh}} I) \ge 30.0$).
 
 ---
 

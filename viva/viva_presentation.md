@@ -68,7 +68,7 @@
 ## Slide 5: Problem Formulation & Exact Offline Dual (`Proposition 1`)
 
 - **Strict label-free filtration:** $\mathcal{F}_{t-1} = \sigma(\{(x_s, m_s, c_{s, m_s})\}_{s<t})$ — zero online $q_t$, zero counterfactual costs.
-- **Ex-ante backbones (`id_train` only):** `Ridge` (`1.73 ms/q` E2E) vs nonlinear `HistGBR` (`19.79 ms/q`, `11.5x` slower) with log-cost + clipped Duan smearing `[0.5, 3.0]`.
+- **Ex-ante backbones (`id_train` only):** `Ridge` (`1.63–1.73 ms/q` E2E) vs nonlinear `HistGBR` (`19.84 ms/q`, `11.5x–11.8x` slower) with log-cost + clipped Duan smearing `[0.5, 3.0]`.
 - **Proposition 1 (1D Dual of `OPT(b)`):** $\mathrm{OPT}(b) = \min_{\lambda \ge 0}\{\lambda b + \frac{1}{T}\sum_t \max_m(q_{t,m} - \lambda c_{t,m})\}$, deterministic on $\ge T-1$ queries ($O(1/T)$ gap), unit-tested against `HiGHS`.
 
 ---
@@ -104,7 +104,7 @@
 
 - **Four evaluated calibrators:**
   1. `EWMA-PM` ($\gamma=0.95, \mu=2.0$, 2 scalars/arm, **`0.045 ms/q`**)
-  2. `BiCaR-Shared` ($\gamma_{\text{sh}}=0.992, \mu_{\text{sh}}=30$, 19-D shared prompt context, **`0.056 ms/q`**; **`1.73 ms/q` E2E**)
+  2. `BiCaR-Shared` ($\gamma_{\text{sh}}=0.992, \mu_{\text{sh}}=30$, 19-D shared prompt context, **`0.063 ms/q`**; **`1.69 ms/q` E2E Ridge**)
   3. `BiCaR-Hier-Clip` (19-D shared + 2-D `[1, non_ascii_ratio]` per-model, residual-clipped, **`0.102 ms/q`**)
   4. `Receipt-IO` (separate log input/output token estimators; inflates `out_tok` `1.37x–1.89x` via unclipped Duan smearing)
 - **8 Anti-Leakage Invariants (`13/13` pytest PASS):** SHA-256 `prompt_hash` dedup (removing `276` SPROUT duplicates / `114` upstream leaks), zero-overlap LODO assertions, bit-identical `mode='none'`.
@@ -148,7 +148,7 @@
 
 ## Slide 13: First-Principles Root Cause — Why `EWMA-PM` Beats `BiCaR-Hier` (`Figure 13`)
 
-- **3.07x–3.40x Speed Deficit:** `EWMA-PM` ($\gamma=0.95, \mu=2$, half-life `13.5` visits) adapts **`3.07x` faster at $k=1$** and **`3.20x` faster at $k=10$** (`0.587` vs `0.183` nats) than `BiCaR-Hier` ($\gamma_m=0.985, \mu_m=15$, `45.9` visits, `7.5x` heavier drag).
+- **3.74x Speed Deficit at $k=1$ (`3.20x–3.40x`):** `EWMA-PM` ($\gamma=0.95, \mu=2$, half-life `13.5` visits) adapts **`3.74x` faster at $k=1$** (`0.07316` vs `0.01958` nats) and **`3.20x` faster at $k=10$** (`0.587` vs `0.183` nats) than `BiCaR-Hier` ($\gamma_m=0.985, \mu_m=15$, `45.9` visits, `7.5x` heavier drag).
 - **Permanent Gauss–Seidel Shared-Intercept Leakage:** Dual intercepts obey fixed point $w_{\mathrm{sh}}^* = \frac{75}{173} p_1 \Delta \approx \mathbf{0.4335\, p_1 \Delta}$ (`+0.212` nats = `+23.6%` fake cost inflation broadcast onto unshocked arms!).
 - **Wall-Clock vs. Event-Time Decay:** Shared $A_{\text{sh}}$ decays every query (~86 global steps), per-model $A_m$ only on selected steps (~459 steps for a `10%` arm).
 - **Quarantined Exploratory Confirmation:** Zero-intercept fast-`m` on S1/S2B fixes S2B (`+1.084` vs `+1.056 pp` `EWMA-PM`) yet drops `Chinese-Eval` (`+0.511` $\to$ `+0.018 pp`).
@@ -160,9 +160,9 @@
 ## Slide 14: Predictor Strength (`Ridge` vs `HistGBR`), 2-Way ANOVA & Pareto Trade-Off
 
 - **2-Way ANOVA Variance Shift (`Figure 13b`):**
-  - `RouterBench Ridge`: **`79.4%` shared query variance (`%Q`)** vs `2.1%` per-model (`%M`) $\implies$ `BiCaR-Shared` leads (`+1.86 pp` `MBPP` matched-spend Pareto over `EWMA-PM`, `8/10` Tier-B Holdouts / `6/7` Virgin-7 `+0.414 pp`, `8/8` `FB Ridge` pooled $p_{\text{Holm}}=0.0469$).
+  - `RouterBench Ridge`: **`79.4%` shared query variance (`%Q`)** vs `2.1%` per-model (`%M`) $\implies$ `BiCaR-Shared` leads (`+1.64 pp` / `Hier-Clip +1.86 pp` `RB_MBPP_mixed` matched-spend Pareto over `EWMA-PM`, `8/10` Tier-B Holdouts / `6/7` Virgin-7 `+0.414 pp`, `8/8` `FB Ridge` pooled $p_{\text{Holm}}=0.0469$).
   - `FusionBench HistGBR`: Residual variance drops `<0.5x`, `%Q` drops to **`33.3%`**, CoT noise `%E` rises to **`62.4%`**; all calibrators and `TrueC-PD` (`+0.195 pp, p=0.25`) collapse to null ($p_{\text{Holm}}=1.0000$).
-- **Deployment Speed Advantage (`Table 10`):** `PromptFeaturizer + Ridge + BiCaR-Shared` = **`1.73 ms/q`** end-to-end CPU vs `HistGBR` **`19.79 ms/q`** (**`11.5x` faster**!).
+- **Deployment Speed Advantage (`Table 10`):** `PromptFeaturizer + Ridge + BiCaR-Shared` = **`1.69 ms/q`** (`EWMA-PM` **`1.68 ms/q`**, `Hier-Clip` **`1.73 ms/q`**) end-to-end CPU vs `HistGBR + BiCaR-Hier-Clip` **`19.84 ms/q`** (**`11.5x–11.8x` faster**!).
 
 **Visuals:** `../results/figures/fig13_root_cause_gauss_seidel_ewma.png` Panel (b) & `../results/figures/fig12_pareto_and_latency.png`.
 
@@ -173,7 +173,7 @@
 - **`FusionBench deepseek-r1` `0.302x` Solved (`8.67e-19` USD):** Realized `cost` matches official DeepSeek `$0.55/$2.19` rates while stale `$3/$7` columns remained; leak-free train-only OLS correction widens `EWMA-PM` lead (`-0.034 -> -0.042 pp`).
 - **`AutoBench-2026-10` Leak-Free 50/15/35 Split:** Fixes Suite 4A `lam0` split; reproduces null gains and discovers **`19/20` frontier 2026 models have negative `corr(C,Q)` (`mean r = -0.2085`)**; `PD-Base` overspends `TrueC-PD` on `84.4%` of streams.
 - **Budget Overrun Tails (`Table 12`, Prop. 5):** `1.084x` (`S2A`), `1.106x` (`S2B`), **`1.686x`** (`AutoBench` single `$0.523` call = `79.4% B`), `1.023x` even oracle `TrueC-PD`; paired spend correlations rule out spend confounding (`rho <= 0.059` S1, negative S2B).
-- **Passive Price-Cut Blindness (`S2A`):** Zero-exploration routers miss discounts on unselected arms (`-0.16` to `-0.71 pp` vs `TrueC-PD +0.995 pp`).
+- **Passive Price-Cut Blindness (`S2A`):** Zero-exploration routers miss discounts on unselected arms (`-0.08` to `-0.71 pp`, `Receipt-Scalar` `-0.082 pp` vs `TrueC-PD +0.995 pp`).
 
 ---
 
@@ -193,8 +193,8 @@
 ## Slide 17: Clean Deployment Decision Map & CPU Latency
 
 1. **Never use static $\lambda$** (`27%–77%` fallback) — pace online with $\eta \le 0.02$.
-2. **Per-model API tariff drift $\implies$ `EWMA-PM`** (`0.045 ms/q` calibrator, 2 scalars/arm, beats `BiCaR-Hier-Clip` `8/9` shocks $p=0.0117$).
-3. **Shared prompt drift + latency-critical linear stack $\implies$ `BiCaR-Shared + Ridge`** (`1.73 ms/q` E2E CPU = `11.5x` faster than `HistGBR`, wins `8/8` blind `FB Ridge` $p_{\text{Holm}}=0.0469$ & `+1.86 pp` `MBPP` Pareto).
+2. **Per-model API tariff drift $\implies$ `EWMA-PM`** (`0.045 ms/q` calibrator; `1.68 ms/q` E2E Ridge, 2 scalars/arm, beats `BiCaR-Hier-Clip` `8/9` shocks $p=0.0117$).
+3. **Shared prompt drift + latency-critical linear stack $\implies$ `BiCaR-Shared + Ridge`** (`1.69 ms/q` E2E CPU = `11.7x` faster than `HistGBR 19.84 ms/q`, wins `8/8` blind `FB Ridge` $p_{\text{Holm}}=0.0469$ & `+1.64 pp` `MBPP` Pareto; `Hier-Clip +1.86 pp`).
 4. **Always anchor contextual ridge with undecayed $\mu I$** (Prop. 4) and add **provider `max_tokens` caps** (Prop. 5) on heavy-tailed reasoning pools.
 
 **Visual:** `../results/figures/fig14_regime_map_and_budget_tails.png`.

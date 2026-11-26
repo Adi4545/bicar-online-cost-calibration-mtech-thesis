@@ -173,7 +173,7 @@ This prompt is the **textbook showcase** for `col 3: non_ascii_ratio`, `[-5, 5]`
 When the viva panel says *"Walk us through your implementation and prove it is clean, leakage-free, and reproducible,"* follow this exact **5-minute timed script** from `/Users/adityasharma/Downloads/my mtech thesis/omega_absolute/`:
 
 ### Minute 0:00 – 0:45 — Prove Integrity & Unit Tests Live
-Run the entire 8-test verification suite live (executes in ~3 seconds, \$0 API cost):
+Run the full `13`-test verification suite live (executes locally in ~`15` seconds with single-thread BLAS, `$0` API cost; run all suites via `pytest -v tests/`):
 ```bash
 PYTHONPATH=. pytest -v tests/test_ospr_suite.py
 ```
@@ -198,4 +198,4 @@ PYTHONPATH=. python3 -c "from src.theory.hijacking_theory import verify_bicar_th
 **What to highlight on screen:** Point straight to `thm1a_uniform_kkt_gap: 0.0`, `thm1b_het_kkt_gap: +0.0207`, `thm2a_id_recovery_by_calibration: +0.0615`, and `thm3_unbounded_rls_max_eig_after_1000: 5790.89` vs `thm3_bounded_gram_max_norm: 0.4385`.
 
 ### Minute 4:15 – 5:00 — Close With Scientific Honesty (Negative Boundaries)
-Point to [`state/hypothesis_registry.json`](file:///Users/adityasharma/Downloads/my%20mtech%20thesis/omega_absolute/state/hypothesis_registry.json#L29-L33) (`H5_NEGATIVE_BOUNDARY`) and say: *"Equally important to where `BiCaR-Hier` wins is where it stops: we honestly falsified flat-prior `OSPR` quality shrinkage and global Upper-Convex-Hull pruning in our isolated dev pilot, confirmed Observation 1's zero-gain invariance on uniform `0-shot -> 5-shot` shifts, and documented the irreducible latent thinking-token boundary of `openai-o3-mini` on `GPQA`."*
+Point to [`state/hypothesis_registry.json`](file:///Users/adityasharma/Downloads/my%20mtech%20thesis/omega_absolute/state/hypothesis_registry.json#L29-L33) (`H5_NEGATIVE_BOUNDARY`) and [`rescue/run_omega_inf_diagnostics.py`](file:///Users/adityasharma/Downloads/my%20mtech%20thesis/omega_absolute/rescue/run_omega_inf_diagnostics.py) (`rescue/omega_inf_diagnostics/diagnostics_summary.json`) and say: *"Equally important to where calibration wins is where it stops: we honestly falsified flat-prior `OSPR` and global Upper-Convex-Hull pruning, confirmed Observation 1's zero-gain invariance, honored our simplification trigger in favor of `EWMA-PM` and `BiCaR-Shared`, documented the latent thinking-token (`GPQA`, `AutoBench`) and passive price-cut boundaries, and verified `Diag 1–7` (unconfounded common-support MAE, exact `HistGBR` `Static-Lambda`, `train_p99_guard` tail checks, and `T=6,000` Joseph/Cholesky RLS comparisons)."*
