@@ -1,0 +1,20 @@
+{
+  "branch": "omega-adaptive-discovery",
+  "n_locked_files": 13,
+  "sha256": {
+    "omega_inf_v2/config/frozen_protocol_v2.json": "f67157400acd365b10552bec1bfe95b3abcca313bf81ebd887ca0cfd1d827723",
+    "omega_inf_v2/data/fusionbench_think_test_compact.parquet": "39724718091ec107090dcc6ddc29c9b6bad7e367a45105eb1f24142be122c595",
+    "omega_inf_v2/data/llmrouterbench_frontier_compact.parquet": "7ddbdd0b3801121994a35139f4e28a25b1c4578088b9f49ef8759082d370892c",
+    "omega_inf_v2/data/llmrouterbench_winogrande_compact.parquet": "8f25af2fc97cd9aec468e41098ca4e0a4e4b64c34a2bb9dba7ff8cdedaab2d53",
+    "omega_inf_v2/src/__init__.py": "61f1214545632b3af07ced9273916dcb67012d6fbb10ee648047d53f78fc34ab",
+    "omega_inf_v2/src/calibrators_alt.py": "de7792b8b7e01ef1fe1d6444794fa3211382aca2028a1fd08a262017fba77471",
+    "omega_inf_v2/src/fresh_loaders_v2.py": "5d0f42524cb45d37e9687c2df9a28e046c2a770da92aede0de001f06943f89aa",
+    "omega_inf_v2/src/predictors_alt.py": "0eb9676b4b69db061fdcc26999556810f7602cc7cb4c79d355d4c363e5a028bd",
+    "omega_inf_v2/src/risk_control.py": "392515bc12675c3f0e49042079e6ab5e2f63f4bcd7e20637799f8b5b06491c40",
+    "omega_inf_v2/src/router_v2.py": "50ca8245d72bbb1ede8f6d8ce17188cde87a956f0e2fd4cf3410afcfc410e2e8",
+    "omega_inf_v2/src/stats_v2.py": "36686acb215aa9832c600d57507a1a643ab4b6ba51fd35ea74c3e61d6a8b1f71",
+    "omega_inf_v2/src/token_calibrator.py": "b268031d494232e5f79f7c3e713adb1cb80ae4640ee280408e636c26bc711994",
+    "omega_inf_v2/tests/test_omega_v2.py": "bde676693d99876cae032da61bfee19f18f35af271199e0ffc97068378f05343"
+  },
+  "pre_eval_commit_note": "Recorded before EV-1..EV-5 execution"
+}
