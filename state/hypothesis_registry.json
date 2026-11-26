@@ -1,0 +1,60 @@
+{
+  "frozen_at": "2026-11-26T15:18:00+05:30",
+  "hypotheses": [
+    {
+      "id": "H1",
+      "name": "Heterogeneous Cost-Shift Impossibility & Static Collapse",
+      "statement": "Under heterogeneous LODO domain shifts and unannounced provider API price shocks, offline Static-lambda routing suffers severe hard-cap exhaustion (>10% fallback on high-multiplier shifts), while uncalibrated scalar online pacers (PD-Base, EMA, Pathwise) exhibit a statistically significant accuracy and ID-slice deficit relative to exact-cost pacing (TrueC-PD) whenever realized-to-predicted cost ratios vary heterogeneously across queries or models.",
+      "falsification_criterion": "Falsified if Static-lambda exhibits zero fallback collapse or if PD-Base matches TrueC-PD within 0.002 across high-heterogeneity shifts (MBPP, Chinese-Eval, RAGBench, MMLU-Pro, API price shocks)."
+    },
+    {
+      "id": "H2",
+      "name": "Regime-Conditional Efficacy & Two-Regime Trade-Off vs. Simple & Receipt Baselines",
+      "statement": "Under retrospective and prospective evaluation, hierarchical calibration (BiCaR-Hier-Clip) is NOT universally superior: simple per-model scalar EWMA-PM outperforms BiCaR-Hier-Clip across pooled API price shocks (n=9 unique models, -0.123 pp Hier-minus-EWMA, exact Wilcoxon p=0.0117; 0/8 excluding deepseek-r1, p=0.0078) due to Gauss-Seidel intercept leakage and event-time asymmetry, while BiCaR-Shared leads shared prompt-driven LODO shifts under linear Ridge backbones (S1 Ridge Shared +0.225 pp, 7/10, p=0.0273) and HistGBR absorbs static curvature on blind FusionBench leaving statistically null online headroom (all calibrators p_Holm=1.0000). On RB:MBPP matched-spend tests, prompt calibration achieves +1.857 pp over EWMA-PM on Ridge (+0.176 pp on HistGBR).",
+      "verdict": "ORIGINAL UNIVERSAL HIER-CLIP DOMINANCE FALSIFIED -> QUALIFIED TWO-REGIME & PREDICTOR-CAPACITY TRADE-OFF CONFIRMED (Simplification trigger: literal false via +0.0886 pp S1 HGB mixed p=0.7695 [-0.0203 pp excl. Chinese-Eval]; statistically_fired=true)",
+      "falsification_criterion": "Assessed strictly using domain-clustered (n=10 / n=8 / FB_Unseen5 n=5) and model/drift-clustered tests in rescue/results/rescue_summary.json and rescue/omega_inf_diagnostics/diagnostics_summary.json."
+    },
+    {
+      "id": "H3",
+      "name": "Observation 1 Uniform-Shift Scalar Invariance & Pure-ID Safety",
+      "statement": "Under pure in-distribution streams (pi_ood = 0) and uniform multiplicative cost shifts (RouterBench 0-shot -> 5-shot, 4.87x-4.94x uniform across models, 26,802 pairs), scalar online pacers already absorb the uniform shift (matching TrueC-PD), and BiCaR incurs negligible degradation (|Delta Acc| <= 0.005) while vastly outperforming Static-lambda.",
+      "falsification_criterion": "Falsified if BiCaR degrades pure-ID or uniform-shift accuracy by > 0.005 relative to PD-Base."
+    },
+    {
+      "id": "H4",
+      "name": "Long-Horizon Bounded-Gram Stability & Empirical Spectral Conditioning",
+      "statement": "Unregularized forgetting-factor RLS fails in IEEE float64 on full-rank real RouterBench streams when one feature direction is transiently unexcited over T=3500-4500+ steps (-2.45 to -5.84 pp OOD collapse clipped; -13.78 pp unclipped), whereas Bounded-Gram Ridge (an instance of leaky/regularized forgetting RLS from Salgado 1988, Horita 2004, Russac 2019, and Lai & Bernstein 2024; Proposition 4), Cholesky-regularized RLS, and Joseph-form symmetrized updates preserve conditioning and 0 overflows across T=5000-6000. Under the hierarchical decomposition, however, Gauss-Seidel intercept leakage (-0.123 pp vs EWMA-PM across n=9 price-shock models, p=0.0117) makes BiCaR-Hier-Clip inferior to EWMA-PM on single-model tariff shocks despite beating BiCaR-Shared on S3B n=4 (4/4).",
+      "verdict": "BOUNDED-GRAM STABILITY CONFIRMED (Proposition 4, T=5000-6000); HIERARCHICAL PRICE-SHOCK DOMINANCE OVER EWMA-PM FALSIFIED",
+      "falsification_criterion": "Verified via full-rank T=5000-6000 dormant-feature tests in rescue/test_rls_failure_regime.py, single/multi-threaded BLAS & Joseph/Chol-Reg comparisons (Diag 6), and pooled n=9 shock Wilcoxon tests."
+    },
+    {
+      "id": "H5_NEGATIVE_BOUNDARY",
+      "name": "Irreducible Latent Reasoning-Token Boundary & Flat-Prior Shrinkage Negative Finding",
+      "statement": "On domains whose cost variance is dominated by unobservable latent reasoning chain length (e.g., openai-o3-mini on GPQA/MATH) rather than prompt-observable surface/semantic shift, prompt-based online billing calibration exhibits limited log-cost MAE reduction and near-zero accuracy gain; likewise, naive flat-prior OOD quality shrinkage (OSPR) hurts overall accuracy on domains where predictors retain cross-domain rank signal.",
+      "falsification_criterion": "Tested directly as an explicit scientific boundary condition rather than hidden."
+    }
+  ],
+  "rescue_v3_updated_at": "2026-11-26T20:55:00+05:30",
+  "rescue_v3_verdicts": {
+    "H1": {
+      "verdict": "CONFIRMED",
+      "evidence": "Static FB 27.2%-40.6%; TrueC > PD on 10/10 LODO (p=0.0020) and 11/12 FB shocks (p=0.0010); boundaries on FB HistGBR (+0.195 pp NS) and AutoBench (19/20 neg corr(C,Q))."
+    },
+    "H2": {
+      "verdict": "REGIME_BOUNDARY_SIMPLIFICATION_TRIGGER_FIRED",
+      "evidence": "Universal Holm-sig MAE win (p_Holm=0.0156-0.0469). Simplification trigger substantively fired: EWMA-PM beats BiCaR-Hier-Clip on 5/5 S2B models, 3/4 FB shocks (OLS -0.042 pp), 8/9 pooled shock models (p=0.0117), and FB Ridge mixed (+0.371 pp, p_Holm=0.0469). BiCaR-Shared leads linear contextual shifts (FB Ridge pooled 8/8 p_Holm=0.0469, MBPP Pareto +1.86 pp, holdouts 8/10) at 1.73 ms/q (11.5x faster than HistGBR). FB HistGBR null (p_Holm=1.0000)."
+    },
+    "H3": {
+      "verdict": "CONFIRMED",
+      "evidence": "Pure-ID +0.04/+0.07 pp; 4.87x-4.94x uniform 5-shot PromptVisible +0.03 pp, WrapperHidden -0.28 pp (<= 0.50 pp)."
+    },
+    "H4": {
+      "verdict": "SPLIT_STABILITY_CONFIRMED_HIER_DOMINANCE_FALSIFIED",
+      "evidence": "Full-rank T=5000-6000 confirms UnbRLS SPD collapse (-2.45 to -13.78 pp) vs discounted-Gram (Prop. 4 crediting Russac 2019, Salgado 1988, Lai & Bernstein 2024). Coupled BiCaR-Hier-Clip loses to EWMA-PM (1/9 shocks) and BiCaR-Shared (S1 pooled) due to 3.4x slower forgetting & Gauss-Seidel intercept leakage (75/173 p1 Delta)."
+    },
+    "H5_NEGATIVE_BOUNDARY": {
+      "verdict": "STRONGLY_CONFIRMED",
+      "evidence": "10-domain mixed mechanism r=0.893, rho=0.952; GPQA/MATH hidden-CoT; AutoBench 19/20 neg corr(C,Q) (mean r=-0.2085); S2A passive price-cut blindness (-0.16 to -0.71 pp vs TrueC +0.995 pp); OSPR, Hull, Greedy-Label fail."
+    }
+  }
+}

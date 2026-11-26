@@ -1,0 +1,62 @@
+# Frozen Experimental Configuration — BiCaR (PROJECT OMEGA ABSOLUTE)
+project:
+  name: "BiCaR"
+  title: "Heterogeneous Cost-Shift Blindness in Label-Free Online Multi-LLM Routing: KKT Theory and Hierarchical Online Billing Calibration"
+  protocol_version: "1.0_FROZEN"
+  split_seed: 101
+  stream_seeds: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+
+featurizer:
+  max_features: 10000
+  ngram_range: [1, 2]
+  svd_dim: 48
+  ctx_svd_dim: 8
+  surface_meta_dim: 10
+  ctx_dim: 18
+
+predictor:
+  default_backbone: "ridge_dense"
+  ablation_backbones: ["ridge_dense", "hgb", "mlp"]
+  alpha_q: 10.0
+  alpha_c: 10.0
+  duan_smearing_clip: [0.5, 3.0]
+
+bicar:
+  mode: "hier"
+  pm_cols: [3]  # standardized non-ASCII character ratio alongside intercept
+  gamma_sh: 0.992
+  gamma_m: 0.985
+  reg_sh: 30.0
+  reg_m: 15.0
+  clip_y: 3.0
+  clip_corr: [-2.2, 2.5]
+  resolve_every: 5
+
+pacers:
+  pd_base: {eta: 0.02}
+  ema: {eta: 0.05, ema_beta: 0.10}
+  pathwise: {eta: 0.02}
+
+suites:
+  suite_1_sprout_lodo:
+    dataset: "CARROT-LLM-Routing/SPROUT-o3mini"
+    domains: ["RAGBench", "MMLU-Pro", "GPQA", "MuSR", "MATH"]
+    budgets_frac: [0.10, 0.20, 0.35]
+    schedules: ["mixed_uniform", "ood_front_burst", "ood_mid_burst"]
+    pi_ood: 0.40
+    T: 1500
+  suite_2_routerbench_lodo:
+    dataset: "withmartian/routerbench (0-shot)"
+    domains: ["MBPP", "Chinese-Eval", "GSM8K", "Enterprise-NLP", "MMLU"]
+    budgets_frac: [0.10, 0.20, 0.35]
+    schedules: ["mixed_uniform", "ood_front_burst", "ood_mid_burst"]
+    pi_ood: 0.40
+    T: 1500
+  suite_3_price_shocks:
+    benchmarks: ["SPROUT-o3mini", "RouterBench-0shot", "AutoBench-2026-10"]
+    multipliers: [3.0, 5.0]
+    shock_time_frac: 0.333
+  suite_4_controls:
+    uniform_shift: "RouterBench 0-shot -> 5-shot (ARC-Challenge, HellaSwag, MMLU, Winogrande)"
+    pure_id: ["SPROUT-o3mini", "RouterBench-0shot"]
+    budgets_frac: [0.15, 0.30, 0.50]

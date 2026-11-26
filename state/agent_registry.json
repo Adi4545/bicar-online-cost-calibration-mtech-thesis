@@ -1,0 +1,438 @@
+{
+  "schema_version": "1.0",
+  "note": "Records ONLY genuine autonomous subagents actually launched via invoke_subagent in this conversation.",
+  "agents": [
+    {
+      "agent_id": "A01",
+      "conversation_id": "ff66bf08-9981-4931-97e9-75ee1b05a214",
+      "division": "B",
+      "role": "Frontier 1 Embeddings Scout",
+      "type": "research",
+      "model": "flash",
+      "stage": "Stage A",
+      "status": "completed_and_retired",
+      "output_summary": "22 search-verified 2024-2026 embedding/retrieval geometry candidates"
+    },
+    {
+      "agent_id": "A02",
+      "conversation_id": "b06e5086-3b81-44cc-a523-9044fd7c3a90",
+      "division": "B",
+      "role": "Frontier 2 Uncertainty Scout",
+      "type": "research",
+      "model": "flash",
+      "stage": "Stage A",
+      "status": "completed_and_retired",
+      "output_summary": "24 search-verified 2024-2026 uncertainty/conformal/OOD candidates"
+    },
+    {
+      "agent_id": "A03",
+      "conversation_id": "e81c56d5-37e5-469c-905b-2e5fae3c7893",
+      "division": "B",
+      "role": "Frontier 3 LLM Eval Scout",
+      "type": "research",
+      "model": "flash",
+      "stage": "Stage A",
+      "status": "completed_and_retired",
+      "output_summary": "24 search-verified 2024-2026 LLM evaluation/judge/leaderboard candidates"
+    },
+    {
+      "agent_id": "A04",
+      "conversation_id": "dce46146-9037-4694-b829-557625c9f10a",
+      "division": "B",
+      "role": "Frontier 4 Data-Centric Scout",
+      "type": "research",
+      "model": "flash",
+      "stage": "Stage A",
+      "status": "completed_and_retired",
+      "output_summary": "24 search-verified 2024-2026 label noise/coreset/valuation/dynamics candidates"
+    },
+    {
+      "agent_id": "A05",
+      "conversation_id": "835e19b4-7d6b-4870-893e-b66754fdd0ee",
+      "division": "B",
+      "role": "Frontier 5 XAI & Robustness Scout",
+      "type": "research",
+      "model": "flash",
+      "stage": "Stage A",
+      "status": "completed_and_retired",
+      "output_summary": "22 search-verified 2024-2026 XAI/recourse/spurious correlation candidates"
+    },
+    {
+      "agent_id": "A06",
+      "conversation_id": "8b21fba2-1004-493a-b2e4-55d118df4879",
+      "division": "B",
+      "role": "Frontier 6 Graph AI Scout",
+      "type": "research",
+      "model": "flash",
+      "stage": "Stage A",
+      "status": "completed_and_retired",
+      "output_summary": "24 search-verified 2024-2026 GNN/heterophily/link-prediction candidates"
+    },
+    {
+      "agent_id": "A07",
+      "conversation_id": "5f3aabca-a280-496d-a152-b57bfb3317fb",
+      "division": "B",
+      "role": "Frontier 7 Time-Series Scout",
+      "type": "research",
+      "model": "flash",
+      "stage": "Stage A",
+      "status": "completed_and_retired",
+      "output_summary": "22 search-verified 2024-2026 time-series/anomaly/drift/conformal candidates"
+    },
+    {
+      "agent_id": "A08",
+      "conversation_id": "92adbe99-44aa-493a-9695-b07255fe96c0",
+      "division": "B",
+      "role": "Frontier 8 Routing & Mechanics Scout",
+      "type": "research",
+      "model": "flash",
+      "stage": "Stage A",
+      "status": "completed_and_retired",
+      "output_summary": "24 search-verified 2024-2026 LLM routing/cascades/efficiency/TabPFN/grokking candidates"
+    },
+    {
+      "agent_id": "A09",
+      "conversation_id": "dfdebf8c-a50f-418f-99f7-2d551270afcb",
+      "division": "H",
+      "role": "Novelty Destroyer F1 & F2 (aborted on user stop)",
+      "type": "research",
+      "model": "inherit",
+      "stage": "Stage E",
+      "status": "terminated_by_user_stop",
+      "output_summary": "Stopped cleanly upon user stop request"
+    },
+    {
+      "agent_id": "A10",
+      "conversation_id": "1d0de42c-84e5-4849-b095-dd7f22161928",
+      "division": "H",
+      "role": "Novelty Destroyer F3 & F4 (aborted on user stop)",
+      "type": "research",
+      "model": "inherit",
+      "stage": "Stage E",
+      "status": "terminated_by_user_stop",
+      "output_summary": "Stopped cleanly upon user stop request"
+    },
+    {
+      "agent_id": "A11",
+      "conversation_id": "76a537f4-6d33-42c4-b8f7-c8c4a919d1e8",
+      "division": "H",
+      "role": "Novelty Destroyer F5 & F6 (aborted on user stop)",
+      "type": "research",
+      "model": "inherit",
+      "stage": "Stage E",
+      "status": "terminated_by_user_stop",
+      "output_summary": "Stopped cleanly upon user stop request"
+    },
+    {
+      "agent_id": "A12",
+      "conversation_id": "11184fd9-1474-446c-9872-6d51ef3858d6",
+      "division": "H",
+      "role": "Novelty Destroyer F7 & F8 (aborted on user stop)",
+      "type": "research",
+      "model": "inherit",
+      "stage": "Stage E",
+      "status": "terminated_by_user_stop",
+      "output_summary": "Stopped cleanly upon user stop request"
+    },
+    {
+      "agent_id": "A13",
+      "conversation_id": "f49a079a-1b3a-4197-bf4e-1870fe568642",
+      "division": "H",
+      "role": "Novelty Destroyer F1 & F2",
+      "type": "research",
+      "model": "inherit",
+      "stage": "Stage E",
+      "status": "completed_and_retired",
+      "output_summary": "F1 DESTROYED; F2 SURVIVES ONLY IF RESCOPED to Label-Free Online Hard-Budget Pacing under OOD Miscalibration (OOD Budget Hijacking)"
+    },
+    {
+      "agent_id": "A14",
+      "conversation_id": "b00b177b-8ff2-493a-a599-6df2f23c4515",
+      "division": "H",
+      "role": "Novelty Destroyer F3 & F4",
+      "type": "research",
+      "model": "inherit",
+      "stage": "Stage E",
+      "status": "completed_and_retired",
+      "output_summary": "F3 DESTROYED; F4 SURVIVES ONLY IF RESCOPED to Small-Coalition Weight-Cancellation Inflation in Weighted kNN Shapley"
+    },
+    {
+      "agent_id": "A15",
+      "conversation_id": "31284f62-c3a8-4e77-b7a5-6d4325349991",
+      "division": "H",
+      "role": "Novelty Destroyer F5 & F6",
+      "type": "research",
+      "model": "inherit",
+      "stage": "Stage E",
+      "status": "completed_and_retired",
+      "output_summary": "F6 DESTROYED; F5 SURVIVES ONLY IF RESCOPED to 3-way SpotTarget x LOHO-HeaRT x ICML25 Degree-Corrected Negative interaction"
+    },
+    {
+      "agent_id": "A16",
+      "conversation_id": "8c396935-a0ff-4258-ac24-8a0186eabdab",
+      "division": "H",
+      "role": "Novelty Destroyer F7 & F8",
+      "type": "research",
+      "model": "inherit",
+      "stage": "Stage E",
+      "status": "completed_and_retired",
+      "output_summary": "F7 DESTROYED; F8 SURVIVES ONLY IF RESCOPED to Clean-Minority vs Noisy-Majority Identifiability Barrier under end-to-end wall-clock compute"
+    },
+    {
+      "agent_id": "A17",
+      "conversation_id": "2869a64d-5574-45e8-94a7-70d8f70c6a8e",
+      "division": "E",
+      "role": "Data Provenance & EDA Auditor",
+      "type": "self",
+      "model": "inherit",
+      "stage": "Phase 2/3",
+      "status": "completed_and_retired",
+      "output_summary": "Verified 5/5 SHA-256 artifacts, wrote dataset_provenance.md, eda_report.md, leakage_audit.md; caught exact 4.87x-4.94x 0->5shot ratio and 3 minor script notes N-1..N-3 fixed immediately"
+    },
+    {
+      "agent_id": "A18",
+      "conversation_id": "54c910dc-433b-46e2-a801-497aa045bb2f",
+      "division": "C/D",
+      "role": "Literature & Novelty Sync Specialist",
+      "type": "self",
+      "model": "inherit",
+      "stage": "Phase 2/3",
+      "status": "completed_and_retired",
+      "output_summary": "Completed 7 literature/novelty/topic docs synced to BiCaR; quarantined 3 seed ID-collision rows (REF029, REF034, REF037)"
+    },
+    {
+      "agent_id": "A19",
+      "conversation_id": "d45ae04a-1385-4d62-868a-f7419e6c806e",
+      "division": "F",
+      "role": "Mathematical Foundations Specialist",
+      "type": "self",
+      "model": "inherit",
+      "stage": "Phase 3",
+      "status": "completed_and_retired",
+      "output_summary": "Wrote 603-line validation/mathematical_foundations.md proving Theorems 1a-3 + Algorithm 1 + 12-decimal numerical verification"
+    },
+    {
+      "agent_id": "A20",
+      "conversation_id": "d8e1b58a-48bc-4f46-ad00-02d795655ec3",
+      "division": "J",
+      "role": "Student Mastery Core Guides Specialist",
+      "type": "self",
+      "model": "inherit",
+      "stage": "Phase 6",
+      "status": "completed_and_retired",
+      "output_summary": "Wrote concept_map.md, mathematics_guide.md (Python-verified 3-step & 2x2 examples), and code_walkthrough.md (real SPROUT & Chinese-Eval traces)"
+    },
+    {
+      "agent_id": "A21",
+      "conversation_id": "bd203927-ae03-4f47-b382-a825999ce8bc",
+      "division": "H",
+      "role": "War Room Destroyer 1 Code & Stats Critic",
+      "type": "self",
+      "model": "inherit",
+      "stage": "Phase 4",
+      "status": "completed_and_retired",
+      "output_summary": "Completed forensic audit (adversarial_review_part1_code_exp.md): identified C-1 AutoBench pathology, C-2 Suite 2 burst boundary & Fig 2 seed, M-1..M-5; verified zero leakage & bit-identity"
+    },
+    {
+      "agent_id": "A22",
+      "conversation_id": "7a950093-3f59-4cf1-ba61-b18264232ca5",
+      "division": "H",
+      "role": "War Room Destroyer 2 Math & Claims Critic",
+      "type": "self",
+      "model": "inherit",
+      "stage": "Phase 4",
+      "status": "completed_and_retired",
+      "output_summary": "Completed math/claims/novelty audit (adversarial_review_part2_math_claims.md): verified core proofs & 0 quarantined BibTeX, prescribed H2/H4 honest framing & BibTeX dedup"
+    },
+    {
+      "agent_id": "A23",
+      "conversation_id": "b5ab55f8-481a-4482-9b00-37e93674b582",
+      "division": "I",
+      "role": "Clean-Room Independent Reproducer",
+      "type": "self",
+      "model": "inherit",
+      "stage": "Phase 4",
+      "status": "completed_and_retired",
+      "output_summary": "Independent clean-room reproduction across 400 rows (4,160 finite cells) achieving exact 0.000e+00 bit-for-bit parity (validation/reproduction_report.md)"
+    },
+    {
+      "agent_id": "A24",
+      "conversation_id": "734cae68-4e80-435b-932a-83c459e9dc6b",
+      "division": "J",
+      "role": "Research Paper & BibTeX Specialist",
+      "type": "self",
+      "model": "inherit",
+      "stage": "Phase 5",
+      "status": "completed_and_retired",
+      "output_summary": "Wrote paper/{references.bib,research_paper.md,research_paper.tex} (34/34 exact 1:1 bijection, 7,004 prose words, 0 quarantined rows)"
+    },
+    {
+      "agent_id": "A25",
+      "conversation_id": "8b7fd323-af44-493c-8f3e-0b485b8da425",
+      "division": "J",
+      "role": "M.Tech Thesis & Synopsis Specialist",
+      "type": "self",
+      "model": "inherit",
+      "stage": "Phase 5",
+      "status": "completed_and_retired",
+      "output_summary": "Wrote 8-chapter thesis/mtech_thesis.md (25,020 words, 53/53 verified refs, 25 institutional placeholders), appendices.md, reproduction_instructions.md, and synopsis/research_synopsis.md"
+    },
+    {
+      "agent_id": "A26",
+      "conversation_id": "6042758f-cd68-49cb-9ce3-976abf57a73d",
+      "division": "K",
+      "role": "Student Mastery & Paper Guide Specialist",
+      "type": "self",
+      "model": "inherit",
+      "stage": "Phase 6",
+      "status": "completed_and_retired",
+      "output_summary": "Wrote beginner_study_guide.md (5,750 words, Levels 0-8) and paper_explanation_guide.md (4,314 words, all 8 figs + 6 tables)"
+    },
+    {
+      "agent_id": "A27",
+      "conversation_id": "42429f51-7b3d-4ecc-bee0-ca16366819a0",
+      "division": "K",
+      "role": "Viva Defence & Presentation Specialist",
+      "type": "self",
+      "model": "inherit",
+      "stage": "Phase 6",
+      "status": "completed_and_retired",
+      "output_summary": "Wrote viva_presentation.md (20+4 slides), viva_question_bank.md (125 verified QAs Q001-Q125), research_defence_handbook.md (3,787 words)"
+    },
+    {
+      "agent_id": "A28",
+      "conversation_id": "8d21bfcc-7be9-4f3c-80a4-a2c35b864672",
+      "division": "H/I",
+      "role": "Problem Resolution & Phase-Transition Specialist",
+      "type": "self",
+      "model": "inherit",
+      "stage": "Phase 4B",
+      "status": "stopped_on_pause_script_executed",
+      "output_summary": "Wrote validation/problem_resolution/run_diagnostics.py before brief pause; executed directly as task-614"
+    },
+    {
+      "agent_id": "A29",
+      "conversation_id": "a85e71c3-52e9-4af4-b960-4c75ef458f52",
+      "division": "I",
+      "role": "Preservation & Regression Auditor",
+      "type": "self",
+      "model": "flash",
+      "stage": "Phase 4B",
+      "status": "completed_and_retired",
+      "output_summary": "ALL PASS preservation audit (5/5 SHA-256, 8/8 pytest, exact row counts, 0.0 repro diff, 0 complexity creep, omega_research untouched)"
+    },
+    {
+      "agent_id": "A30",
+      "conversation_id": "47c81fd3-100e-402b-953b-7cd3424e0aec",
+      "division": "L",
+      "role": "Final Independent Scientific Auditor (briefly paused)",
+      "type": "self",
+      "model": "inherit",
+      "stage": "Phase 7",
+      "status": "stopped_on_pause",
+      "output_summary": "Paused on user typo before resuming immediately as A31"
+    },
+    {
+      "agent_id": "A31",
+      "conversation_id": "64c8378c-9a2c-417b-bc24-7d73d5022137",
+      "division": "L",
+      "role": "Final Independent Scientific Auditor (Resumed)",
+      "type": "self",
+      "model": "inherit",
+      "stage": "Phase 7",
+      "status": "completed_and_retired",
+      "output_summary": "Completed Section 39 (88.0/100 evidence-backed score, 12 verdicts) & Section 12 (12 PASS, 5 CONDITIONAL PASS, 0 FAIL) audit in validation/final_scientific_audit.md"
+    },
+    {
+      "agent_id": "R01",
+      "conversation_id": "a089f9b4-eb2c-414d-b327-70f34f72be2b",
+      "division": "Rescue-A",
+      "role": "Statistical Dependency & Budget Fairness Investigator",
+      "type": "self",
+      "model": "inherit",
+      "stage": "Rescue Phase 1",
+      "status": "completed_and_retired",
+      "output_summary": "Reproduced statistical_tests.json (0.00 max diff), quantified LODO DEFF=7.9-15.6 & S3 DEFF=4.0-5.0, computed clustered n=10 / n=7 / n=5 / n=3 tests, audited tail B/b violations (max 1.2692) & confirmed zero spend confounding in rescue/c1_statistical_audit.json"
+    },
+    {
+      "agent_id": "R02",
+      "conversation_id": "1520853f-3fb2-4f60-8c13-d474ef3a8eba",
+      "division": "Rescue-A",
+      "role": "Dev/Eval Contamination & External Benchmark Scout",
+      "type": "self",
+      "model": "inherit",
+      "stage": "Rescue Phase 1",
+      "status": "completed_and_retired",
+      "output_summary": "Verified 0% train/test leakage but 85% SPROUT & 50% RB dev-eval prompt reuse, audited virgin holdouts (3,524 SPROUT / 16,017 RB), discovered upstream AutoBench questions.csv+matrix.parquet, and scouted untouched FusionBench (6,359 prompts x 20 LLMs x 14 domains) in rescue/c2_contamination_and_external_data_report.md"
+    },
+    {
+      "agent_id": "R03",
+      "conversation_id": "20116694-62aa-4bf3-9e4a-f3d15824a682",
+      "division": "Rescue-A",
+      "role": "Mathematical Theorem Auditor & RLS Stress-Tester",
+      "type": "self",
+      "model": "inherit",
+      "stage": "Rescue Phase 1",
+      "status": "completed_and_retired",
+      "output_summary": "Simplified 9 theorems to 2 Theorems + 1 Observation + 3 Propositions, verified 1-line cross-residual clip closure (+0.000 to +0.050 pp), and proved real-data RouterBench T=5000-6000 RLS collapse (-2.45 to -5.84 pp clipped, -13.78 pp unclipped) in rescue/test_rls_failure_regime.py"
+    },
+    {
+      "agent_id": "R04",
+      "conversation_id": "eff4c163-11be-4ede-836c-50764b40ede7",
+      "division": "Rescue-C",
+      "role": "Adversarial Rescue Reviewer",
+      "type": "self",
+      "model": "inherit",
+      "stage": "Rescue Phase 6",
+      "status": "completed_and_retired",
+      "output_summary": "Audited code/leakage/stats/FusionBench compliance (PASS on 0 leakage & 5/5 tests), documented 2-regime EWMA-PM vs BiCaR finding & AutoBench 317.6x outlier cause, and flagged 5 table/fig fixes resolved immediately in rescue/adversarial_rescue_review.md"
+    },
+    {
+      "agent_id": "R05",
+      "conversation_id": "f43e99e1-91dd-4081-865f-e615a4c5738e",
+      "division": "Rescue-C",
+      "role": "Clean-Room Rescue Reproducer",
+      "type": "self",
+      "model": "inherit",
+      "stage": "Rescue Phase 6",
+      "status": "completed_and_retired",
+      "output_summary": "Verified 8/8 SHA-256 & 13/13 pytest, reproduced 6,945 rows across 4 benchmarks in rescue/repro_run/ with byte-for-byte SHA-256 identity (max|diff|=0.000e+00) and Part 1C T=5000 RLS collapse parity"
+    }
+  ],
+  "rescue_v3_agents": {
+    "updated_at": "2026-11-26T20:55:00+05:30",
+    "execution_disclosure": "Genuine parallel subagent specialists executed across Divisions A-E (6 Phase-1 read-only research & hostile audit subagents + 2 Phase-4 independent verification/hostile re-review subagents; compatible specialist roles from the 30-role matrix transparently consolidated without fabricating agent launches).",
+    "phase1_subagents": [
+      {
+        "role": "Independent Novelty Destroyer (Agent 21)",
+        "id": "15746e20-f640-47b8-a3d2-7a23e52ff489",
+        "status": "completed"
+      },
+      {
+        "role": "Stats & Protocol Amendment Auditor (Agents 5, 6, 17)",
+        "id": "92d4c8a3-371c-4818-9e09-8ce4705d7ba2",
+        "status": "completed"
+      },
+      {
+        "role": "Math & Root-Cause Investigator (Agents 7-10, 23)",
+        "id": "a1999586-46bf-400a-a1f8-349247acb521",
+        "status": "completed"
+      },
+      {
+        "role": "FusionBench Cost Forensics Investigator (Agents 14-15)",
+        "id": "f5eac113-b390-4c63-bb9a-6617bdc43dae",
+        "status": "completed"
+      },
+      {
+        "role": "Hostile Peer Reviewer & Baseline Attacker (Agents 22, 24, 25)",
+        "id": "58b5ee27-1776-453b-a33e-a94a11c99aa5",
+        "status": "completed"
+      },
+      {
+        "role": "Rescue Tournament & Simplicity Architect (Agents 11, 12, 26, 27)",
+        "id": "5f0619dc-c1d8-4149-936a-43b3b201f087",
+        "status": "completed"
+      }
+    ]
+  }
+}

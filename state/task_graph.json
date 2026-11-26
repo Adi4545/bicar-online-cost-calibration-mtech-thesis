@@ -1,0 +1,23 @@
+{
+  "generated_at": "2026-11-26T20:51:00+05:30",
+  "project": "Online Cost Calibration for Budget-Constrained Multi-LLM Routing",
+  "nodes": [
+    {"id": "T01", "phase": "Discovery", "name": "Capability discovery & isolated workspace init", "deps": [], "status": "completed"},
+    {"id": "T02", "phase": "Discovery", "name": "Multi-frontier discovery & Stage E literature destruction", "deps": ["T01"], "status": "completed"},
+    {"id": "T03", "phase": "Data", "name": "Acquire & SHA-256 verify SPROUT, RouterBench, FusionBench, AutoBench-2026-10", "deps": ["T02"], "status": "completed"},
+    {"id": "T04", "phase": "Literature", "name": "Live 9-layer literature forensics (82 registry rows, 58 verified BibTeX keys)", "deps": ["T02"], "status": "completed"},
+    {"id": "T05", "phase": "Pilot", "name": "Stage F real pilots -> honest OSPR falsification -> protocol lock", "deps": ["T03", "T04"], "status": "completed"},
+    {"id": "T06", "phase": "CoreCode", "name": "Production BiCaR & lightweight calibration library + unit tests", "deps": ["T05"], "status": "completed"},
+    {"id": "T07", "phase": "Docs_Foundation", "name": "Data provenance, EDA & leakage audit", "deps": ["T03", "T06"], "status": "completed"},
+    {"id": "T08", "phase": "Docs_Foundation", "name": "Literature review, thesis survey, novelty & option-2 reframing", "deps": ["T04", "T05"], "status": "completed"},
+    {"id": "T09", "phase": "Theory", "name": "Formal mathematical proofs (Theorem 1, Obs 1, Propositions 1-5) & Algorithm 1", "deps": ["T06"], "status": "completed"},
+    {"id": "T10", "phase": "Experiments", "name": "Retrospective Post-Pilot Suites 1-5 across 3 benchmarks", "deps": ["T06"], "status": "completed"},
+    {"id": "T11", "phase": "Experiments", "name": "Prospective & Diagnostic Suites (24,025 streams + Diag 1-7)", "deps": ["T06"], "status": "in_progress"},
+    {"id": "T12", "phase": "Analysis", "name": "Clustered Holm-Bonferroni & BH-FDR inference, Tables 1-13 & Figures 1-15", "deps": ["T10", "T11"], "status": "in_progress"},
+    {"id": "T13", "phase": "Review", "name": "Independent adversarial reviews + issue resolution + protocol amendment log", "deps": ["T07", "T08", "T09", "T12"], "status": "in_progress"},
+    {"id": "T14", "phase": "Reproduction", "name": "Clean-room independent reproduction across all 4 benchmarks", "deps": ["T13"], "status": "in_progress"},
+    {"id": "T15", "phase": "Academic", "name": "Research paper (.md/.tex/.bib), M.Tech thesis, synopsis & Colab notebook", "deps": ["T12", "T14"], "status": "in_progress"},
+    {"id": "T16", "phase": "Mastery", "name": "Plain-language mastery guides, interactive HTML lab, 145-QA viva bank & PDFs", "deps": ["T15"], "status": "in_progress"},
+    {"id": "T17", "phase": "Audit", "name": "Automated deliverable verifier & final independent scientific audit", "deps": ["T16"], "status": "pending"}
+  ]
+}

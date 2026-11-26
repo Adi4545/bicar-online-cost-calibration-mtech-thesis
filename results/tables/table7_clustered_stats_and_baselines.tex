@@ -1,0 +1,38 @@
+\begin{tabular}{llrrrr}
+\toprule
+Benchmark, Backbone, Sched & Method & $\Delta Q$ (pp) & Wins & Wilcoxon $p$ & 95\% CI (pp) \\
+\midrule
+SPROUT+RB (n=10), Ridge, Pooled & EWMA-PM & -0.076 & 3/10 & 0.4922 & [-0.320, +0.167] \\
+SPROUT+RB (n=10), Ridge, Pooled & BiCaR-Shared & +0.225 & 7/10 & 0.0273 & [+0.081, +0.379] \\
+SPROUT+RB (n=10), Ridge, Pooled & BiCaR-Hier & +0.149 & 6/10 & 0.1602 & [-0.037, +0.337] \\
+SPROUT+RB (n=10), Ridge, Pooled & BiCaR-Hier-Clip & +0.155 & 6/10 & 0.1602 & [-0.028, +0.340] \\
+SPROUT+RB (n=10), Ridge, mixed\_uniform & EWMA-PM & -0.023 & 4/10 & 0.7695 & [-0.180, +0.137] \\
+SPROUT+RB (n=10), Ridge, mixed\_uniform & BiCaR-Shared & +0.333 & 7/10 & 0.1055 & [+0.052, +0.689] \\
+SPROUT+RB (n=10), Ridge, mixed\_uniform & BiCaR-Hier & +0.307 & 7/10 & 0.1309 & [+0.001, +0.681] \\
+SPROUT+RB (n=10), Ridge, mixed\_uniform & BiCaR-Hier-Clip & +0.314 & 7/10 & 0.1309 & [+0.008, +0.690] \\
+SPROUT+RB (n=10), HistGBR, Pooled & EWMA-PM & +0.069 & 5/10 & 0.6953 & [-0.186, +0.348] \\
+SPROUT+RB (n=10), HistGBR, Pooled & BiCaR-Shared & +0.234 & 7/10 & 0.1934 & [-0.006, +0.584] \\
+SPROUT+RB (n=10), HistGBR, Pooled & BiCaR-Hier & +0.166 & 6/10 & 0.5566 & [-0.115, +0.580] \\
+SPROUT+RB (n=10), HistGBR, Pooled & BiCaR-Hier-Clip & +0.162 & 6/10 & 0.5566 & [-0.122, +0.579] \\
+SPROUT+RB (n=10), HistGBR, mixed\_uniform & EWMA-PM & +0.068 & 6/10 & 0.6250 & [-0.203, +0.346] \\
+SPROUT+RB (n=10), HistGBR, mixed\_uniform & BiCaR-Shared & +0.260 & 7/10 & 0.2754 & [-0.031, +0.706] \\
+SPROUT+RB (n=10), HistGBR, mixed\_uniform & BiCaR-Hier & +0.162 & 7/10 & 0.4922 & [-0.153, +0.625] \\
+SPROUT+RB (n=10), HistGBR, mixed\_uniform & BiCaR-Hier-Clip & +0.157 & 7/10 & 0.4922 & [-0.160, +0.619] \\
+FusionBench (n=8), Ridge, Pooled & EWMA-PM & +0.290 & 6/8 & 0.2500 & [-0.059, +0.802] \\
+FusionBench (n=8), Ridge, Pooled & BiCaR-Shared & +0.223 & 8/8 & 0.0078 & [+0.123, +0.333] \\
+FusionBench (n=8), Ridge, Pooled & BiCaR-Hier & +0.328 & 7/8 & 0.0234 & [+0.088, +0.690] \\
+FusionBench (n=8), Ridge, Pooled & BiCaR-Hier-Clip & +0.328 & 7/8 & 0.0234 & [+0.088, +0.690] \\
+FusionBench (n=8), Ridge, mixed\_uniform & EWMA-PM & +0.371 & 8/8 & 0.0078 & [+0.146, +0.728] \\
+FusionBench (n=8), Ridge, mixed\_uniform & BiCaR-Shared & +0.299 & 8/8 & 0.0078 & [+0.180, +0.437] \\
+FusionBench (n=8), Ridge, mixed\_uniform & BiCaR-Hier & +0.276 & 7/8 & 0.0156 & [+0.125, +0.464] \\
+FusionBench (n=8), Ridge, mixed\_uniform & BiCaR-Hier-Clip & +0.276 & 7/8 & 0.0156 & [+0.125, +0.464] \\
+FusionBench (n=8), HistGBR, Pooled & EWMA-PM & +0.157 & 3/8 & 0.9453 & [-0.213, +0.728] \\
+FusionBench (n=8), HistGBR, Pooled & BiCaR-Shared & +0.006 & 5/8 & 0.6406 & [-0.067, +0.066] \\
+FusionBench (n=8), HistGBR, Pooled & BiCaR-Hier & +0.112 & 5/8 & 1.0000 & [-0.061, +0.404] \\
+FusionBench (n=8), HistGBR, Pooled & BiCaR-Hier-Clip & +0.112 & 5/8 & 1.0000 & [-0.061, +0.404] \\
+FusionBench (n=8), HistGBR, mixed\_uniform & EWMA-PM & +0.098 & 3/8 & 0.7422 & [-0.166, +0.483] \\
+FusionBench (n=8), HistGBR, mixed\_uniform & BiCaR-Shared & -0.027 & 4/8 & 0.5781 & [-0.083, +0.021] \\
+FusionBench (n=8), HistGBR, mixed\_uniform & BiCaR-Hier & +0.058 & 4/8 & 0.8438 & [-0.083, +0.256] \\
+FusionBench (n=8), HistGBR, mixed\_uniform & BiCaR-Hier-Clip & +0.058 & 4/8 & 0.8438 & [-0.083, +0.256] \\
+\bottomrule
+\end{tabular}

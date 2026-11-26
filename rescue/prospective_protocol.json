@@ -1,0 +1,90 @@
+{
+  "schema_version": "1.0",
+  "protocol_status": "LOCKED_BEFORE_PROSPECTIVE_EXECUTION",
+  "locked_at": "2026-11-26T18:51:30+05:30",
+  "precondition_verification": {
+    "sprout_and_routerbench_overlap_with_fusionbench_prompt_hashes": 0,
+    "sprout_and_routerbench_overlap_with_fusionbench_prefix200": 0,
+    "fusionbench_scores_and_costs_inspected_prior_to_lock": false,
+    "autobench_contextual_inspected_prior_to_lock": false
+  },
+  "frozen_hyperparameters": {
+    "note": "Exact frozen configuration from state/experimental_protocol.json with zero tuning on FusionBench or AutoBench-2026-10",
+    "max_features": 10000,
+    "svd_dim": 48,
+    "ctx_svd_dim": 8,
+    "featurizer_clip": [-5.0, 5.0],
+    "ridge_alpha_q": 10.0,
+    "ridge_alpha_c": 10.0,
+    "bicar_ctx_dim": 18,
+    "pm_cols": [3],
+    "gamma_sh": 0.992,
+    "gamma_m": 0.985,
+    "reg_sh": 30.0,
+    "reg_m": 15.0,
+    "clip_y": 3.0,
+    "clip_corr": [-2.2, 2.5],
+    "resolve_every": 5,
+    "pacer_eta_pd_pathwise": 0.02,
+    "pacer_eta_ema": 0.05,
+    "pacer_ema_beta": 0.10,
+    "ewma_pm_baseline": {"gamma_pm": 0.95, "reg_pm": 2.0}
+  },
+  "prospective_tier_c1_fusionbench": {
+    "dataset": "ulab-ai/FusionBench",
+    "local_file": "data/raw/fusionbench_compact.parquet",
+    "local_sha256": "268d666fdf796b0d43ec17b8594a26d4ff96efb2a8e4a23d020d1e43e58cb51f",
+    "n_models": 20,
+    "lodo_domains": [
+      "trivia_qa",
+      "squad",
+      "openbook_qa",
+      "commonsense_qa",
+      "boolq",
+      "math",
+      "gpqa",
+      "mbpp"
+    ],
+    "outer_split_seeds": [101, 202, 303],
+    "stream_seeds_per_split_cell": 5,
+    "stream_length_T": 1000,
+    "pi_ood": 0.40,
+    "schedules": ["mixed_uniform", "ood_mid_burst"],
+    "budget_fracs": [0.15, 0.30],
+    "backbones": ["ridge_dense", "hgb"],
+    "methods": ["PD-Base", "RunningAvg-PM", "EWMA-PM", "BiCaR-Shared", "BiCaR-Hier", "BiCaR-Hier-Clip", "TrueC-PD"],
+    "prospective_price_shocks": {
+      "in_domain_fold_excluding": "squad",
+      "target_models": [
+        "llama-3.1-70b-instruct",
+        "deepseek-r1",
+        "mixtral-8x22b-instruct-v0.1",
+        "qwen2.5-7b-instruct"
+      ],
+      "shock_types": ["5x_uniform_hike_at_T3", "1x_in_5x_out_asymmetric_at_T3", "0.3x_price_cut_at_T3"],
+      "split_seeds": [101, 202, 303],
+      "stream_seeds": 5,
+      "budget_frac": 0.20,
+      "methods": ["PD-Base", "RunningAvg-PM", "EWMA-PM", "Receipt-Scalar", "Receipt-IO", "BiCaR-Shared", "BiCaR-Hier", "BiCaR-Hier-Clip", "TrueC-PD"]
+    },
+    "primary_inference": "Domain-clustered (n=8 domains, p_min=0.00781) and model-clustered exact Wilcoxon/permutation + 20,000 cluster bootstrap CIs; report verbatim regardless of direction."
+  },
+  "prospective_tier_c2_autobench_contextual": {
+    "dataset": "AutoBench/router-benchmark-2026-10",
+    "uses_raw_questions_csv": true,
+    "cv_split_seeds": [101, 202, 303, 404, 505],
+    "stream_length_T": 400,
+    "stream_seeds": 4,
+    "budget_fracs": [0.15, 0.30],
+    "backbones": ["ridge_dense", "hgb"],
+    "shock_multipliers": [3.0, 5.0],
+    "small_n_disclosure": "N=201 complete joined matrix+questions prompts (~100-101 test prompts per 50/50 split; disclosed explicitly as small-N contextual Oct-2026 companion stress test)."
+  },
+  "clean_internal_holdout_tier_b": {
+    "sprout_holdout_train_on": "official_split != 'test'",
+    "sprout_holdout_eval_on": "official_split == 'test' (virgin rows highlighted separately)",
+    "routerbench_holdout_train_on": "even_indices [::2]",
+    "routerbench_holdout_eval_on": "odd_indices [1::2] (virgin rows highlighted separately)"
+  },
+  "simplification_replan_trigger": "If EWMA-PM strictly matches or outperforms BiCaR-Hier-Clip across BOTH price-drift shocks AND interleaved LODO domain shifts on HistGBR and FusionBench, pause via enter_plan_mode for methodological simplification review."
+}

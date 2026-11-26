@@ -1,0 +1,27 @@
+{
+  "project_id": "OMEGA_ABSOLUTE_BICAR_2026",
+  "title": "Heterogeneous Cost-Shift Blindness in Label-Free Online Multi-LLM Routing: KKT Theory and Hierarchical Online Billing Calibration (BiCaR)",
+  "status": "RESCUE_V3_SYNCHRONIZED_AWAITING_FINAL_HOSTILE_VERIFICATION_AND_LOCAL_GIT",
+  "institutional_approval_status": "NOT_YET_INSTITUTIONALLY_APPROVED",
+  "completed_at": "2026-11-26T17:16:00+05:30",
+  "section_39_independent_audit_score": 88.0,
+  "clean_room_reproduction_max_abs_diff": 0.0,
+  "hypothesis_verdicts": {
+    "H1": "CONFIRMED",
+    "H2": "CONFIRMED_ON_TARGET_REGIMES_AND_REGIME_CONDITIONAL_ON_CONTIGUOUS_BURSTS",
+    "H3": "CONFIRMED",
+    "H4": "SPLIT_VERDICT_CONFIRMED_HIER_SHOCK_AND_STABILITY_PARTIAL_SHORT_HORIZON_RLS_ACCURACY",
+    "H5_NEGATIVE_BOUNDARY": "STRONGLY_CONFIRMED"
+  },
+  "most_serious_unresolved_weakness": "RouterBench contiguous-burst regime conditionality (pooled Suite 2 p_holm=0.0607 vs interleaved mixed_uniform +0.46pp p=2.04e-08), alongside AutoBench-2026-10 non-contextual constant-prior/heavy-tail artifact, Unbounded-RLS short-horizon 4/6 accuracy parity at T=1500, single-split primary runs (mitigated by 3-split stability spot check), and offline pre-logged replay vs live serving.",
+  "workspace_root": "omega_absolute/",
+  "prior_workspace_untouched": "omega_research/ (verified untouched)",
+  "project_name": "BiCaR \u2014 Emergency Scientific Rescue & Finalization v3.0",
+  "final_title": "Heterogeneous Cost-Shift Blindness in Label-Free Online Multi-LLM Routing: KKT Theory, Regime Boundaries, and Empirical Trade-Offs of Online Billing Calibration",
+  "selected_option": "Option C/E \u2014 Complementary Mechanisms, KKT Impossibility & Regime-Boundary Study (48/50)",
+  "protocol_version": "1.0_FROZEN + rescue_prospective + rescue_v3_audit",
+  "simplification_trigger_literal_boolean": false,
+  "simplification_trigger_statistical_verdict": "SUBSTANTIVELY_FIRED_ON_ACCURACY",
+  "completed_rescue_rows": 24025,
+  "updated_at": "2026-11-26T20:55:00+05:30"
+}

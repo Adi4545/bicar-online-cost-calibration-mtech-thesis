@@ -1,0 +1,22 @@
+{
+  "generated_at": "2026-11-26T17:16:00+05:30",
+  "hardware": "Apple M1 (8-core CPU, 8 GB RAM, macOS 27.2.1)",
+  "external_api_financial_cost_usd": 0.0,
+  "api_cost_explanation": "All experiments executed locally at $0.00 API cost via SHA-256 verified public pre-logged LLM routing benchmarks (SPROUT-o3mini, RouterBench 0-shot/5-shot, AutoBench-2026-10).",
+  "observed_compute_runtimes_sec": {
+    "pytest_8_tests": 2.7,
+    "main_confirmatory_suites_1_to_4_16760_rows": 1322.9,
+    "ablations_robustness_h5_efficiency_suite_5": 1218.7,
+    "warroom_resolutions_3split_and_mlp200": 149.8,
+    "clean_room_reproduction_400_rows": 84.4,
+    "problem_resolution_burst_and_autobench_diagnostics": 302.9,
+    "tables_stats_and_8_300dpi_figures": 4.8
+  },
+  "peak_rss_mb_observed": 669.3,
+  "bicar_hier_inference_latency_ms_per_query": 0.1710,
+  "bicar_hier_throughput_queries_per_sec": 5848,
+  "autonomous_agents_launched_total": 31,
+  "autonomous_agents_completed": 25,
+  "autonomous_agents_stopped_on_user_pause": 6,
+  "agent_registry_reference": "state/agent_registry.json"
+}

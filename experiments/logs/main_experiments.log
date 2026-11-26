@@ -1,0 +1,29 @@
+=== BiCaR Main Confirmatory Experimental Suites (Suites 1-4) ===
+
+--- Suite 1: SPROUT-o3mini LODO (5 domains x 3 budgets x 3 schedules x 10 seeds) ---
+  [SPROUT-o3mini] RAGBench       (226.5s) | Static=0.8353 PD=0.8703 EMA=0.8615 PW=0.8698 | BiCaR+PD=0.8749 (+0.0047) BiCaR+EMA=0.8676 BiCaR+PW=0.8743 | TrueC=0.8809
+  [SPROUT-o3mini] MMLU-Pro       (140.8s) | Static=0.7508 PD=0.8271 EMA=0.8152 PW=0.8266 | BiCaR+PD=0.8316 (+0.0045) BiCaR+EMA=0.8195 BiCaR+PW=0.8297 | TrueC=0.8431
+  [SPROUT-o3mini] GPQA           (123.4s) | Static=0.6208 PD=0.7160 EMA=0.6999 PW=0.7139 | BiCaR+PD=0.7133 (-0.0027) BiCaR+EMA=0.6973 BiCaR+PW=0.7122 | TrueC=0.7390
+  [SPROUT-o3mini] MuSR           (79.4s) | Static=0.7274 PD=0.7267 EMA=0.7218 PW=0.7259 | BiCaR+PD=0.7288 (+0.0021) BiCaR+EMA=0.7224 BiCaR+PW=0.7271 | TrueC=0.7311
+  [SPROUT-o3mini] MATH           (79.0s) | Static=0.8316 PD=0.8397 EMA=0.8317 PW=0.8396 | BiCaR+PD=0.8397 (-0.0000) BiCaR+EMA=0.8295 BiCaR+PW=0.8396 | TrueC=0.8561
+
+--- Suite 2: RouterBench-0shot LODO (5 domains x 3 budgets x 3 schedules x 10 seeds) ---
+  [RouterBench-0shot] MBPP           (74.0s) | Static=0.4126 PD=0.6495 EMA=0.6440 PW=0.6501 | BiCaR+PD=0.6466 (-0.0029) BiCaR+EMA=0.6354 BiCaR+PW=0.6455 | TrueC=0.6503
+  [RouterBench-0shot] Chinese-Eval   (74.6s) | Static=0.5930 PD=0.5886 EMA=0.5763 PW=0.5878 | BiCaR+PD=0.5961 (+0.0075) BiCaR+EMA=0.5863 BiCaR+PW=0.5958 | TrueC=0.6047
+  [RouterBench-0shot] GSM8K          (74.2s) | Static=0.5525 PD=0.6560 EMA=0.6500 PW=0.6565 | BiCaR+PD=0.6575 (+0.0015) BiCaR+EMA=0.6493 BiCaR+PW=0.6570 | TrueC=0.6581
+  [RouterBench-0shot] Enterprise-NLP (72.3s) | Static=0.6289 PD=0.6893 EMA=0.6832 PW=0.6884 | BiCaR+PD=0.6881 (-0.0012) BiCaR+EMA=0.6826 BiCaR+PW=0.6870 | TrueC=0.6919
+  [RouterBench-0shot] MMLU           (72.4s) | Static=0.6774 PD=0.7569 EMA=0.7526 PW=0.7574 | BiCaR+PD=0.7570 (+0.0001) BiCaR+EMA=0.7520 BiCaR+PW=0.7577 | TrueC=0.7578
+
+--- Suite 3: Mid-Stream Unannounced API Price Shocks (SPROUT, RouterBench, AutoBench-2026-10) ---
+  [PriceShock:AutoBench-2026-10] Static=0.9371(fb=8.3%) PD=0.9246(post:0.9253) BiCaR+PD=0.9262(post:0.9264, d=+0.0017) TrueC=0.9201
+  [PriceShock:RouterBench-0shot] Static=0.6987(fb=11.3%) PD=0.7304(post:0.7277) BiCaR+PD=0.7358(post:0.7356, d=+0.0054) TrueC=0.7391
+  [PriceShock:SPROUT-o3mini    ] Static=0.8041(fb=25.5%) PD=0.8264(post:0.8175) BiCaR+PD=0.8326(post:0.8250, d=+0.0062) TrueC=0.8451
+
+--- Suite 4: Theorem 1A Uniform-Shift & Pure-ID Controls ---
+  [Suite 4A] RouterBench 0-shot->5-shot (N=26802 aligned queries, 4 tasks): model cost ratio range=[4.90x, 4.97x]
+  [Pure_ID_Control                  | RouterBench-0shot ] Static=0.7630(fb=0.2%) PD=0.7598 BiCaR+PD=0.7602 (d=+0.0004) TrueC=0.7605
+  [Pure_ID_Control                  | SPROUT-o3mini     ] Static=0.8756(fb=2.5%) PD=0.8666 BiCaR+PD=0.8674 (d=+0.0007) TrueC=0.8719
+  [UniformShift_5shot_PromptVisible | RouterBench-0to5shot] Static=0.6929(fb=34.1%) PD=0.8302 BiCaR+PD=0.8305 (d=+0.0003) TrueC=0.8303
+  [UniformShift_5shot_WrapperHidden | RouterBench-0to5shot] Static=0.6691(fb=40.6%) PD=0.8265 BiCaR+PD=0.8237 (d=-0.0028) TrueC=0.8299
+
+ALL SUITES 1-4 COMPLETE in 1322.9s! Rows saved: S1=5850, S2=5850, S3=3080, S4=1980

@@ -1,0 +1,114 @@
+{
+  "file": "research_paper.md.pre_author",
+  "raw_total_words": 2194,
+  "prose_words": 1725,
+  "prose_sentences": 53,
+  "sentence_length": {
+    "mean": 32.55,
+    "sd": 24.86,
+    "median": 25,
+    "p90": 63,
+    "max": 125,
+    "pct_gt_35_words": 34.0,
+    "pct_gt_45_words": 22.6
+  },
+  "readability_diagnostics": {
+    "flesch_reading_ease": 18.5,
+    "flesch_kincaid_grade": 18.8,
+    "gunning_fog": 22.0,
+    "passive_sentence_pct": 11.3,
+    "nominalization_per_100_words": 4.46
+  },
+  "ai_cliche_total_hits": 0,
+  "ai_cliche_breakdown": {},
+  "internal_project_jargon_leaks_total": 0,
+  "internal_project_jargon_leaks": {},
+  "abbreviation_ambiguity_FB": {
+    "FB_as_fallback_hits": 0,
+    "FB_as_FusionBench_hits": 0
+  },
+  "top_abbreviations": [
+    [
+      "PM",
+      11
+    ],
+    [
+      "EWMA",
+      10
+    ],
+    [
+      "OOD",
+      8
+    ],
+    [
+      "LODO",
+      8
+    ],
+    [
+      "PD",
+      8
+    ],
+    [
+      "RLS",
+      7
+    ],
+    [
+      "API",
+      6
+    ],
+    [
+      "SPROUT",
+      6
+    ],
+    [
+      "LLM",
+      5
+    ],
+    [
+      "ID",
+      5
+    ],
+    [
+      "EMA",
+      4
+    ],
+    [
+      "KKT",
+      4
+    ],
+    [
+      "MBPP",
+      4
+    ],
+    [
+      "TO",
+      3
+    ],
+    [
+      "BE",
+      3
+    ]
+  ],
+  "repeated_4grams_ge3": [],
+  "figures_embedded": [
+    "1",
+    "10",
+    "13",
+    "14",
+    "9"
+  ],
+  "figures_mentioned": [
+    "1",
+    "10",
+    "13",
+    "14",
+    "9"
+  ],
+  "tables_mentioned": [],
+  "tex_checks": {
+    "lines": 623,
+    "backticks": 0,
+    "cliche_hits": 10,
+    "internal_leaks": {}
+  }
+}

@@ -1,0 +1,23 @@
+\begin{tabular}{lrrr}
+\toprule
+Pareto Scenario / CPU Component & HierClip--PD / ms & EWMA--PD / Rel & HierClip--EWMA \\
+\midrule
+FB\_5x\_deepseekr1 (Pareto pp) & +0.343 & +0.166 & +0.176 \\
+FB\_MBPP\_mixed (Pareto pp) & +1.087 & +1.176 & -0.089 \\
+RB\_MBPP\_mixed (Pareto pp) & +1.936 & +0.079 & +1.857 \\
+SP\_5x\_gpt4omini (Pareto pp) & +1.173 & +1.243 & -0.070 \\
+\midrule
+PromptFeaturizer (TF-IDF+SVD+meta) & 1.53850 ms & 0.9433x & -- \\
+Ridge Ex-Ante Predictors (Q & C) & 0.09250 ms & 0.0567x & -- \\
+HistGBR Ex-Ante Predictors (Q & C) & 18.19730 ms & 11.1571x & -- \\
+PD-Base Online Step & 0.02195 ms & 0.0135x & -- \\
+EWMA-PM Online Step & 0.04451 ms & 0.0273x & -- \\
+BiCaR-Shared Online Step & 0.06302 ms & 0.0386x & -- \\
+BiCaR-Hier Online Step & 0.07455 ms & 0.0457x & -- \\
+BiCaR-Hier-Clip Online Step & 0.10162 ms & 0.0623x & -- \\
+End-to-End: Ridge + EWMA-PM & 1.67551 ms & 1.0273x & -- \\
+End-to-End: Ridge + BiCaR-Shared & 1.69402 ms & 1.0386x & -- \\
+End-to-End: Ridge + BiCaR-Hier-Clip & 1.73262 ms & 1.0623x & -- \\
+End-to-End: HistGBR + BiCaR-Hier-Clip & 19.83742 ms & 12.1627x & -- \\
+\bottomrule
+\end{tabular}

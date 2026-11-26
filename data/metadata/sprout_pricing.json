@@ -1,0 +1,26 @@
+{
+  "provenance": {
+    "source_repo": "https://github.com/somerstep/CARROT",
+    "source_file": "demo/router.py (lines 97-106) + arXiv:2502.03261",
+    "github_main_sha": "970436bbae122eb8fe8f0a4e902ec26ebe0b6f6d",
+    "units": "USD per 1,000,000 tokens [input_usd_per_1m, output_usd_per_1m]",
+    "evidence_status": "SOURCED",
+    "verified_date": "2026-11-26"
+  },
+  "models": {
+    "aws-claude-3-5-sonnet-v1": {"input_usd_per_1m": 3.00, "output_usd_per_1m": 15.00},
+    "aws-titan-text-premier-v1": {"input_usd_per_1m": 0.50, "output_usd_per_1m": 1.50},
+    "openai-gpt-4o": {"input_usd_per_1m": 2.50, "output_usd_per_1m": 10.00},
+    "openai-gpt-4o-mini": {"input_usd_per_1m": 0.15, "output_usd_per_1m": 0.60},
+    "openai-o3-mini": {"input_usd_per_1m": 1.10, "output_usd_per_1m": 4.40},
+    "wxai-granite-3-2b-instruct-8k-max-tokens": {"input_usd_per_1m": 0.10, "output_usd_per_1m": 0.10},
+    "wxai-granite-3-8b-instruct-8k-max-tokens": {"input_usd_per_1m": 0.20, "output_usd_per_1m": 0.20},
+    "wxai-llama-3-1-70b-instruct": {"input_usd_per_1m": 0.90, "output_usd_per_1m": 0.90},
+    "wxai-llama-3-1-8b-instruct": {"input_usd_per_1m": 0.20, "output_usd_per_1m": 0.20},
+    "wxai-llama-3-2-1b-instruct": {"input_usd_per_1m": 0.06, "output_usd_per_1m": 0.06},
+    "wxai-llama-3-2-3b-instruct": {"input_usd_per_1m": 0.06, "output_usd_per_1m": 0.06},
+    "wxai-llama-3-3-70b-instruct": {"input_usd_per_1m": 0.90, "output_usd_per_1m": 0.90},
+    "wxai-llama-3-405b-instruct": {"input_usd_per_1m": 3.50, "output_usd_per_1m": 3.50},
+    "wxai-mixtral-8x7b-instruct-v01": {"input_usd_per_1m": 0.60, "output_usd_per_1m": 0.60}
+  }
+}

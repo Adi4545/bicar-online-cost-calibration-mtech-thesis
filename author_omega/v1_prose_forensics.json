@@ -1,0 +1,149 @@
+{
+  "file": "research_paper_v1.md",
+  "raw_total_words": 11580,
+  "prose_words": 6861,
+  "prose_sentences": 373,
+  "sentence_length": {
+    "mean": 18.39,
+    "sd": 14.9,
+    "median": 16,
+    "p90": 35,
+    "max": 159,
+    "pct_gt_35_words": 9.7,
+    "pct_gt_45_words": 4.6
+  },
+  "readability_diagnostics": {
+    "flesch_reading_ease": 28.4,
+    "flesch_kincaid_grade": 13.9,
+    "gunning_fog": 17.0,
+    "passive_sentence_pct": 3.8,
+    "nominalization_per_100_words": 4.17
+  },
+  "ai_cliche_total_hits": 4,
+  "ai_cliche_breakdown": {
+    "crucially,": 1,
+    "decisively": 2,
+    "catastrophic": 1
+  },
+  "internal_project_jargon_leaks_total": 0,
+  "internal_project_jargon_leaks": {},
+  "abbreviation_ambiguity_FB": {
+    "FB_as_fallback_hits": 0,
+    "FB_as_FusionBench_hits": 0
+  },
+  "top_abbreviations": [
+    [
+      "PD",
+      63
+    ],
+    [
+      "EWMA",
+      50
+    ],
+    [
+      "PM",
+      46
+    ],
+    [
+      "SPROUT",
+      37
+    ],
+    [
+      "OOD",
+      35
+    ],
+    [
+      "ID",
+      33
+    ],
+    [
+      "LLM",
+      32
+    ],
+    [
+      "LODO",
+      24
+    ],
+    [
+      "RLS",
+      19
+    ],
+    [
+      "KKT",
+      18
+    ],
+    [
+      "API",
+      12
+    ],
+    [
+      "MBPP",
+      9
+    ],
+    [
+      "EMA",
+      8
+    ],
+    [
+      "ANOVA",
+      7
+    ],
+    [
+      "CPU",
+      7
+    ]
+  ],
+  "repeated_4grams_ge3": [
+    [
+      "under clustered holm bonferroni",
+      3
+    ],
+    [
+      "for shared prompt-structure shifts",
+      3
+    ],
+    [
+      "strict disjoint train val",
+      3
+    ],
+    [
+      "disjoint train val test",
+      3
+    ]
+  ],
+  "figures_embedded": [
+    "1",
+    "10",
+    "11",
+    "12",
+    "13",
+    "14",
+    "2",
+    "9"
+  ],
+  "figures_mentioned": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8"
+  ],
+  "tables_mentioned": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "8"
+  ],
+  "tex_checks": {
+    "lines": 653,
+    "backticks": 2,
+    "cliche_hits": 3,
+    "internal_leaks": {}
+  }
+}

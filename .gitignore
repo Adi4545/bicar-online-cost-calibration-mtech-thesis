@@ -1,0 +1,31 @@
+# Python / Jupyter / pytest caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ipynb_checkpoints/
+*.egg-info/
+.venv/
+venv/
+
+# macOS metadata
+.DS_Store
+._*
+
+# Third-party HuggingFace raw dataset parquets (58 MB total; auto-fetched & SHA-256 verified via:
+#   python3 data/acquisition/download_verify.py
+# Remove these lines only if you explicitly want to vendor raw parquets inside Git.)
+data/raw/*.parquet
+
+# Local archives, clean-room scratch clones, and TeX/temp artifacts
+archive/
+rescue_v3/archive_pre_v3/
+author_omega/archive_pre_author/
+rescue_v3/repro_v3/
+scratch/
+*.aux
+*.log
+*.out
+*.bbl
+*.blg
+*.toc

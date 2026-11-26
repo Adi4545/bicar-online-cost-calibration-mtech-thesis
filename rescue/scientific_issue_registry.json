@@ -1,0 +1,94 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-11-26T18:47:00+05:30",
+  "audit_basis": [
+    "Independent Critical Review of BiCaR",
+    "rescue/c1_statistical_audit.json",
+    "rescue/c1_statistical_repair_report.md",
+    "rescue/c2_contamination_and_external_data_report.md",
+    "rescue/m3_math_audit_and_simplification.md",
+    "rescue/test_rls_failure_regime.py"
+  ],
+  "issues": [
+    {
+      "id": "C1",
+      "severity": "Critical",
+      "title": "Pseudoreplicated stream-level hypothesis tests (n=450, n=280) with ICC=0.146-0.239 and DEFF=5.0-15.6",
+      "confirmed_status": "CONFIRMED",
+      "evidence": "Single split_seed=101, identical prompt sequences reused across 3 budgets & 2 burst schedules, finite-pool resampling up to 14.1x (LODO) and 98.0x (AutoBench). Naive SE underestimated by 2.0x-4.0x.",
+      "resolution_plan": "Retract stream-level headline p-values; make clustered tests (n=10 domains, n=7 models, FusionBench unseen domains) primary; add 3-split LODO (101,202,303) and explicit CIs."
+    },
+    {
+      "id": "C2",
+      "severity": "Critical",
+      "title": "Adaptive dev-eval prompt reuse (85% SPROUT, 50% RB) wrongly labeled 'pre-registered confirmatory'",
+      "confirmed_status": "CONFIRMED",
+      "evidence": "0% train/test leakage, but run_main_experiments.py ran full datasets overlapping pilot_bicar_dev.py & run_stage_f_pilot.py (which guided OSPR->BiCaR, pm_cols=(3,), Bounded-Gram, eta=0.02).",
+      "resolution_plan": "Strip all 'pre-registered' labels on retrospective suites; lock prospective_protocol.json BEFORE running strictly blind FusionBench & contextual AutoBench-2026-10 + virgin internal holdouts."
+    },
+    {
+      "id": "C3",
+      "severity": "Critical",
+      "title": "Missing trivial online cost-calibration & token-receipt baselines (EWMA-PM, RunningAvg-PM, Receipt-Scalar/IO)",
+      "confirmed_status": "CONFIRMED",
+      "evidence": "Main suites only compared BiCaR against zero-calibration base pacers and oracle TrueC-PD, omitting trivial streaming multiplier estimators and receipt-based price trackers.",
+      "resolution_plan": "Implement src/routing/baselines.py with running_avg_pm, ewma_pm, receipt_scalar, receipt_io and benchmark them head-to-head across price drift, counterfactual SPROUT repricing, LODO, and FusionBench (with EWMA-PM simplification trigger)."
+    },
+    {
+      "id": "C4",
+      "severity": "Critical",
+      "title": "Synthetic mid-stream uniform 3x/5x price-shock multipliers and missing token/gradual/price-cut shifts",
+      "confirmed_status": "CONFIRMED",
+      "evidence": "Suite 3 only tested sudden t=T/3 3x/5x uniform cost multipliers without price cuts, asymmetric input/output repricing, gradual inflation, or receipt baselines, despite SPROUT having exact in_tok__/out_tok__ matching sprout_pricing.json to 0.00e+00.",
+      "resolution_plan": "Add counterfactual SPROUT historical API pricing-table shifts, 1x-in/5x-out asymmetric shocks, 0.3x price cuts, gradual drift, and FusionBench shocks."
+    },
+    {
+      "id": "M1",
+      "severity": "Major",
+      "title": "Weak ex-ante Ridge cost/quality predictor family and broken AutoBench promptless WR-C1 setup",
+      "confirmed_status": "CONFIRMED",
+      "evidence": "Main predictors used only Ridge regressors while HistGBR was available in predictors.py; AutoBench missed upstream questions.csv (0.30 MB) & matrix.parquet (0.45 MB).",
+      "resolution_plan": "Evaluate HistGBR ex-ante predictor backbone on SPROUT, RouterBench, and FusionBench; acquire AutoBench questions.csv + matrix.parquet to fix WR-C1."
+    },
+    {
+      "id": "M2",
+      "severity": "Major",
+      "title": "Small absolute quality effects (+0.14 pp pooled LODO), burst null, and Hierarchical vs Shared trade-off",
+      "confirmed_status": "CONFIRMED",
+      "evidence": "Pooled BiCaR-Hier+PD LODO is +0.136 pp (6/10, p=0.322), whereas BiCaR-Shared+PD wins 9/10 pooled (p=0.0098) and 10/10 mixed_uniform (p=0.00195), while BiCaR-Hier dominates single-model price shocks 7/7 (p=0.0156).",
+      "resolution_plan": "Test multi-split + FusionBench + HistGBR + EWMA-PM; frame Shared vs Hier trade-off transparently and verify practical value via cost-at-matched-quality / Pareto curves."
+    },
+    {
+      "id": "M3",
+      "severity": "Major",
+      "title": "Theorem inflation (9 environments), Theorem 1b/2a scope imprecision, coupled Gauss-Seidel residual clip gap, and untested T=5000 RLS collapse",
+      "confirmed_status": "CONFIRMED",
+      "evidence": "Audit in rescue/m3_math_audit_and_simplification.md & test_rls_failure_regime.py shows T=1500 masked kappa_2(P) < 1/eps; at T=5000-6000 UnbRLS breaks SPD (min_eig < 0) and loses -2.45 to -5.84 pp clipped (-13.78 pp unclipped), while 1-line ClipRes closes Theorem 2 Norm Bound (+0.000 to +0.050 pp).",
+      "resolution_plan": "Consolidate to 2 Theorems + 1 Observation + 3 Propositions, test BiCaR-Hier-Clip across all rescue suites, and incorporate T=5000-6000 RLS proof."
+    },
+    {
+      "id": "M4",
+      "severity": "Major",
+      "title": "Budget fairness, missing max B/b disclosure (1.0782 / 1.2692), and missing latency measurements",
+      "confirmed_status": "CONFIRMED",
+      "evidence": "No spend confounding (Spearman(dBR, dQ) <= 0 on winning regimes), but Suite 1 max B/b=1.0782 (exceeding stated 1.063) and Suite 3 AutoBench max=1.2692 were under-disclosed; per-query wall-clock overhead was unmeasured.",
+      "resolution_plan": "Report full realized-spend Pareto curves across budgets, disclose tail B/b violations transparently, and benchmark CPU ms/query overhead vs Ridge/HistGBR."
+    },
+    {
+      "id": "M5",
+      "severity": "Major",
+      "title": "Artifact bugs & stale factual claims (AutoBench prompt absence, 3.85x vs 4.87x, BibTeX duplicates, 0.0 max_w_norm ambiguity)",
+      "confirmed_status": "CONFIRMED",
+      "evidence": "Stale 3.85x/26,821 figures in mathematical_foundations.md, wrong line refs (lines 227, 96, 214-223), 3 seed ref errors previously quarantined, and synopsis bloated with internal code/war-room jargon.",
+      "resolution_plan": "Fix all line citations, counts, BibTeX clean bijection (adding FusionBench 2507.10540), rewrite synopsis/paper/thesis/viva/guides clearly with institutional placeholders & AI disclosure."
+    },
+    {
+      "id": "M6",
+      "severity": "Major",
+      "title": "Overclaiming framing ('universal plug-in', '60-85% cost savings', 'zero prior dissertations', 'war room' tone)",
+      "confirmed_status": "CONFIRMED",
+      "evidence": "Prospective/audit review flagged hype phrasing that harms academic credibility and viva defensibility.",
+      "resolution_plan": "Replace with disciplined scoped claims (label-free online billing calibration for linear-cost dual pacers; bounded budget variance & scope conditions)."
+    }
+  ]
+}

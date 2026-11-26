@@ -1,0 +1,2120 @@
+{
+  "generated_at": "2026-11-26T16:18:34+05:30",
+  "evidence_status": "OBSERVED",
+  "elapsed_sec": 1322.8198432920035,
+  "n_rows": {
+    "suite1_sprout": 5850,
+    "suite2_routerbench": 5850,
+    "suite3_price_shocks": 3080,
+    "suite4_controls": 1980
+  },
+  "suite1_overall_by_method": {
+    "BiCaR-Hier+EMA": {
+      "mean_quality": 0.7872557037037037,
+      "id_quality": 0.8474676543209877,
+      "ood_quality": 0.6969377777777778,
+      "budget_ratio": 0.9925436265978619,
+      "hard_cap_fallback_rate": 0.0008207407407407408,
+      "log_cost_mae_raw": 0.509097547053842,
+      "log_cost_mae_cal": 0.43279566830054667
+    },
+    "BiCaR-Hier+PD": {
+      "mean_quality": 0.7976616666666666,
+      "id_quality": 0.8577696913580247,
+      "ood_quality": 0.7074996296296296,
+      "budget_ratio": 0.9946027590480163,
+      "hard_cap_fallback_rate": 0.0012903703703703703,
+      "log_cost_mae_raw": 0.4991914372870345,
+      "log_cost_mae_cal": 0.42738524319657284
+    },
+    "BiCaR-Hier+Pathwise": {
+      "mean_quality": 0.7965834074074074,
+      "id_quality": 0.856559012345679,
+      "ood_quality": 0.7066199999999999,
+      "budget_ratio": 1.0011305581990724,
+      "hard_cap_fallback_rate": 0.0015525925925925926,
+      "log_cost_mae_raw": 0.5010479996122804,
+      "log_cost_mae_cal": 0.42836407117555353
+    },
+    "BiCaR-Shared+PD": {
+      "mean_quality": 0.798189037037037,
+      "id_quality": 0.8585130864197532,
+      "ood_quality": 0.707702962962963,
+      "budget_ratio": 0.9933729740822755,
+      "hard_cap_fallback_rate": 0.0011303703703703706,
+      "log_cost_mae_raw": 0.48769422405371887,
+      "log_cost_mae_cal": 0.4351560262023435
+    },
+    "Cheapest": {
+      "mean_quality": 0.5609620000000001,
+      "id_quality": 0.6086137037037037,
+      "ood_quality": 0.48948444444444444,
+      "budget_ratio": 0.07634057439593421,
+      "hard_cap_fallback_rate": 0.0,
+      "log_cost_mae_raw": null,
+      "log_cost_mae_cal": null
+    },
+    "EMA-Pacer": {
+      "mean_quality": 0.7860168888888889,
+      "id_quality": 0.847461975308642,
+      "ood_quality": 0.6938492592592592,
+      "budget_ratio": 0.9908176041894468,
+      "hard_cap_fallback_rate": 0.0007392592592592593,
+      "log_cost_mae_raw": 0.5009772116896662,
+      "log_cost_mae_cal": 0.5009772116896662
+    },
+    "Offline-LP-Oracle": {
+      "mean_quality": 0.9826922166022138,
+      "id_quality": null,
+      "ood_quality": null,
+      "budget_ratio": 1.0,
+      "hard_cap_fallback_rate": 0.0,
+      "log_cost_mae_raw": 0.0,
+      "log_cost_mae_cal": 0.0
+    },
+    "OnlineLabel-PD (Label-UB)": {
+      "mean_quality": 0.7952990370370371,
+      "id_quality": 0.8441818518518519,
+      "ood_quality": 0.7219748148148148,
+      "budget_ratio": 0.9819789950427223,
+      "hard_cap_fallback_rate": 0.0006799999999999999,
+      "log_cost_mae_raw": null,
+      "log_cost_mae_cal": null
+    },
+    "PD-Base": {
+      "mean_quality": 0.7959562592592593,
+      "id_quality": 0.8567991975308642,
+      "ood_quality": 0.7046918518518519,
+      "budget_ratio": 0.9917488309759204,
+      "hard_cap_fallback_rate": 0.001245925925925926,
+      "log_cost_mae_raw": 0.4914026361594284,
+      "log_cost_mae_cal": 0.4914026361594284
+    },
+    "Pathwise-Pacer": {
+      "mean_quality": 0.7951494444444445,
+      "id_quality": 0.8556308024691359,
+      "ood_quality": 0.7044274074074074,
+      "budget_ratio": 1.0003414634175147,
+      "hard_cap_fallback_rate": 0.0011185185185185185,
+      "log_cost_mae_raw": 0.4942933786054296,
+      "log_cost_mae_cal": 0.4942933786054296
+    },
+    "Static-Lambda": {
+      "mean_quality": 0.7531860740740741,
+      "id_quality": 0.7955585185185187,
+      "ood_quality": 0.6896274074074075,
+      "budget_ratio": 0.9783829289368771,
+      "hard_cap_fallback_rate": 0.27223555555555556,
+      "log_cost_mae_raw": null,
+      "log_cost_mae_cal": null
+    },
+    "Strongest": {
+      "mean_quality": 0.879412888888889,
+      "id_quality": 0.9073066666666667,
+      "ood_quality": 0.8375722222222222,
+      "budget_ratio": 5.789424931651435,
+      "hard_cap_fallback_rate": 0.0,
+      "log_cost_mae_raw": null,
+      "log_cost_mae_cal": null
+    },
+    "TrueC-PD (OracleCost-UB)": {
+      "mean_quality": 0.8100451851851852,
+      "id_quality": 0.8665,
+      "ood_quality": 0.725362962962963,
+      "budget_ratio": 0.9895116348038084,
+      "hard_cap_fallback_rate": 0.00031999999999999997,
+      "log_cost_mae_raw": null,
+      "log_cost_mae_cal": null
+    }
+  },
+  "suite1_by_domain_method": {
+    "('GPQA', 'BiCaR-Hier+EMA')": {
+      "mean_quality": 0.6972529629629629,
+      "id_quality": 0.8380166666666667,
+      "ood_quality": 0.48610740740740743,
+      "budget_ratio": 0.9950898981216505,
+      "hard_cap_fallback_rate": 0.0009703703703703704,
+      "log_cost_mae_raw": 0.4699947245441518,
+      "log_cost_mae_cal": 0.449679847365648
+    },
+    "('GPQA', 'BiCaR-Hier+PD')": {
+      "mean_quality": 0.7132548148148148,
+      "id_quality": 0.8491901234567902,
+      "ood_quality": 0.5093518518518518,
+      "budget_ratio": 0.9974629378779135,
+      "hard_cap_fallback_rate": 0.0024518518518518518,
+      "log_cost_mae_raw": 0.45772501958869277,
+      "log_cost_mae_cal": 0.44360409694586883
+    },
+    "('GPQA', 'BiCaR-Hier+Pathwise')": {
+      "mean_quality": 0.7122148148148149,
+      "id_quality": 0.8481444444444445,
+      "ood_quality": 0.5083203703703704,
+      "budget_ratio": 1.0020987571150404,
+      "hard_cap_fallback_rate": 0.002311111111111111,
+      "log_cost_mae_raw": 0.45870094936892175,
+      "log_cost_mae_cal": 0.4441007159093206
+    },
+    "('GPQA', 'BiCaR-Shared+PD')": {
+      "mean_quality": 0.7161448148148148,
+      "id_quality": 0.8495438271604938,
+      "ood_quality": 0.5160462962962963,
+      "budget_ratio": 0.9968644211746676,
+      "hard_cap_fallback_rate": 0.002022222222222222,
+      "log_cost_mae_raw": 0.4535647174493298,
+      "log_cost_mae_cal": 0.44358032712405754
+    },
+    "('GPQA', 'Cheapest')": {
+      "mean_quality": 0.48303,
+      "id_quality": 0.6325574074074075,
+      "ood_quality": 0.2587388888888889,
+      "budget_ratio": 0.0914430309290156,
+      "hard_cap_fallback_rate": 0.0,
+      "log_cost_mae_raw": null,
+      "log_cost_mae_cal": null
+    },
+    "('GPQA', 'EMA-Pacer')": {
+      "mean_quality": 0.6999011111111112,
+      "id_quality": 0.836896913580247,
+      "ood_quality": 0.49440740740740746,
+      "budget_ratio": 0.9953277185301577,
+      "hard_cap_fallback_rate": 0.0017037037037037038,
+      "log_cost_mae_raw": 0.46554565044116614,
+      "log_cost_mae_cal": 0.46554565044116614
+    },
+    "('GPQA', 'Offline-LP-Oracle')": {
+      "mean_quality": 0.97621757927741,
+      "id_quality": null,
+      "ood_quality": null,
+      "budget_ratio": 1.0,
+      "hard_cap_fallback_rate": 0.0,
+      "log_cost_mae_raw": 0.0,
+      "log_cost_mae_cal": 0.0
+    },
+    "('GPQA', 'OnlineLabel-PD (Label-UB)')": {
+      "mean_quality": 0.7118438888888889,
+      "id_quality": 0.8361262345679012,
+      "ood_quality": 0.5254203703703704,
+      "budget_ratio": 0.990364135191187,
+      "hard_cap_fallback_rate": 0.0011037037037037037,
+      "log_cost_mae_raw": null,
+      "log_cost_mae_cal": null
+    },
+    "('GPQA', 'PD-Base')": {
+      "mean_quality": 0.7159733333333334,
+      "id_quality": 0.8478358024691358,
+      "ood_quality": 0.5181796296296296,
+      "budget_ratio": 0.9954531002287439,
+      "hard_cap_fallback_rate": 0.0018814814814814816,
+      "log_cost_mae_raw": 0.45152519967419363,
+      "log_cost_mae_cal": 0.45152519967419363
+    },
+    "('GPQA', 'Pathwise-Pacer')": {
+      "mean_quality": 0.7138870370370372,
+      "id_quality": 0.8460092592592593,
+      "ood_quality": 0.5157037037037037,
+      "budget_ratio": 1.0007963939166806,
+      "hard_cap_fallback_rate": 0.0013185185185185186,
+      "log_cost_mae_raw": 0.453985535182909,
+      "log_cost_mae_cal": 0.453985535182909
+    },
+    "('GPQA', 'Static-Lambda')": {
+      "mean_quality": 0.6208233333333333,
+      "id_quality": 0.7194771604938273,
+      "ood_quality": 0.4728425925925926,
+      "budget_ratio": 1.0114516517890104,
+      "hard_cap_fallback_rate": 0.5142592592592592,
+      "log_cost_mae_raw": null,
+      "log_cost_mae_cal": null
+    },
+    "('GPQA', 'Strongest')": {
+      "mean_quality": 0.8439755555555556,
+      "id_quality": 0.9063962962962963,
+      "ood_quality": 0.7503444444444445,
+      "budget_ratio": 8.104515055689548,
+      "hard_cap_fallback_rate": 0.0,
+      "log_cost_mae_raw": null,
+      "log_cost_mae_cal": null
+    },
+    "('GPQA', 'TrueC-PD (OracleCost-UB)')": {
+      "mean_quality": 0.7390129629629629,
+      "id_quality": 0.8628524691358025,
+      "ood_quality": 0.5532537037037037,
+      "budget_ratio": 0.9921601490204734,
+      "hard_cap_fallback_rate": 8.148148148148148e-05,
+      "log_cost_mae_raw": null,
+      "log_cost_mae_cal": null
+    },
+    "('MATH', 'BiCaR-Hier+EMA')": {
+      "mean_quality": 0.8295131481481481,
+      "id_quality": 0.8289848765432098,
+      "ood_quality": 0.8303055555555556,
+      "budget_ratio": 0.9883039110894065,
+      "hard_cap_fallback_rate": 0.0004962962962962963,
+      "log_cost_mae_raw": 0.5102122764024524,
+      "log_cost_mae_cal": 0.46138348277954366
+    },
+    "('MATH', 'BiCaR-Hier+PD')": {
+      "mean_quality": 0.8397257407407407,
+      "id_quality": 0.8383243827160494,
+      "ood_quality": 0.8418277777777777,
+      "budget_ratio": 0.9916819990783924,
+      "hard_cap_fallback_rate": 0.0010592592592592591,
+      "log_cost_mae_raw": 0.5044771887714801,
+      "log_cost_mae_cal": 0.45869477587519997
+    },
+    "('MATH', 'BiCaR-Hier+Pathwise')": {
+      "mean_quality": 0.8395598148148148,
+      "id_quality": 0.8376947530864198,
+      "ood_quality": 0.8423574074074074,
+      "budget_ratio": 1.0017683535875719,
+      "hard_cap_fallback_rate": 0.0012962962962962963,
+      "log_cost_mae_raw": 0.5062015925935941,
+      "log_cost_mae_cal": 0.46015003575846725
+    },
+    "('MATH', 'BiCaR-Shared+PD')": {
+      "mean_quality": 0.842037962962963,
+      "id_quality": 0.8398385802469136,
+      "ood_quality": 0.845337037037037,
+      "budget_ratio": 0.9887423470178247,
+      "hard_cap_fallback_rate": 0.0005037037037037037,
+      "log_cost_mae_raw": 0.4924343938537019,
+      "log_cost_mae_cal": 0.4716779143180828
+    },
+    "('MATH', 'Cheapest')": {
+      "mean_quality": 0.46182666666666666,
+      "id_quality": 0.4461555555555556,
+      "ood_quality": 0.48533333333333334,
+      "budget_ratio": 0.07012923952925307,
+      "hard_cap_fallback_rate": 0.0,
+      "log_cost_mae_raw": null,
+      "log_cost_mae_cal": null
+    },
+    "('MATH', 'EMA-Pacer')": {
+      "mean_quality": 0.8316651851851853,
+      "id_quality": 0.8299061728395062,
+      "ood_quality": 0.8343037037037037,
+      "budget_ratio": 0.9854352789363504,
+      "hard_cap_fallback_rate": 0.00021481481481481482,
+      "log_cost_mae_raw": 0.4975107301916041,
+      "log_cost_mae_cal": 0.4975107301916041
+    },
+    "('MATH', 'Offline-LP-Oracle')": {
+      "mean_quality": 0.9891019552575379,
+      "id_quality": null,
+      "ood_quality": null,
+      "budget_ratio": 1.0,
+      "hard_cap_fallback_rate": 0.0,
+      "log_cost_mae_raw": 0.0,
+      "log_cost_mae_cal": 0.0
+    },
+    "('MATH', 'OnlineLabel-PD (Label-UB)')": {
+      "mean_quality": 0.8466783333333333,
+      "id_quality": 0.8222935185185185,
+      "ood_quality": 0.8832555555555555,
+      "budget_ratio": 0.9814174359464384,
+      "hard_cap_fallback_rate": 0.0009185185185185185,
+      "log_cost_mae_raw": null,
+      "log_cost_mae_cal": null
+    },
+    "('MATH', 'PD-Base')": {
+      "mean_quality": 0.8397340740740741,
+      "id_quality": 0.8367506172839506,
+      "ood_quality": 0.8442092592592592,
+      "budget_ratio": 0.9868284663538456,
+      "hard_cap_fallback_rate": 0.0010814814814814817,
+      "log_cost_mae_raw": 0.4896708776656087,
+      "log_cost_mae_cal": 0.4896708776656087
+    },
+    "('MATH', 'Pathwise-Pacer')": {
+      "mean_quality": 0.839574074074074,
+      "id_quality": 0.8367641975308642,
+      "ood_quality": 0.8437888888888889,
+      "budget_ratio": 1.0004890116819924,
+      "hard_cap_fallback_rate": 0.0011185185185185185,
+      "log_cost_mae_raw": 0.4929962875059452,
+      "log_cost_mae_cal": 0.4929962875059452
+    },
+    "('MATH', 'Static-Lambda')": {
+      "mean_quality": 0.8316083333333334,
+      "id_quality": 0.8164632716049383,
+      "ood_quality": 0.8543259259259258,
+      "budget_ratio": 0.9062112296070421,
+      "hard_cap_fallback_rate": 0.06573333333333334,
+      "log_cost_mae_raw": null,
+      "log_cost_mae_cal": null
+    },
+    "('MATH', 'Strongest')": {
+      "mean_quality": 0.9262711111111112,
+      "id_quality": 0.8832703703703705,
+      "ood_quality": 0.9907722222222222,
+      "budget_ratio": 5.058266549830721,
+      "hard_cap_fallback_rate": 0.0,
+      "log_cost_mae_raw": null,
+      "log_cost_mae_cal": null
+    },
+    "('MATH', 'TrueC-PD (OracleCost-UB)')": {
+      "mean_quality": 0.8561366666666667,
+      "id_quality": 0.8462006172839507,
+      "ood_quality": 0.8710407407407408,
+      "budget_ratio": 0.9858364183425583,
+      "hard_cap_fallback_rate": 5.925925925925926e-05,
+      "log_cost_mae_raw": null,
+      "log_cost_mae_cal": null
+    },
+    "('MMLU-Pro', 'BiCaR-Hier+EMA')": {
+      "mean_quality": 0.819478888888889,
+      "id_quality": 0.8854216049382717,
+      "ood_quality": 0.7205648148148147,
+      "budget_ratio": 0.9909126361000802,
+      "hard_cap_fallback_rate": 0.00035555555555555557,
+      "log_cost_mae_raw": 0.4998341331029519,
+      "log_cost_mae_cal": 0.44295455055114236
+    },
+    "('MMLU-Pro', 'BiCaR-Hier+PD')": {
+      "mean_quality": 0.8316044444444445,
+      "id_quality": 0.8940592592592592,
+      "ood_quality": 0.7379222222222221,
+      "budget_ratio": 0.9919327847011966,
+      "hard_cap_fallback_rate": 0.0007037037037037036,
+      "log_cost_mae_raw": 0.49942611220025857,
+      "log_cost_mae_cal": 0.43973343533662806
+    },
+    "('MMLU-Pro', 'BiCaR-Hier+Pathwise')": {
+      "mean_quality": 0.8297281481481481,
+      "id_quality": 0.8922271604938272,
+      "ood_quality": 0.7359796296296297,
+      "budget_ratio": 1.001023722845869,
+      "hard_cap_fallback_rate": 0.0012518518518518519,
+      "log_cost_mae_raw": 0.5010714737699865,
+      "log_cost_mae_cal": 0.4409923098584402
+    },
+    "('MMLU-Pro', 'BiCaR-Shared+PD')": {
+      "mean_quality": 0.830395925925926,
+      "id_quality": 0.8925759259259259,
+      "ood_quality": 0.737125925925926,
+      "budget_ratio": 0.9913318667267521,
+      "hard_cap_fallback_rate": 0.0011407407407407408,
+      "log_cost_mae_raw": 0.49828447646356944,
+      "log_cost_mae_cal": 0.4476904448098575
+    },
+    "('MMLU-Pro', 'Cheapest')": {
+      "mean_quality": 0.5991000000000001,
+      "id_quality": 0.7111666666666667,
+      "ood_quality": 0.431,
+      "budget_ratio": 0.06733853071321069,
+      "hard_cap_fallback_rate": 0.0,
+      "log_cost_mae_raw": null,
+      "log_cost_mae_cal": null
+    },
+    "('MMLU-Pro', 'EMA-Pacer')": {
+      "mean_quality": 0.8152014814814815,
+      "id_quality": 0.8849074074074074,
+      "ood_quality": 0.7106425925925925,
+      "budget_ratio": 0.987921045834438,
+      "hard_cap_fallback_rate": 2.2222222222222223e-05,
+      "log_cost_mae_raw": 0.49598063720800906,
+      "log_cost_mae_cal": 0.49598063720800906
+    },
+    "('MMLU-Pro', 'Offline-LP-Oracle')": {
+      "mean_quality": 0.9856825517353753,
+      "id_quality": null,
+      "ood_quality": null,
+      "budget_ratio": 1.0,
+      "hard_cap_fallback_rate": 0.0,
+      "log_cost_mae_raw": 0.0,
+      "log_cost_mae_cal": 0.0
+    },
+    "('MMLU-Pro', 'OnlineLabel-PD (Label-UB)')": {
+      "mean_quality": 0.8156174074074075,
+      "id_quality": 0.8817401234567902,
+      "ood_quality": 0.7164333333333334,
+      "budget_ratio": 0.9812555908023408,
+      "hard_cap_fallback_rate": 0.00042962962962962963,
+      "log_cost_mae_raw": null,
+      "log_cost_mae_cal": null
+    },
+    "('MMLU-Pro', 'PD-Base')": {
+      "mean_quality": 0.827107037037037,
+      "id_quality": 0.8926808641975309,
+      "ood_quality": 0.7287462962962963,
+      "budget_ratio": 0.9881078052729839,
+      "hard_cap_fallback_rate": 0.0005851851851851852,
+      "log_cost_mae_raw": 0.4932987081671972,
+      "log_cost_mae_cal": 0.4932987081671972
+    },
+    "('MMLU-Pro', 'Pathwise-Pacer')": {
+      "mean_quality": 0.8265896296296297,
+      "id_quality": 0.8918172839506173,
+      "ood_quality": 0.7287481481481481,
+      "budget_ratio": 1.0004938564131958,
+      "hard_cap_fallback_rate": 0.0012518518518518519,
+      "log_cost_mae_raw": 0.4969118311435259,
+      "log_cost_mae_cal": 0.4969118311435259
+    },
+    "('MMLU-Pro', 'Static-Lambda')": {
+      "mean_quality": 0.7507862962962963,
+      "id_quality": 0.7867228395061728,
+      "ood_quality": 0.6968814814814814,
+      "budget_ratio": 1.0065433469417033,
+      "hard_cap_fallback_rate": 0.48929629629629634,
+      "log_cost_mae_raw": null,
+      "log_cost_mae_cal": null
+    },
+    "('MMLU-Pro', 'Strongest')": {
+      "mean_quality": 0.8962333333333333,
+      "id_quality": 0.9295518518518519,
+      "ood_quality": 0.8462555555555555,
+      "budget_ratio": 5.329132920721202,
+      "hard_cap_fallback_rate": 0.0,
+      "log_cost_mae_raw": null,
+      "log_cost_mae_cal": null
+    },
+    "('MMLU-Pro', 'TrueC-PD (OracleCost-UB)')": {
+      "mean_quality": 0.8430559259259259,
+      "id_quality": 0.8977376543209877,
+      "ood_quality": 0.7610333333333332,
+      "budget_ratio": 0.9862755472187806,
+      "hard_cap_fallback_rate": 0.0,
+      "log_cost_mae_raw": null,
+      "log_cost_mae_cal": null
+    },
+    "('MuSR', 'BiCaR-Hier+EMA')": {
+      "mean_quality": 0.7224051851851853,
+      "id_quality": 0.8479913580246914,
+      "ood_quality": 0.5340259259259259,
+      "budget_ratio": 0.9949891695332748,
+      "hard_cap_fallback_rate": 0.0014666666666666667,
+      "log_cost_mae_raw": 0.4325606322458478,
+      "log_cost_mae_cal": 0.34610419368534073
+    },
+    "('MuSR', 'BiCaR-Hier+PD')": {
+      "mean_quality": 0.7288066666666667,
+      "id_quality": 0.8587987654320988,
+      "ood_quality": 0.5338185185185185,
+      "budget_ratio": 0.9948341424529669,
+      "hard_cap_fallback_rate": 0.0008222222222222223,
+      "log_cost_mae_raw": 0.4270328470352163,
+      "log_cost_mae_cal": 0.3417130161570453
+    },
+    "('MuSR', 'BiCaR-Hier+Pathwise')": {
+      "mean_quality": 0.7271303703703703,
+      "id_quality": 0.8572283950617284,
+      "ood_quality": 0.5319833333333334,
+      "budget_ratio": 1.0005252452913536,
+      "hard_cap_fallback_rate": 0.0016222222222222224,
+      "log_cost_mae_raw": 0.4289839355796911,
+      "log_cost_mae_cal": 0.34239860387321336
+    },
+    "('MuSR', 'BiCaR-Shared+PD')": {
+      "mean_quality": 0.7297348148148148,
+      "id_quality": 0.8602086419753087,
+      "ood_quality": 0.534024074074074,
+      "budget_ratio": 0.9945687896100266,
+      "hard_cap_fallback_rate": 0.0007481481481481481,
+      "log_cost_mae_raw": 0.4260566828344615,
+      "log_cost_mae_cal": 0.34611564652722093
+    },
+    "('MuSR', 'Cheapest')": {
+      "mean_quality": 0.5597244444444445,
+      "id_quality": 0.6305333333333334,
+      "ood_quality": 0.45351111111111114,
+      "budget_ratio": 0.06948120138397754,
+      "hard_cap_fallback_rate": 0.0,
+      "log_cost_mae_raw": null,
+      "log_cost_mae_cal": null
+    },
+    "('MuSR', 'EMA-Pacer')": {
+      "mean_quality": 0.7217918518518519,
+      "id_quality": 0.8486444444444444,
+      "ood_quality": 0.5315129629629629,
+      "budget_ratio": 0.9941031414384938,
+      "hard_cap_fallback_rate": 0.001,
+      "log_cost_mae_raw": 0.4300673059069965,
+      "log_cost_mae_cal": 0.4300673059069965
+    },
+    "('MuSR', 'Offline-LP-Oracle')": {
+      "mean_quality": 0.9732439545710169,
+      "id_quality": null,
+      "ood_quality": null,
+      "budget_ratio": 1.0,
+      "hard_cap_fallback_rate": 0.0,
+      "log_cost_mae_raw": 0.0,
+      "log_cost_mae_cal": 0.0
+    },
+    "('MuSR', 'OnlineLabel-PD (Label-UB)')": {
+      "mean_quality": 0.7434355555555555,
+      "id_quality": 0.8454654320987655,
+      "ood_quality": 0.5903907407407407,
+      "budget_ratio": 0.9885755804136043,
+      "hard_cap_fallback_rate": 0.0007407407407407407,
+      "log_cost_mae_raw": null,
+      "log_cost_mae_cal": null
+    },
+    "('MuSR', 'PD-Base')": {
+      "mean_quality": 0.7267103703703705,
+      "id_quality": 0.858920987654321,
+      "ood_quality": 0.5283944444444445,
+      "budget_ratio": 0.9945779317040346,
+      "hard_cap_fallback_rate": 0.0010666666666666667,
+      "log_cost_mae_raw": 0.42457333497424293,
+      "log_cost_mae_cal": 0.42457333497424293
+    },
+    "('MuSR', 'Pathwise-Pacer')": {
+      "mean_quality": 0.72588,
+      "id_quality": 0.8564753086419753,
+      "ood_quality": 0.529987037037037,
+      "budget_ratio": 1.0003001937398521,
+      "hard_cap_fallback_rate": 0.0013851851851851853,
+      "log_cost_mae_raw": 0.42690646411271027,
+      "log_cost_mae_cal": 0.42690646411271027
+    },
+    "('MuSR', 'Static-Lambda')": {
+      "mean_quality": 0.7274114814814815,
+      "id_quality": 0.8607462962962964,
+      "ood_quality": 0.5274092592592593,
+      "budget_ratio": 0.9672991067990518,
+      "hard_cap_fallback_rate": 0.05308888888888889,
+      "log_cost_mae_raw": null,
+      "log_cost_mae_cal": null
+    },
+    "('MuSR', 'Strongest')": {
+      "mean_quality": 0.8103111111111111,
+      "id_quality": 0.9130703703703703,
+      "ood_quality": 0.6561722222222223,
+      "budget_ratio": 5.342178035755796,
+      "hard_cap_fallback_rate": 0.0,
+      "log_cost_mae_raw": null,
+      "log_cost_mae_cal": null
+    },
+    "('MuSR', 'TrueC-PD (OracleCost-UB)')": {
+      "mean_quality": 0.7311148148148149,
+      "id_quality": 0.8676469135802469,
+      "ood_quality": 0.5263166666666667,
+      "budget_ratio": 0.9907358710766867,
+      "hard_cap_fallback_rate": 0.00023703703703703707,
+      "log_cost_mae_raw": null,
+      "log_cost_mae_cal": null
+    },
+    "('RAGBench', 'BiCaR-Hier+EMA')": {
+      "mean_quality": 0.8676283333333333,
+      "id_quality": 0.8369237654320988,
+      "ood_quality": 0.9136851851851853,
+      "budget_ratio": 0.9934225181448977,
+      "hard_cap_fallback_rate": 0.0008148148148148149,
+      "log_cost_mae_raw": 0.6328859689738058,
+      "log_cost_mae_cal": 0.4638562671210587
+    },
+    "('RAGBench', 'BiCaR-Hier+PD')": {
+      "mean_quality": 0.8749166666666668,
+      "id_quality": 0.848475925925926,
+      "ood_quality": 0.9145777777777777,
+      "budget_ratio": 0.9971019311296121,
+      "hard_cap_fallback_rate": 0.0014148148148148147,
+      "log_cost_mae_raw": 0.6072960188395249,
+      "log_cost_mae_cal": 0.4531808916681219
+    },
+    "('RAGBench', 'BiCaR-Hier+Pathwise')": {
+      "mean_quality": 0.874283888888889,
+      "id_quality": 0.8475003086419753,
+      "ood_quality": 0.9144592592592592,
+      "budget_ratio": 1.0002367121555271,
+      "hard_cap_fallback_rate": 0.0012814814814814815,
+      "log_cost_mae_raw": 0.6102820467492084,
+      "log_cost_mae_cal": 0.45417869047832615
+    },
+    "('RAGBench', 'BiCaR-Shared+PD')": {
+      "mean_quality": 0.8726316666666667,
+      "id_quality": 0.8503984567901235,
+      "ood_quality": 0.9059814814814816,
+      "budget_ratio": 0.9953574458821066,
+      "hard_cap_fallback_rate": 0.0012370370370370371,
+      "log_cost_mae_raw": 0.5681308496675319,
+      "log_cost_mae_cal": 0.46671579823249887
+    },
+    "('RAGBench', 'Cheapest')": {
+      "mean_quality": 0.7011288888888889,
+      "id_quality": 0.6226555555555555,
+      "ood_quality": 0.8188388888888889,
+      "budget_ratio": 0.0833108694242142,
+      "hard_cap_fallback_rate": 0.0,
+      "log_cost_mae_raw": null,
+      "log_cost_mae_cal": null
+    },
+    "('RAGBench', 'EMA-Pacer')": {
+      "mean_quality": 0.8615248148148148,
+      "id_quality": 0.8369549382716049,
+      "ood_quality": 0.8983796296296297,
+      "budget_ratio": 0.9913008362077943,
+      "hard_cap_fallback_rate": 0.0007555555555555556,
+      "log_cost_mae_raw": 0.6157817347005557,
+      "log_cost_mae_cal": 0.6157817347005557
+    },
+    "('RAGBench', 'Offline-LP-Oracle')": {
+      "mean_quality": 0.9892150421697289,
+      "id_quality": null,
+      "ood_quality": null,
+      "budget_ratio": 1.0,
+      "hard_cap_fallback_rate": 0.0,
+      "log_cost_mae_raw": 0.0,
+      "log_cost_mae_cal": 0.0
+    },
+    "('RAGBench', 'OnlineLabel-PD (Label-UB)')": {
+      "mean_quality": 0.85892,
+      "id_quality": 0.835283950617284,
+      "ood_quality": 0.8943740740740741,
+      "budget_ratio": 0.9682822328600417,
+      "hard_cap_fallback_rate": 0.0002074074074074074,
+      "log_cost_mae_raw": null,
+      "log_cost_mae_cal": null
+    },
+    "('RAGBench', 'PD-Base')": {
+      "mean_quality": 0.8702564814814816,
+      "id_quality": 0.8478077160493827,
+      "ood_quality": 0.9039296296296296,
+      "budget_ratio": 0.9937768513199942,
+      "hard_cap_fallback_rate": 0.001614814814814815,
+      "log_cost_mae_raw": 0.5979450603158997,
+      "log_cost_mae_cal": 0.5979450603158997
+    },
+    "('RAGBench', 'Pathwise-Pacer')": {
+      "mean_quality": 0.8698164814814815,
+      "id_quality": 0.847087962962963,
+      "ood_quality": 0.9039092592592592,
+      "budget_ratio": 0.9996278613358534,
+      "hard_cap_fallback_rate": 0.0005185185185185185,
+      "log_cost_mae_raw": 0.6006667750820577,
+      "log_cost_mae_cal": 0.6006667750820577
+    },
+    "('RAGBench', 'Static-Lambda')": {
+      "mean_quality": 0.8353009259259261,
+      "id_quality": 0.7943830246913581,
+      "ood_quality": 0.8966777777777779,
+      "budget_ratio": 1.0004093095475777,
+      "hard_cap_fallback_rate": 0.2388,
+      "log_cost_mae_raw": null,
+      "log_cost_mae_cal": null
+    },
+    "('RAGBench', 'Strongest')": {
+      "mean_quality": 0.9202733333333334,
+      "id_quality": 0.9042444444444445,
+      "ood_quality": 0.9443166666666667,
+      "budget_ratio": 5.1130320962599045,
+      "hard_cap_fallback_rate": 0.0,
+      "log_cost_mae_raw": null,
+      "log_cost_mae_cal": null
+    },
+    "('RAGBench', 'TrueC-PD (OracleCost-UB)')": {
+      "mean_quality": 0.8809055555555556,
+      "id_quality": 0.8580623456790123,
+      "ood_quality": 0.9151703703703704,
+      "budget_ratio": 0.9925501883605432,
+      "hard_cap_fallback_rate": 0.001222222222222222,
+      "log_cost_mae_raw": null,
+      "log_cost_mae_cal": null
+    }
+  },
+  "suite2_overall_by_method": {
+    "BiCaR-Hier+EMA": {
+      "mean_quality": 0.6611225925925927,
+      "id_quality": 0.7344660493827161,
+      "ood_quality": 0.5511074074074074,
+      "budget_ratio": 0.9875795637222354,
+      "hard_cap_fallback_rate": 0.000517037037037037,
+      "log_cost_mae_raw": 0.36503623964284554,
+      "log_cost_mae_cal": 0.16240953528043744
+    },
+    "BiCaR-Hier+PD": {
+      "mean_quality": 0.6690671851851853,
+      "id_quality": 0.7420545679012346,
+      "ood_quality": 0.5595861111111111,
+      "budget_ratio": 0.9887903511015491,
+      "hard_cap_fallback_rate": 0.0004918518518518518,
+      "log_cost_mae_raw": 0.36759793599621554,
+      "log_cost_mae_cal": 0.16260873836447987
+    },
+    "BiCaR-Hier+Pathwise": {
+      "mean_quality": 0.6686113333333332,
+      "id_quality": 0.7416917283950617,
+      "ood_quality": 0.5589907407407407,
+      "budget_ratio": 0.9996874374795219,
+      "hard_cap_fallback_rate": 0.0007555555555555556,
+      "log_cost_mae_raw": 0.3675674469547997,
+      "log_cost_mae_cal": 0.16281878821358686
+    },
+    "BiCaR-Shared+PD": {
+      "mean_quality": 0.669725851851852,
+      "id_quality": 0.7421017283950617,
+      "ood_quality": 0.561162037037037,
+      "budget_ratio": 0.9887133505439634,
+      "hard_cap_fallback_rate": 0.0006177777777777779,
+      "log_cost_mae_raw": 0.3680107397492832,
+      "log_cost_mae_cal": 0.16909314031500242
+    },
+    "Cheapest": {
+      "mean_quality": 0.31304444444444446,
+      "id_quality": 0.30809444444444445,
+      "ood_quality": 0.3204694444444445,
+      "budget_ratio": 0.08888842505835567,
+      "hard_cap_fallback_rate": 0.0,
+      "log_cost_mae_raw": null,
+      "log_cost_mae_cal": null
+    },
+    "EMA-Pacer": {
+      "mean_quality": 0.6612203703703704,
+      "id_quality": 0.7317709876543209,
+      "ood_quality": 0.5553944444444444,
+      "budget_ratio": 0.9874227424485252,
+      "hard_cap_fallback_rate": 0.0008622222222222222,
+      "log_cost_mae_raw": 0.36780284811707126,
+      "log_cost_mae_cal": 0.36780284811707126
+    },
+    "Offline-LP-Oracle": {
+      "mean_quality": 0.8792846205823435,
+      "id_quality": null,
+      "ood_quality": null,
+      "budget_ratio": 0.822296353692493,
+      "hard_cap_fallback_rate": 0.0,
+      "log_cost_mae_raw": 0.0,
+      "log_cost_mae_cal": 0.0
+    },
+    "OnlineLabel-PD (Label-UB)": {
+      "mean_quality": 0.661830962962963,
+      "id_quality": 0.7273330864197531,
+      "ood_quality": 0.5635777777777778,
+      "budget_ratio": 0.9717132091618558,
+      "hard_cap_fallback_rate": 0.0008814814814814815,
+      "log_cost_mae_raw": null,
+      "log_cost_mae_cal": null
+    },
+    "PD-Base": {
+      "mean_quality": 0.6680605925925927,
+      "id_quality": 0.7389528395061729,
+      "ood_quality": 0.5617222222222222,
+      "budget_ratio": 0.9881964713996207,
+      "hard_cap_fallback_rate": 0.0013051851851851853,
+      "log_cost_mae_raw": 0.369413931219621,
+      "log_cost_mae_cal": 0.369413931219621
+    },
+    "Pathwise-Pacer": {
+      "mean_quality": 0.6680460740740741,
+      "id_quality": 0.7392132098765433,
+      "ood_quality": 0.5612953703703704,
+      "budget_ratio": 0.9997153301028148,
+      "hard_cap_fallback_rate": 0.0007481481481481482,
+      "log_cost_mae_raw": 0.3696484795983303,
+      "log_cost_mae_cal": 0.3696484795983303
+    },
+    "Static-Lambda": {
+      "mean_quality": 0.5728941481481482,
+      "id_quality": 0.6000816049382717,
+      "ood_quality": 0.532112962962963,
+      "budget_ratio": 0.9567743480219412,
+      "hard_cap_fallback_rate": 0.30950222222222223,
+      "log_cost_mae_raw": null,
+      "log_cost_mae_cal": null
+    },
+    "Strongest": {
+      "mean_quality": 0.7314524444444445,
+      "id_quality": 0.7829744444444444,
+      "ood_quality": 0.6541694444444445,
+      "budget_ratio": 7.5168678107686295,
+      "hard_cap_fallback_rate": 0.0,
+      "log_cost_mae_raw": null,
+      "log_cost_mae_cal": null
+    },
+    "TrueC-PD (OracleCost-UB)": {
+      "mean_quality": 0.6725575555555555,
+      "id_quality": 0.7457033333333334,
+      "ood_quality": 0.5628388888888889,
+      "budget_ratio": 0.9870937226726062,
+      "hard_cap_fallback_rate": 0.00016444444444444444,
+      "log_cost_mae_raw": null,
+      "log_cost_mae_cal": null
+    }
+  },
+  "suite2_by_domain_method": {
+    "('Chinese-Eval', 'BiCaR-Hier+EMA')": {
+      "mean_quality": 0.5862707407407407,
+      "id_quality": 0.7441765432098766,
+      "ood_quality": 0.349412037037037,
+      "budget_ratio": 0.9669886931939702,
+      "hard_cap_fallback_rate": 0.0005703703703703704,
+      "log_cost_mae_raw": 0.5055741449575802,
+      "log_cost_mae_cal": 0.19740592595530565
+    },
+    "('Chinese-Eval', 'BiCaR-Hier+PD')": {
+      "mean_quality": 0.5960548148148148,
+      "id_quality": 0.7512148148148149,
+      "ood_quality": 0.36331481481481476,
+      "budget_ratio": 0.9720632008494456,
+      "hard_cap_fallback_rate": 0.00017777777777777779,
+      "log_cost_mae_raw": 0.5110363590261278,
+      "log_cost_mae_cal": 0.19574127803135968
+    },
+    "('Chinese-Eval', 'BiCaR-Hier+Pathwise')": {
+      "mean_quality": 0.5958248148148149,
+      "id_quality": 0.751211111111111,
+      "ood_quality": 0.36274537037037036,
+      "budget_ratio": 0.9994370128459684,
+      "hard_cap_fallback_rate": 0.0007555555555555556,
+      "log_cost_mae_raw": 0.5112488581658009,
+      "log_cost_mae_cal": 0.19626180065621618
+    },
+    "('Chinese-Eval', 'BiCaR-Shared+PD')": {
+      "mean_quality": 0.5941233333333333,
+      "id_quality": 0.7498969135802469,
+      "ood_quality": 0.360462962962963,
+      "budget_ratio": 0.9709975083861536,
+      "hard_cap_fallback_rate": 0.0001925925925925926,
+      "log_cost_mae_raw": 0.5097753384208529,
+      "log_cost_mae_cal": 0.2237818306959418
+    },
+    "('Chinese-Eval', 'Cheapest')": {
+      "mean_quality": 0.20466555555555557,
+      "id_quality": 0.30542407407407407,
+      "ood_quality": 0.05352777777777778,
+      "budget_ratio": 0.06595317873212034,
+      "hard_cap_fallback_rate": 0.0,
+      "log_cost_mae_raw": null,
+      "log_cost_mae_cal": null
+    },
+    "('Chinese-Eval', 'EMA-Pacer')": {
+      "mean_quality": 0.5762688888888888,
+      "id_quality": 0.7441888888888889,
+      "ood_quality": 0.3243888888888889,
+      "budget_ratio": 0.9628251417529979,
+      "hard_cap_fallback_rate": 0.00017037037037037037,
+      "log_cost_mae_raw": 0.5024927460362791,
+      "log_cost_mae_cal": 0.5024927460362791
+    },
+    "('Chinese-Eval', 'Offline-LP-Oracle')": {
+      "mean_quality": 0.8235022222222222,
+      "id_quality": null,
+      "ood_quality": null,
+      "budget_ratio": 0.76006615865474,
+      "hard_cap_fallback_rate": 0.0,
+      "log_cost_mae_raw": 0.0,
+      "log_cost_mae_cal": 0.0
+    },
+    "('Chinese-Eval', 'OnlineLabel-PD (Label-UB)')": {
+      "mean_quality": 0.5561811111111111,
+      "id_quality": 0.7307956790123457,
+      "ood_quality": 0.2942592592592593,
+      "budget_ratio": 0.9861445904543905,
+      "hard_cap_fallback_rate": 0.0005037037037037037,
+      "log_cost_mae_raw": null,
+      "log_cost_mae_cal": null
+    },
+    "('Chinese-Eval', 'PD-Base')": {
+      "mean_quality": 0.5885562962962964,
+      "id_quality": 0.7525166666666667,
+      "ood_quality": 0.34261574074074075,
+      "budget_ratio": 0.9676331170221013,
+      "hard_cap_fallback_rate": 0.0006296296296296296,
+      "log_cost_mae_raw": 0.5059991926385436,
+      "log_cost_mae_cal": 0.5059991926385436
+    },
+    "('Chinese-Eval', 'Pathwise-Pacer')": {
+      "mean_quality": 0.5878418518518518,
+      "id_quality": 0.753258024691358,
+      "ood_quality": 0.3397175925925926,
+      "budget_ratio": 0.9995866710729208,
+      "hard_cap_fallback_rate": 0.0006666666666666666,
+      "log_cost_mae_raw": 0.5069052137243757,
+      "log_cost_mae_cal": 0.5069052137243757
+    },
+    "('Chinese-Eval', 'Static-Lambda')": {
+      "mean_quality": 0.5930392592592593,
+      "id_quality": 0.7447999999999999,
+      "ood_quality": 0.36539814814814814,
+      "budget_ratio": 0.8987760286784778,
+      "hard_cap_fallback_rate": 0.026385185185185185,
+      "log_cost_mae_raw": null,
+      "log_cost_mae_cal": null
+    },
+    "('Chinese-Eval', 'Strongest')": {
+      "mean_quality": 0.6647466666666666,
+      "id_quality": 0.7868740740740742,
+      "ood_quality": 0.4815555555555555,
+      "budget_ratio": 5.0876610073243835,
+      "hard_cap_fallback_rate": 0.0,
+      "log_cost_mae_raw": null,
+      "log_cost_mae_cal": null
+    },
+    "('Chinese-Eval', 'TrueC-PD (OracleCost-UB)')": {
+      "mean_quality": 0.6046855555555556,
+      "id_quality": 0.7547876543209876,
+      "ood_quality": 0.3795324074074074,
+      "budget_ratio": 0.9680757904675397,
+      "hard_cap_fallback_rate": 0.0,
+      "log_cost_mae_raw": null,
+      "log_cost_mae_cal": null
+    },
+    "('Enterprise-NLP', 'BiCaR-Hier+EMA')": {
+      "mean_quality": 0.6826444444444445,
+      "id_quality": 0.7309259259259259,
+      "ood_quality": 0.6102222222222222,
+      "budget_ratio": 0.996447378339393,
+      "hard_cap_fallback_rate": 0.0005333333333333334,
+      "log_cost_mae_raw": 0.1434497707316907,
+      "log_cost_mae_cal": 0.13222172808742957
+    },
+    "('Enterprise-NLP', 'BiCaR-Hier+PD')": {
+      "mean_quality": 0.6881207407407407,
+      "id_quality": 0.7382598765432099,
+      "ood_quality": 0.612912037037037,
+      "budget_ratio": 0.9975077370809982,
+      "hard_cap_fallback_rate": 0.0004666666666666667,
+      "log_cost_mae_raw": 0.1443108863461481,
+      "log_cost_mae_cal": 0.13192087038416286
+    },
+    "('Enterprise-NLP', 'BiCaR-Hier+Pathwise')": {
+      "mean_quality": 0.6870192592592592,
+      "id_quality": 0.7371617283950618,
+      "ood_quality": 0.6118055555555556,
+      "budget_ratio": 0.999709943514289,
+      "hard_cap_fallback_rate": 0.0005777777777777779,
+      "log_cost_mae_raw": 0.14414678779340637,
+      "log_cost_mae_cal": 0.13182224961195024
+    },
+    "('Enterprise-NLP', 'BiCaR-Shared+PD')": {
+      "mean_quality": 0.6906125925925926,
+      "id_quality": 0.7390055555555557,
+      "ood_quality": 0.6180231481481482,
+      "budget_ratio": 0.9975833972982732,
+      "hard_cap_fallback_rate": 0.00032592592592592596,
+      "log_cost_mae_raw": 0.14357017247061757,
+      "log_cost_mae_cal": 0.13235779570230727
+    },
+    "('Enterprise-NLP', 'Cheapest')": {
+      "mean_quality": 0.39696111111111115,
+      "id_quality": 0.3016574074074074,
+      "ood_quality": 0.5399166666666667,
+      "budget_ratio": 0.085067597356666,
+      "hard_cap_fallback_rate": 0.0,
+      "log_cost_mae_raw": null,
+      "log_cost_mae_cal": null
+    },
+    "('Enterprise-NLP', 'EMA-Pacer')": {
+      "mean_quality": 0.6832422222222222,
+      "id_quality": 0.7302555555555555,
+      "ood_quality": 0.6127222222222223,
+      "budget_ratio": 0.9966016013821513,
+      "hard_cap_fallback_rate": 0.0006074074074074074,
+      "log_cost_mae_raw": 0.14276100365294112,
+      "log_cost_mae_cal": 0.14276100365294112
+    },
+    "('Enterprise-NLP', 'Offline-LP-Oracle')": {
+      "mean_quality": 0.8900822222222222,
+      "id_quality": null,
+      "ood_quality": null,
+      "budget_ratio": 0.8125239391278357,
+      "hard_cap_fallback_rate": 0.0,
+      "log_cost_mae_raw": 0.0,
+      "log_cost_mae_cal": 0.0
+    },
+    "('Enterprise-NLP', 'OnlineLabel-PD (Label-UB)')": {
+      "mean_quality": 0.6818344444444444,
+      "id_quality": 0.7280666666666666,
+      "ood_quality": 0.6124861111111112,
+      "budget_ratio": 0.9682534501121659,
+      "hard_cap_fallback_rate": 0.0002740740740740741,
+      "log_cost_mae_raw": null,
+      "log_cost_mae_cal": null
+    },
+    "('Enterprise-NLP', 'PD-Base')": {
+      "mean_quality": 0.6893122222222222,
+      "id_quality": 0.7390851851851852,
+      "ood_quality": 0.6146527777777778,
+      "budget_ratio": 0.9974319089375439,
+      "hard_cap_fallback_rate": 0.00025925925925925926,
+      "log_cost_mae_raw": 0.14393537234409337,
+      "log_cost_mae_cal": 0.14393537234409337
+    },
+    "('Enterprise-NLP', 'Pathwise-Pacer')": {
+      "mean_quality": 0.6883900000000001,
+      "id_quality": 0.7375172839506173,
+      "ood_quality": 0.6146990740740741,
+      "budget_ratio": 0.9996677923865115,
+      "hard_cap_fallback_rate": 0.0005629629629629629,
+      "log_cost_mae_raw": 0.14378084446867734,
+      "log_cost_mae_cal": 0.14378084446867734
+    },
+    "('Enterprise-NLP', 'Static-Lambda')": {
+      "mean_quality": 0.6289333333333333,
+      "id_quality": 0.6422623456790123,
+      "ood_quality": 0.6089398148148149,
+      "budget_ratio": 0.8850068285380996,
+      "hard_cap_fallback_rate": 0.2076148148148148,
+      "log_cost_mae_raw": null,
+      "log_cost_mae_cal": null
+    },
+    "('Enterprise-NLP', 'Strongest')": {
+      "mean_quality": 0.7217077777777777,
+      "id_quality": 0.7824296296296296,
+      "ood_quality": 0.630625,
+      "budget_ratio": 6.473250344292237,
+      "hard_cap_fallback_rate": 0.0,
+      "log_cost_mae_raw": null,
+      "log_cost_mae_cal": null
+    },
+    "('Enterprise-NLP', 'TrueC-PD (OracleCost-UB)')": {
+      "mean_quality": 0.6918688888888889,
+      "id_quality": 0.7441919753086419,
+      "ood_quality": 0.6133842592592592,
+      "budget_ratio": 0.997095227601388,
+      "hard_cap_fallback_rate": 0.00022222222222222226,
+      "log_cost_mae_raw": null,
+      "log_cost_mae_cal": null
+    },
+    "('GSM8K', 'BiCaR-Hier+EMA')": {
+      "mean_quality": 0.6492837037037037,
+      "id_quality": 0.7323154320987655,
+      "ood_quality": 0.5247361111111111,
+      "budget_ratio": 0.9989527019713257,
+      "hard_cap_fallback_rate": 0.0006296296296296297,
+      "log_cost_mae_raw": 0.27444465889855246,
+      "log_cost_mae_cal": 0.12882962486977406
+    },
+    "('GSM8K', 'BiCaR-Hier+PD')": {
+      "mean_quality": 0.6575448148148149,
+      "id_quality": 0.7396858024691357,
+      "ood_quality": 0.5343333333333333,
+      "budget_ratio": 1.000166596788261,
+      "hard_cap_fallback_rate": 0.001,
+      "log_cost_mae_raw": 0.2758215122389664,
+      "log_cost_mae_cal": 0.12957339870959497
+    },
+    "('GSM8K', 'BiCaR-Hier+Pathwise')": {
+      "mean_quality": 0.6569651851851852,
+      "id_quality": 0.7390932098765433,
+      "ood_quality": 0.5337731481481481,
+      "budget_ratio": 1.0004773358227115,
+      "hard_cap_fallback_rate": 0.0013481481481481482,
+      "log_cost_mae_raw": 0.2756747628779945,
+      "log_cost_mae_cal": 0.12953469152760502
+    },
+    "('GSM8K', 'BiCaR-Shared+PD')": {
+      "mean_quality": 0.6580762962962963,
+      "id_quality": 0.7396395061728396,
+      "ood_quality": 0.5357314814814815,
+      "budget_ratio": 1.0003179877734913,
+      "hard_cap_fallback_rate": 0.0015925925925925927,
+      "log_cost_mae_raw": 0.2796218462909307,
+      "log_cost_mae_cal": 0.1320423974925788
+    },
+    "('GSM8K', 'Cheapest')": {
+      "mean_quality": 0.33311999999999997,
+      "id_quality": 0.2821537037037037,
+      "ood_quality": 0.40956944444444443,
+      "budget_ratio": 0.15834596300550774,
+      "hard_cap_fallback_rate": 0.0,
+      "log_cost_mae_raw": null,
+      "log_cost_mae_cal": null
+    },
+    "('GSM8K', 'EMA-Pacer')": {
+      "mean_quality": 0.6500181481481482,
+      "id_quality": 0.7277277777777779,
+      "ood_quality": 0.5334537037037037,
+      "budget_ratio": 0.9991815823518558,
+      "hard_cap_fallback_rate": 0.001548148148148148,
+      "log_cost_mae_raw": 0.2808926126314831,
+      "log_cost_mae_cal": 0.2808926126314831
+    },
+    "('GSM8K', 'Offline-LP-Oracle')": {
+      "mean_quality": 0.8707317388224997,
+      "id_quality": null,
+      "ood_quality": null,
+      "budget_ratio": 1.0,
+      "hard_cap_fallback_rate": 0.0,
+      "log_cost_mae_raw": 0.0,
+      "log_cost_mae_cal": 0.0
+    },
+    "('GSM8K', 'OnlineLabel-PD (Label-UB)')": {
+      "mean_quality": 0.6560974074074074,
+      "id_quality": 0.7262148148148149,
+      "ood_quality": 0.5509212962962964,
+      "budget_ratio": 0.9950167231893083,
+      "hard_cap_fallback_rate": 0.001837037037037037,
+      "log_cost_mae_raw": null,
+      "log_cost_mae_cal": null
+    },
+    "('GSM8K', 'PD-Base')": {
+      "mean_quality": 0.6560137037037037,
+      "id_quality": 0.7345969135802469,
+      "ood_quality": 0.5381388888888888,
+      "budget_ratio": 1.000587627047775,
+      "hard_cap_fallback_rate": 0.002148148148148148,
+      "log_cost_mae_raw": 0.2809796376843892,
+      "log_cost_mae_cal": 0.2809796376843892
+    },
+    "('GSM8K', 'Pathwise-Pacer')": {
+      "mean_quality": 0.6564818518518519,
+      "id_quality": 0.7355777777777778,
+      "ood_quality": 0.5378379629629629,
+      "budget_ratio": 1.0005293969581,
+      "hard_cap_fallback_rate": 0.001088888888888889,
+      "log_cost_mae_raw": 0.28108125218427776,
+      "log_cost_mae_cal": 0.28108125218427776
+    },
+    "('GSM8K', 'Static-Lambda')": {
+      "mean_quality": 0.5525277777777777,
+      "id_quality": 0.5725925925925925,
+      "ood_quality": 0.5224305555555555,
+      "budget_ratio": 1.0047159243690245,
+      "hard_cap_fallback_rate": 0.31497777777777775,
+      "log_cost_mae_raw": null,
+      "log_cost_mae_cal": null
+    },
+    "('GSM8K', 'Strongest')": {
+      "mean_quality": 0.7496822222222222,
+      "id_quality": 0.8104333333333332,
+      "ood_quality": 0.6585555555555556,
+      "budget_ratio": 12.59255525600497,
+      "hard_cap_fallback_rate": 0.0,
+      "log_cost_mae_raw": null,
+      "log_cost_mae_cal": null
+    },
+    "('GSM8K', 'TrueC-PD (OracleCost-UB)')": {
+      "mean_quality": 0.658112962962963,
+      "id_quality": 0.7448055555555555,
+      "ood_quality": 0.528074074074074,
+      "budget_ratio": 0.9995414375462792,
+      "hard_cap_fallback_rate": 0.00024444444444444443,
+      "log_cost_mae_raw": null,
+      "log_cost_mae_cal": null
+    },
+    "('MBPP', 'BiCaR-Hier+EMA')": {
+      "mean_quality": 0.6354340740740742,
+      "id_quality": 0.7275012345679012,
+      "ood_quality": 0.4973333333333333,
+      "budget_ratio": 0.9946464813276628,
+      "hard_cap_fallback_rate": 0.0005925925925925926,
+      "log_cost_mae_raw": 0.7376008330830031,
+      "log_cost_mae_cal": 0.2173836611467864
+    },
+    "('MBPP', 'BiCaR-Hier+PD')": {
+      "mean_quality": 0.6465974074074075,
+      "id_quality": 0.7378104938271605,
+      "ood_quality": 0.5097777777777778,
+      "budget_ratio": 0.9973346950116644,
+      "hard_cap_fallback_rate": 0.0007407407407407407,
+      "log_cost_mae_raw": 0.7410508988919492,
+      "log_cost_mae_cal": 0.21833029662073763
+    },
+    "('MBPP', 'BiCaR-Hier+Pathwise')": {
+      "mean_quality": 0.6455362962962963,
+      "id_quality": 0.7366962962962963,
+      "ood_quality": 0.5087962962962963,
+      "budget_ratio": 1.00015998933797,
+      "hard_cap_fallback_rate": 0.0010444444444444444,
+      "log_cost_mae_raw": 0.7407178575595579,
+      "log_cost_mae_cal": 0.21882422051001033
+    },
+    "('MBPP', 'BiCaR-Shared+PD')": {
+      "mean_quality": 0.6483744444444445,
+      "id_quality": 0.7384141975308641,
+      "ood_quality": 0.5133148148148148,
+      "budget_ratio": 0.9983141062175637,
+      "hard_cap_fallback_rate": 0.0008888888888888889,
+      "log_cost_mae_raw": 0.741238531307759,
+      "log_cost_mae_cal": 0.21907723440909102
+    },
+    "('MBPP', 'Cheapest')": {
+      "mean_quality": 0.32196111111111114,
+      "id_quality": 0.30541666666666667,
+      "ood_quality": 0.3467777777777778,
+      "budget_ratio": 0.07887743577357008,
+      "hard_cap_fallback_rate": 0.0,
+      "log_cost_mae_raw": null,
+      "log_cost_mae_cal": null
+    },
+    "('MBPP', 'EMA-Pacer')": {
+      "mean_quality": 0.6439544444444445,
+      "id_quality": 0.7183067901234567,
+      "ood_quality": 0.532425925925926,
+      "budget_ratio": 0.997947415839913,
+      "hard_cap_fallback_rate": 0.001962962962962963,
+      "log_cost_mae_raw": 0.7491702924471721,
+      "log_cost_mae_cal": 0.7491702924471721
+    },
+    "('MBPP', 'Offline-LP-Oracle')": {
+      "mean_quality": 0.8962991418669952,
+      "id_quality": null,
+      "ood_quality": null,
+      "budget_ratio": 0.8979216011743464,
+      "hard_cap_fallback_rate": 0.0,
+      "log_cost_mae_raw": 0.0,
+      "log_cost_mae_cal": 0.0
+    },
+    "('MBPP', 'OnlineLabel-PD (Label-UB)')": {
+      "mean_quality": 0.6758418518518519,
+      "id_quality": 0.718008024691358,
+      "ood_quality": 0.6125925925925926,
+      "budget_ratio": 0.9659363126195679,
+      "hard_cap_fallback_rate": 0.0017851851851851852,
+      "log_cost_mae_raw": null,
+      "log_cost_mae_cal": null
+    },
+    "('MBPP', 'PD-Base')": {
+      "mean_quality": 0.6495255555555556,
+      "id_quality": 0.7250734567901235,
+      "ood_quality": 0.5362037037037037,
+      "budget_ratio": 0.9992827512427105,
+      "hard_cap_fallback_rate": 0.0030296296296296295,
+      "log_cost_mae_raw": 0.7511892732507731,
+      "log_cost_mae_cal": 0.7511892732507731
+    },
+    "('MBPP', 'Pathwise-Pacer')": {
+      "mean_quality": 0.650132962962963,
+      "id_quality": 0.7253574074074074,
+      "ood_quality": 0.5372962962962963,
+      "budget_ratio": 1.0001173276078015,
+      "hard_cap_fallback_rate": 0.0011185185185185185,
+      "log_cost_mae_raw": 0.7512542505279495,
+      "log_cost_mae_cal": 0.7512542505279495
+    },
+    "('MBPP', 'Static-Lambda')": {
+      "mean_quality": 0.41258814814814815,
+      "id_quality": 0.4117703703703704,
+      "ood_quality": 0.4138148148148148,
+      "budget_ratio": 1.0081205851107389,
+      "hard_cap_fallback_rate": 0.7697259259259259,
+      "log_cost_mae_raw": null,
+      "log_cost_mae_cal": null
+    },
+    "('MBPP', 'Strongest')": {
+      "mean_quality": 0.7408088888888889,
+      "id_quality": 0.7774962962962962,
+      "ood_quality": 0.6857777777777778,
+      "budget_ratio": 9.485260637458412,
+      "hard_cap_fallback_rate": 0.0,
+      "log_cost_mae_raw": null,
+      "log_cost_mae_cal": null
+    },
+    "('MBPP', 'TrueC-PD (OracleCost-UB)')": {
+      "mean_quality": 0.6502811111111111,
+      "id_quality": 0.7421722222222222,
+      "ood_quality": 0.5124444444444444,
+      "budget_ratio": 0.9948154124079633,
+      "hard_cap_fallback_rate": 0.00016296296296296295,
+      "log_cost_mae_raw": null,
+      "log_cost_mae_cal": null
+    },
+    "('MMLU', 'BiCaR-Hier+EMA')": {
+      "mean_quality": 0.7519800000000001,
+      "id_quality": 0.7374111111111111,
+      "ood_quality": 0.7738333333333333,
+      "budget_ratio": 0.9808625637788255,
+      "hard_cap_fallback_rate": 0.00025925925925925926,
+      "log_cost_mae_raw": 0.16411179054340114,
+      "log_cost_mae_cal": 0.13620673634289157
+    },
+    "('MMLU', 'BiCaR-Hier+PD')": {
+      "mean_quality": 0.7570181481481483,
+      "id_quality": 0.7433018518518518,
+      "ood_quality": 0.7775925925925926,
+      "budget_ratio": 0.9768795257773767,
+      "hard_cap_fallback_rate": 7.407407407407407e-05,
+      "log_cost_mae_raw": 0.16577002347788614,
+      "log_cost_mae_cal": 0.13747784807654417
+    },
+    "('MMLU', 'BiCaR-Hier+Pathwise')": {
+      "mean_quality": 0.7577111111111111,
+      "id_quality": 0.7442962962962962,
+      "ood_quality": 0.7778333333333333,
+      "budget_ratio": 0.9986529058766703,
+      "hard_cap_fallback_rate": 5.185185185185185e-05,
+      "log_cost_mae_raw": 0.16604896837723876,
+      "log_cost_mae_cal": 0.13765097876215257
+    },
+    "('MMLU', 'BiCaR-Shared+PD')": {
+      "mean_quality": 0.7574425925925925,
+      "id_quality": 0.7435524691358024,
+      "ood_quality": 0.7782777777777778,
+      "budget_ratio": 0.9763537530443354,
+      "hard_cap_fallback_rate": 8.888888888888889e-05,
+      "log_cost_mae_raw": 0.16584781025625606,
+      "log_cost_mae_cal": 0.1382064432750932
+    },
+    "('MMLU', 'Cheapest')": {
+      "mean_quality": 0.3085144444444445,
+      "id_quality": 0.3458203703703704,
+      "ood_quality": 0.25255555555555553,
+      "budget_ratio": 0.05619795042391423,
+      "hard_cap_fallback_rate": 0.0,
+      "log_cost_mae_raw": null,
+      "log_cost_mae_cal": null
+    },
+    "('MMLU', 'EMA-Pacer')": {
+      "mean_quality": 0.7526181481481482,
+      "id_quality": 0.7383759259259259,
+      "ood_quality": 0.7739814814814815,
+      "budget_ratio": 0.9805579709157078,
+      "hard_cap_fallback_rate": 2.2222222222222223e-05,
+      "log_cost_mae_raw": 0.16369758581748103,
+      "log_cost_mae_cal": 0.16369758581748103
+    },
+    "('MMLU', 'Offline-LP-Oracle')": {
+      "mean_quality": 0.9158077777777779,
+      "id_quality": null,
+      "ood_quality": null,
+      "budget_ratio": 0.6409700695055424,
+      "hard_cap_fallback_rate": 0.0,
+      "log_cost_mae_raw": 0.0,
+      "log_cost_mae_cal": 0.0
+    },
+    "('MMLU', 'OnlineLabel-PD (Label-UB)')": {
+      "mean_quality": 0.7392000000000001,
+      "id_quality": 0.7335802469135803,
+      "ood_quality": 0.7476296296296295,
+      "budget_ratio": 0.943214969433846,
+      "hard_cap_fallback_rate": 7.4074074074074075e-06,
+      "log_cost_mae_raw": null,
+      "log_cost_mae_cal": null
+    },
+    "('MMLU', 'PD-Base')": {
+      "mean_quality": 0.7568951851851852,
+      "id_quality": 0.7434919753086421,
+      "ood_quality": 0.777,
+      "budget_ratio": 0.9760469527479729,
+      "hard_cap_fallback_rate": 0.00045925925925925925,
+      "log_cost_mae_raw": 0.16496618018030582,
+      "log_cost_mae_cal": 0.16496618018030582
+    },
+    "('MMLU', 'Pathwise-Pacer')": {
+      "mean_quality": 0.7573837037037038,
+      "id_quality": 0.7443555555555557,
+      "ood_quality": 0.7769259259259259,
+      "budget_ratio": 0.9986754624887406,
+      "hard_cap_fallback_rate": 0.0003037037037037037,
+      "log_cost_mae_raw": 0.16522083708637136,
+      "log_cost_mae_cal": 0.16522083708637136
+    },
+    "('MMLU', 'Static-Lambda')": {
+      "mean_quality": 0.6773822222222222,
+      "id_quality": 0.6289827160493827,
+      "ood_quality": 0.7499814814814815,
+      "budget_ratio": 0.9872523734133651,
+      "hard_cap_fallback_rate": 0.2288074074074074,
+      "log_cost_mae_raw": null,
+      "log_cost_mae_cal": null
+    },
+    "('MMLU', 'Strongest')": {
+      "mean_quality": 0.7803166666666667,
+      "id_quality": 0.7576388888888889,
+      "ood_quality": 0.8143333333333334,
+      "budget_ratio": 3.9456118087631493,
+      "hard_cap_fallback_rate": 0.0,
+      "log_cost_mae_raw": null,
+      "log_cost_mae_cal": null
+    },
+    "('MMLU', 'TrueC-PD (OracleCost-UB)')": {
+      "mean_quality": 0.7578392592592593,
+      "id_quality": 0.7425592592592593,
+      "ood_quality": 0.7807592592592593,
+      "budget_ratio": 0.9759407453398607,
+      "hard_cap_fallback_rate": 0.0001925925925925926,
+      "log_cost_mae_raw": null,
+      "log_cost_mae_cal": null
+    }
+  },
+  "suite3_by_dataset_method": {
+    "('AutoBench-2026-10', 'BiCaR-Hier+EMA')": {
+      "mean_quality": 0.9195372228517659,
+      "id_quality": 0.9198601272261566,
+      "ood_quality": 0.9193760127218227,
+      "budget_ratio": 1.0119502811130057,
+      "hard_cap_fallback_rate": 0.01345,
+      "log_cost_mae_raw": 0.9030347171118175,
+      "log_cost_mae_cal": 0.8668695316988314
+    },
+    "('AutoBench-2026-10', 'BiCaR-Hier+PD')": {
+      "mean_quality": 0.9262090272501698,
+      "id_quality": 0.9257657629711629,
+      "ood_quality": 0.9264303271076051,
+      "budget_ratio": 1.0116704009320343,
+      "hard_cap_fallback_rate": 0.020975,
+      "log_cost_mae_raw": 0.9562969309494476,
+      "log_cost_mae_cal": 0.9121543591443608
+    },
+    "('AutoBench-2026-10', 'BiCaR-Hier+Pathwise')": {
+      "mean_quality": 0.925869827270407,
+      "id_quality": 0.9247870451946423,
+      "ood_quality": 0.9264104066275729,
+      "budget_ratio": 1.0185956099814404,
+      "hard_cap_fallback_rate": 0.01105,
+      "log_cost_mae_raw": 0.9467664959349511,
+      "log_cost_mae_cal": 0.9048854265136708
+    },
+    "('AutoBench-2026-10', 'BiCaR-Shared+PD')": {
+      "mean_quality": 0.9267343348002524,
+      "id_quality": 0.926591287459129,
+      "ood_quality": 0.9268057512389241,
+      "budget_ratio": 1.0064032257805164,
+      "hard_cap_fallback_rate": 0.011925,
+      "log_cost_mae_raw": 0.9902861206904262,
+      "log_cost_mae_cal": 0.9715873875288565
+    },
+    "('AutoBench-2026-10', 'Cheapest')": {
+      "mean_quality": 0.8583623645098329,
+      "id_quality": 0.8559437658203718,
+      "ood_quality": 0.8595698508120675,
+      "budget_ratio": 0.06330836504275975,
+      "hard_cap_fallback_rate": 0.0,
+      "log_cost_mae_raw": null,
+      "log_cost_mae_cal": null
+    },
+    "('AutoBench-2026-10', 'EMA-Pacer')": {
+      "mean_quality": 0.9158898559055542,
+      "id_quality": 0.9149640728131352,
+      "ood_quality": 0.9163520534614393,
+      "budget_ratio": 1.0093111114075695,
+      "hard_cap_fallback_rate": 0.0142875,
+      "log_cost_mae_raw": 0.9092799357433881,
+      "log_cost_mae_cal": 0.9092799357433881
+    },
+    "('AutoBench-2026-10', 'PD-Base')": {
+      "mean_quality": 0.9245538199851694,
+      "id_quality": 0.9230399715508237,
+      "ood_quality": 0.9253096093834261,
+      "budget_ratio": 1.009762977040507,
+      "hard_cap_fallback_rate": 0.015075,
+      "log_cost_mae_raw": 0.9781723203973615,
+      "log_cost_mae_cal": 0.9781723203973615
+    },
+    "('AutoBench-2026-10', 'Pathwise-Pacer')": {
+      "mean_quality": 0.9207673333085772,
+      "id_quality": 0.9180799097308862,
+      "ood_quality": 0.9221090305370196,
+      "budget_ratio": 1.017048418824785,
+      "hard_cap_fallback_rate": 0.014937500000000001,
+      "log_cost_mae_raw": 0.9474736177568825,
+      "log_cost_mae_cal": 0.9474736177568825
+    },
+    "('AutoBench-2026-10', 'Static-Lambda')": {
+      "mean_quality": 0.9371129686633859,
+      "id_quality": 0.9428675111041803,
+      "ood_quality": 0.9342400111929443,
+      "budget_ratio": 0.576844846561759,
+      "hard_cap_fallback_rate": 0.0834125,
+      "log_cost_mae_raw": null,
+      "log_cost_mae_cal": null
+    },
+    "('AutoBench-2026-10', 'Strongest')": {
+      "mean_quality": 0.9581189613925082,
+      "id_quality": 0.9574940200564251,
+      "ood_quality": 0.9584309635887834,
+      "budget_ratio": 19.778306894344922,
+      "hard_cap_fallback_rate": 0.0,
+      "log_cost_mae_raw": null,
+      "log_cost_mae_cal": null
+    },
+    "('AutoBench-2026-10', 'TrueC-PD (OracleCost-UB)')": {
+      "mean_quality": 0.920132530156679,
+      "id_quality": 0.9183622216022445,
+      "ood_quality": 0.9210163573660143,
+      "budget_ratio": 0.9912207443729667,
+      "hard_cap_fallback_rate": 0.001275,
+      "log_cost_mae_raw": null,
+      "log_cost_mae_cal": null
+    },
+    "('RouterBench-0shot', 'BiCaR-Hier+EMA')": {
+      "mean_quality": 0.72889375,
+      "id_quality": 0.728595,
+      "ood_quality": 0.729043125,
+      "budget_ratio": 0.998001966050022,
+      "hard_cap_fallback_rate": 0.001025,
+      "log_cost_mae_raw": 0.2671397732003687,
+      "log_cost_mae_cal": 0.15972315673672766
+    },
+    "('RouterBench-0shot', 'BiCaR-Hier+PD')": {
+      "mean_quality": 0.7357787499999999,
+      "id_quality": 0.73616,
+      "ood_quality": 0.735588125,
+      "budget_ratio": 0.999294200742227,
+      "hard_cap_fallback_rate": 0.00027499999999999996,
+      "log_cost_mae_raw": 0.27238105449183425,
+      "log_cost_mae_cal": 0.15816230028019634
+    },
+    "('RouterBench-0shot', 'BiCaR-Hier+Pathwise')": {
+      "mean_quality": 0.7358504166666666,
+      "id_quality": 0.73703,
+      "ood_quality": 0.735260625,
+      "budget_ratio": 0.9997807989340041,
+      "hard_cap_fallback_rate": 0.0004416666666666667,
+      "log_cost_mae_raw": 0.27219055010820853,
+      "log_cost_mae_cal": 0.1583145675424395
+    },
+    "('RouterBench-0shot', 'BiCaR-Shared+PD')": {
+      "mean_quality": 0.72963,
+      "id_quality": 0.736435,
+      "ood_quality": 0.7262275,
+      "budget_ratio": 0.9999724502575292,
+      "hard_cap_fallback_rate": 0.0015,
+      "log_cost_mae_raw": 0.3546657474647548,
+      "log_cost_mae_cal": 0.29146057342554726
+    },
+    "('RouterBench-0shot', 'Cheapest')": {
+      "mean_quality": 0.30940333333333336,
+      "id_quality": 0.30568,
+      "ood_quality": 0.311265,
+      "budget_ratio": 0.08039187813206876,
+      "hard_cap_fallback_rate": 0.0,
+      "log_cost_mae_raw": null,
+      "log_cost_mae_cal": null
+    },
+    "('RouterBench-0shot', 'EMA-Pacer')": {
+      "mean_quality": 0.7242116666666667,
+      "id_quality": 0.7247899999999999,
+      "ood_quality": 0.7239225,
+      "budget_ratio": 0.9985612993522393,
+      "hard_cap_fallback_rate": 0.0009166666666666666,
+      "log_cost_mae_raw": 0.34848448642346386,
+      "log_cost_mae_cal": 0.34848448642346386
+    },
+    "('RouterBench-0shot', 'PD-Base')": {
+      "mean_quality": 0.7303929166666666,
+      "id_quality": 0.735705,
+      "ood_quality": 0.727736875,
+      "budget_ratio": 0.999853739310027,
+      "hard_cap_fallback_rate": 0.0013666666666666666,
+      "log_cost_mae_raw": 0.3470599382343389,
+      "log_cost_mae_cal": 0.3470599382343389
+    },
+    "('RouterBench-0shot', 'Pathwise-Pacer')": {
+      "mean_quality": 0.730815,
+      "id_quality": 0.7365999999999999,
+      "ood_quality": 0.7279225,
+      "budget_ratio": 0.9998399704140329,
+      "hard_cap_fallback_rate": 0.00020833333333333332,
+      "log_cost_mae_raw": 0.3469392771197826,
+      "log_cost_mae_cal": 0.3469392771197826
+    },
+    "('RouterBench-0shot', 'Static-Lambda')": {
+      "mean_quality": 0.6986987499999999,
+      "id_quality": 0.7424299999999999,
+      "ood_quality": 0.676833125,
+      "budget_ratio": 1.0016620365788604,
+      "hard_cap_fallback_rate": 0.11349166666666666,
+      "log_cost_mae_raw": null,
+      "log_cost_mae_cal": null
+    },
+    "('RouterBench-0shot', 'Strongest')": {
+      "mean_quality": 0.7790333333333332,
+      "id_quality": 0.77776,
+      "ood_quality": 0.77967,
+      "budget_ratio": 5.528295007076163,
+      "hard_cap_fallback_rate": 0.0,
+      "log_cost_mae_raw": null,
+      "log_cost_mae_cal": null
+    },
+    "('RouterBench-0shot', 'TrueC-PD (OracleCost-UB)')": {
+      "mean_quality": 0.7390579166666666,
+      "id_quality": 0.73858,
+      "ood_quality": 0.739296875,
+      "budget_ratio": 0.9992308039087284,
+      "hard_cap_fallback_rate": 0.00019166666666666665,
+      "log_cost_mae_raw": null,
+      "log_cost_mae_cal": null
+    },
+    "('SPROUT-o3mini', 'BiCaR-Hier+EMA')": {
+      "mean_quality": 0.8148536111111112,
+      "id_quality": 0.831475,
+      "ood_quality": 0.8065429166666667,
+      "budget_ratio": 0.9969186514190125,
+      "hard_cap_fallback_rate": 0.004522222222222222,
+      "log_cost_mae_raw": 0.537964179950432,
+      "log_cost_mae_cal": 0.4726952642901748
+    },
+    "('SPROUT-o3mini', 'BiCaR-Hier+PD')": {
+      "mean_quality": 0.8326383333333334,
+      "id_quality": 0.847925,
+      "ood_quality": 0.824995,
+      "budget_ratio": 1.0010246516688286,
+      "hard_cap_fallback_rate": 0.005438888888888888,
+      "log_cost_mae_raw": 0.5304891404139533,
+      "log_cost_mae_cal": 0.46536422623717827
+    },
+    "('SPROUT-o3mini', 'BiCaR-Hier+Pathwise')": {
+      "mean_quality": 0.8303380555555556,
+      "id_quality": 0.84577,
+      "ood_quality": 0.8226220833333334,
+      "budget_ratio": 1.0057834413050937,
+      "hard_cap_fallback_rate": 0.004794444444444445,
+      "log_cost_mae_raw": 0.5331954837960053,
+      "log_cost_mae_cal": 0.46714953931294695
+    },
+    "('SPROUT-o3mini', 'BiCaR-Shared+PD')": {
+      "mean_quality": 0.8279933333333334,
+      "id_quality": 0.8460675000000001,
+      "ood_quality": 0.81895625,
+      "budget_ratio": 1.0021720158006782,
+      "hard_cap_fallback_rate": 0.005783333333333334,
+      "log_cost_mae_raw": 0.602136130325952,
+      "log_cost_mae_cal": 0.562237248846952
+    },
+    "('SPROUT-o3mini', 'Cheapest')": {
+      "mean_quality": 0.6261866666666667,
+      "id_quality": 0.6235900000000001,
+      "ood_quality": 0.6274850000000001,
+      "budget_ratio": 0.06291573953002,
+      "hard_cap_fallback_rate": 0.0,
+      "log_cost_mae_raw": null,
+      "log_cost_mae_cal": null
+    },
+    "('SPROUT-o3mini', 'EMA-Pacer')": {
+      "mean_quality": 0.8114369444444445,
+      "id_quality": 0.823205,
+      "ood_quality": 0.8055529166666667,
+      "budget_ratio": 0.9974658123110551,
+      "hard_cap_fallback_rate": 0.003816666666666667,
+      "log_cost_mae_raw": 0.613566526479579,
+      "log_cost_mae_cal": 0.613566526479579
+    },
+    "('SPROUT-o3mini', 'PD-Base')": {
+      "mean_quality": 0.8264344444444445,
+      "id_quality": 0.8442975,
+      "ood_quality": 0.8175029166666667,
+      "budget_ratio": 1.0008469353586567,
+      "hard_cap_fallback_rate": 0.006505555555555555,
+      "log_cost_mae_raw": 0.6067971077181534,
+      "log_cost_mae_cal": 0.6067971077181534
+    },
+    "('SPROUT-o3mini', 'Pathwise-Pacer')": {
+      "mean_quality": 0.8246455555555556,
+      "id_quality": 0.8426575000000001,
+      "ood_quality": 0.8156395833333333,
+      "budget_ratio": 1.0062857182863758,
+      "hard_cap_fallback_rate": 0.005561111111111111,
+      "log_cost_mae_raw": 0.610559273474061,
+      "log_cost_mae_cal": 0.610559273474061
+    },
+    "('SPROUT-o3mini', 'Static-Lambda')": {
+      "mean_quality": 0.8040588888888889,
+      "id_quality": 0.861155,
+      "ood_quality": 0.7755108333333334,
+      "budget_ratio": 1.0052732767762174,
+      "hard_cap_fallback_rate": 0.25536666666666663,
+      "log_cost_mae_raw": null,
+      "log_cost_mae_cal": null
+    },
+    "('SPROUT-o3mini', 'Strongest')": {
+      "mean_quality": 0.9040199999999999,
+      "id_quality": 0.90718,
+      "ood_quality": 0.90244,
+      "budget_ratio": 9.507664240037993,
+      "hard_cap_fallback_rate": 0.0,
+      "log_cost_mae_raw": null,
+      "log_cost_mae_cal": null
+    },
+    "('SPROUT-o3mini', 'TrueC-PD (OracleCost-UB)')": {
+      "mean_quality": 0.8451191666666666,
+      "id_quality": 0.8547049999999999,
+      "ood_quality": 0.84032625,
+      "budget_ratio": 0.9922782653998967,
+      "hard_cap_fallback_rate": 5.555555555555555e-06,
+      "log_cost_mae_raw": null,
+      "log_cost_mae_cal": null
+    }
+  },
+  "suite4_by_control_dataset_method": {
+    "('Pure_ID_Control', 'RouterBench-0shot', 'BiCaR-Hier+EMA')": {
+      "mean_quality": 0.7538855555555556,
+      "id_quality": 0.7538855555555556,
+      "ood_quality": null,
+      "budget_ratio": 0.9847421684744014,
+      "hard_cap_fallback_rate": 2.222222222222222e-05,
+      "log_cost_mae_raw": 0.09977684251302284,
+      "log_cost_mae_cal": 0.09198631959282223
+    },
+    "('Pure_ID_Control', 'RouterBench-0shot', 'BiCaR-Hier+PD')": {
+      "mean_quality": 0.760218888888889,
+      "id_quality": 0.760218888888889,
+      "ood_quality": null,
+      "budget_ratio": 0.9795424018710138,
+      "hard_cap_fallback_rate": 4.444444444444444e-05,
+      "log_cost_mae_raw": 0.10090297358731964,
+      "log_cost_mae_cal": 0.09283864634150185
+    },
+    "('Pure_ID_Control', 'RouterBench-0shot', 'BiCaR-Hier+Pathwise')": {
+      "mean_quality": 0.75943,
+      "id_quality": 0.75943,
+      "ood_quality": null,
+      "budget_ratio": 0.9983016985094412,
+      "hard_cap_fallback_rate": 8.888888888888888e-05,
+      "log_cost_mae_raw": 0.10102906315726772,
+      "log_cost_mae_cal": 0.09305290717055957
+    },
+    "('Pure_ID_Control', 'RouterBench-0shot', 'BiCaR-Shared+PD')": {
+      "mean_quality": 0.7607266666666667,
+      "id_quality": 0.7607266666666667,
+      "ood_quality": null,
+      "budget_ratio": 0.9792150556370314,
+      "hard_cap_fallback_rate": 0.0,
+      "log_cost_mae_raw": 0.1006490167182245,
+      "log_cost_mae_cal": 0.09297864915028214
+    },
+    "('Pure_ID_Control', 'RouterBench-0shot', 'Cheapest')": {
+      "mean_quality": 0.30511,
+      "id_quality": 0.30511,
+      "ood_quality": null,
+      "budget_ratio": 0.05307789580422125,
+      "hard_cap_fallback_rate": 0.0,
+      "log_cost_mae_raw": null,
+      "log_cost_mae_cal": null
+    },
+    "('Pure_ID_Control', 'RouterBench-0shot', 'EMA-Pacer')": {
+      "mean_quality": 0.7531122222222223,
+      "id_quality": 0.7531122222222223,
+      "ood_quality": null,
+      "budget_ratio": 0.9843545249153175,
+      "hard_cap_fallback_rate": 0.0,
+      "log_cost_mae_raw": 0.09954973674627436,
+      "log_cost_mae_cal": 0.09954973674627436
+    },
+    "('Pure_ID_Control', 'RouterBench-0shot', 'PD-Base')": {
+      "mean_quality": 0.7598111111111111,
+      "id_quality": 0.7598111111111111,
+      "ood_quality": null,
+      "budget_ratio": 0.9790108653979405,
+      "hard_cap_fallback_rate": 4.444444444444444e-05,
+      "log_cost_mae_raw": 0.10069059936937304,
+      "log_cost_mae_cal": 0.10069059936937304
+    },
+    "('Pure_ID_Control', 'RouterBench-0shot', 'Pathwise-Pacer')": {
+      "mean_quality": 0.7592611111111112,
+      "id_quality": 0.7592611111111112,
+      "ood_quality": null,
+      "budget_ratio": 0.9983691559399203,
+      "hard_cap_fallback_rate": 0.00015555555555555554,
+      "log_cost_mae_raw": 0.10084251506239611,
+      "log_cost_mae_cal": 0.10084251506239611
+    },
+    "('Pure_ID_Control', 'RouterBench-0shot', 'Static-Lambda')": {
+      "mean_quality": 0.7630044444444445,
+      "id_quality": 0.7630044444444445,
+      "ood_quality": null,
+      "budget_ratio": 0.9624111755128456,
+      "hard_cap_fallback_rate": 0.0023777777777777777,
+      "log_cost_mae_raw": null,
+      "log_cost_mae_cal": null
+    },
+    "('Pure_ID_Control', 'RouterBench-0shot', 'Strongest')": {
+      "mean_quality": 0.78229,
+      "id_quality": 0.78229,
+      "ood_quality": null,
+      "budget_ratio": 3.6101173898812404,
+      "hard_cap_fallback_rate": 0.0,
+      "log_cost_mae_raw": null,
+      "log_cost_mae_cal": null
+    },
+    "('Pure_ID_Control', 'RouterBench-0shot', 'TrueC-PD (OracleCost-UB)')": {
+      "mean_quality": 0.7604966666666667,
+      "id_quality": 0.7604966666666667,
+      "ood_quality": null,
+      "budget_ratio": 0.9783725808998862,
+      "hard_cap_fallback_rate": 0.0,
+      "log_cost_mae_raw": null,
+      "log_cost_mae_cal": null
+    },
+    "('Pure_ID_Control', 'SPROUT-o3mini', 'BiCaR-Hier+EMA')": {
+      "mean_quality": 0.8613522222222223,
+      "id_quality": 0.8613522222222223,
+      "ood_quality": null,
+      "budget_ratio": 0.9808840737577097,
+      "hard_cap_fallback_rate": 0.0,
+      "log_cost_mae_raw": 0.4907335473140761,
+      "log_cost_mae_cal": 0.4669187584229112
+    },
+    "('Pure_ID_Control', 'SPROUT-o3mini', 'BiCaR-Hier+PD')": {
+      "mean_quality": 0.8673611111111111,
+      "id_quality": 0.8673611111111111,
+      "ood_quality": null,
+      "budget_ratio": 0.9810515450747456,
+      "hard_cap_fallback_rate": 0.0006888888888888888,
+      "log_cost_mae_raw": 0.49417610974919773,
+      "log_cost_mae_cal": 0.47052201301827057
+    },
+    "('Pure_ID_Control', 'SPROUT-o3mini', 'BiCaR-Hier+Pathwise')": {
+      "mean_quality": 0.86777,
+      "id_quality": 0.86777,
+      "ood_quality": null,
+      "budget_ratio": 0.9995159388455718,
+      "hard_cap_fallback_rate": 0.0005777777777777778,
+      "log_cost_mae_raw": 0.49681067970311266,
+      "log_cost_mae_cal": 0.4728680423183214
+    },
+    "('Pure_ID_Control', 'SPROUT-o3mini', 'BiCaR-Shared+PD')": {
+      "mean_quality": 0.8679233333333334,
+      "id_quality": 0.8679233333333334,
+      "ood_quality": null,
+      "budget_ratio": 0.979169493963565,
+      "hard_cap_fallback_rate": 0.0005333333333333334,
+      "log_cost_mae_raw": 0.48878324923286587,
+      "log_cost_mae_cal": 0.4699233385756745
+    },
+    "('Pure_ID_Control', 'SPROUT-o3mini', 'Cheapest')": {
+      "mean_quality": 0.6233666666666667,
+      "id_quality": 0.6233666666666667,
+      "ood_quality": null,
+      "budget_ratio": 0.04320278808655906,
+      "hard_cap_fallback_rate": 0.0,
+      "log_cost_mae_raw": null,
+      "log_cost_mae_cal": null
+    },
+    "('Pure_ID_Control', 'SPROUT-o3mini', 'EMA-Pacer')": {
+      "mean_quality": 0.8595744444444444,
+      "id_quality": 0.8595744444444444,
+      "ood_quality": null,
+      "budget_ratio": 0.9781858360337943,
+      "hard_cap_fallback_rate": 0.0,
+      "log_cost_mae_raw": 0.4895162847145781,
+      "log_cost_mae_cal": 0.4895162847145781
+    },
+    "('Pure_ID_Control', 'SPROUT-o3mini', 'PD-Base')": {
+      "mean_quality": 0.8666255555555556,
+      "id_quality": 0.8666255555555556,
+      "ood_quality": null,
+      "budget_ratio": 0.975360898145444,
+      "hard_cap_fallback_rate": 8.888888888888888e-05,
+      "log_cost_mae_raw": 0.48722930902136863,
+      "log_cost_mae_cal": 0.48722930902136863
+    },
+    "('Pure_ID_Control', 'SPROUT-o3mini', 'Pathwise-Pacer')": {
+      "mean_quality": 0.8665277777777778,
+      "id_quality": 0.8665277777777778,
+      "ood_quality": null,
+      "budget_ratio": 0.9993120617563898,
+      "hard_cap_fallback_rate": 0.0002888888888888889,
+      "log_cost_mae_raw": 0.4909061944012291,
+      "log_cost_mae_cal": 0.4909061944012291
+    },
+    "('Pure_ID_Control', 'SPROUT-o3mini', 'Static-Lambda')": {
+      "mean_quality": 0.8756044444444445,
+      "id_quality": 0.8756044444444445,
+      "ood_quality": null,
+      "budget_ratio": 0.9740584953916627,
+      "hard_cap_fallback_rate": 0.024577777777777775,
+      "log_cost_mae_raw": null,
+      "log_cost_mae_cal": null
+    },
+    "('Pure_ID_Control', 'SPROUT-o3mini', 'Strongest')": {
+      "mean_quality": 0.90284,
+      "id_quality": 0.90284,
+      "ood_quality": null,
+      "budget_ratio": 3.7888047390156268,
+      "hard_cap_fallback_rate": 0.0,
+      "log_cost_mae_raw": null,
+      "log_cost_mae_cal": null
+    },
+    "('Pure_ID_Control', 'SPROUT-o3mini', 'TrueC-PD (OracleCost-UB)')": {
+      "mean_quality": 0.8719255555555556,
+      "id_quality": 0.8719255555555556,
+      "ood_quality": null,
+      "budget_ratio": 0.96870636766728,
+      "hard_cap_fallback_rate": 0.0,
+      "log_cost_mae_raw": null,
+      "log_cost_mae_cal": null
+    },
+    "('UniformShift_5shot_PromptVisible', 'RouterBench-0to5shot', 'BiCaR-Hier+EMA')": {
+      "mean_quality": 0.8297777777777778,
+      "id_quality": 0.8301333333333333,
+      "ood_quality": 0.8294222222222222,
+      "budget_ratio": 0.8846651193953119,
+      "hard_cap_fallback_rate": 0.0,
+      "log_cost_mae_raw": 0.10914447880154612,
+      "log_cost_mae_cal": 0.03281393782877431
+    },
+    "('UniformShift_5shot_PromptVisible', 'RouterBench-0to5shot', 'BiCaR-Hier+PD')": {
+      "mean_quality": 0.8304666666666667,
+      "id_quality": 0.8312222222222222,
+      "ood_quality": 0.8297111111111111,
+      "budget_ratio": 0.8727689766654678,
+      "hard_cap_fallback_rate": 0.0,
+      "log_cost_mae_raw": 0.1090580314985823,
+      "log_cost_mae_cal": 0.032781933453920706
+    },
+    "('UniformShift_5shot_PromptVisible', 'RouterBench-0to5shot', 'BiCaR-Hier+Pathwise')": {
+      "mean_quality": 0.8318666666666666,
+      "id_quality": 0.8317333333333333,
+      "ood_quality": 0.8320000000000001,
+      "budget_ratio": 0.9259323337099741,
+      "hard_cap_fallback_rate": 2.222222222222222e-05,
+      "log_cost_mae_raw": 0.1097635249020876,
+      "log_cost_mae_cal": 0.0328686252160799
+    },
+    "('UniformShift_5shot_PromptVisible', 'RouterBench-0to5shot', 'BiCaR-Shared+PD')": {
+      "mean_quality": 0.8302555555555556,
+      "id_quality": 0.8310666666666666,
+      "ood_quality": 0.8294444444444444,
+      "budget_ratio": 0.8728906195804417,
+      "hard_cap_fallback_rate": 0.0,
+      "log_cost_mae_raw": 0.10906659596737227,
+      "log_cost_mae_cal": 0.03396880160286249
+    },
+    "('UniformShift_5shot_PromptVisible', 'RouterBench-0to5shot', 'Cheapest')": {
+      "mean_quality": 0.4048333333333333,
+      "id_quality": 0.26826666666666665,
+      "ood_quality": 0.5414,
+      "budget_ratio": 0.044617225703312134,
+      "hard_cap_fallback_rate": 0.0,
+      "log_cost_mae_raw": null,
+      "log_cost_mae_cal": null
+    },
+    "('UniformShift_5shot_PromptVisible', 'RouterBench-0to5shot', 'EMA-Pacer')": {
+      "mean_quality": 0.8297444444444444,
+      "id_quality": 0.8300444444444445,
+      "ood_quality": 0.8294444444444444,
+      "budget_ratio": 0.8862886984290537,
+      "hard_cap_fallback_rate": 0.0,
+      "log_cost_mae_raw": 0.10916292500336519,
+      "log_cost_mae_cal": 0.10916292500336519
+    },
+    "('UniformShift_5shot_PromptVisible', 'RouterBench-0to5shot', 'PD-Base')": {
+      "mean_quality": 0.8302111111111111,
+      "id_quality": 0.8308,
+      "ood_quality": 0.8296222222222221,
+      "budget_ratio": 0.877030764222255,
+      "hard_cap_fallback_rate": 2.222222222222222e-05,
+      "log_cost_mae_raw": 0.1091164420079465,
+      "log_cost_mae_cal": 0.1091164420079465
+    },
+    "('UniformShift_5shot_PromptVisible', 'RouterBench-0to5shot', 'Pathwise-Pacer')": {
+      "mean_quality": 0.8323555555555555,
+      "id_quality": 0.8310888888888889,
+      "ood_quality": 0.8336222222222223,
+      "budget_ratio": 0.9274371771317556,
+      "hard_cap_fallback_rate": 8.888888888888888e-05,
+      "log_cost_mae_raw": 0.10979347873145459,
+      "log_cost_mae_cal": 0.10979347873145459
+    },
+    "('UniformShift_5shot_PromptVisible', 'RouterBench-0to5shot', 'Static-Lambda')": {
+      "mean_quality": 0.6929222222222222,
+      "id_quality": 0.6271333333333333,
+      "ood_quality": 0.7587111111111111,
+      "budget_ratio": 1.000754646180176,
+      "hard_cap_fallback_rate": 0.3412111111111111,
+      "log_cost_mae_raw": null,
+      "log_cost_mae_cal": null
+    },
+    "('UniformShift_5shot_PromptVisible', 'RouterBench-0to5shot', 'Strongest')": {
+      "mean_quality": 0.8489666666666668,
+      "id_quality": 0.833,
+      "ood_quality": 0.8649333333333333,
+      "budget_ratio": 2.2379230587427075,
+      "hard_cap_fallback_rate": 0.0,
+      "log_cost_mae_raw": null,
+      "log_cost_mae_cal": null
+    },
+    "('UniformShift_5shot_PromptVisible', 'RouterBench-0to5shot', 'TrueC-PD (OracleCost-UB)')": {
+      "mean_quality": 0.8303444444444444,
+      "id_quality": 0.8315555555555555,
+      "ood_quality": 0.8291333333333333,
+      "budget_ratio": 0.8724583755596033,
+      "hard_cap_fallback_rate": 0.0,
+      "log_cost_mae_raw": null,
+      "log_cost_mae_cal": null
+    },
+    "('UniformShift_5shot_WrapperHidden', 'RouterBench-0to5shot', 'BiCaR-Hier+EMA')": {
+      "mean_quality": 0.8212111111111111,
+      "id_quality": 0.8115333333333333,
+      "ood_quality": 0.8308888888888889,
+      "budget_ratio": 0.8924421400379949,
+      "hard_cap_fallback_rate": 0.0,
+      "log_cost_mae_raw": 0.9468615603662016,
+      "log_cost_mae_cal": 0.5728576145203609
+    },
+    "('UniformShift_5shot_WrapperHidden', 'RouterBench-0to5shot', 'BiCaR-Hier+PD')": {
+      "mean_quality": 0.8237111111111111,
+      "id_quality": 0.8138000000000001,
+      "ood_quality": 0.8336222222222223,
+      "budget_ratio": 0.891149583022494,
+      "hard_cap_fallback_rate": 0.0002,
+      "log_cost_mae_raw": 0.946707468350565,
+      "log_cost_mae_cal": 0.5726469015928208
+    },
+    "('UniformShift_5shot_WrapperHidden', 'RouterBench-0to5shot', 'BiCaR-Hier+Pathwise')": {
+      "mean_quality": 0.8259222222222221,
+      "id_quality": 0.8153333333333334,
+      "ood_quality": 0.8365111111111111,
+      "budget_ratio": 0.9328286671327429,
+      "hard_cap_fallback_rate": 3.3333333333333335e-05,
+      "log_cost_mae_raw": 0.9464406036006193,
+      "log_cost_mae_cal": 0.5719850043339666
+    },
+    "('UniformShift_5shot_WrapperHidden', 'RouterBench-0to5shot', 'BiCaR-Shared+PD')": {
+      "mean_quality": 0.8243888888888888,
+      "id_quality": 0.8142,
+      "ood_quality": 0.8345777777777778,
+      "budget_ratio": 0.8925666148294256,
+      "hard_cap_fallback_rate": 0.0003888888888888889,
+      "log_cost_mae_raw": 0.9466966403323284,
+      "log_cost_mae_cal": 0.6604496311544873
+    },
+    "('UniformShift_5shot_WrapperHidden', 'RouterBench-0to5shot', 'Cheapest')": {
+      "mean_quality": 0.4048333333333333,
+      "id_quality": 0.26826666666666665,
+      "ood_quality": 0.5414,
+      "budget_ratio": 0.044617225703312134,
+      "hard_cap_fallback_rate": 0.0,
+      "log_cost_mae_raw": null,
+      "log_cost_mae_cal": null
+    },
+    "('UniformShift_5shot_WrapperHidden', 'RouterBench-0to5shot', 'EMA-Pacer')": {
+      "mean_quality": 0.8247888888888889,
+      "id_quality": 0.8138444444444445,
+      "ood_quality": 0.8357333333333333,
+      "budget_ratio": 0.8996627899603972,
+      "hard_cap_fallback_rate": 0.00023333333333333333,
+      "log_cost_mae_raw": 0.9465128168728134,
+      "log_cost_mae_cal": 0.9465128168728134
+    },
+    "('UniformShift_5shot_WrapperHidden', 'RouterBench-0to5shot', 'PD-Base')": {
+      "mean_quality": 0.8264888888888889,
+      "id_quality": 0.8153111111111111,
+      "ood_quality": 0.8376666666666667,
+      "budget_ratio": 0.900593102905294,
+      "hard_cap_fallback_rate": 0.0013777777777777777,
+      "log_cost_mae_raw": 0.9463996816999181,
+      "log_cost_mae_cal": 0.9463996816999181
+    },
+    "('UniformShift_5shot_WrapperHidden', 'RouterBench-0to5shot', 'Pathwise-Pacer')": {
+      "mean_quality": 0.8281555555555555,
+      "id_quality": 0.8162,
+      "ood_quality": 0.8401111111111111,
+      "budget_ratio": 0.9360587457033993,
+      "hard_cap_fallback_rate": 0.0001111111111111111,
+      "log_cost_mae_raw": 0.9461737319397207,
+      "log_cost_mae_cal": 0.9461737319397207
+    },
+    "('UniformShift_5shot_WrapperHidden', 'RouterBench-0to5shot', 'Static-Lambda')": {
+      "mean_quality": 0.6690777777777778,
+      "id_quality": 0.5982444444444445,
+      "ood_quality": 0.7399111111111111,
+      "budget_ratio": 1.000758305695319,
+      "hard_cap_fallback_rate": 0.4060111111111111,
+      "log_cost_mae_raw": null,
+      "log_cost_mae_cal": null
+    },
+    "('UniformShift_5shot_WrapperHidden', 'RouterBench-0to5shot', 'Strongest')": {
+      "mean_quality": 0.8489666666666668,
+      "id_quality": 0.833,
+      "ood_quality": 0.8649333333333333,
+      "budget_ratio": 2.2379230587427075,
+      "hard_cap_fallback_rate": 0.0,
+      "log_cost_mae_raw": null,
+      "log_cost_mae_cal": null
+    },
+    "('UniformShift_5shot_WrapperHidden', 'RouterBench-0to5shot', 'TrueC-PD (OracleCost-UB)')": {
+      "mean_quality": 0.8298777777777778,
+      "id_quality": 0.8312222222222222,
+      "ood_quality": 0.8285333333333333,
+      "budget_ratio": 0.8803309645053228,
+      "hard_cap_fallback_rate": 0.0,
+      "log_cost_mae_raw": null,
+      "log_cost_mae_cal": null
+    }
+  }
+}

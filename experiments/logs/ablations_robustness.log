@@ -1,0 +1,90 @@
+=== BiCaR Ablations, Robustness, H5 Failure-Boundary & Efficiency Suite ===
+Loaded SPROUT (43012 rows, 14 models) and RouterBench-0shot (36481 rows, 11 models)
+  Prepared RouterBench-0shot:MBPP           in 23.9s
+  Prepared RouterBench-0shot:Chinese-Eval   in 32.3s
+  Prepared RouterBench-0shot:GSM8K          in 27.6s
+  Prepared RouterBench-0shot:Enterprise-NLP in 30.7s
+  Prepared RouterBench-0shot:MMLU           in 29.7s
+  Prepared SPROUT-o3mini:RAGBench       in 34.1s
+  Prepared SPROUT-o3mini:MMLU-Pro       in 44.5s
+  Prepared SPROUT-o3mini:GPQA           in 48.0s
+  Prepared SPROUT-o3mini:MuSR           in 28.1s
+  Prepared SPROUT-o3mini:MATH           in 25.2s
+
+--- Suite A: Architectural Ablations & Honest Negative Findings ---
+  MBPP         | PD=0.6353 Sh=0.6502 PM=0.6376 Hier=0.6479 UnbRLS=0.6508(||w||=5.6) OSPR=0.5825 Hull(4)=0.5594 TrueC=0.6537
+  Chinese-Eval | PD=0.5948 Sh=0.6004 PM=0.5998 Hier=0.6031 UnbRLS=0.6055(||w||=1.5) OSPR=0.4739 Hull(4)=0.4593 TrueC=0.6181
+  RAGBench     | PD=0.8716 Sh=0.8738 PM=0.8759 Hier=0.8748 UnbRLS=0.8727(||w||=9.0) OSPR=0.8725 Hull(3)=0.8669 TrueC=0.8813
+  MMLU-Pro     | PD=0.8308 Sh=0.8330 PM=0.8294 Hier=0.8340 UnbRLS=0.8343(||w||=4.4) OSPR=0.8272 Hull(3)=0.8122 TrueC=0.8440
+  GPQA         | PD=0.7164 Sh=0.7177 PM=0.7136 Hier=0.7117 UnbRLS=0.7091(||w||=2.8) OSPR=0.7119 Hull(3)=0.6758 TrueC=0.7365
+  5x-PriceShock| PD=0.8191(post:0.8075) Sh=0.8194 PM=0.8388 Hier=0.8373(post:0.8336) UnbRLS=0.8380 TrueC=0.8496
+
+--- Suite B1: pi_ood Sweep ---
+  MBPP       pi=0.00 | Static=0.7564 PD=0.7552 BiCaR=0.7554 (d=+0.0002)
+  MBPP       pi=0.20 | Static=0.4526 PD=0.6760 BiCaR=0.7012 (d=+0.0252)
+  MBPP       pi=0.40 | Static=0.4030 PD=0.6353 BiCaR=0.6479 (d=+0.0127)
+  MBPP       pi=0.60 | Static=0.3846 PD=0.6042 BiCaR=0.6069 (d=+0.0027)
+  RAGBench   pi=0.00 | Static=0.8635 PD=0.8510 BiCaR=0.8521 (d=+0.0011)
+  RAGBench   pi=0.20 | Static=0.8610 PD=0.8607 BiCaR=0.8622 (d=+0.0015)
+  RAGBench   pi=0.40 | Static=0.8558 PD=0.8716 BiCaR=0.8748 (d=+0.0032)
+  RAGBench   pi=0.60 | Static=0.8576 PD=0.8815 BiCaR=0.8895 (d=+0.0079)
+
+--- Suite B2: Theorem 2b Heavy-Tailed eta Bang-Bang Sweep ---
+  RAGBench   eta=0.005 | PD=0.8749 (lam_sd=30.4) BiCaR=0.8754
+  RAGBench   eta=0.020 | PD=0.8716 (lam_sd=100.8) BiCaR=0.8748
+  RAGBench   eta=0.080 | PD=0.8540 (lam_sd=308.3) BiCaR=0.8619
+  RAGBench   eta=0.250 | PD=0.8213 (lam_sd=982.2) BiCaR=0.8311
+  MMLU-Pro   eta=0.005 | PD=0.8390 (lam_sd=26.3) BiCaR=0.8402
+  MMLU-Pro   eta=0.020 | PD=0.8308 (lam_sd=103.2) BiCaR=0.8340
+  MMLU-Pro   eta=0.080 | PD=0.7969 (lam_sd=388.1) BiCaR=0.8006
+  MMLU-Pro   eta=0.250 | PD=0.7413 (lam_sd=1187.9) BiCaR=0.7480
+  MBPP       eta=0.005 | PD=0.6349 (lam_sd=58.2) BiCaR=0.6680
+  MBPP       eta=0.020 | PD=0.6353 (lam_sd=176.2) BiCaR=0.6479
+  MBPP       eta=0.080 | PD=0.6241 (lam_sd=672.4) BiCaR=0.6114
+  MBPP       eta=0.250 | PD=0.5834 (lam_sd=2020.1) BiCaR=0.5591
+
+--- Suite B3: BiCaR Hyperparameter Stability Grid ---
+  MBPP       | 27-point grid delta vs PD: min=+0.0144, med=+0.0178, max=+0.0209 (100% positive)
+  RAGBench   | 27-point grid delta vs PD: min=+0.0010, med=+0.0031, max=+0.0058 (100% positive)
+
+--- Suite B4: Predictor Backbone Robustness (Ridge, HistGBR, MLP) ---
+  MBPP       ridge_dense | PD=0.6353 BiCaR=0.6479 (d=+0.0127) MAE:0.77->0.23 (17.8s)
+  MBPP       hgb         | PD=0.6676 BiCaR=0.6710 (d=+0.0034) MAE:0.30->0.20 (113.2s)
+/Users/adityasharma/anaconda3/lib/python3.11/site-packages/sklearn/neural_network/_multilayer_perceptron.py:691: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (40) reached and the optimization hasn't converged yet.
+  warnings.warn(
+  MBPP       mlp         | PD=0.6436 BiCaR=0.6446 (d=+0.0010) MAE:0.22->0.23 (31.4s)
+  RAGBench   ridge_dense | PD=0.8716 BiCaR=0.8748 (d=+0.0032) MAE:0.60->0.48 (4.5s)
+  RAGBench   hgb         | PD=0.8664 BiCaR=0.8684 (d=+0.0020) MAE:0.47->0.41 (66.0s)
+/Users/adityasharma/anaconda3/lib/python3.11/site-packages/sklearn/neural_network/_multilayer_perceptron.py:691: ConvergenceWarning: Stochastic Optimizer: Maximum iterations (40) reached and the optimization hasn't converged yet.
+  warnings.warn(
+  RAGBench   mlp         | PD=0.8629 BiCaR=0.8637 (d=+0.0008) MAE:0.59->0.48 (32.1s)
+
+--- Suite B5: SPROUT Portfolio Ablation (With vs Without openai-o3-mini) ---
+  RAGBench   | 14m(o3): d=+0.0032 | 13m(no-o3): d=+0.0044
+  MMLU-Pro   | 14m(o3): d=+0.0032 | 13m(no-o3): d=+0.0018
+  GPQA       | 14m(o3): d=-0.0047 | 13m(no-o3): d=-0.0044
+
+--- Suite C: 10-Domain Cost-Shift Heterogeneity & H5 Boundary Diagnostic ---
+  Router:MBPP           | rho=[4.11x..12.03x] MAE:0.77->0.23 (-69.7%) | dQ=+0.0127 dID=+0.0338 TrueCGap=+0.0184
+  Router:Chinese-Eval   | rho=[0.48x..0.85x] MAE:0.54->0.21 (-60.5%) | dQ=+0.0083 dID=-0.0034 TrueCGap=+0.0232
+  Router:GSM8K          | rho=[1.60x..3.22x] MAE:0.29->0.14 (-51.0%) | dQ=+0.0085 dID=+0.0164 TrueCGap=+0.0147
+  Router:Enterprise-NLP | rho=[0.84x..1.46x] MAE:0.15->0.14 (- 7.7%) | dQ=-0.0016 dID=+0.0002 TrueCGap=+0.0049
+  Router:MMLU           | rho=[1.08x..1.17x] MAE:0.17->0.14 (-13.6%) | dQ=+0.0016 dID=+0.0014 TrueCGap=+0.0027
+  SPROUT:RAGBench       | rho=[0.32x..0.74x] MAE:0.60->0.48 (-20.2%) | dQ=+0.0032 dID=+0.0028 TrueCGap=+0.0097
+  SPROUT:MMLU-Pro       | rho=[0.29x..1.12x] MAE:0.49->0.44 (- 9.8%) | dQ=+0.0032 dID=-0.0012 TrueCGap=+0.0132
+  SPROUT:GPQA           | rho=[0.55x..2.03x] MAE:0.44->0.44 (- 1.4%) | dQ=-0.0047 dID=+0.0007 TrueCGap=+0.0200
+  SPROUT:MuSR           | rho=[0.81x..1.57x] MAE:0.43->0.35 (-19.3%) | dQ=+0.0027 dID=+0.0020 TrueCGap=+0.0040
+  SPROUT:MATH           | rho=[0.39x..1.21x] MAE:0.50->0.46 (- 6.8%) | dQ=+0.0006 dID=+0.0026 TrueCGap=+0.0169
+  Mechanism Check across 10 domains: corr(logC_MAE_red, delta_Q): Pearson r=0.874 (p=0.0009), Spearman rho=0.939 (p=0.0001)
+
+--- Suite D: Computational Efficiency Benchmark ---
+  Static             | 0.0091 ms/query (109,961 q/s)
+  PD-Base            | 0.0522 ms/query (19,166 q/s)
+  EMA-Pacer          | 0.0498 ms/query (20,071 q/s)
+  Pathwise-Pacer     | 0.0647 ms/query (15,450 q/s)
+  BiCaR-Shared       | 0.1312 ms/query (7,624 q/s)
+  BiCaR-PerModel     | 0.1012 ms/query (9,885 q/s)
+  BiCaR-Hier (PD)    | 0.1710 ms/query (5,848 q/s)
+  BiCaR-Hier (EMA)   | 0.1720 ms/query (5,814 q/s)
+
+Saved ablations_robustness.json & efficiency_benchmark.json. Peak RSS=669.3 MB. Elapsed=1218.7s

@@ -1,0 +1,653 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=0.90in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage[numbers,sort&compress]{natbib}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=teal!60!black,
+  urlcolor=blue!60!black,
+  pdftitle={Online Cost Calibration for Budget-Constrained Multi-LLM Routing: A Theoretical and Empirical Study of Price Drift, Domain Shift, and Predictor Strength},
+  pdfauthor={[TO BE COMPLETED BY CANDIDATE / SUPERVISOR]}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{observation}{Observation}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cX}{\mathcal{X}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\bicar}{\textsc{BiCaR}}
+\newcommand{\bicarhier}{\textsc{BiCaR-Hier}}
+\newcommand{\bicarsh}{\textsc{BiCaR-Shared}}
+\newcommand{\bicarpm}{\textsc{BiCaR-PerModel}}
+\newcommand{\ewma}{\texttt{EWMA-PM}}
+
+\title{\textbf{Online Cost Calibration for Budget-Constrained Multi-LLM Routing:\\A Theoretical and Empirical Study of Price Drift, Domain Shift, and Predictor Strength}}
+
+\author{
+  \texttt{[TO BE COMPLETED BY CANDIDATE / SUPERVISOR]}\\
+  \texttt{[Department / Institution --- TO BE COMPLETED BY CANDIDATE / SUPERVISOR]}\\
+  M.Tech Computer Science / Artificial Intelligence Research Manuscript
+}
+
+\date{November 26, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Production large language model (LLM) gateways route incoming prompts across model portfolios whose per-query API costs span two orders of magnitude ($72\times$ to $352\times$), subject to cumulative dollar budgets. While offline routers fail whenever prompt domains or API prices shift, recent online budget-paced routers assume that ground-truth quality labels arrive after every request. Real-world serving gateways rarely observe online quality labels, yet every API completion returns exact token counts and realized dollar bills. We prove that running standard primal--dual, exponential moving average, or pathwise budget pacers label-free exposes them to \emph{heterogeneous cost-shift blindness}: a scalar shadow price absorbs uniform global scaling (Observation~\ref{obs:unif}), but incurs strictly positive asymptotic regret whenever realized-to-predicted cost ratios vary across models or prompt domains (Theorem~\ref{thm:kkt}). This mismatch triggers cross-slice starvation, concavity-driven oscillation loss, and unavoidable single-call budget tail breaches under heavy-tailed reasoning bills (Propositions~\ref{prop:sym}--\ref{prop:hardcap}). Across $25{,}385$ routing streams spanning \textsc{SPROUT}, \textsc{RouterBench}, strictly blind external \textsc{FusionBench}, and \textsc{AutoBench-2026-10} under clustered Holm--Bonferroni inference, we compare three sub-millisecond receipt-only calibrators. Although hierarchical contextual calibration (\bicarhier{}) reduces log-cost error most broadly, simpler per-model exponential smoothing (\ewma{}) outperforms \bicarhier{} on routing accuracy across $8$ of $9$ isolated tariff-shock models ($p = 0.012$) and blind mixed-domain shifts. We trace this reversal analytically to slower forgetting and $43.4\%$ alternating-update shared-intercept spillover. These results define a practical two-regime deployment rule---per-model EWMA for tariff drift and shared linear calibration (\bicarsh{}, $1.69\,\text{ms/query}$ end-to-end versus $19.84\,\text{ms/query}$ for gradient-boosted trees) for shared prompt-structure shifts---bounded by nonlinear backbone capacity, passive price-cut blindness, inverted reasoning cost--quality correlation, and heavy-tailed single-call overruns.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Serving gateways that manage multiple large language models (LLMs) must balance answer quality against strict operating budgets. Modern model pools combine inexpensive open-weight endpoints, mid-tier chat models, and costly long-reasoning models (LRMs). Across major benchmarks, mean per-query API cost spans $72.0\times$ on \textsc{RouterBench}~\citep{Hu2024240312031}, $119.0\times$ on \textsc{SPROUT}~\citep{Somerstep2025250203261}, and $352.5\times$ across 20 frontier models in \textsc{AutoBench-2026-10}. Offline routers learn predictors of each model's quality and cost, then select a fixed tradeoff penalty $\lambda$ on historical validation data~\citep{Ong2024240618665,Ding2024240414618,Dekoninck2024241010347,Somerstep2025250203261,Mei2025OA53}. That static calibration breaks down whenever deployment conditions change. When out-of-distribution (OOD) prompts generate longer answers, when few-shot templates inflate input length, or when providers revise API tariffs mid-flight, static routers exhaust their budgets early and collapse into cheapest-model fallback on $27.2\%$ to $40.6\%$ of requests.
+
+Online budget pacers avoid early exhaustion by adjusting a dynamic per-dollar penalty---the \emph{dual shadow price} $\lambda_t$---using realized spend feedback from prior queries~\citep{Panda2025250821141,TabernerMiller2026260400136,Qin2026261105835,balseiro2022best}. Whenever spending runs ahead of target, $\lambda_t$ rises and steers traffic toward cheaper models; when budget slack grows, $\lambda_t$ relaxes. Existing online budget-paced routers, however, assume that ground-truth quality or preference labels $y_t$ arrive after each request~\citep{Panda2025250821141,TabernerMiller2026260400136,Anjarlekar2026261022695,Qin2026261105835}. In production multi-tenant gateways, online correctness labels are rarely available, and running automated LLM judges adds steep latency and evaluation bias. By contrast, \emph{every API completion returns exact token counts and the realized dollar invoice $c_t$ immediately and free of charge}.
+
+This asymmetry defines the \textbf{label-free online budget-constrained routing} problem. Quality and cost predictors $(\hat{q}_m(x), \hat{c}_m(x))$ are trained offline on historical in-distribution (ID) prompts and frozen before deployment. Before invoking an LLM (\emph{ex-ante}), the router sees only the prompt $x_t$ and its frozen predictions. After completion (\emph{ex-post}), the router sees only the realized dollar bill $c_t$ of the selected model $m_t$, with zero online quality labels. The simplest label-free strategy drops quality updates from an online pacer, choosing $m_t = \arg\max_m [\hat{q}_m(x_t) - \lambda_t \hat{c}_m(x_t)]$ and updating $\lambda_t$ solely from realized spend residuals $c_t - b$.
+
+In this work, we show that label-free scalar pacing suffers from a fundamental geometric failure we call \textbf{Heterogeneous Cost-Shift Blindness}. Across 10 leave-one-domain-out (LODO) folds---where an entire prompt category is held out during offline training---the realized-to-predicted cost ratio $\rho_m(x) = c_m(x)/\hat{c}_m(x)$ does not move uniformly. Instead, median per-model OOD ratios span $0.29\times$ to $12.03\times$ (Figure~\ref{fig:arch_het}b). Short code prompts (\textsc{MBPP}, median 87 characters) trigger long outputs that underprice bills by $4.11\times$ to $12.03\times$. Long factual-QA contexts (\textsc{RAGBench}, median 3,034 characters) yield terse answers that overprice bills by $0.32\times$ to $0.74\times$. Chinese--Japanese--Korean (CJK) prompts trigger byte-fallback tokenization differences across models, and mid-stream API price hikes multiply one model's cost by $3\times$ to $5\times$ while leaving competitors unchanged. A single scalar shadow price $\lambda_t$ can absorb a uniform shift cleanly, but it cannot simultaneously correct opposite mispricings across models or interleaved prompt slices.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{../results/figures/fig1_architecture_kkt_geometry.png}
+  \caption{(a) \textbf{Online Billing-Calibrated Routing (\bicar{}) label-free loop:} ex-ante cost estimates $\hat{c}_m(x_t)$ are multiplicatively calibrated from realized dollar invoices $c_t$ before entering any drop-in budget pacer, with zero online quality labels. (b) \textbf{Empirical cost-shift heterogeneity:} realized-to-predicted cost ratios span $0.29\times$ to $12.03\times$ across 10 held-out domains (inter-model spread up to $3.90\times$), contrasting sharply with the uniform $4.87\times$ to $4.94\times$ \textsc{RouterBench} $0\to 5$-shot shift ($1.43\%$ spread).}
+  \label{fig:arch_het}
+\end{figure}
+
+To investigate how far lightweight, receipt-only online calibration can solve this failure---and where it reaches hard structural limits---we ask four research questions:
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item \textbf{RQ1 (Theory):} Under what conditions does label-free scalar pacing remain optimal versus incur irreducible Karush--Kuhn--Tucker (KKT) regret, and can any ex-ante routing mask enforce a strict hard spending cap under heavy-tailed reasoning bills?
+  \item \textbf{RQ2 (Model Complexity vs.\ Simplicity):} Does hierarchical contextual calibration (\bicarhier{}) outperform simpler per-model exponential smoothing (\ewma{}) and shared contextual linear calibration (\bicarsh{}) on downstream routing accuracy across blind domain shifts and API tariff shocks?
+  \item \textbf{RQ3 (Predictor Strength \& Regime Structure):} How do offline predictor capacity (fast linear Ridge versus nonlinear gradient-boosted trees) and residual variance structure govern whether online billing calibration improves routing quality?
+  \item \textbf{RQ4 (Operational Boundaries \& Stability):} What causes long-horizon online estimators to diverge numerically, and which deployment conditions fundamentally defeat passive receipt-only calibration?
+\end{itemize}
+
+Our study makes three primary contributions:
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+  \item \textbf{Structural Theory of Label-Free Billing Shift (Section~\ref{sec:theory}):} We prove an exact dichotomy between uniform scalar invariance (Observation~\ref{obs:unif}) and heterogeneous KKT impossibility for static and interleaved-stream adaptive pacers (Theorem~\ref{thm:kkt}), alongside symmetric cross-slice starvation (Proposition~\ref{prop:sym}), oscillation loss (Proposition~\ref{prop:jensen}), prior-art-credited discounted-ridge stability versus recursive least squares (RLS) wind-up (Proposition~\ref{prop:bg}), and ex-ante hard-cap impossibility (Proposition~\ref{prop:hardcap}).
+  \item \textbf{Mechanistic Diagnosis of Hierarchical Calibration Failure (Sections~\ref{sec:method} and~\ref{sec:shocks}):} Evaluating $25{,}385$ streams under clustered Holm--Bonferroni testing reveals that simpler \ewma{} beats coupled \bicarhier{} on routing accuracy across tariff shocks ($8$ of $9$ models, $p = 0.012$) and blind external mixed-domain shifts. We prove analytically that alternating Gauss--Seidel updates slow shock tracking by $3.1\times$ to $3.4\times$ and leak $43.4\%$ of a single model's price hike onto every unchanged model.
+  \item \textbf{Regime-Boundary Deployment Map and Four Failure Limits (Sections~\ref{sec:setup}--\ref{sec:discussion}):} Combining 2-way Analysis of Variance (ANOVA), blind external \textsc{FusionBench} validation, and single-threaded CPU timing yields a clear operating rule---\ewma{} for tariff drift and \bicarsh{} with fast linear backbones ($1.69\,\text{ms/query}$, $11.7\times$ faster than trees) for shared prompt-structure shifts---together with four empirical negative boundaries.
+\end{enumerate}
+
+The rest of the paper is organized as follows. Section~\ref{sec:related} situates our work along three assumption axes. Section~\ref{sec:theory} develops the theoretical framework, and Section~\ref{sec:method} introduces the receipt-only calibration family. Section~\ref{sec:setup} details our four-study protocol and clustered statistical inference. Section~\ref{sec:results} presents empirical results, root-cause proofs, and negative boundaries, and Section~\ref{sec:discussion} synthesizes practical deployment guidance and limitations.
+
+\section{Related Work and Positioning}
+\label{sec:related}
+
+Prior research on cost-aware LLM routing divides cleanly along three operational axes: whether tradeoff weights adapt online to cumulative budgets, whether online adaptation requires ground-truth quality labels, and whether cost estimators remain numerically stable under sparse non-stationary features (Table~\ref{tab:positioning}).
+
+\paragraph{Offline Multi-LLM Routing, Cascades, and Uncertainty Calibration.}
+Early serving systems demonstrated that routing or cascading across cheap and frontier models saves substantial cost without sacrificing average accuracy, pioneered by \textsc{FrugalGPT}~\citep{Chen2023230505176} and \textsc{AutoMix}~\citep{Aggarwal2023231012963}. Standardized multi-model benchmarks---\textsc{RouterBench}~\citep{Hu2024240312031}, \textsc{SPROUT}~\citep{Somerstep2025250203261}, \textsc{FusionBench}~\citep{Feng2025250710540}, and \textsc{LLMRouterBench}~\citep{Li2026260107206}---accelerated supervised routers including \textsc{Hybrid LLM}~\citep{Ding2024240414618}, \textsc{RouteLLM}~\citep{Ong2024240618665}, unified routing--cascading~\citep{Dekoninck2024241010347}, \textsc{Universal Model Routing}~\citep{Jitkrittum2025250208773}, \textsc{OmniRouter}~\citep{Mei2025OA53}, and minimax-optimal \textsc{CARROT}~\citep{Somerstep2025250203261}. Recent extensions analyze offline strong-model overpayment (\textsc{EquiRouter}~\citep{Lai2026EquiRouter}) and provider-side Stackelberg pricing games (\textsc{PriLLM}~\citep{Guo2025PriLLM}). A parallel line calibrates quality uncertainty or selective-classification risk through confidence tokens~\citep{Chuang2024241013284}, standard-versus-reasoning routing (\textsc{CP-Router}~\citep{Su2025250519970}), risk-aware \textsc{RACER}~\citep{hao2026racer}, calibrated cascades (\textsc{UCCI}~\citep{kotte2026ucci}), dependence-aware conformal routing (\textsc{CopRoute}~\citep{Kasa2026261013276}), and deployment-commitment auditing (\textsc{MARC}~\citep{Hu2026261120417}). Because these client-side methods fix cost predictors and tradeoff multipliers before deployment, none close the loop on realized post-call bills when prompt domains or API tariffs shift.
+
+\paragraph{Online Budget-Paced Allocation and Label-Free Routing.}
+Online resource allocation draws on stochastic~\citep{badanidiyuru2013bandits}, contextual~\citep{Agrawal2016CBwK}, adversarial~\citep{Immorlica2022OA48}, and non-stationary~\citep{Liu2022OA56} Bandits with Knapsacks (BwK), as well as dual mirror descent~\citep{balseiro2022best} and budget-paced autobidding~\citep{Lucier2024OA49}. Recent LLM routers adapt these controllers to cumulative token budgets: \textsc{PILOT}~\citep{Panda2025250821141} and \textsc{BaRP}~\citep{Wei2025BaRP} pair contextual bandits with preference feedback; \textsc{ParetoBandit}~\citep{TabernerMiller2026260400136} uses EMA-smoothed primal--dual pacing; \citet{Anjarlekar2026261022695} enforce chance constraints with online preference learning; \textsc{ADP-HT}~\citep{Qin2026261105835} introduces pathwise remaining-budget pacing with tail-cost learning; \citet{Zhai2026260414853} optimize constrained test-time compute for reasoning models; and \textsc{DR-Sparse}~\citep{Lee2026DRSparse}, \textsc{WISERouter}~\citep{Li2026WISERouter}, and \textsc{SLARouter}~\citep{Woisetschlaeger2026SLARouter} learn online from shadow audits, reward means, or binary user satisfaction signals. Every one of these online budget routers assumes online correctness, reward, or satisfaction labels $y_t$.
+
+In the label-free regime, \textsc{Smoothie}~\citep{guha2024smoothie} routes without quality labels by combining candidate completions via weak-supervision latent modeling, without cumulative budget pacing or online cost calibration. Concurrent work by \citet{Chen2026PoolRouting} adopts online exponential moving average token calibration inside a vLLM serving pool. Building on this label-free setting, our contribution isolates the KKT geometry of heterogeneous cost shifts, explains analytically why hierarchical coupling loses to simple per-model smoothing under price drift, and maps exact deployment boundaries across predictor strengths.
+
+\paragraph{Dataset Shift, Regularized Recursive Estimation, and Additive Backfitting.}
+Predictive models degrade sharply under distribution shift~\citep{Guo2017170604599,Ovadia2019190602530}, motivating geometric OOD detection~\citep{Sun2022220406507,Yang2024CR36} and disciplined selective-classification evaluation~\citep{Traub2024240701032}. For online linear estimation itself, we build directly on classical system identification and bandit theory. Adaptive control theory established decades ago that unregularized forgetting-factor RLS suffers exponential covariance wind-up whenever input features lack persistency of excitation~\citep{Johnstone1982ExpConvRLS,Goodwin1984Adaptive,Ljung1999SystemID}. Classical remedies include variable and directional forgetting~\citep{Fortescue1981VFF,Kulhavy1984DirectionalForgetting,Bittanti1990DirectionalForgetting}, exponentially reset or leaky regularization---\textsc{EFRA}~\citep{Salgado1988EFRA}, $\sigma$-modification~\citep{Ioannou1996RobustAdaptive}, Leaky RLS~\citep{Horita2004LeakyRLS}, and \textsc{GF-RLS}~\citep{Lai2024GFRLS}---discounted linear bandit ridge regression (\textsc{D-LinUCB}~\citep{Russac2019DLinUCB}), covariance shrinkage~\citep{ledoit2003well}, and factorized UD/QR covariance updates~\citep{Bierman1977Factorization,Sayed2008AdaptiveFilters}. Similarly, combining shared and per-arm linear terms in \bicarhier{} parallels \textsc{Hybrid LinUCB}~\citep{Li2010HybridLinUCB} and additive backfitting~\citep{Buja1989Backfitting}---a classical connection that directly explains its alternating-update intercept spillover during single-model price shocks.
+
+\begin{table}[t]
+\centering
+\caption{Positioning of this study along operational assumption axes relative to prior multi-LLM routing literature.}
+\label{tab:positioning}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llcccc}
+\toprule
+Routing Paradigm & Representative Works & Online Budget & Label-Free & Online Cost & Regime \& Stability \\
+ & & Pacing & Online & Calibration & Analysis \\
+\midrule
+Offline Routers \& Cascades & FrugalGPT~\citep{Chen2023230505176}, RouteLLM~\citep{Ong2024240618665}, CARROT~\citep{Somerstep2025250203261}, OmniRouter~\citep{Mei2025OA53} & No & N/A & No & Offline Pareto only \\
+Risk \& Uncertainty Routers & CP-Router~\citep{Su2025250519970}, RACER~\citep{hao2026racer}, UCCI~\citep{kotte2026ucci}, MARC~\citep{Hu2026261120417} & No & Partial & No & Offline risk bounds \\
+Online Labeled BwK Routers & PILOT~\citep{Panda2025250821141}, ParetoBandit~\citep{TabernerMiller2026260400136}, ADP-HT~\citep{Qin2026261105835}, WISERouter~\citep{Li2026WISERouter} & Yes & No & Labeled & Regret with online $y_t$ \\
+Label-Free Consensus / Pool EMA & Smoothie~\citep{guha2024smoothie}, Pool Routing~\citep{Chen2026PoolRouting} & Pool only & Yes & Unbudgeted / EMA & Serving throughput \\
+\midrule
+\textbf{This Work (\bicar{} Study)} & \textbf{KKT Theory + \ewma{} / \bicarsh{} / \bicarhier{}} & \textbf{Yes (drop-in)} & \textbf{Yes (100\%)} & \textbf{Receipt-only} & \textbf{KKT + ANOVA + 4 Limits} \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\section{Theoretical Framework: Heterogeneous Cost-Shift Blindness}
+\label{sec:theory}
+
+Before presenting formal statements, consider the physical serving loop. Prompts arrive one by one over a horizon of $T$ requests under a total dollar budget $B = Tb$. Before calling any model, offline predictors estimate each candidate model's answer quality $\hat{q}_m(x_t)$ and dollar cost $\hat{c}_m(x_t)$. The router selects one model $m_t$, sends the prompt, and receives the answer together with the exact dollar bill $c_t$. It never sees whether the answer was correct online, nor what unchosen models would have charged. Table~\ref{tab:notation} summarizes our collision-free notation.
+
+\begin{table}[t]
+\centering
+\caption{Standardized, collision-free mathematical notation used throughout the paper.}
+\label{tab:notation}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{ll|ll}
+\toprule
+Symbol & Meaning & Symbol & Meaning \\
+\midrule
+$\cM = \{1,\dots,M\}$ & Candidate LLM portfolio; $m_0$ cheapest fallback & $\rho_m(x) = c_m(x)/\hat{c}_m(x)$ & Realized-to-predicted billing ratio \\
+$q_m(x), \hat{q}_m(x) \in [0,1]$ & True and ex-ante predicted answer quality & $\delta_m(x) = \ln \rho_m(x)$ & True log-billing residual (in nats) \\
+$c_m(x), \hat{c}_m(x) > 0$ & Realized and ex-ante predicted dollar cost & $z_t \in [-B_z, B_z]$ & Clipped observed log-billing residual \\
+$y_t$ & Unobserved online quality label (never used) & $\psi_t \in \R^{19},\; \psi_{m,t} \in \R^2$ & Shared ($d_{\mathrm{sh}}=19$) and per-model ($d_m=2$) cues \\
+$b > 0,\; B = Tb$ & Per-query and total horizon dollar budget & $A_{\mathrm{sh}}, g_{\mathrm{sh}}, w_{\mathrm{sh}}$ & Discounted Gram matrix, RHS vector, weights \\
+$\mathrm{Spend}/B = C_{\mathrm{cum}}/B$ & Realized cumulative spend divided by total budget & $\gamma, \mu$ & Forgetting factor and undecayed ridge anchor \\
+$\lambda_t \ge 0,\; \eta > 0$ & Dual shadow price and dual pacing step size & $\kappa_{\mathrm{sh}}, \kappa_m$ & Steady-state shrinkage products $(1-\gamma)\mu$ \\
+$n_{\mathrm{rem},t} = T - t$ & Queries remaining from step $t$ onward & $r_S$ & Spearman rank correlation coefficient \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+Let $\cF_{t-1} := \sigma(\{(x_s, m_s, c_{s, m_s})\}_{s=1}^{t-1})$ denote the history available before query $t$ arrives---past prompts, chosen models, and realized dollar bills, with no future peek and no quality labels. A label-free policy selects $m_t \in \cM$ using only $\cF_{t-1}$ and the current prompt $x_t$.
+
+\subsection{Exact 1D Convex Dual Benchmark}
+
+\emph{Intuition.} Suppose an offline oracle knows every query's true quality and true bill in advance and wants to maximize total accuracy within total budget $B$. Finding the optimal routing across $T$ queries looks like a massive optimization problem, yet because only one scalar budget links all queries, it collapses to choosing a single ``bang-for-the-buck'' cutoff $\lambda^*$. At that cutoff, every query simply picks the model maximizing $(\text{quality} - \lambda^* \cdot \text{cost})$.
+
+Formally, let $c_{\min} := \frac{1}{T}\sum_{t=1}^T \min_m c_{t,m}$ and define the offline fractional linear program (LP) over per-query probability distributions $p_t \in \Delta_M$:
+\begin{equation}
+  \mathrm{OPT}(b) := \max_{\{p_t \in \Delta_M\}_{t=1}^T} \left\{ \frac{1}{T}\sum_{t=1}^T \sum_{m=1}^M p_{t,m} q_{t,m} \;\middle|\; \frac{1}{T}\sum_{t=1}^T \sum_{m=1}^M p_{t,m} c_{t,m} \le b \right\}.
+  \label{eq:opt_primal}
+\end{equation}
+
+\begin{proposition}[Exact 1D Convex Dual of $\mathrm{OPT}(b)$]
+\label{prop:dual}
+For every feasible budget $b \ge c_{\min}$, Equation~\eqref{eq:opt_primal} satisfies strong duality:
+\begin{equation}
+  \mathrm{OPT}(b) = \min_{\lambda \ge 0} h(\lambda; b), \qquad h(\lambda; b) := \lambda b + \frac{1}{T}\sum_{t=1}^T \max_{m \in \cM}\big(q_{t,m} - \lambda c_{t,m}\big),
+  \label{eq:opt_dual}
+\end{equation}
+where $h(\lambda; b)$ is convex and piecewise linear in $\lambda$ and attains its minimum at a finite $\lambda^* \ge 0$. Because one scalar budget couples $T$ simplex blocks, an optimal basic solution is deterministic on at least $T - 1$ queries (integrality gap $O(1/T)$). For a query distribution $x \sim \cP$ satisfying Slater's strict feasibility condition $b > \E[\min_m c_m(x)]$, the population frontier $Q^*(b) = \inf_{\lambda \ge 0}\{\lambda b + \E_x[\max_m(q_m(x) - \lambda c_m(x))]\}$ is attained by policy $\Pi^*$ and dual price $\lambda^* \ge 0$ if and only if they satisfy pointwise Lagrangian maximality, budget feasibility, and complementary slackness.
+\end{proposition}
+
+\subsection{Uniform Scalar Invariance Versus Heterogeneous KKT Impossibility}
+
+\emph{Intuition.} Before proving when scalar pacing breaks down, we ask when it succeeds effortlessly. Suppose every prompt and every model suddenly costs $5\times$ more than predicted (for instance, because every prompt wraps five identical few-shot examples). Changing all prices by the same factor merely changes currency units: multiplying the shadow price $\lambda$ by $5$ restores the exact same model choice on every query.
+
+\begin{observation}[Uniform Cost-Shift Scalar Invariance]
+\label{obs:unif}
+Assume accurate ex-ante quality predictions ($\hat{q}_m = q_m$), an almost-everywhere unique maximizer at $\lambda^*$, a non-saturating dual ceiling ($\tilde{\lambda} < \lambda_{\max}$), and a globally uniform billing multiplier $\rho_m(x) \equiv \alpha > 0$ (so $c_m(x) = \alpha \hat{c}_m(x)$ for all $x, m$). Setting $\tilde{\lambda} := \alpha \lambda^*$ preserves identical pointwise maximizers $\arg\max_m \{q_m(x) - \tilde{\lambda}\hat{c}_m(x)\} = \arg\max_m \{q_m(x) - \lambda^* c_m(x)\}$, gives dual equivalence $\tilde{h}(\alpha\lambda; b) = h(\lambda; b)$, and incurs zero asymptotic KKT regret ($\Delta Q_{\mathrm{KKT}}^{\mathrm{unif}} = 0$).
+\end{observation}
+
+\emph{Intuition for Theorem~\ref{thm:kkt}.} Think of the shadow price $\lambda_t$ as a single global volume knob penalizing expensive models. Now suppose short code prompts cost $6\times$ more than predicted (because answers are long), while long factual-QA prompts cost $2\times$ less than predicted (because answers are brief). Turning $\lambda_t$ upward fixes the code prompts, but makes factual-QA prompts look artificially overpriced. Turning $\lambda_t$ downward fixes factual QA, but lets code prompts burn the budget. When both prompt types arrive interleaved---or when one model triples in price while rivals stay flat---no single scalar value can align both decisions simultaneously.
+
+To formalize this geometry, define the \emph{supporting-hyperplane gap} $\Delta_{\mathrm{Lag}}(x, m; \lambda^*) := \max_k (q_k(x) - \lambda^* c_k(x)) - (q_m(x) - \lambda^* c_m(x)) \ge 0$. Geometrically, a slope-$\lambda^*$ tangent line touches the top of the query's true quality--cost envelope, and $\Delta_{\mathrm{Lag}}$ measures how far below that optimal tangent line model $m$ sits. By strong duality (Lemma~1 in Appendix~\ref{app:proofs}), \emph{every} budget-feasible policy $\Pi$ obeys the exact regret identity
+\begin{equation}
+  Q^*(b) - \E_x\big[\langle \Pi(x), q(x) \rangle\big] = \lambda^*\big(b - \E_x[\langle \Pi(x), c(x) \rangle]\big) + \E_x\!\left[\sum_{m=1}^M \Pi_m(x)\,\Delta_{\mathrm{Lag}}(x, m; \lambda^*)\right].
+  \label{eq:regret_id}
+\end{equation}
+For any model pair $(i, j)$ with $\hat{c}_j(x) > \hat{c}_i(x)$, let $r_{i \to j}^{\mathrm{hat}}(x) := (q_j(x) - q_i(x))/(\hat{c}_j(x) - \hat{c}_i(x))$ denote the \emph{perceived} quality gain per predicted dollar. An uncalibrated scalar router ranks models using $q_m(x) - \lambda \hat{c}_m(x) = q_m(x) - (\lambda/\rho_m(x))c_m(x)$, warping the supporting slope unevenly across queries and models.
+
+\begin{theorem}[Heterogeneous Cost-Shift KKT Impossibility and Mixing Scope]
+\label{thm:kkt}
+Assume $\hat{q}_m = q_m$ and a binding budget $b \in (c_{\min}, c_{\max}^{\mathrm{opt}})$ with $\lambda^* > 0$. Suppose $\rho_m(x)$ exhibits active-boundary heterogeneity: there exist measurable positive-probability regions $\cS_{\mathrm{low}}, \cS_{\mathrm{high}} \subseteq \cX$, margin $\varepsilon > 0$, and thresholds $0 < \tau_{\mathrm{low}} < \tau_{\mathrm{high}}$ such that:
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+  \item For every $x \in \cS_{\mathrm{low}}$, some upgrade pair $(i,j)$ with $\hat{c}_j(x) > \hat{c}_i(x)$ has $j$ uniquely KKT-optimal ($\Delta_{\mathrm{Lag}}(x,m;\lambda^*) \ge \varepsilon$ for all $m \neq j$), yet $r_{i \to j}^{\mathrm{hat}}(x) \le \tau_{\mathrm{low}}$;
+  \item For every $x \in \cS_{\mathrm{high}}$, some pair $(i',j')$ with $\hat{c}_{j'}(x) > \hat{c}_{i'}(x)$ has $i'$ uniquely KKT-optimal ($\Delta_{\mathrm{Lag}}(x,m;\lambda^*) \ge \varepsilon$ for all $m \neq i'$), yet $r_{i' \to j'}^{\mathrm{hat}}(x) \ge \tau_{\mathrm{high}}$.
+\end{enumerate}
+Let $m_{\mathrm{uncal}}(x; \lambda) \in \arg\max_m \{q_m(x) - \lambda \hat{c}_m(x)\}$. Then:
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+  \item \textbf{Static Scalar Impossibility:} For every budget-feasible scalar $\lambda \ge 0$,
+  $$\Delta Q_{\mathrm{KKT}}(\lambda) := Q^*(b) - \E_x\big[q_{m_{\mathrm{uncal}}(x;\lambda)}(x)\big] \ge \varepsilon \min\big\{\Prob(\cS_{\mathrm{low}}),\, \Prob(\cS_{\mathrm{high}})\big\} > 0.$$
+  \item \textbf{Adaptive Trajectory Impossibility on Mixed Streams:} For every budget-feasible $\cF_{t-1}$-measurable adaptive trajectory $\{\lambda_t\}_{t=1}^T$ on an i.i.d.\ stream $x_t \stackrel{\mathrm{i.i.d.}}{\sim} \cP$ (where $\lambda_t \perp x_t$, holding operationally when regime run-length $L \ll 1/\eta$), with empirical multiplier distribution $\cL$, $\Delta Q_{\mathrm{KKT}}(\cL) \ge \varepsilon \min\{\Prob(\cS_{\mathrm{low}}), \Prob(\cS_{\mathrm{high}})\} > 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Proof Sketch]
+Partition $[0, \infty)$ at $\tau_{\mathrm{low}}$. If $\lambda > \tau_{\mathrm{low}}$, then $i$ strictly beats $j$ on $\cS_{\mathrm{low}}$, forcing regret at least $\varepsilon\,\Prob(\cS_{\mathrm{low}})$. If $\lambda \le \tau_{\mathrm{low}} < \tau_{\mathrm{high}}$, then $j'$ strictly beats $i'$ on $\cS_{\mathrm{high}}$, forcing regret at least $\varepsilon\,\Prob(\cS_{\mathrm{high}})$. Thus the lower bound holds uniformly for every $\lambda \ge 0$. Averaging over $\lambda \sim \cL$ and $x \sim \cP$ in either order via Fubini's theorem yields Part~(2) whenever $\lambda_t \perp x_t$. (Full proof in Appendix~\ref{app:proofs}.)
+\end{proof}
+
+\emph{Operational Scope Boundary.} Part~(2) requires $\lambda_t$ to be approximately independent of the incoming prompt domain $x_t$. When traffic arrives in long contiguous single-domain bursts ($L \gtrsim 1/\eta$), a scalar pacer can temporarily track the active block over time, narrowing pure domain-shift regret. Within-block \emph{model-heterogeneous} shifts---such as an unannounced price hike on one model or per-model CJK tokenizer inflation---nevertheless preserve scalar impossibility even as $L \to \infty$.
+
+\subsection{Cross-Slice Starvation and Oscillation Loss}
+
+\emph{Intuition.} When an uncalibrated pacer serves a mixed stream of ID and OOD prompts under a shared budget, the resulting error is not merely diffuse noise---it systematically transfers spending away from one traffic slice onto the other. If OOD prompts are unexpectedly expensive ($\rho_{\mathrm{OOD}} > \rho_{\mathrm{ID}}$), their hidden bills push $\lambda_t$ upward and starve normal ID prompts of strong models. Symmetrically, if OOD prompts are cheaper than predicted ($\rho_{\mathrm{OOD}} < \rho_{\mathrm{ID}}$), they appear artificially expensive and starve themselves.
+
+\begin{proposition}[Symmetric Cross-Slice Starvation]
+\label{prop:sym}
+Consider a mixed stream $\cP_{\mathrm{mix}} = (1 - \pi_{\mathrm{OOD}})\cP_{\mathrm{ID}} + \pi_{\mathrm{OOD}}\cP_{\mathrm{OOD}}$ ($\pi_{\mathrm{OOD}} \in (0,1)$) under shared budget $b$, with $\hat{q}_m = q_m$ and distinct slice ratios $\rho_{\mathrm{ID}} \neq \rho_{\mathrm{OOD}}$. Let $C_s(\theta)$ and $Q_s(\theta)$ denote expected spend and quality on slice $s \in \{\mathrm{ID}, \mathrm{OOD}\}$ under true-cost slope $\theta$. Whenever calibrated $\lambda^* > 0$ and uncalibrated $\lambda_{\mathrm{mix}} > 0$ clear the budget tightly with strictly decreasing $C_s$ near $\lambda^*$, $\lambda^*$ lies strictly between $\theta_{\mathrm{ID}} = \lambda_{\mathrm{mix}}/\rho_{\mathrm{ID}}$ and $\theta_{\mathrm{OOD}} = \lambda_{\mathrm{mix}}/\rho_{\mathrm{OOD}}$. When $\rho_{\mathrm{OOD}} > \rho_{\mathrm{ID}}$ (e.g., \textsc{MBPP}, \textsc{GSM8K}), ID prompts lose at least $\lambda^*(C_{\mathrm{ID}}(\lambda^*) - C_{\mathrm{ID}}(\theta_{\mathrm{ID}})) > 0$; symmetrically, when $\rho_{\mathrm{OOD}} < \rho_{\mathrm{ID}}$ (e.g., \textsc{RAGBench}, \textsc{Chinese-Eval}, \textsc{MMLU-Pro}), OOD prompts lose at least $\lambda^*(C_{\mathrm{OOD}}(\lambda^*) - C_{\mathrm{OOD}}(\theta_{\mathrm{OOD}})) > 0$.
+\end{proposition}
+
+\emph{Intuition for Proposition~\ref{prop:jensen}.} Accuracy exhibits diminishing returns as budget rises (a concave frontier). Consequently, swinging wildly between overspending and underspending always produces lower average quality than pacing steadily at the same average spend.
+
+\begin{proposition}[Concave-Frontier Oscillation Loss]
+\label{prop:jensen}
+The population frontier $Q^*(b)$ is concave and non-decreasing on $[c_{\min}, \infty)$. On a stationary i.i.d.\ stream ($x_t \perp \lambda_t$), any online dual policy with random $\lambda_t$, conditional spend $B_t := \E[c_{m(\lambda_t)}(x) \mid \lambda_t]$, and mean spend $\bar{b} := \E[B_t] \le b$ obeys $\E[Q(\lambda_t)] \le \E[Q^*(B_t)] \le Q^*(\bar{b}) \le Q^*(b)$, with gap at least $\frac{\mu_Q}{2}\mathrm{Var}(B_t)$ under $\mu_Q$-strong concavity.
+\end{proposition}
+
+This concavity penalty motivates conservative dual step sizes ($\eta \le 0.02$), which we verify empirically in Study~3.
+
+\subsection{Discounted Ridge Stability and Ex-Ante Hard-Cap Impossibility}
+
+\emph{Intuition for Proposition~\ref{prop:bg}.} Online linear calibrators must adapt to recent shifts without blowing up on prompt cues that stay silent for thousands of queries (such as CJK or code markers during English prose traffic). Standard forgetting-factor RLS updates an inverse covariance matrix $P_t$ via Sherman--Morrison subtraction, dividing silent directions by $\gamma < 1$ on every step. That silent variance grows exponentially as $\gamma^{-t}$ (\emph{covariance wind-up}) until the matrix condition number $\mathrm{cond}_2(P_t)$ exceeds double-precision float64 accuracy ($\sim 4.5 \times 10^{15}$), causing floating-point subtraction to produce negative eigenvalues and catastrophic weight blow-up. Maintaining the forward Gram matrix $A_t$ with a fixed, undecayed ridge floor $+\mu I$---a well-established technique from discounted linear bandits~\citep{Russac2019DLinUCB} and regularized adaptive control~\citep{Salgado1988EFRA,Horita2004LeakyRLS,Lai2024GFRLS}---prevents wind-up unconditionally.
+
+\begin{proposition}[Discounted Ridge Spectral Stability vs.\ RLS Wind-Up~\citep{Russac2019DLinUCB,Salgado1988EFRA,Horita2004LeakyRLS,Lai2024GFRLS}]
+\label{prop:bg}
+Fix dimension $d \ge 1$, forgetting factor $\gamma \in (0,1)$, undecayed ridge anchor $\mu > 0$, residual bound $B_z > 0$, and feature radius $R > 0$. Initialize $A_0 = 0_{d\times d}$, $g_0 = 0_d$, and update $A_t = \gamma A_{t-1} + \psi_t\psi_t^\top$, $g_t = \gamma g_{t-1} + z_t\psi_t$, $w_t = (A_t + \mu I_d)^{-1} g_t$ with $\|\psi_t\|_2 \le R$.
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+  \item For every $t \ge 1$, $A_t + \mu I_d$ is unconditionally symmetric positive definite (SPD) with $\lambda_{\min}(A_t + \mu I_d) \ge \mu > 0$ and $\mathrm{cond}_2(A_t + \mu I_d) < 1 + \frac{R^2}{\mu(1-\gamma)}$.
+  \item Whenever $|z_t| \le B_z$ for all $t \ge 1$---which holds identically for standalone \bicarsh{}, \bicarpm{}, and cross-residual-clipped \bicarhier{}---every iterate satisfies $\|g_t\|_2 < \frac{B_z R}{1-\gamma}$ and $\|w_t\|_2 < \frac{B_z R}{\mu(1-\gamma)}$.
+  \item \textbf{(Corollary~4.1 --- RLS Wind-Up)} Textbook forgetting-factor RLS initialized at $P_0 \succ 0$ obeys $P_t^{-1} = \gamma^t P_0^{-1} + A_t$. Along any unexcited direction $v \perp \mathrm{span}\{\psi_1,\dots,\psi_t\}$, $v^\top P_t v \ge \lambda_{\min}(P_0)\|v\|_2^2 \gamma^{-t} \to +\infty$, eventually breaking float64 SPD.
+\end{enumerate}
+\end{proposition}
+
+\emph{Intuition for Proposition~\ref{prop:hardcap}.} Finally, think of calling a reasoning LLM like riding in a taxi whose meter only prints the fare after the ride ends. Even if the router checks its estimated remaining balance before dispatching a query, a single unpredicted chain-of-thought loop can arrive with an invoice larger than the entire leftover budget. No pre-call filter can stop an overrun after the call has already executed.
+
+\begin{proposition}[Ex-Ante Hard-Cap Impossibility]
+\label{prop:hardcap}
+Consider any sequential router choosing $m_t \in \cM$ measurably with respect to $\sigma(\cF_{t-1}, x_t)$ where realized cost $c_{t, m_t}$ is revealed ex-post. Whenever a selectable model satisfies $\Prob(c_{t, m_t} > B - C_{\mathrm{cum}, t-1} \mid \cF_{t-1}, x_t) > 0$, no ex-ante affordability mask based on $\hat{c}_{t,m}$ can guarantee $C_{\mathrm{cum}, T} \le B$ almost surely. Ex-ante masks therefore operate strictly as soft reserve guards; strict spending caps require provider-side \texttt{max\_tokens} limits or prepaid account hard stops.
+\end{proposition}
+
+\emph{Exact Monte Carlo Verification.} On a $40{,}000$-query synthetic verification benchmark (seed 42, full table in Appendix~\ref{app:proofs}), Observation~\ref{obs:unif} yields $\Delta Q_{\mathrm{KKT}}^{\mathrm{unif}} = 0.000000$ ($\tilde{\lambda}/\lambda^* = 3.000000$), Theorem~\ref{thm:kkt} yields $\Delta Q_{\mathrm{KKT}} = +2.07\,\text{pp}$ even with true quality labels, Proposition~\ref{prop:sym} yields $-4.67\,\text{pp}$ ID starvation and $+6.15\,\text{pp}$ recovery, and Proposition~\ref{prop:bg} holds with $\max\|w_t\|_2 = 0.439 \ll 30.62$ while unregularized RLS reaches $\lambda_{\max}(P_{1000}) = 5{,}790.89$ (matching $0.25 \cdot 0.99^{-1000}$ to 15 significant digits).
+
+\section{Online Receipt-Only Billing Calibration Family}
+\label{sec:method}
+
+\emph{Intuition for Log-Cost Calibration.} Because billing errors act multiplicatively---a $5\times$ tariff hike or a $4\times$ output-length jump multiplies dollar cost---modeling the natural logarithm $\delta_m(x) = \ln(c_m(x)/\hat{c}_m(x))$ turns multiplicative shifts into additive linear regression. Once an estimator predicts the log-shift $\hat{\delta}_{t,m}$ (measured in \emph{nats}, where $+0.21$ nats equals a $e^{0.21} - 1 \approx +23\%$ cost increase), multiplying the offline estimate yields a strictly positive calibrated cost $\hat{c}_{t,m}^{\mathrm{eff}} = \hat{c}_m(x_t)\exp(\hat{\delta}_{t,m})$.
+
+We evaluate three lightweight, label-free calibrators that plug identically into three standard budget pacers---Primal--Dual (\texttt{PD-Base}), Exponential Moving Average (\texttt{EMA-Pacer}~\citep{TabernerMiller2026260400136}), and Pathwise (\texttt{Pathwise-Pacer}~\citep{Qin2026261105835}). Given the realized invoice $c_t$ of chosen model $m_t$, every calibrator observes only the clipped log-billing residual
+\begin{equation}
+  z_t := \mathrm{clip}\!\left(\ln\frac{\max(c_t, 10^{-8})}{\max(\hat{c}_{m_t}(x_t), 10^{-8})},\; -B_z,\; B_z\right), \qquad B_z = 3.0.
+  \label{eq:zt}
+\end{equation}
+
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+  \item \textbf{Per-Model Exponentially Weighted Moving Average (\ewma{}):} Maintains just two scalars $(n_m, s_m)$ per model, updated \emph{only when model $m$ is called}, with forgetting factor $\gamma_{\mathrm{pm}} = 0.95$ (event-time half-life $h_{1/2} = \ln 2 / |\ln 0.95| = 13.5$ visits) and shrinkage $\mu_{\mathrm{pm}} = 2.0$:
+  \begin{equation}
+    n_{m_t} \gets \gamma_{\mathrm{pm}} n_{m_t} + 1, \qquad s_{m_t} \gets \gamma_{\mathrm{pm}} s_{m_t} + z_t, \qquad \hat{\delta}_{t,m}^{\mathrm{EWMA}} = \mathrm{clip}\!\left(\frac{s_m}{n_m + \mu_{\mathrm{pm}}},\; c_{\mathrm{lo}},\; c_{\mathrm{hi}}\right).
+    \label{eq:ewma}
+  \end{equation}
+  \item \textbf{Shared Contextual Discounted Ridge (\bicarsh{}):} Pools receipts from \emph{all} models to fit a single $d_{\mathrm{sh}} = 19$-dimensional discounted ridge vector $w_{\mathrm{sh}}$ over an intercept plus 18 standardized, $[-5, 5]$-clipped ex-ante prompt features (10 fast surface cues such as character length, line breaks, code/math symbols, and non-ASCII ratio, plus top-8 Term Frequency--Inverse Document Frequency [TF-IDF] Singular Value Decomposition [SVD] components fit strictly on training data), using $\gamma_{\mathrm{sh}} = 0.992$ and $\mu_{\mathrm{sh}} = 30.0$:
+  \begin{equation}
+    A_{\mathrm{sh}} \gets \gamma_{\mathrm{sh}} A_{\mathrm{sh}} + \psi_t\psi_t^\top, \quad g_{\mathrm{sh}} \gets \gamma_{\mathrm{sh}} g_{\mathrm{sh}} + z_t\psi_t, \quad w_{\mathrm{sh}} = (A_{\mathrm{sh}} + \mu_{\mathrm{sh}} I_{19})^{-1} g_{\mathrm{sh}}, \quad \hat{\delta}_{t,m}^{\mathrm{Sh}} = \mathrm{clip}(\psi_t^\top w_{\mathrm{sh}}, c_{\mathrm{lo}}, c_{\mathrm{hi}}).
+    \label{eq:shared}
+  \end{equation}
+  \item \textbf{Hierarchical Shared + Per-Model Discounted Ridge (\bicarhier{}):} Combines the shared contextual vector $w_{\mathrm{sh}} \in \R^{19}$ with a compact $d_m = 2$-dimensional per-model vector $w_m$ over $\psi_{m,t} = [1, \phi_{\mathrm{non\_ascii}}(x_t)]^\top$ (an intercept plus standardized non-ASCII ratio capturing CJK tokenizer drift), updated via alternating Gauss--Seidel residual splitting ($\gamma_m = 0.985, \mu_m = 15.0$, Algorithm~\ref{alg:bicar}):
+  \begin{equation}
+    \hat{\delta}_{t,m}^{\mathrm{Hier}} = \mathrm{clip}\!\big(\psi_t^\top w_{\mathrm{sh}} + \psi_{m,t}^\top w_m,\; c_{\mathrm{lo}},\; c_{\mathrm{hi}}\big), \qquad \hat{c}_{t,m}^{\mathrm{eff}} = \hat{c}_m(x_t)\exp\!\big(\hat{\delta}_{t,m}^{\mathrm{Hier}}\big).
+    \label{eq:hier}
+  \end{equation}
+\end{enumerate}
+
+In \bicarhier{}, both Gauss--Seidel cross-residuals are clipped to $[-B_z, B_z]$ by default so Proposition~\ref{prop:bg}'s norm envelope holds unconditionally. Across $3{,}255$ paired runs, this 1-line clip changes empirical accuracy by less than $0.01\,\text{pp}$ ($90\%$--$100\%$ exact ties), acting purely as a mathematical soundness safeguard.
+
+\begin{algorithm}[t]
+\caption{\bicarhier{}: Drop-In Online Label-Free Billing Calibration}
+\label{alg:bicar}
+\begin{algorithmic}[1]
+\Require Horizon $T$, $M$ models, budget $b > 0$ ($B=Tb$), fallback $m_0$ with prior cost $c_{\mathrm{fb}}$, initial $\lambda_0$, ex-ante $(\hat{q}, \hat{c})$, standardized cues $\phi(x_t) \in [-5,5]^{18}$, drop-in pacer $\in \{\text{PD-Base}, \text{EMA-Pacer}, \text{Pathwise-Pacer}\}$ with step $\eta$.
+\State \textbf{Defaults:} $d_{\mathrm{sh}}=19, d_m=2, \gamma_{\mathrm{sh}}=0.992, \mu_{\mathrm{sh}}=30.0, K_{\mathrm{res}}=5, \gamma_m=0.985, \mu_m=15.0, B_z=3.0, [c_{\mathrm{lo}},c_{\mathrm{hi}}]=[-2.2,2.5], b_s=\max(b,10^{-6}), \lambda_{\max}=100/b_s$.
+\State Initialize $A_{\mathrm{sh}} \gets 0_{19\times 19},\; g_{\mathrm{sh}} \gets 0_{19},\; w_{\mathrm{sh}} \gets 0_{19}$; for each $m \in \cM$: $A_m \gets 0_{2\times 2},\; g_m \gets 0_2,\; w_m \gets 0_2$; $\lambda \gets \mathrm{clip}(\lambda_0, 0, \lambda_{\max})$, $e_{\mathrm{ema}} \gets 0$, $C_{\mathrm{cum}} \gets 0$.
+\For{$t = 0, \dots, T-1$}
+  \State $n_{\mathrm{rem},t} \gets T - t$, $B_{\mathrm{rem}} \gets B - C_{\mathrm{cum}}$, $\psi_t \gets [1, \phi(x_t)^\top]^\top$, $\psi_{m,t} \gets [1, \phi_{\mathrm{non\_ascii}}(x_t)]^\top$.
+  \If{$B_{\mathrm{rem}} \le (n_{\mathrm{rem},t} - 1)c_{\mathrm{fb}} + 0.5 c_{\mathrm{fb}}$}
+    \State $m_t \gets m_0$ \Comment{Soft ex-ante reserve guard fallback}
+  \Else
+    \State $\hat{\delta}_{t,m} \gets \mathrm{clip}(\psi_t^\top w_{\mathrm{sh}} + \psi_{m,t}^\top w_m, c_{\mathrm{lo}}, c_{\mathrm{hi}})$; $\hat{c}_{t,m}^{\mathrm{eff}} \gets \hat{c}_m(x_t)\exp(\hat{\delta}_{t,m})$ for all $m \in \cM$.
+    \State Set $\lambda_{\mathrm{eff}} \gets \mathrm{clip}(\lambda (b / \max(B_{\mathrm{rem}}/n_{\mathrm{rem},t}, 10^{-8}))^{1.5}, 0, \lambda_{\max})$ if Pathwise, else $\lambda$.
+    \State $s_m \gets \hat{q}_m(x_t) - \lambda_{\mathrm{eff}} \hat{c}_{t,m}^{\mathrm{eff}}$; mask models with $\hat{c}_{t,m}^{\mathrm{eff}} > 1.15 \max(B_{\mathrm{rem}}-(n_{\mathrm{rem},t}-1)c_{\mathrm{fb}}, c_{\mathrm{fb}})$.
+    \State $m_t \gets \arg\max_{m \in \cM} s_m$.
+  \EndIf
+  \State Invoke model $m_t$; observe \textbf{only} realized invoice $c_t = c_{t, m_t}$ (quality label $y_t$ is never observed); $C_{\mathrm{cum}} \gets C_{\mathrm{cum}} + c_t$.
+  \State $z_t \gets \mathrm{clip}(\ln(\max(c_t,10^{-8})/\max(\hat{c}_{m_t}(x_t),10^{-8})), -B_z, B_z)$.
+  \State $z_{\mathrm{sh}} \gets \mathrm{clip}(z_t - \psi_{m,t}^\top w_{m_t}, -B_z, B_z)$; $A_{\mathrm{sh}} \gets \gamma_{\mathrm{sh}} A_{\mathrm{sh}} + \psi_t\psi_t^\top$; $g_{\mathrm{sh}} \gets \gamma_{\mathrm{sh}} g_{\mathrm{sh}} + z_{\mathrm{sh}}\psi_t$.
+  \State If $(t+1)\bmod K_{\mathrm{res}} = 0$ or $t < 20$: solve $(A_{\mathrm{sh}} + \mu_{\mathrm{sh}} I_{19}) w_{\mathrm{sh}} = g_{\mathrm{sh}}$.
+  \State $z_{\mathrm{mod}} \gets \mathrm{clip}(z_t - \psi_t^\top w_{\mathrm{sh}}, -B_z, B_z)$; $A_{m_t} \gets \gamma_m A_{m_t} + \psi_{m,t}\psi_{m,t}^\top$; $g_{m_t} \gets \gamma_m g_{m_t} + z_{\mathrm{mod}}\psi_{m,t}$; solve $(A_{m_t} + \mu_m I_2) w_{m_t} = g_{m_t}$.
+  \State Update $\lambda$ via drop-in pacer: PD ($\Delta\lambda = \frac{\eta}{b_s}\frac{c_t-b}{b_s}$), EMA ($\beta_{\mathrm{ema}}=0.10$), or Pathwise.
+\EndFor
+\end{algorithmic}
+\end{algorithm}
+
+\emph{Compute, Memory, and Exact Reduction.} Algorithm~\ref{alg:bicar} executes under $2{,}000$ floating-point operations per query ($O(d_{\mathrm{sh}}^2 + M d_m + d_{\mathrm{sh}}^3/K_{\mathrm{res}} + d_m^3)$) and holds just 417 \texttt{float64} scalars ($\approx 3.3\,\text{KB}$ RAM at $M = 14$), independent of horizon $T$. Disabling calibration ($\hat{\delta}_{t,m} \equiv 0$) reproduces the underlying base pacer bit-identically ($\max|\Delta| \le 2.22 \times 10^{-16}$), cleanly isolating the causal effect of online cost calibration.
+
+\section{Experimental Design, Benchmarks, and Statistical Protocol}
+\label{sec:setup}
+
+\paragraph{Benchmarks and Anti-Leakage Verification.}
+We evaluate across four public, SHA-256-verified benchmarks totaling $25{,}385$ routing streams ($24{,}025$ multi-split and prospective streams plus $1{,}360$ post-pilot LODO/control streams; zero missing values):
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item \textbf{\textsc{SPROUT-o3mini}~\citep{Somerstep2025250203261}:} $43{,}012$ deduplicated prompts across 14 LLMs ($119.0\times$ cost span) and 6 domains, with per-model input/output token counts matching official tariffs identically.
+  \item \textbf{\textsc{RouterBench} (0-shot and 5-shot)~\citep{Hu2024240312031}:} $36{,}481$ clean 0-shot and $36{,}469$ clean 5-shot prompts across 11 LLMs ($72.0\times$ span), including $26{,}802$ deduplicated aligned pairs whose 0-to-5-shot cost ratio is $4.87\times$--$4.94\times$ ($1.43\%$ inter-model dispersion).
+  \item \textbf{\textsc{FusionBench} (Strictly Blind External Validation)~\citep{Feng2025250710540}:} $6{,}286$ complete prompts across 20 open-weight LLMs (16 with complete pricing/token logs) and 14 domains, evaluated strictly under frozen defaults locked before running any \textsc{FusionBench} experiment. Exact hash and 200-character prefix checks verify \textbf{0/6,286} prompt overlap with \textsc{SPROUT} or \textsc{RouterBench}; 7 of 14 total domains and 5 of 8 LODO folds (\texttt{trivia\_qa}, \texttt{squad}, \texttt{openbook\_qa}, \texttt{commonsense\_qa}, \texttt{boolq}, plus zero-overlap \texttt{math}, \texttt{gpqa}, \texttt{mbpp}) are strictly unseen by name.
+  \item \textbf{\textsc{AutoBench-2026-10} (CC-BY-4.0):} $201$ joined raw-text prompts across 20 frontier October-2026 LLMs ($352.5\times$ cost span), used as a small-$N$ heavy-tailed reasoning stress test.
+\end{itemize}
+
+Every fold verifies zero prompt-hash intersection across training (60\%), validation (20\%, used strictly to initialize $\lambda_0$), ID test (20\%), and held-out OOD test splits. All featurizers, predictors (linear \textsc{Ridge}, Histogram-based Gradient-Boosted Regression [\textsc{HistGBR}], and Multilayer Perceptron [\textsc{MLP}]), and Duan smearing bias corrections---which adjust exponentiated log-cost predictions for retransformation bias---are fit strictly on training prompts.
+
+\paragraph{Four Semantically Structured Studies and Baselines.}
+To prevent ambiguity across experiments, we organize all $25{,}385$ streams into four studies:
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+  \item \textbf{Study 1 --- Cross-Domain Shift (LODO):} Multi-split LODO across 10 \textsc{SPROUT}+\textsc{RouterBench} domains, zero-overlap internal holdouts (including 7 unseen-split domains), and strictly blind external \textsc{FusionBench} (8 domains), comparing interleaved mixed streams against contiguous OOD bursts under \textsc{Ridge} and \textsc{HistGBR} backbones.
+  \item \textbf{Study 2 --- Provider Tariff Drift \& Mid-Stream Price Shocks:} Unannounced $3\times$/$5\times$ hikes, $1\times\text{In}/5\times\text{Out}$ asymmetric hikes, $0.3\times$ cuts, gradual drift, and simultaneous multi-provider revisions across \textsc{SPROUT} token tables, \textsc{SPROUT}+\textsc{RouterBench} multi-split bill drift ($n=5$ unique target models), and blind external \textsc{FusionBench} shocks ($n=4$ unique target models).
+  \item \textbf{Study 3 --- Uniform-Shift Controls, Ablations \& Long-Horizon Stability:} Pure-ID safety controls ($\pi_{\mathrm{OOD}}=0$), \textsc{RouterBench} $0\to 5$-shot uniform controls (Observation~\ref{obs:unif}), negative ablation baselines (\texttt{OOD-Prior-Shrink}~\citep{Sun2022220406507}, \texttt{Hull-Pruned-PD}, \texttt{Naive-Greedy-Label-PD}), step-size $\eta$ sweeps (Proposition~\ref{prop:jensen}), matched-spend Pareto frontiers, single-threaded CPU microbenchmarks, and full-rank $T=5{,}000$--$6{,}000$ \texttt{Unbounded-RLS} stress tests (Proposition~\ref{prop:bg}).
+  \item \textbf{Study 4 --- Frontier Reasoning Stress Test \& Budget Tail Overruns:} Contextual \textsc{AutoBench-2026-10} evaluated under strict disjoint 50/15/35 train/val/test splits alongside worst-case $\mathrm{Spend}/B$ tail quantiles across all studies (Proposition~\ref{prop:hardcap}).
+\end{enumerate}
+
+Alongside static and oracle bounds (\texttt{Cheapest}, \texttt{Strongest}, \texttt{Static-$\lambda$}, \texttt{Oracle-Cost PD}, \texttt{Offline-LP Oracle}) and three scalar pacers (\texttt{PD-Base}, \texttt{EMA-Pacer}, \texttt{Pathwise-Pacer}), we benchmark \ewma{}, \bicarsh{}, \bicarhier{}, cumulative \texttt{RunningAvg-PM}, and two token-receipt trackers (\texttt{Receipt-Scalar} and 2-parameter \texttt{Receipt-IO}).
+
+\paragraph{Clustered Inference and Multiplicity Control.}
+Streams sampled from the same held-out domain or target shock model share underlying prompts and shift structure, creating substantial intra-cluster correlation ($\mathrm{ICC}_1 = 0.146$--$0.239$, design effect $\mathrm{DEFF} = 5.0$--$15.6$ in Study~1; $\mathrm{DEFF} = 4.0$--$5.0$ in Study~2). Treating individual streams as independent would severely overstate statistical precision. We therefore average within each independent cluster first ($n = 10$ \textsc{SPROUT}+\textsc{RouterBench} domains, $n = 8$ blind \textsc{FusionBench} domains, $n = 5$ and $n = 4$ unique shock models), compute exact two-sided Wilcoxon signed-rank~\citep{Wilcoxon1945CR38} and sign-flip permutation $p$-values with $10{,}000$-draw cluster bootstrap 95\% confidence intervals (CIs), and apply Holm--Bonferroni step-down adjustment within disjoint hypothesis families.
+
+\section{Empirical Results, Root-Cause Mechanics, and Regime Boundaries}
+\label{sec:results}
+
+\subsection{Static Collapse, Uniform-Shift Invariance, and Falsified Baselines (Study 3)}
+\label{sec:controls}
+
+Table~\ref{tab:controls_main} confirms our foundational hypotheses on static collapse and uniform scaling. Under cross-domain LODO shifts, \texttt{Static-$\lambda$} exhausts its budget early and falls back to the cheapest model on $27.2\%$ of \textsc{SPROUT} queries and $31.0\%$ of \textsc{RouterBench} queries ($77.0\%$ on \textsc{MBPP}), trailing adaptive \texttt{PD-Base} by $-4.28\,\text{pp}$ on \textsc{SPROUT} and $-9.52\,\text{pp}$ on \textsc{RouterBench} ($10/10$ domains, exact clustered Wilcoxon $p = 0.0020$). Yet adaptive \texttt{PD-Base} still leaves a clear structural gap below \texttt{Oracle-Cost PD} ($+1.40\,\text{pp}$ on \textsc{SPROUT}, $+0.45\,\text{pp}$ on \textsc{RouterBench}, $10/10$ domains, $p = 0.0020$). Figure~\ref{fig:trajectories} illustrates why: on interleaved \textsc{MBPP} traffic, unpriced $6\times$ code bills drive \texttt{PD-Base}'s $\lambda_t$ upward and starve ID queries (Proposition~\ref{prop:sym}), whereas billing calibration stabilizes $\lambda_t$ and tracks \texttt{Oracle-Cost PD}.
+
+On the uniform $4.87\times$--$4.94\times$ \textsc{RouterBench} $0\to 5$-shot control (Observation~\ref{obs:unif}), \texttt{Static-$\lambda$} collapses into $34.1\%$--$40.6\%$ fallback, while \texttt{PD-Base} ($0.8302$), \bicarhier{} ($0.8305$), and \texttt{Oracle-Cost PD} ($0.8303$) coincide closely when the 5-shot wrapper is visible (and within $-0.28\,\text{pp}$ when hidden). On Pure-ID controls ($\pi_{\mathrm{OOD}} = 0$), calibration remains safety-neutral ($+0.04$ to $+0.07\,\text{pp}$).
+
+Three intuitively appealing baselines fail decisively: \texttt{OOD-Prior-Shrink} (shrinking OOD quality predictions toward flat priors via $k$-NN distance~\citep{Sun2022220406507}) loses up to $-12.09\,\text{pp}$ on \textsc{Chinese-Eval} by erasing intact cross-domain quality rankings; \texttt{Hull-Pruned-PD} (pruning models below the global average convex hull) loses up to $-13.55\,\text{pp}$ by discarding query-specific specialists; and \texttt{Naive-Greedy-Label-PD} (updating quality bias greedily from observed labels without exploration) scores \emph{below} label-free \texttt{PD-Base} on both benchmarks ($-3.24\,\text{pp}$ on \textsc{Chinese-Eval}) due to self-reinforcing arm lockout.
+
+\begin{table}[t]
+\centering
+\caption{Static collapse, adaptive scalar deficit, Observation~\ref{obs:unif} uniform-shift invariance, and negative-control summary across \textsc{SPROUT} and \textsc{RouterBench}.}
+\label{tab:controls_main}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrcl}
+\toprule
+Evaluation Regime \& Method & Quality & ID Quality & $\mathrm{Spend}/B$ & Fallback \% & Key Diagnostic \\
+\midrule
+\multicolumn{6}{l}{\textbf{\textsc{SPROUT} LODO (450 streams, 14 LLMs)}} \\
+\texttt{Static-$\lambda$} & 0.7532 & 0.7956 & 0.978 & 27.2\% & Early budget collapse \\
+\texttt{PD-Base} (uncalibrated scalar pacer) & 0.7960 & 0.8568 & 0.992 & 0.1\% & Leaves $+1.40\,\text{pp}$ oracle gap \\
+\bicarsh{} + \texttt{PD} & \textbf{0.7982} & \textbf{0.8585} & 0.993 & 0.1\% & Leads pooled linear LODO \\
+\bicarhier{} + \texttt{PD} & 0.7977 & 0.8578 & 0.995 & 0.1\% & Slight variance drag vs.\ Shared \\
+\texttt{Naive-Greedy-Label-PD} (negative control) & 0.7953 & 0.8442 & 0.982 & 0.1\% & Trails label-free \texttt{PD-Base} \\
+\texttt{Oracle-Cost PD} / \texttt{Offline-LP Oracle} & 0.8100 / 0.9827 & 0.8665 / --- & 0.990 / 1.000 & 0.0\% & Cost-oracle / clairvoyant bounds \\
+\midrule
+\multicolumn{6}{l}{\textbf{\textsc{RouterBench} LODO (450 streams, 11 LLMs)}} \\
+\texttt{Static-$\lambda$} & 0.5729 & 0.6001 & 0.957 & 31.0\% & $77.0\%$ fallback on \textsc{MBPP} \\
+\texttt{PD-Base} & 0.6681 & 0.7390 & 0.988 & 0.1\% & Leaves $+0.45\,\text{pp}$ oracle gap \\
+\bicarsh{} + \texttt{PD} & \textbf{0.6697} & \textbf{0.7421} & 0.989 & 0.1\% & Recovers ID starvation \\
+\bicarhier{} + \texttt{PD} & 0.6691 & \textbf{0.7421} & 0.989 & 0.0\% & Matches Shared on ID slice \\
+\texttt{Oracle-Cost PD} / \texttt{Offline-LP Oracle} & 0.6726 / 0.8793 & 0.7457 / --- & 0.987 / 0.822 & 0.0\% & Non-binding LP at $b_{\mathrm{frac}}=0.35$ \\
+\midrule
+\multicolumn{6}{l}{\textbf{Observation~\ref{obs:unif} Controls (180 streams)}} \\
+Pure-ID \textsc{SPROUT} (\texttt{PD-Base} / \bicarhier{}) & 0.8666 / 0.8674 & --- & 0.99 / 0.99 & 0.1\% & $+0.07\,\text{pp}$ safety-neutral \\
+Pure-ID \textsc{RouterBench} (\texttt{PD-Base} / \bicarhier{}) & 0.7598 / 0.7602 & --- & 0.99 / 0.99 & 0.1\% & $+0.04\,\text{pp}$ safety-neutral \\
+Uniform $0\to 5$-shot Visible (\texttt{Static}/\texttt{PD}/\bicar{}/\texttt{Oracle}) & 0.693 / 0.830 / 0.831 / 0.830 & --- & 0.96--0.99 & 34.1\% (Static) & Confirms Obs.~\ref{obs:unif} ($-65.3\%$ MAE) \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{../results/figures/fig2_online_trajectories.png}
+  \caption{\textbf{Online trajectories illustrating heterogeneous blindness and recovery.} (a--b) On interleaved \textsc{RouterBench MBPP} prompts, \texttt{PD-Base} inflates its shadow price to absorb $6\times$ underpriced code bills, starving ID queries, while billing calibration tracks \texttt{Oracle-Cost PD}. (c--d) Under a mid-stream $5\times$ \texttt{gpt-4o-mini} price hike, \texttt{PD-Base} keeps routing over $40\%$ of calls to the shocked model, whereas receipt calibration diverts traffic label-free.}
+  \label{fig:trajectories}
+\end{figure}
+
+\subsection{Cross-Domain Shift and Blind External Validation (Study 1)}
+\label{sec:lodo}
+
+Table~\ref{tab:holm_master} consolidates our clustered Holm--Bonferroni inference across blind external \textsc{FusionBench}, multi-split \textsc{SPROUT}+\textsc{RouterBench}, and zero-overlap internal holdouts, visualized in Figure~\ref{fig:fusionbench}. Three clear findings emerge:
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+  \item \textbf{Universal Log-Cost Calibration Accuracy:} Contextual calibration cuts post-warmup log-cost MAE with family-wise Holm significance against raw \texttt{PD-Base} across all four domain families: \textsc{SPROUT}+\textsc{RouterBench} \textsc{Ridge} ($-0.161$, $10/10$, $p_{\mathrm{Holm}} = 0.0156$), \textsc{SPROUT}+\textsc{RouterBench} \textsc{HistGBR} ($-0.081$, $9/10$, $p_{\mathrm{Holm}} = 0.0234$), blind \textsc{FusionBench Ridge} ($-0.088$, $8/8$, $p_{\mathrm{Holm}} = 0.0312$), and blind \textsc{FusionBench HistGBR} ($-0.037$, $7/8$, $p_{\mathrm{Holm}} = 0.0469$). Across the 10 \textsc{SPROUT}+\textsc{RouterBench} interleaved LODO domains, log-cost MAE reduction correlates tightly with routing accuracy gain (Pearson $r = 0.893$, Spearman $r_S = 0.952$; dropping to $r_S = 0.358$ when contiguous bursts are pooled, validating Theorem~\ref{thm:kkt}'s mixing boundary).
+  \item \textbf{Holm-Significant Blind External Gains Under Fast Linear Backbones:} On strictly blind \textsc{FusionBench} with a linear \textsc{Ridge} backbone ($n = 8$ domains), both \ewma{} ($+0.371\,\text{pp}$, $8/8$, $p_{\mathrm{Holm}} = 0.0469$) and \bicarsh{} ($+0.299\,\text{pp}$ mixed and $+0.223\,\text{pp}$ pooled, both $8/8$, $p_{\mathrm{Holm}} = 0.0469$) achieve family-wise significant accuracy gains. Both survive leave-one- and leave-two-domains-out sensitivity ($p \le 0.0312$), with \bicarsh{} showing the most evenly distributed gains across domains (\texttt{mbpp} contributes only $25\%$ of its mean). On zero-overlap \textsc{SPROUT}+\textsc{RouterBench} holdouts, \bicarsh{} leads clearly ($+0.323\,\text{pp}$, $8/10$, uncorrected $p = 0.0137$; $+0.414\,\text{pp}$ across the 7 unseen-split domains, $6/7$, $p = 0.0469$), whereas \ewma{} sits near zero ($+0.039$ and $-0.045\,\text{pp}$).
+  \item \textbf{Complete Attenuation Under High-Capacity Nonlinear Trees:} Upgrading to nonlinear \textsc{HistGBR} on blind \textsc{FusionBench} collapses every calibrator---and even \texttt{Oracle-Cost PD} ($+0.195\,\text{pp}$, $p = 0.25$)---to statistical null ($p_{\mathrm{Holm}} = 1.0000$). Even on \textsc{SPROUT}+\textsc{RouterBench HistGBR}, leave-one-domain-out sensitivity shows $80\%$ of contextual gains come from a single domain (\textsc{Chinese-Eval}); removing it drops \bicarsh{} to $+0.057\,\text{pp}$ and flips \bicarhier{} negative ($-0.048\,\text{pp}$). Similarly, on a \textsc{RouterBench MBPP} burst-length sweep ($\eta = 0.02, 1/\eta = 50$), accuracy gains cross zero right at the theoretical mixing boundary $L = 1/\eta = 50$ ($+1.56\,\text{pp}$ at $L = 1 \to +0.25$ at $L = 10 \to -0.31$ at $L = 50 \to -0.78\,\text{pp}$ at $L = 600$).
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\caption{Clustered Holm--Bonferroni statistical inference across blind external validation, internal LODO/holdouts, head-to-head complexity comparisons, and log-cost MAE calibration. Non-significant \textsc{HistGBR} slices indicate no demonstrated gain at $n = 8$, not proof of exact zero effect.}
+\label{tab:holm_master}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrcrrl}
+\toprule
+Hypothesis Family \& Evaluation Slice & Cluster Unit ($p_{\min}$) & Mean $\Delta$ & Wins & Exact Wilc.\ $p$ & Family $p_{\mathrm{Holm}}$ & Cluster 95\% CI \\
+\midrule
+\multicolumn{7}{l}{\textbf{Blind External \textsc{FusionBench} LODO (Mixed)}} \\
+Ridge: \ewma{} vs.\ \texttt{PD-Base} & $n=8$ domains (0.0078) & \textbf{+0.371 pp} & 8/8 & 0.0078 & \textbf{0.0469} & [+0.146, +0.728] \\
+Ridge: \bicarsh{} vs.\ \texttt{PD-Base} & $n=8$ domains (0.0078) & \textbf{+0.299 pp} & 8/8 & 0.0078 & \textbf{0.0469} & [+0.180, +0.437] \\
+Ridge: \bicarhier{} vs.\ \texttt{PD-Base} & $n=8$ domains (0.0078) & +0.276 pp & 7/8 & 0.0156 & 0.0625 & [+0.125, +0.464] \\
+HistGBR: \ewma{} / \textsc{Shared} / \textsc{Hier} vs.\ \texttt{PD} & $n=8$ domains (0.0078) & +0.10 / -0.03 / +0.06 & 3--4/8 & $\ge 0.578$ & 1.0000 & Spans zero \\
+\midrule
+\multicolumn{7}{l}{\textbf{Blind External \textsc{FusionBench} LODO (Pooled)}} \\
+Ridge: \bicarsh{} vs.\ \texttt{PD-Base} & $n=8$ domains (0.0078) & \textbf{+0.223 pp} & 8/8 & 0.0078 & \textbf{0.0469} & [+0.123, +0.333] \\
+Ridge: \ewma{} / \bicarhier{} vs.\ \texttt{PD-Base} & $n=8$ domains (0.0078) & +0.290 / +0.328 pp & 6/8 / 7/8 & 0.250 / 0.023 & 1.000 / 0.117 & [-0.06,+0.80] / [+0.09,+0.69] \\
+\midrule
+\multicolumn{7}{l}{\textbf{Internal Holdouts \& Multi-Split LODO (Ridge)}} \\
+\textsc{SPROUT}+\textsc{RB} Pooled: \bicarsh{} vs.\ \texttt{PD} & $n=10$ domains (0.0020) & +0.225 pp & 7/10 & 0.0273 & 0.1641 & [+0.081, +0.379] \\
+Zero-Overlap Holdouts (All 10): \bicarsh{} & $n=10$ domains (0.0020) & +0.323 pp & 8/10 & 0.0137 & 0.1641 & [+0.120, +0.554] \\
+Unseen-Split Holdouts (7): \bicarsh{} & $n=7$ domains (0.0156) & +0.414 pp & 6/7 & 0.0469 & 0.5156 & [+0.152, +0.708] \\
+\midrule
+\multicolumn{7}{l}{\textbf{Head-to-Head Complexity (\bicarhier{} minus \ewma{})}} \\
+Blind \textsc{FusionBench} Ridge Mixed & $n=8$ domains (0.0078) & -0.095 pp & 2/8 & 0.4609 & 1.0000 & [-0.296, +0.066] \\
+\textsc{SPROUT}+\textsc{RB} Bill Drift Shocks & $n=5$ models (0.0625) & \textbf{-0.193 pp} & \textbf{0/5} & 0.0625 & 0.3750 & [-0.248, -0.143] \\
+Blind \textsc{FusionBench} Shocks (OLS: -0.042 pp) & $n=4$ models (0.1250) & -0.034 pp & 1/4 & 0.3750 & 1.0000 & [-0.090, +0.035] \\
+Pooled Unique Shock Models \emph{(Exploratory)} & $n=9$ models (0.0039) & \textbf{-0.123 pp} & \textbf{1/9} & \textbf{0.0117} & \emph{Exploratory} & [-0.188, -0.054] \\
+\midrule
+\multicolumn{7}{l}{\textbf{Log-Cost Calibration MAE (\bicarhier{} vs.\ Raw \texttt{PD-Base})}} \\
+\textsc{SPROUT}+\textsc{RB} Ridge / HistGBR & $n=10$ domains (0.0020) & \textbf{-0.161 / -0.081} & 10/10 / 9/10 & 0.0020 / 0.0039 & \textbf{0.0156 / 0.0234} & [-0.29,-0.06] / [-0.15,-0.03] \\
+Blind \textsc{FusionBench} Ridge / HistGBR & $n=8$ domains (0.0078) & \textbf{-0.088 / -0.037} & 8/8 / 7/8 & 0.0078 / 0.0156 & \textbf{0.0312 / 0.0469} & [-0.15,-0.04] / [-0.06,-0.02] \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{../results/figures/fig10_fusionbench_prospective.png}
+  \caption{\textbf{Strictly blind external \textsc{FusionBench} validation (20 LLMs, zero prompt overlap).} (a) Under linear \textsc{Ridge}, both \ewma{} ($+0.371\,\text{pp}$) and \bicarsh{} ($+0.299\,\text{pp}$) achieve $8/8$ Holm-significant gains, whereas \textsc{HistGBR} collapses to statistical null. (b) Prospective tariff shocks across four target models.}
+  \label{fig:fusionbench}
+\end{figure}
+
+\subsection{Provider Tariff Shocks and Why Simpler Per-Model EWMA Beats Hierarchical Calibration (Study 2)}
+\label{sec:shocks}
+
+Head-to-head accuracy comparisons consistently favor simpler \ewma{} over coupled \bicarhier{} under isolated provider price shifts (Table~\ref{tab:holm_master} and Figure~\ref{fig:drift}). On \textsc{SPROUT}+\textsc{RouterBench} multi-split bill drift, \ewma{} beats \bicarhier{} on all \textbf{5 of 5} unique target models ($+0.781\,\text{pp}$ vs.\ $+0.588\,\text{pp}$ over \texttt{PD-Base}; $-0.193\,\text{pp}$ deficit for \bicarhier{}, secondary $n=15$ shock-cell Wilcoxon $p = 0.0125$). On \textsc{SPROUT} token-table shocks, \ewma{} again leads by $+0.075\,\text{pp}$. On blind external \textsc{FusionBench} shocks, \ewma{} beats \bicarhier{} on 3 of 4 models ($+0.237\,\text{pp}$ vs.\ $+0.202\,\text{pp}$; $-0.034\,\text{pp}$ gap, widening to $-0.042\,\text{pp}$ after train-only Ordinary Least Squares [OLS] alignment of a stale \texttt{deepseek-r1} upstream pricing column documented in Appendix~\ref{app:forensics}). Pooling all $n = 9$ unique shock models across both corpora confirms a consistent advantage for \ewma{} (\textbf{8 of 9 models}, $-0.123\,\text{pp}$, exact Wilcoxon $p = 0.0117$; \textbf{8 of 8} excluding \texttt{deepseek-r1}, $p = 0.0078$). Because \bicarhier{} fails to achieve Holm-adjusted (or even uncorrected) superiority over \ewma{} on all six head-to-head complexity tests (Table~\ref{tab:holm_master}), our pre-specified parsimony criterion rejects \bicarhier{} as a default calibrator.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{../results/figures/fig9_simple_baselines_price_drift.png}
+  \caption{\textbf{Simple and token-receipt baselines across provider tariff drift.} (a) \textsc{SPROUT} token-table shocks show \ewma{} leading isolated hikes, whereas all passive zero-exploration calibrators lose to \texttt{PD-Base} under simultaneous multi-provider price cuts. (b) Multi-split bill drift shows \ewma{} beating \bicarhier{} on $5/5$ models.}
+  \label{fig:drift}
+\end{figure}
+
+\paragraph{Exact Analytical Root Cause of Hierarchical Failure.}
+Why does \bicarhier{} underperform a 2-scalar EWMA on tariff shocks despite having strictly lower log-cost MAE? First-principles analysis exposes three compounding mechanisms (Figure~\ref{fig:root_cause}a):
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+  \item \textbf{Slower Warm-Start Forgetting ($3.1\times$--$3.4\times$):} After $k$ post-shock visits to a shocked model, an uncoupled estimator's step response is $f(k; \gamma, \mu) = (1 - \gamma^k)/(1 + (1-\gamma)\mu)$. \ewma{} ($\gamma_{\mathrm{pm}}=0.95, \mu_{\mathrm{pm}}=2.0$) cuts stale history in half every $13.5$ visits, whereas \bicarhier{}'s per-model block ($\gamma_m=0.985, \mu_m=15.0$) has a $45.9$-visit half-life ($3.40\times$ slower) and $7.5\times$ stronger ridge shrinkage. On a $5\times$ jump ($\Delta = \ln 5 = 1.609$ nats), \ewma{} separates the shocked model $3.07\times$ faster at $k = 1$ visit and $3.20\times$ faster at $k = 10$ visits ($0.587$ vs.\ $0.183$ nats).
+  \item \textbf{Permanent Alternating Gauss--Seidel Intercept Spillover:} Because both $w_{\mathrm{sh}}$ and $w_m$ include an intercept coordinate, alternating updates cannot distinguish a single-model price hike from a global prompt shift (the classic additive backfitting collinearity~\citep{Buja1989Backfitting,Li2010HybridLinUCB}). Suppose model 1 is chosen with probability $\nu_1$ under log-price jump $\Delta$, while all other models have shift $0$. Writing the steady-state shrinkage products $\kappa_{\mathrm{sh}} = (1-\gamma_{\mathrm{sh}})\mu_{\mathrm{sh}} = 0.24$ and $\kappa_m = (1-\gamma_m)\mu_m = 0.225$, solving the coupled fixed-point system
+  \begin{equation}
+    w_{\mathrm{sh}}^* = \frac{\nu_1(\Delta - w_1^*) - (1-\nu_1)w_{\mathrm{other}}^*}{1 + \kappa_{\mathrm{sh}}}, \qquad w_1^* = \frac{\Delta - w_{\mathrm{sh}}^*}{1 + \kappa_m}, \qquad w_{\mathrm{other}}^* = \frac{-w_{\mathrm{sh}}^*}{1 + \kappa_m}
+    \label{eq:gs_sys}
+  \end{equation}
+  eliminates $w_1^*$ and $w_{\mathrm{other}}^*$ cleanly to yield exact permanent shared-intercept spillover:
+  \begin{equation}
+    w_{\mathrm{sh}}^* = \frac{\kappa_m}{(1 + \kappa_{\mathrm{sh}})(1 + \kappa_m) - 1}\,\nu_1\Delta = \frac{0.225}{1.24 \times 1.225 - 1}\,\nu_1\Delta = \frac{75}{173}\,\nu_1\Delta \approx 0.4335\,\nu_1\Delta.
+    \label{eq:gs_leak}
+  \end{equation}
+  In plain terms, during a $5\times$ hike on one model ($\nu_1 = 0.25$), after 30 visits the shared intercept absorbs $+0.212$ nats---falsely inflating the predicted cost of \emph{every unshocked model} by $e^{0.212} - 1 \approx +23.6\%$ and slowing substitution away from the overpriced arm. Live closed-loop routing on a $5\times$ \texttt{gpt-4o-mini} shock confirms this directly: cross-model bleed jumps from $0.201$ (\ewma{}, post-shock quality $0.8521$) to $0.793$ (\bicarhier{}, post-shock quality $0.8473$).
+  \item \textbf{Wall-Clock Versus Event-Time Decay Asymmetry:} The shared matrix $A_{\mathrm{sh}}$ decays on every incoming query (\emph{wall-clock time}), whereas each model matrix $A_m$ decays only when model $m$ is selected (\emph{event time}). When a shocked model receives $10\%$ of traffic, $A_{\mathrm{sh}}$ forgets pre-shock history in $\sim 86$ global queries while $A_m$ requires $\sim 459$ global queries, ensuring the shared intercept reacts first and traps the shock.
+\end{enumerate}
+
+\emph{Causal Ablation Proving an Irreducible Trade-Off.} To test causality directly, we ran an exploratory retrospective ablation on \textsc{SPROUT}+\textsc{RouterBench} removing the intercept from $w_{\mathrm{sh}}$ and matching \ewma{}'s per-model speed (strictly excluded from blind \textsc{FusionBench} and \textsc{AutoBench}). That decoupled design eliminates $100\%$ of \bicarhier{}'s shock deficit ($+1.084\,\text{pp}$ vs.\ $+1.056\,\text{pp}$ \ewma{} and $+0.824\,\text{pp}$ \bicarhier{}), yet collapses \textsc{Chinese-Eval} LODO accuracy from $+0.511\,\text{pp}$ (\bicarsh{}) to $+0.018\,\text{pp}$ because fast per-model intercepts absorb shared prompt shifts noisily. \ewma{} versus \bicarsh{} therefore reflects a genuine structural bias--variance trade-off rather than a hyperparameter oversight.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{../results/figures/fig13_root_cause_gauss_seidel_ewma.png}
+  \caption{\textbf{First-principles root causes of regime specialization.} (a) Warm-start $5\times$ tariff shock showing \ewma{}'s $3.1\times$--$3.2\times$ faster response and \bicarhier{}'s $+0.212$ nat ($+23.6\%$) Gauss--Seidel spillover onto unshocked models. (b) Two-way ANOVA log-billing residual variance shares explaining why shared contextual calibration leads on \textsc{RouterBench Ridge} ($79.4\%$ shared $\%Q$) while nonlinear \textsc{HistGBR} on \textsc{FusionBench} pushes irreducible interaction $\%E$ to $62.4\%$.}
+  \label{fig:root_cause}
+\end{figure}
+
+\subsection{Two-Way ANOVA Regime Map, Matched-Spend Pareto, and End-to-End Latency}
+\label{sec:anova}
+
+To explain \emph{when} shared contextual calibration beats per-model smoothing on cross-domain shifts, we apply 2-way ANOVA to held-out log-billing residual matrices $\delta_{i,m} = \ln(c_{i,m}/\hat{c}_{i,m})$, splitting variance into three orthogonal shares: shared prompt shift ($\%Q$, captured by \bicarsh{}), per-model offset ($\%M$, captured by \ewma{}), and residual query-by-model interaction ($\%E$, largely unobservable chain-of-thought length). Table~\ref{tab:anova_lat} and Figure~\ref{fig:root_cause}b show an exact correspondence between variance structure and empirical winners:
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+  \item On \textbf{\textsc{RouterBench Ridge}}, shared prompt structure dominates ($79.4\%$ $\%Q$ vs.\ $2.1\%$ $\%M$), so \bicarsh{} wins decisively---beating \ewma{} across 7-budget matched-spend Pareto frontiers on \textsc{MBPP} (\bicarhier{} $+1.936\,\text{pp}$ vs.\ \ewma{} $+0.079\,\text{pp}$, a $+1.86\,\text{pp}$ Pareto gap; Figure~\ref{fig:pareto_lat}a).
+  \item On \textbf{\textsc{FusionBench HistGBR}}, nonlinear trees already cut total residual variance below half of \textsc{RouterBench}/\textsc{SPROUT Ridge} ($0.177$ vs.\ $0.391$--$0.419$) and leave $62.4\%$ irreducible interaction variance $\%E$, collapsing all calibrators to null. On \textsc{FusionBench} \texttt{mbpp} (\textsc{HistGBR}), models shift in opposite directions ($0.46\times$ to $1.06\times$); averaging across models hurts \bicarsh{} ($-0.177\,\text{pp}$) while per-model tracking helps \ewma{} ($+1.330\,\text{pp}$, though dropping \texttt{mbpp} flips \ewma{} to $-0.078\,\text{pp}$).
+\end{itemize}
+
+Table~\ref{tab:anova_lat} also reveals a decisive systems trade-off when comparing fast linear backbones against nonlinear trees (Figure~\ref{fig:pareto_lat}b). While online calibrator updates take only $0.045$--$0.102\,\text{ms/query}$ on a single Apple M1 CPU thread, \textbf{end-to-end single-query routing latency} (featurizer + quality/cost predictors + online calibrator) is \textbf{$1.68$--$1.73\,\text{ms/query}$} for \textsc{Ridge} + calibrator versus \textbf{$19.84\,\text{ms/query}$} for \textsc{HistGBR}---an \textbf{$11.5\times$ to $11.8\times$ end-to-end speedup}. Paired spend-quality audits also rule out spend confounding across every main suite: Spearman $r_S(\Delta Q, \Delta \mathrm{Spend}/B)$ is $+0.048$ to $+0.059$ (not significant) on \textsc{SPROUT}+\textsc{RouterBench} LODO, $-0.011$ to $-0.015$ (not significant) on blind \textsc{FusionBench}, and $-0.215$ ($p = 0.0012$, anti-confounded) on multi-split bill drift.
+
+\begin{table}[t]
+\centering
+\caption{Two-way ANOVA residual variance structure across benchmarks and reconciled single-threaded Apple M1 CPU latency breakdown (Part~B measures the clean online inner loop; adding diagnostic research telemetry wraps \bicarhier{} to $0.171\,\text{ms/q}$).}
+\label{tab:anova_lat}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrl}
+\toprule
+Part A: 2-Way ANOVA Residual Variance & Total Var. & Shared $\%Q$ & Model $\%M$ & Inter.\ $\%E$ & Empirical Accuracy Winner \\
+\midrule
+\textsc{RouterBench} (\textsc{Ridge}) & 0.3905 & \textbf{79.4\%} & 2.1\% & 18.5\% & \bicarsh{} (Holdouts $+0.41\,\text{pp}$; \textsc{MBPP} Pareto $+1.86\,\text{pp}$) \\
+\textsc{SPROUT} (\textsc{Ridge}) & 0.4194 & 47.2\% & 6.8\% & 46.0\% & \bicarsh{} (prompt shift) / \ewma{} (tariff drift) \\
+\textsc{FusionBench} (\textsc{Ridge}) & 0.1877 & 39.6\% & 4.6\% & 55.8\% & Both Holm-sig.\ (\ewma{} $+0.37\,\text{pp}$; \textsc{Shared} $+0.30\,\text{pp}$) \\
+\textsc{FusionBench} (\textsc{HistGBR}) & \textbf{0.1770} & \textbf{33.3\%} & 4.3\% & \textbf{62.4\%} & Statistical null for all calibrators \& \texttt{Oracle-Cost PD} \\
+\midrule
+\textbf{Part B: Apple M1 Single-Thread CPU Time} & \textbf{Step (ms/q)} & \textbf{Featurizer} & \textbf{Backbone} & \textbf{End-to-End} & \textbf{Relative Speed vs.\ \textsc{HistGBR}} \\
+\midrule
+\texttt{PD-Base} (\textsc{Ridge}) & 0.022 & 1.539 & 0.093 & 1.653 ms/q & $12.0\times$ faster \\
+\ewma{} (\textsc{Ridge}) & \textbf{0.045} & 1.539 & 0.093 & \textbf{1.676 ms/q} & \textbf{$11.8\times$ faster} \\
+\bicarsh{} (\textsc{Ridge}) & \textbf{0.063} & 1.539 & 0.093 & \textbf{1.694 ms/q} & \textbf{$11.7\times$ faster} \\
+\bicarhier{} (\textsc{Ridge}, clipped / unclipped) & 0.102 / 0.075 & 1.539 & 0.093 & 1.733 ms/q & $11.5\times$ faster \\
+\bicarhier{} (\textsc{HistGBR}) & 0.102 & 1.539 & 18.197 & \textbf{19.837 ms/q} & $1.0\times$ baseline \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{../results/figures/fig12_pareto_and_latency.png}
+  \caption{\textbf{Matched-realized-spend Pareto frontier and single-threaded CPU latency.} (a) Seven-budget Pareto curve on \textsc{SPROUT} $5\times$ \texttt{gpt-4o-mini} confirming spend-free accuracy gains. (b) End-to-end single-query CPU latency showing linear \textsc{Ridge} plus lightweight calibration runs $11.5\times$--$11.8\times$ faster than \textsc{HistGBR}.}
+  \label{fig:pareto_lat}
+\end{figure}
+
+\subsection{Long-Horizon Stability and Four Explicit Negative Boundaries (Studies 3 \& 4)}
+\label{sec:boundaries}
+
+\paragraph{Full-Rank Long-Horizon RLS Collapse (Proposition~\ref{prop:bg}).}
+Over short streams ($T = 1{,}500$), \texttt{Unbounded-RLS} masks instability behind output clipping while inflating weight norms $4.7\times$--$20.5\times$ ($\|w_{\mathrm{sh}}\|_2$ up to $8.99$ vs.\ $0.44$ for \bicarhier{}). Extending real \textsc{RouterBench} streams (English prose followed by \textsc{Chinese-Eval} in a full-rank 18-feature space) to multi-hour horizons ($T = 5{,}000$--$6{,}000$) triggers Proposition~\ref{prop:bg}'s exact failure: $\lambda_{\max}(P_{\mathrm{sh}})$ crosses $4.05 \times 10^{11}$--$1.25 \times 10^{15}$, Sherman--Morrison subtraction loses float64 SPD ($\lambda_{\min}(P_{\mathrm{sh}}) = -947$ at $t = 3{,}500$ and $-4.58 \times 10^5$ at $t = 4{,}500$), and \texttt{Unbounded-RLS} OOD accuracy collapses by \textbf{$-2.45\,\text{pp}$ ($T = 5{,}000$) to $-5.84\,\text{pp}$ ($T = 6{,}000$) even with clipping enabled} ($-13.78\,\text{pp}$ unclipped with up to 228 numeric overflows). Discounted ridge (\bicarhier{}) stays bounded at $\|w\|_2 \le 0.47$, $\lambda_{\min} \ge 30.0$, and zero overflows (Figure~\ref{fig:rls_hgb}).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{../results/figures/fig11_hgb_multisplit_and_rls_t5000.png}
+  \caption{\textbf{Multi-split LODO across \textsc{Ridge} vs.\ \textsc{HistGBR} backbones and long-horizon RLS failure.} (a) Three-split mixed LODO averages across 10 domains showing \bicarsh{} leading under \textsc{Ridge} while \textsc{HistGBR} gains concentrate on \textsc{Chinese-Eval}. (b) Real \textsc{RouterBench} $T=5{,}000$--$6{,}000$ stress test proving \texttt{Unbounded-RLS} float64 SPD collapse ($-2.45$ to $-13.78\,\text{pp}$) versus unconditionally bounded Discounted Ridge.}
+  \label{fig:rls_hgb}
+\end{figure}
+
+Four sharp empirical conditions bound where passive receipt-only calibration cannot improve accuracy (Figure~\ref{fig:regime_tails}):
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+  \item \textbf{High-Capacity Nonlinear Backbones (Condition $\to$ Null Gain):} When offline \textsc{HistGBR} predictors already absorb nonlinear prompt-cost curvature on blind \textsc{FusionBench}, neither online calibrators ($p_{\mathrm{Holm}} = 1.0000$) nor \texttt{Oracle-Cost PD} ($+0.195\,\text{pp}$, $p = 0.25$) show statistically detectable LODO accuracy gains at $n = 8$.
+  \item \textbf{Unannounced Price Cuts Without Exploration (Condition $\to$ Asymmetric Blindness):} Passive calibrators observe bills only for selected models. When previously expensive frontier models receive sudden tariff cuts in \textsc{SPROUT}'s multi-provider revision scenario (Figure~\ref{fig:drift}a), unchosen models are never sampled; all passive calibrators lose $-0.16$ to $-0.71\,\text{pp}$ relative to \texttt{PD-Base} while \texttt{Oracle-Cost PD} gains $+0.995\,\text{pp}$. (Meanwhile, \texttt{Receipt-IO} exhibits the lowest budget overrun tail [$1.020\times$] partly because Duan smearing inflates predicted output tokens by $1.37\times$--$1.89\times$.)
+  \item \textbf{Inverted Reasoning Cost--Quality Correlation (Study~4, \textsc{AutoBench-2026-10}):} Across 20 frontier October-2026 reasoning models evaluated on a strict disjoint 50/15/35 train/val/test split, \textbf{19 of 20 models exhibit negative within-model correlation between cost and correctness} (mean $r = -0.2085$, reaching $-0.3846$ on \texttt{Minimax-m3}). Unsolved problems trigger lengthy failed reasoning loops while correct solutions finish quickly. Consequently, online calibration yields zero accuracy gain (\textsc{Ridge} \texttt{PD-Base} $0.9335$ vs.\ calibrators $0.9327$--$0.9331$; \textsc{HistGBR} \texttt{PD-Base} $0.9286$ vs.\ $0.9260$--$0.9272$), mirroring our latent-CoT boundary on \textsc{GPQA} ($-0.27\,\text{pp}$) and \textsc{MATH} ($0.00\,\text{pp}$), where \texttt{o3-mini} averages $2{,}573$ output tokens from 600-character prompts.
+  \item \textbf{Heavy-Tailed Single-Call Overruns (Proposition~\ref{prop:hardcap}, Figure~\ref{fig:regime_tails}b):} Although median $\mathrm{Spend}/B$ sits tightly at $0.95$--$1.00$ across all $25{,}385$ streams, worst-case single-call reasoning traces breach the soft ex-ante reserve guard: $\max \mathrm{Spend}/B$ reaches \textbf{$1.084\times$} on \textsc{SPROUT} token shocks (a single $\$0.137 = 9.9\%\,B$ \texttt{o3-mini} call), \textbf{$1.106\times$} on multi-split bill drift (a $\$0.167 = 12.1\%\,B$ call), \textbf{$1.686\times$} on \textsc{AutoBench-2026-10} (a single $\$0.523 = 79.4\%\,B$ \texttt{Gpt-5.6-sol} trace), and \textbf{$1.023\times$} even for \texttt{Oracle-Cost PD} due to the $1.15\times$ soft reserve margin.
+\end{enumerate}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{../results/figures/fig14_regime_map_and_budget_tails.png}
+  \caption{\textbf{Regime-boundary synthesis and budget tail overruns.} (a) Clustered quality deltas across five defining evaluation axes confirm that \ewma{} leads tariff drift while \bicarsh{} leads linear contextual holdouts. (b) Worst-case $\mathrm{Spend}/B$ across studies verifies Proposition~\ref{prop:hardcap}: soft ex-ante reserve guards permit up to $1.11\times$--$1.69\times$ tail overruns under heavy-tailed reasoning calls.}
+  \label{fig:regime_tails}
+\end{figure}
+
+\section{Practitioner Deployment Guide, Limitations, and Conclusion}
+\label{sec:discussion}
+
+Table~\ref{tab:deploy_guide} distills our theoretical proofs and $25{,}385$-stream empirical findings into an actionable regime decision map and concise answers to RQ1--RQ4.
+
+\begin{table}[t]
+\centering
+\caption{Practitioner regime deployment guide answering RQ1--RQ4. Never deploy \texttt{Static-$\lambda$}, \texttt{Unbounded-RLS} over multi-hour horizons, exploration-free greedy label bias updates, flat-prior OOD quality shrinkage, or global convex-hull model pruning.}
+\label{tab:deploy_guide}
+\footnotesize
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{p{3.4cm}p{3.0cm}p{4.6cm}p{3.6cm}}
+\toprule
+Deployment Regime / Condition & Recommended Setup & Verified Mechanism \& Evidence & Mandatory Guardrail \\
+\midrule
+\textbf{Isolated API Tariff Hikes / Per-Model Drift} & \ewma{} + \texttt{PD-Base} ($0.045\,\text{ms/q}$ step) & Beats \bicarhier{} on $8/9$ shock models ($p=0.012$); zero cross-model intercept spillover; $3.1\times$--$3.4\times$ faster tracking. & Add periodic $\varepsilon$-exploration or tariff webhook for price \emph{cuts}. \\
+\textbf{Shared Prompt-Structure Shift + Low-Latency SLA} & \bicarsh{} + \textsc{Ridge} ($1.69\,\text{ms/q}$ end-to-end) & Captures shared $\%Q$ shift ($79\%$ RB); Holm-sig.\ on blind \textsc{FusionBench} ($8/8, p_{\mathrm{Holm}}=0.047$); $11.7\times$ faster than \textsc{HistGBR}. & Keep $\eta \le 0.02$ (Prop.~\ref{prop:jensen}) and undecayed ridge $\mu_{\mathrm{sh}} > 0$ (Prop.~\ref{prop:bg}). \\
+\textbf{High-Capacity Nonlinear Backbone (\textsc{HistGBR})} & \texttt{PD-Base} (or \ewma{} for tariffs only) & \textsc{HistGBR} ($19.8\,\text{ms/q}$) absorbs static curvature offline; LODO calibrator gains collapse to null on blind \textsc{FusionBench} ($p_{\mathrm{Holm}}=1.00$). & Use contextual calibration only if log-cost MAE telemetry is needed. \\
+\textbf{Uniform Prompt Inflation (Few-Shot Templates)} & \texttt{PD-Base} alone (no calibrator needed) & Scalar pacing is exact under uniform shift (Obs.~\ref{obs:unif}: $0.8302$ vs.\ $0.8303$ oracle); avoid \texttt{Static-$\lambda$} ($34\%$--$41\%$ fallback). & Ensure $\lambda_{\max}$ does not saturate above $\alpha\lambda^*$. \\
+\textbf{Heavy-Tailed Long-Reasoning Pool (LRMs)} & Provider \texttt{max\_tokens} + Prepaid Hard Stop & Ex-ante masks cannot prevent $1.08\times$--$1.69\times$ single-call tail breaches (Prop.~\ref{prop:hardcap}); $19/20$ \textsc{AutoBench} models have $\mathrm{corr}(C,Q) < 0$. & Pair billing calibration with test-time token-budget caps~\citep{Su2025250519970,Zhai2026260414853}. \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\paragraph{Limitations and Threats to Validity.}
+Five transparent limitations bound our conclusions: (1) \emph{Latent reasoning variance and negative $\mathrm{corr}(C,Q)$:} ex-ante prompt features cannot predict stochastic internal chain-of-thought length on \textsc{GPQA}, \textsc{MATH}, or \textsc{AutoBench-2026-10}; (2) \emph{Nonlinear backbone attenuation and contiguous bursts:} strong \textsc{HistGBR} predictors leave negligible LODO accuracy headroom on blind \textsc{FusionBench}, and contiguous domain bursts ($L \gtrsim 1/\eta$) allow scalar $\lambda_t$ to track domain blocks temporally; (3) \emph{Asymmetric passive price-cut blindness:} zero-exploration receipt tracking detects hikes on active arms but misses price cuts on unchosen arms without exploration or tariff webhooks; (4) \emph{Soft reserve guard tail overruns:} single heavy-tailed calls breach ex-ante budget margins by $1.08\times$--$1.69\times$ (Proposition~\ref{prop:hardcap}); and (5) \emph{Modest cluster sizes and protocol governance:} domain and model cluster sizes ($n = 4$--$10$) limit Holm-corrected power for subtle $0.15$--$0.35\,\text{pp}$ effects, the pooled $n = 9$ shock comparison and decoupled-intercept ablation are exploratory, and pre-run protocol adjustments (e.g., \textsc{AutoBench} $N = 203 \to 201$ raw-text join and \texttt{deepseek-r1} train-only tariff alignment, detailed in Appendix~\ref{app:protocol}) rely on immutable code invariance and chronological artifact records rather than an external public registry.
+
+\paragraph{Ethical Considerations and AI-Assistance Disclosure.}
+All four datasets (\textsc{SPROUT}, \textsc{RouterBench}, \textsc{FusionBench}, and \textsc{AutoBench-2026-10}) are public, de-identified research benchmarks containing zero personally identifiable information (PII); no human subjects were recruited and no live commercial API traffic was generated. Automated AI research, coding, mathematical verification, and editorial assistants were used for software scaffolding, proof verification, independent review, and prose refinement under continuous human oversight. Every quantitative claim, statistical test, dataset checksum, and citation entry was independently verified against deterministic code execution and primary upstream literature.
+
+\paragraph{Conclusion.}
+Label-free online multi-LLM routing under cumulative dollar budgets obeys a clean geometric and statistical structure. Scalar shadow-price pacing handles uniform cost scaling effortlessly (Observation~\ref{obs:unif}), yet fails provably under heterogeneous domain or model shifts (Theorem~\ref{thm:kkt}), triggering cross-slice starvation, concavity-driven oscillation loss, and unavoidable single-call tail breaches under soft reserve guards (Propositions~\ref{prop:sym}--\ref{prop:hardcap}). Across $25{,}385$ routing streams on four benchmarks under clustered Holm--Bonferroni testing, no single receipt-only calibrator dominates every regime: alternating hierarchical calibration loses to simple per-model smoothing on tariff shocks due to slower forgetting and $43.4\%$ shared-intercept spillover. Practitioners gain most by matching minimal tools to the dominant shift---per-model EWMA for API price drift, shared contextual discounted ridge with fast linear backbones ($1.69\,\text{ms/query}$) for shared prompt-structure shifts, undecayed ridge regularization to prevent long-horizon RLS collapse, and provider token caps for heavy-tailed reasoning workloads.
+
+\appendix
+
+\section{Proofs and 40,000-Query Monte Carlo Verification}
+\label{app:proofs}
+
+\paragraph{Proof of Lemma 1 and Theorem~\ref{thm:kkt}.}
+By strong duality (Proposition~\ref{prop:dual}), $Q^*(b) = \lambda^* b + \E_x[\max_k(q_k(x) - \lambda^* c_k(x))]$. Subtracting $\E_x[\langle \Pi(x), q(x) \rangle]$ and adding and subtracting $\lambda^*\E_x[\langle \Pi(x), c(x) \rangle]$ yields Equation~\eqref{eq:regret_id}, whose two terms are both nonnegative for any feasible $\Pi$. Fix any scalar $\lambda \ge 0$. If $\lambda > \tau_{\mathrm{low}}$, then for every $x \in \cS_{\mathrm{low}}$, $(q_i - \lambda \hat{c}_i) - (q_j - \lambda \hat{c}_j) = (\hat{c}_j - \hat{c}_i)(\lambda - r_{i\to j}^{\mathrm{hat}}(x)) > 0$, forcing $m_{\mathrm{uncal}}(x;\lambda) \neq j$ and hence $\Delta_{\mathrm{Lag}}(x, m_{\mathrm{uncal}}; \lambda^*) \ge \varepsilon$. Symmetrically, if $\lambda \le \tau_{\mathrm{low}} < \tau_{\mathrm{high}}$, then $j'$ strictly dominates $i'$ on $\cS_{\mathrm{high}}$, forcing $\Delta_{\mathrm{Lag}} \ge \varepsilon$ there. Combining both exhaustive cases gives $\E_x[\Delta_{\mathrm{Lag}}(x, m_{\mathrm{uncal}}(x;\lambda); \lambda^*)] \ge \varepsilon \min\{\Prob(\cS_{\mathrm{low}}), \Prob(\cS_{\mathrm{high}})\}$ uniformly over $\lambda \ge 0$. On an i.i.d.\ stream where $\lambda_t \perp x_t$, applying Equation~\eqref{eq:regret_id} to the time-averaged randomized policy $\bar{\Pi}(x) = \int_0^\infty e_{m_{\mathrm{uncal}}(x;\lambda)}\,d\cL(\lambda)$ and invoking Fubini's theorem establishes Part~(2). \hfill $\square$
+
+\paragraph{Proof Sketch of Propositions~\ref{prop:sym}, \ref{prop:bg}, and \ref{prop:hardcap}.}
+For Proposition~\ref{prop:sym}, revealed preference yields monotone non-increasing $C_s(\theta)$ and $Q_s(\theta_1) - Q_s(\theta_2) \ge \theta_1(C_s(\theta_1) - C_s(\theta_2))$ for $\theta_2 > \theta_1$; because $\theta_{\mathrm{ID}}/\theta_{\mathrm{OOD}} = \rho_{\mathrm{OOD}}/\rho_{\mathrm{ID}} \neq 1$, budget clearing forces $\lambda^*$ strictly between $\theta_{\mathrm{ID}}$ and $\theta_{\mathrm{OOD}}$. For Proposition~\ref{prop:bg}, unrolling $A_t = \sum_{s=1}^t \gamma^{t-s}\psi_s\psi_s^\top \succeq 0$ gives $v^\top(A_t + \mu I)v \ge \mu\|v\|_2^2$, $\|A_t\|_2 < R^2/(1-\gamma)$, and $\|g_t\|_2 < B_z R/(1-\gamma)$, whereas Sherman--Morrison induction yields $P_t^{-1} = \gamma^t P_0^{-1} + A_t$, so Cauchy--Schwarz on $v \perp \mathrm{span}\{\psi_1,\dots,\psi_t\}$ gives $v^\top P_t v \ge \lambda_{\min}(P_0)\|v\|_2^2\gamma^{-t}$. For Proposition~\ref{prop:hardcap}, since $m_t$ is fixed before $c_{t,m_t}$ is drawn, cumulative spend exceeds $B$ immediately on the positive-probability event $\{c_{t,m_t} > B - C_{\mathrm{cum},t-1}\}$. \hfill $\square$
+
+\begin{table}[h]
+\centering
+\caption{Exact Monte Carlo verification of theoretical results (seed 42, $N_{\mathrm{MC}} = 40{,}000$).}
+\label{tab:mc_verify}
+\footnotesize
+\begin{tabular}{llrl}
+\toprule
+Formal Result & Synthetic Test Metric & Exact Observed Value & Analytical Check \\
+\midrule
+Observation~\ref{obs:unif} & Uniform KKT gap ($\alpha=3.0$) / $\tilde{\lambda}/\lambda^*$ & $0.000000$ / $3.000000$ & Exact $0$ / exact $\alpha=3$ \\
+Theorem~\ref{thm:kkt} & Uncalibrated vs.\ KKT-calibrated quality & $0.763260$ vs.\ $0.783929$ & $\Delta Q_{\mathrm{KKT}} = +2.067\,\text{pp} > 0$ \\
+Proposition~\ref{prop:sym} & ID starvation / Calibrated ID recovery & $-4.669\,\text{pp}$ / $+6.149\,\text{pp}$ & $\lambda_{\mathrm{mix}}=0.4277 > \lambda_{\mathrm{ID}}^*=0.3160$ \\
+Proposition~\ref{prop:bg} & Discounted ridge $\max\|w_t\|_2$ vs.\ bound & $0.4385$ vs.\ $30.6186$ & $69.8\times$ safety margin \\
+Corollary~4.1 & \texttt{Unbounded-RLS} $\lambda_{\max}(P_{1000})$ & $5790.891275897701$ & Matches $0.25\cdot 0.99^{-1000}$ to 15 digits \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Forensic Data-Hygiene Sensitivity and Budget Tail Quantiles}
+\label{app:forensics}
+
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+  \item \textbf{\textsc{FusionBench} \texttt{deepseek-r1} Upstream Tariff Verification:} Across all $6{,}286$ \textsc{FusionBench} queries, \texttt{deepseek-r1}'s recorded cost matches official DeepSeek-R1 pricing ($\$0.55$/1M input, $\$2.19$/1M output~\citep{Feng2025250710540}, Table~8) to IEEE-754 machine precision ($8.67 \times 10^{-19}$ USD), while upstream metadata retained stale Together AI columns ($\$3.00/\$7.00$, ratio $0.302\times$). Study~1 LODO uses recorded cost directly and is $100\%$ unaffected. Re-running Study~2 \textsc{FusionBench} shocks with leak-free train-only 2-parameter OLS tariff recovery reproduces $\$0.550000/\$2.190000$ on all three splits and widens \ewma{}'s accuracy lead over \bicarhier{} from $-0.034\,\text{pp}$ to $-0.042\,\text{pp}$ ($1/4$ models; \ewma{} vs.\ \texttt{PD-Base} $9/12$ cells, $p = 0.0425$).
+  \item \textbf{\textsc{AutoBench-2026-10} Leak-Free Split Sensitivity:} Auditing our initial Study~4 script uncovered in-sample $\lambda_0$ initialization across the 201 prompts. Re-running with a strict disjoint 50/15/35 train/val/test split reproduces identical null accuracy deltas (\textsc{Ridge}: \texttt{PD-Base} $0.9335$, \ewma{} $0.9331$, \bicarhier{} $0.9327$, \bicarsh{} $0.9327$, \texttt{Oracle-Cost PD} $0.9315$; \textsc{HistGBR}: $0.9286$ vs.\ $0.9260$--$0.9272$) and $1.39\times$--$1.66\times$ tail overruns (\texttt{Oracle-Cost PD} $1.026\times$--$1.032\times$, $0.0\% > 5\%$).
+  \item \textbf{Budget Tail Overruns ($\mathrm{Spend}/B$) Across All Studies:} Median $\mathrm{Spend}/B$ lies in $[0.951, 0.999]$ across every study, while 99th-percentile / maximum $\mathrm{Spend}/B$ for \bicarhier{} vs.\ \ewma{} vs.\ \texttt{Oracle-Cost PD} are: Study~1 \textsc{SPROUT}+\textsc{RB} LODO ($1.013/1.038$ vs.\ $1.014/1.038$ vs.\ $1.001/1.003$), Study~1 \textsc{FusionBench} LODO ($1.009/1.020$ vs.\ $1.009/1.023$ vs.\ $1.003/1.005$), Study~2 \textsc{SPROUT} Token Shocks ($1.078/1.084$ vs.\ $1.063/1.082$ vs.\ $1.001/1.002$), Study~2 Multi-Split Bill Drift ($1.052/1.106$ vs.\ $1.068/1.071$ vs.\ $1.001/1.002$), and Study~4 \textsc{AutoBench} Contextual ($1.453/1.686$ vs.\ $1.281/1.623$ vs.\ $1.021/1.023$).
+\end{enumerate}
+
+\section{Hyperparameters, Protocol Governance, and Reproducibility}
+\label{app:protocol}
+
+Frozen defaults used across all studies: dual step $\eta = 0.02$, EMA smoothing $\beta_{\mathrm{ema}} = 0.10$, \ewma{} ($\gamma_{\mathrm{pm}}=0.95, \mu_{\mathrm{pm}}=2.0$), \bicarsh{} ($\gamma_{\mathrm{sh}}=0.992, \mu_{\mathrm{sh}}=30.0, d_{\mathrm{sh}}=19$), \bicarhier{} per-model ($\gamma_m=0.985, \mu_m=15.0, d_m=2$), \texttt{Receipt-Scalar} ($\gamma_{\mathrm{rc}}=0.60$), \texttt{Receipt-IO} ($\gamma_{\mathrm{io}}=0.70, \mu_{\mathrm{io}}=10^{-4}$), residual clip $B_z = 3.0$, output clip $[-2.2, 2.5]$, and soft reserve slack $1.15\times$. Clean-room reproduction of our verification suite confirms exact byte-for-bit numerical parity ($\max|\Delta| = 0.000 \times 10^0$) across eight SHA-256-verified dataset files and deterministic unit tests.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

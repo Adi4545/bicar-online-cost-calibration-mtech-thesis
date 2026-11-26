@@ -1,0 +1,196 @@
+{
+  "protocol_version": "1.0_RECLASSIFIED_RETROSPECTIVE_WITH_PROSPECTIVE_ADDENDUM",
+  "frozen_at": "2026-11-26T15:18:00+05:30",
+  "title": "Online Cost Calibration for Budget-Constrained Multi-LLM Routing: A Theoretical and Empirical Study of Price Drift, Domain Shift, and Predictor Strength",
+  "primary_method": "Comparative Regime-Boundary Study of Label-Free Online Cost Calibrators (EWMA-PM, BiCaR-Shared, BiCaR-Hier-Clip) and Predictor Capacity (Ridge vs. HistGBR)",
+  "pilot_history_disclosure": {
+    "stage_f_pilot_1": "Initial OSPR hypothesis (flat-prior OOD quality shrinkage) was falsified on 6/9 dev domains in Stage F pilot (stage_f_pilot.json & 11-domain regret waterfall), where flat-prior shrinkage degraded accuracy by -0.6% to -11.0% because predictors retain partial OOD rank signal. Honest negative result preserved.",
+    "stage_f_pilot_2": "Regret waterfall identified heterogeneous cross-domain & cross-model ex-ante cost shift (0.29x to 6.94x) as the primary label-free solvable gap. Dev pilot of BiCaR verified up to +3.79% overall / +6.43% ID recovery (MBPP), +1.35% (RAGBench), +2.07% (+2.91% post-shock) on unannounced 5x provider API price shock, and confirmed Theorem 1A uniform-shift scalar invariance on RouterBench 0-shot->5-shot.",
+    "confirmatory_isolation": "HISTORICAL DEV AUDIT (C2 RECLASSIFIED): Stage F pilots (run_stage_f_pilot.py, pilot_bicar_dev.py) were meant to lock SPROUT test & RouterBench [1::2], yet main Suites 1-4 ran on the full datasets (85% SPROUT / 50% RB overlap with dev pools that informed OSPR->BiCaR, pm_cols=(3,), Bounded-Gram, eta=0.02). Consequently, original Suites 1-4 are reclassified strictly as Retrospective Post-Pilot Benchmarks with Frozen Defaults; truly blind Prospective External Validation is governed by rescue/prospective_protocol.json (locked BEFORE FusionBench & Contextual AutoBench runs)."
+  },
+  "frozen_hyperparameters": {
+    "featurizer": {
+      "max_features": 10000,
+      "ngram_range": [
+        1,
+        2
+      ],
+      "svd_dim": 48,
+      "surface_meta_dim": 10
+    },
+    "predictor_default": {
+      "backbone": "ridge_dense",
+      "alpha_q": 10.0,
+      "alpha_c": 10.0,
+      "cost_smearing": "Duan clipped [0.5, 3.0]"
+    },
+    "bicar_default": {
+      "ctx_dim": 18,
+      "pm_cols": [
+        3
+      ],
+      "gamma_sh": 0.992,
+      "gamma_m": 0.985,
+      "reg_sh": 30.0,
+      "reg_m": 15.0,
+      "clip_y": 3.0,
+      "clip_corr": [
+        -2.2,
+        2.5
+      ],
+      "resolve_every": 5
+    },
+    "pacers": {
+      "pd_base_eta": 0.02,
+      "ema_eta": 0.05,
+      "ema_beta": 0.1,
+      "pathwise_eta": 0.02
+    }
+  },
+  "retrospective_post_pilot_suites": {
+    "suite_1_sprout_lodo": {
+      "dataset": "CARROT-LLM-Routing/SPROUT-o3mini (43,012 deduplicated rows, 14 LLMs incl. openai-o3-mini)",
+      "ood_domains": [
+        "RAGBench",
+        "MMLU-Pro",
+        "GPQA",
+        "MuSR",
+        "MATH"
+      ],
+      "budgets_frac": [
+        0.1,
+        0.2,
+        0.35
+      ],
+      "schedules": [
+        "mixed_uniform",
+        "ood_front_burst",
+        "ood_mid_burst"
+      ],
+      "pi_ood": 0.4,
+      "stream_T": 1500,
+      "n_stream_seeds": 10
+    },
+    "suite_2_routerbench_lodo": {
+      "dataset": "withmartian/routerbench 0-shot (36,481 deduplicated rows, 11 LLMs)",
+      "ood_domains": [
+        "MBPP",
+        "Chinese-Eval",
+        "GSM8K",
+        "Enterprise-NLP",
+        "MMLU"
+      ],
+      "budgets_frac": [
+        0.1,
+        0.2,
+        0.35
+      ],
+      "schedules": [
+        "mixed_uniform",
+        "ood_front_burst",
+        "ood_mid_burst"
+      ],
+      "pi_ood": 0.4,
+      "stream_T": 1500,
+      "n_stream_seeds": 10
+    },
+    "suite_3_api_price_shocks": {
+      "benchmarks": [
+        "SPROUT-o3mini",
+        "RouterBench-0shot",
+        "AutoBench-2026-10"
+      ],
+      "shock_multipliers": [
+        3.0,
+        5.0
+      ],
+      "shock_time_frac": 0.333,
+      "n_stream_seeds": 10
+    },
+    "suite_4_uniform_and_id_controls": {
+      "uniform_shift": "RouterBench 0-shot -> 5-shot (4 verified shifted tasks: ARC-Challenge, HellaSwag, MMLU, Winogrande; 26,802 deduplicated aligned pairs [5,361 test]; uniform 4.87x-4.94x mean cost shift)",
+      "id_only_control": "pi_ood = 0.0 on both SPROUT-o3mini and RouterBench-0shot",
+      "budgets_frac": [
+        0.15,
+        0.3,
+        0.5
+      ],
+      "n_stream_seeds": 10
+    },
+    "suite_5_ablations_robustness": {
+      "modes": [
+        "none",
+        "shared",
+        "per_model",
+        "hier",
+        "unbounded_rls"
+      ],
+      "pacers": [
+        "pd_base",
+        "ema",
+        "pathwise"
+      ],
+      "pi_ood_sweep": [
+        0.0,
+        0.2,
+        0.4,
+        0.6
+      ],
+      "eta_bangbang_sweep": [
+        0.005,
+        0.02,
+        0.08,
+        0.25
+      ],
+      "backbones": [
+        "ridge_dense",
+        "hgb",
+        "mlp"
+      ],
+      "o3mini_portfolio_ablation": [
+        "with_o3mini (14 models)",
+        "without_o3mini (13 models)"
+      ]
+    }
+  },
+  "statistical_protocol": {
+    "primary_metrics": [
+      "mean_quality",
+      "id_quality",
+      "log_cost_mae_cal_post_warmup"
+    ],
+    "secondary_metrics": [
+      "ood_quality",
+      "budget_ratio",
+      "hard_cap_fallback_rate",
+      "latency_ms_per_query"
+    ],
+    "tests": "Paired Wilcoxon signed-rank test across stream seeds/conditions with Holm-Bonferroni family-wise correction + 2,000-resample paired bootstrap 95% CIs + Cohen's d_z & rank-biserial correlation"
+  },
+  "anti_leakage_invariants": [
+    "Exact prompt_hash deduplication prior to splitting; hard assert zero hash overlap between id_train, id_val, id_test, ood_test",
+    "Featurizer (TF-IDF, SVD, surface StandardScaler) fit strictly on id_train",
+    "Ex-ante cost predictor fit strictly on id_train; NEVER receives test realized costs",
+    "Static lambda_init calibrated strictly on id_val",
+    "Online billing feedback uses ONLY realized dollar cost c_t post-decision; ZERO online quality labels y_t"
+  ],
+  "post_audit_reconciliation_notes": {
+    "reconciled_at": "2026-11-26T16:38:00+05:30",
+    "suite_4a_exact_observed": "After exact prompt-hash deduplication in load_routerbench(deduplicate=True), the 4 shifted tasks (ARC-Challenge, HellaSwag, MMLU, Winogrande) yield exactly 26,802 aligned queries (5,361 test queries; 19 duplicate prompt hashes dropped from the 26,821 raw common sample_ids). Exact per-model mean(C_5shot)/mean(C_0shot) cost ratios across all 11 LLMs span [4.8726x, 4.9423x] (4.90x-4.97x on te_p; 1.43% cross-model dispersion), even more tightly uniform than the preliminary 3.85x HellaSwag geometric-mean estimate.",
+    "retrospective_rho_span": "Across all 10 retrospective post-pilot LODO folds (split_seed=101), per-model median OOD realized/predicted cost ratios span [0.29x, 12.03x] (up from [0.29x, 6.94x] on the smaller dev subset)."
+  },
+  "rescue_v3_audit": {
+    "updated_at": "2026-11-26T20:55:00+05:30",
+    "pre_run_amendments_verified_by_apfs": [
+      "A1_HistGBR",
+      "A2_FusionBench_Prospective",
+      "A3_AutoBench_Contextual",
+      "A4_BiCaR_Hier_Clip_and_MultiSplit"
+    ],
+    "holm_bonferroni_active": true,
+    "simplification_trigger_literal_boolean": false,
+    "simplification_trigger_statistical_verdict": "SUBSTANTIVELY_FIRED_ON_ACCURACY",
+    "fresh_evaluation_firewall": "Strictly respected: exploratory decoupled diagnostic quarantined to retrospective S1/S2B ONLY; zero tuning on FusionBench or AutoBench.",
+    "git_provenance_disclosure": "Zero pre-v3 commits in local repo; first clean local commit created upon passing all 24 v3 acceptance gates (no backdating, no remote push)."
+  }
+}

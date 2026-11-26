@@ -1,0 +1,104 @@
+{
+  "generated_at": "2026-11-26T14:00:13+05:30",
+  "publications_discovered_raw": 253,
+  "duplicates_removed": 9,
+  "unique_titles_screened": 244,
+  "abstracts_directly_retrieved_and_reviewed": 40,
+  "full_texts_reviewed_note": "Exact abstracts, pricing/code repositories (somerstep/CARROT, withmartian/routerbench), and bibliographic DOIs were directly retrieved; paywalled full PDFs were NOT claimed as full-text read.",
+  "publications_included": 65,
+  "publications_excluded_title_scope": 179,
+  "inaccessible_sources": [
+    "Semantic Scholar unauthenticated API (HTTP 429)",
+    "Paywalled full-text publisher PDFs not open-access"
+  ],
+  "search_queries": [
+    {
+      "source": "OpenAlex",
+      "layer": "L1_Foundational",
+      "query": "bandits with knapsacks online primal dual budget pacing",
+      "http_status": 200,
+      "results_returned": 25,
+      "timestamp": "2026-11-26T14:00:13+05:30"
+    },
+    {
+      "source": "OpenAlex",
+      "layer": "L2_Historical",
+      "query": "online resource allocation non-stationary dual mirror descent",
+      "http_status": 200,
+      "results_returned": 25,
+      "timestamp": "2026-11-26T14:00:13+05:30"
+    },
+    {
+      "source": "OpenAlex",
+      "layer": "L3_Current_Routing",
+      "query": "multi-LLM routing cost quality Pareto RouterBench RouteLLM",
+      "http_status": 200,
+      "results_returned": 25,
+      "timestamp": "2026-11-26T14:00:13+05:30"
+    },
+    {
+      "source": "OpenAlex",
+      "layer": "L3_Budget_Pacing",
+      "query": "budget constrained online LLM routing primal dual knapsack",
+      "http_status": 200,
+      "results_returned": 25,
+      "timestamp": "2026-11-26T14:00:13+05:30"
+    },
+    {
+      "source": "OpenAlex",
+      "layer": "L4_Contradictory",
+      "query": "out-of-distribution overconfidence miscalibration neural shift",
+      "http_status": 200,
+      "results_returned": 25,
+      "timestamp": "2026-11-26T14:00:13+05:30"
+    },
+    {
+      "source": "OpenAlex",
+      "layer": "L5_Equivalent",
+      "query": "model cascades deferral abstention cost-aware inference LLM",
+      "http_status": 200,
+      "results_returned": 25,
+      "timestamp": "2026-11-26T14:00:13+05:30"
+    },
+    {
+      "source": "OpenAlex",
+      "layer": "L6_OOD_Detection",
+      "query": "Mahalanobis k-NN out-of-distribution text embeddings detection",
+      "http_status": 200,
+      "results_returned": 25,
+      "timestamp": "2026-11-26T14:00:13+05:30"
+    },
+    {
+      "source": "OpenAlex",
+      "layer": "L7_Theses",
+      "query": "thesis dissertation model routing cost-aware inference selective prediction",
+      "http_status": 200,
+      "results_returned": 25,
+      "timestamp": "2026-11-26T14:00:13+05:30"
+    },
+    {
+      "source": "OpenAlex",
+      "layer": "L8_Reproducibility",
+      "query": "LLM routing benchmark SPROUT RouterBench LLMRouterBench",
+      "http_status": 200,
+      "results_returned": 6,
+      "timestamp": "2026-11-26T14:00:13+05:30"
+    },
+    {
+      "source": "arXiv API",
+      "layer": "Curated_Anchors_L1_L9",
+      "query": "id_list (37 arXiv IDs)",
+      "http_status": 200,
+      "results_returned": 37,
+      "timestamp": "2026-11-26T14:00:13+05:30"
+    },
+    {
+      "source": "Crossref API",
+      "layer": "Foundational_DOI_Verification",
+      "query": "9 exact DOIs",
+      "http_status": 200,
+      "results_returned": 7,
+      "timestamp": "2026-11-26T14:00:13+05:30"
+    }
+  ]
+}

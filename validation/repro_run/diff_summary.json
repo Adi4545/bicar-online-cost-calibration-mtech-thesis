@@ -1,0 +1,2756 @@
+{
+  "verifier_agent": "A23 (Team C \u2014 Clean-Room Independent Reproducer)",
+  "generated_at": "2026-11-26T16:29:11+0530",
+  "protocol_version": "1.0_FROZEN",
+  "elapsed_sec": 84.37007783298031,
+  "environment": {
+    "python": "3.11.5",
+    "platform": "macOS-27.2.1-x86_64-i386-64bit",
+    "VECLIB_MAXIMUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1"
+  },
+  "datasets_loaded": {
+    "SPROUT-o3mini": {
+      "n_samples": 43012,
+      "n_models": 14,
+      "audit": {
+        "n_raw": 43288,
+        "n_dropped_nan": 0,
+        "n_dropped_duplicate_prompt": 276,
+        "n_clean": 43012
+      }
+    },
+    "RouterBench-0shot": {
+      "n_samples": 36481,
+      "n_models": 11,
+      "audit": {
+        "n_raw": 36497,
+        "n_dropped_nan": 0,
+        "n_dropped_duplicate_prompt": 16,
+        "n_clean": 36481
+      }
+    }
+  },
+  "overall_verdict": "REPRODUCED",
+  "requested_core_4_methods_summary": {
+    "verdict": "REPRODUCED",
+    "n_rows_compared": 160,
+    "n_total_cells": 1760,
+    "n_finite_cells": 1580,
+    "n_nan_matched_cells": 180,
+    "n_nan_mismatch_cells": 0,
+    "n_exact_zero_cells": 1580,
+    "n_below_1e12_cells": 1580,
+    "n_above_1e12_cells": 0,
+    "exact_csv_string_mismatches": 0,
+    "max_abs_diff": 0.0,
+    "max_rel_diff": 0.0,
+    "default_c_parser_max_abs_diff": 5.684341886080802e-14,
+    "worst_cell": {}
+  },
+  "requested_core_4_methods_by_suite": {
+    "suite1_sprout": {
+      "suite": "suite1_sprout",
+      "primary_csv": "results/metrics/main_suite1_sprout.csv",
+      "verdict": "REPRODUCED",
+      "n_rows_compared": 40,
+      "n_total_cells": 440,
+      "n_finite_cells": 400,
+      "n_nan_matched_cells": 40,
+      "n_nan_mismatch_cells": 0,
+      "n_exact_zero_cells": 400,
+      "n_below_1e12_cells": 400,
+      "n_above_1e12_cells": 0,
+      "exact_csv_string_mismatches": 0,
+      "max_abs_diff": 0.0,
+      "max_rel_diff": 0.0,
+      "default_c_parser_max_abs_diff": 1.4210854715202004e-14,
+      "worst_cell": {},
+      "per_metric": {
+        "mean_quality": {
+          "max_abs_diff": 0.0,
+          "n_finite": 40,
+          "n_exact_zero": 40,
+          "n_nan_matched": 0,
+          "n_nan_mismatch": 0
+        },
+        "id_quality": {
+          "max_abs_diff": 0.0,
+          "n_finite": 40,
+          "n_exact_zero": 40,
+          "n_nan_matched": 0,
+          "n_nan_mismatch": 0
+        },
+        "ood_quality": {
+          "max_abs_diff": 0.0,
+          "n_finite": 40,
+          "n_exact_zero": 40,
+          "n_nan_matched": 0,
+          "n_nan_mismatch": 0
+        },
+        "mean_cost": {
+          "max_abs_diff": 0.0,
+          "n_finite": 40,
+          "n_exact_zero": 40,
+          "n_nan_matched": 0,
+          "n_nan_mismatch": 0
+        },
+        "target_b": {
+          "max_abs_diff": 0.0,
+          "n_finite": 40,
+          "n_exact_zero": 40,
+          "n_nan_matched": 0,
+          "n_nan_mismatch": 0
+        },
+        "budget_ratio": {
+          "max_abs_diff": 0.0,
+          "n_finite": 40,
+          "n_exact_zero": 40,
+          "n_nan_matched": 0,
+          "n_nan_mismatch": 0
+        },
+        "budget_violation_pct": {
+          "max_abs_diff": 0.0,
+          "n_finite": 40,
+          "n_exact_zero": 40,
+          "n_nan_matched": 0,
+          "n_nan_mismatch": 0
+        },
+        "hard_cap_fallback_rate": {
+          "max_abs_diff": 0.0,
+          "n_finite": 40,
+          "n_exact_zero": 40,
+          "n_nan_matched": 0,
+          "n_nan_mismatch": 0
+        },
+        "mean_lambda": {
+          "max_abs_diff": 0.0,
+          "n_finite": 40,
+          "n_exact_zero": 40,
+          "n_nan_matched": 0,
+          "n_nan_mismatch": 0
+        },
+        "log_cost_mae_raw": {
+          "max_abs_diff": 0.0,
+          "n_finite": 20,
+          "n_exact_zero": 20,
+          "n_nan_matched": 20,
+          "n_nan_mismatch": 0
+        },
+        "log_cost_mae_cal": {
+          "max_abs_diff": 0.0,
+          "n_finite": 20,
+          "n_exact_zero": 20,
+          "n_nan_matched": 20,
+          "n_nan_mismatch": 0
+        }
+      },
+      "per_method": {
+        "Static-Lambda": {
+          "max_abs_diff": 0.0,
+          "n_finite": 90
+        },
+        "PD-Base": {
+          "max_abs_diff": 0.0,
+          "n_finite": 110
+        },
+        "BiCaR-Hier+PD": {
+          "max_abs_diff": 0.0,
+          "n_finite": 110
+        },
+        "TrueC-PD (OracleCost-UB)": {
+          "max_abs_diff": 0.0,
+          "n_finite": 90
+        }
+      },
+      "per_slice": {
+        "suite1_RAGBench": {
+          "n_rows": 20,
+          "n_finite_cells": 200,
+          "n_nan_matched": 20,
+          "n_nan_mismatch": 0,
+          "max_abs_diff": 0.0,
+          "seed_means": {
+            "Static-Lambda": {
+              "mean_quality_repro": 0.8567466666666668,
+              "mean_quality_primary": 0.8567466666666668,
+              "id_quality_repro": 0.832311111111111,
+              "id_quality_primary": 0.832311111111111,
+              "ood_quality_repro": 0.8934000000000001,
+              "ood_quality_primary": 0.8934000000000001,
+              "budget_ratio_repro": 1.0094456197352706,
+              "budget_ratio_primary": 1.0094456197352706,
+              "hard_cap_fallback_rate_repro": 0.14306666666666668,
+              "log_cost_mae_raw_repro": null,
+              "log_cost_mae_cal_repro": null
+            },
+            "PD-Base": {
+              "mean_quality_repro": 0.8715066666666667,
+              "mean_quality_primary": 0.8715066666666667,
+              "id_quality_repro": 0.8465777777777778,
+              "id_quality_primary": 0.8465777777777778,
+              "ood_quality_repro": 0.9089,
+              "ood_quality_primary": 0.9089,
+              "budget_ratio_repro": 0.9982952993401597,
+              "budget_ratio_primary": 0.9982952993401597,
+              "hard_cap_fallback_rate_repro": 0.0014666666666666667,
+              "log_cost_mae_raw_repro": 0.5876953719139972,
+              "log_cost_mae_cal_repro": 0.5876953719139972
+            },
+            "BiCaR-Hier+PD": {
+              "mean_quality_repro": 0.8748666666666667,
+              "mean_quality_primary": 0.8748666666666667,
+              "id_quality_repro": 0.8499555555555556,
+              "id_quality_primary": 0.8499555555555556,
+              "ood_quality_repro": 0.9122333333333333,
+              "ood_quality_primary": 0.9122333333333333,
+              "budget_ratio_repro": 0.9984574133298129,
+              "budget_ratio_primary": 0.9984574133298129,
+              "hard_cap_fallback_rate_repro": 0.0,
+              "log_cost_mae_raw_repro": 0.6039615594407362,
+              "log_cost_mae_cal_repro": 0.48046067231007356
+            },
+            "TrueC-PD (OracleCost-UB)": {
+              "mean_quality_repro": 0.8801599999999998,
+              "mean_quality_primary": 0.8801599999999998,
+              "id_quality_repro": 0.8572222222222223,
+              "id_quality_primary": 0.8572222222222223,
+              "ood_quality_repro": 0.9145666666666667,
+              "ood_quality_primary": 0.9145666666666667,
+              "budget_ratio_repro": 0.9982534204684399,
+              "budget_ratio_primary": 0.9982534204684399,
+              "hard_cap_fallback_rate_repro": 0.0,
+              "log_cost_mae_raw_repro": null,
+              "log_cost_mae_cal_repro": null
+            }
+          },
+          "delta_bicar_vs_pd_mean_quality": 0.0033600000000000296,
+          "delta_bicar_vs_pd_id_quality": 0.003377777777777813,
+          "delta_bicar_vs_pd_ood_quality": 0.0033333333333332993
+        },
+        "suite1_GPQA": {
+          "n_rows": 20,
+          "n_finite_cells": 200,
+          "n_nan_matched": 20,
+          "n_nan_mismatch": 0,
+          "max_abs_diff": 0.0,
+          "seed_means": {
+            "Static-Lambda": {
+              "mean_quality_repro": 0.6374866666666668,
+              "mean_quality_primary": 0.6374866666666668,
+              "id_quality_repro": 0.7691000000000001,
+              "id_quality_primary": 0.7691000000000001,
+              "ood_quality_repro": 0.4400666666666666,
+              "ood_quality_primary": 0.4400666666666666,
+              "budget_ratio_repro": 1.0109683993096101,
+              "budget_ratio_primary": 1.0109683993096101,
+              "hard_cap_fallback_rate_repro": 0.4197333333333333,
+              "log_cost_mae_raw_repro": null,
+              "log_cost_mae_cal_repro": null
+            },
+            "PD-Base": {
+              "mean_quality_repro": 0.7153733333333333,
+              "mean_quality_primary": 0.7153733333333333,
+              "id_quality_repro": 0.8450222222222223,
+              "id_quality_primary": 0.8450222222222223,
+              "ood_quality_repro": 0.5208999999999999,
+              "ood_quality_primary": 0.5208999999999999,
+              "budget_ratio_repro": 1.0015309581066014,
+              "budget_ratio_primary": 1.0015309581066014,
+              "hard_cap_fallback_rate_repro": 0.0029333333333333334,
+              "log_cost_mae_raw_repro": 0.43986690961901675,
+              "log_cost_mae_cal_repro": 0.43986690961901675
+            },
+            "BiCaR-Hier+PD": {
+              "mean_quality_repro": 0.7073866666666666,
+              "mean_quality_primary": 0.7073866666666666,
+              "id_quality_repro": 0.8450222222222223,
+              "id_quality_primary": 0.8450222222222223,
+              "ood_quality_repro": 0.5009333333333333,
+              "ood_quality_primary": 0.5009333333333333,
+              "budget_ratio_repro": 1.0010348624394254,
+              "budget_ratio_primary": 1.0010348624394254,
+              "hard_cap_fallback_rate_repro": 0.0034666666666666665,
+              "log_cost_mae_raw_repro": 0.44415402404603765,
+              "log_cost_mae_cal_repro": 0.43656901746984744
+            },
+            "TrueC-PD (OracleCost-UB)": {
+              "mean_quality_repro": 0.7368133333333333,
+              "mean_quality_primary": 0.7368133333333333,
+              "id_quality_repro": 0.8646,
+              "id_quality_primary": 0.8646,
+              "ood_quality_repro": 0.5451333333333335,
+              "ood_quality_primary": 0.5451333333333335,
+              "budget_ratio_repro": 0.996200257347432,
+              "budget_ratio_primary": 0.996200257347432,
+              "hard_cap_fallback_rate_repro": 0.0,
+              "log_cost_mae_raw_repro": null,
+              "log_cost_mae_cal_repro": null
+            }
+          },
+          "delta_bicar_vs_pd_mean_quality": -0.007986666666666697,
+          "delta_bicar_vs_pd_id_quality": 0.0,
+          "delta_bicar_vs_pd_ood_quality": -0.019966666666666577
+        }
+      }
+    },
+    "suite2_routerbench": {
+      "suite": "suite2_routerbench",
+      "primary_csv": "results/metrics/main_suite2_routerbench.csv",
+      "verdict": "REPRODUCED",
+      "n_rows_compared": 40,
+      "n_total_cells": 440,
+      "n_finite_cells": 400,
+      "n_nan_matched_cells": 40,
+      "n_nan_mismatch_cells": 0,
+      "n_exact_zero_cells": 400,
+      "n_below_1e12_cells": 400,
+      "n_above_1e12_cells": 0,
+      "exact_csv_string_mismatches": 0,
+      "max_abs_diff": 0.0,
+      "max_rel_diff": 0.0,
+      "default_c_parser_max_abs_diff": 2.842170943040401e-14,
+      "worst_cell": {},
+      "per_metric": {
+        "mean_quality": {
+          "max_abs_diff": 0.0,
+          "n_finite": 40,
+          "n_exact_zero": 40,
+          "n_nan_matched": 0,
+          "n_nan_mismatch": 0
+        },
+        "id_quality": {
+          "max_abs_diff": 0.0,
+          "n_finite": 40,
+          "n_exact_zero": 40,
+          "n_nan_matched": 0,
+          "n_nan_mismatch": 0
+        },
+        "ood_quality": {
+          "max_abs_diff": 0.0,
+          "n_finite": 40,
+          "n_exact_zero": 40,
+          "n_nan_matched": 0,
+          "n_nan_mismatch": 0
+        },
+        "mean_cost": {
+          "max_abs_diff": 0.0,
+          "n_finite": 40,
+          "n_exact_zero": 40,
+          "n_nan_matched": 0,
+          "n_nan_mismatch": 0
+        },
+        "target_b": {
+          "max_abs_diff": 0.0,
+          "n_finite": 40,
+          "n_exact_zero": 40,
+          "n_nan_matched": 0,
+          "n_nan_mismatch": 0
+        },
+        "budget_ratio": {
+          "max_abs_diff": 0.0,
+          "n_finite": 40,
+          "n_exact_zero": 40,
+          "n_nan_matched": 0,
+          "n_nan_mismatch": 0
+        },
+        "budget_violation_pct": {
+          "max_abs_diff": 0.0,
+          "n_finite": 40,
+          "n_exact_zero": 40,
+          "n_nan_matched": 0,
+          "n_nan_mismatch": 0
+        },
+        "hard_cap_fallback_rate": {
+          "max_abs_diff": 0.0,
+          "n_finite": 40,
+          "n_exact_zero": 40,
+          "n_nan_matched": 0,
+          "n_nan_mismatch": 0
+        },
+        "mean_lambda": {
+          "max_abs_diff": 0.0,
+          "n_finite": 40,
+          "n_exact_zero": 40,
+          "n_nan_matched": 0,
+          "n_nan_mismatch": 0
+        },
+        "log_cost_mae_raw": {
+          "max_abs_diff": 0.0,
+          "n_finite": 20,
+          "n_exact_zero": 20,
+          "n_nan_matched": 20,
+          "n_nan_mismatch": 0
+        },
+        "log_cost_mae_cal": {
+          "max_abs_diff": 0.0,
+          "n_finite": 20,
+          "n_exact_zero": 20,
+          "n_nan_matched": 20,
+          "n_nan_mismatch": 0
+        }
+      },
+      "per_method": {
+        "Static-Lambda": {
+          "max_abs_diff": 0.0,
+          "n_finite": 90
+        },
+        "PD-Base": {
+          "max_abs_diff": 0.0,
+          "n_finite": 110
+        },
+        "BiCaR-Hier+PD": {
+          "max_abs_diff": 0.0,
+          "n_finite": 110
+        },
+        "TrueC-PD (OracleCost-UB)": {
+          "max_abs_diff": 0.0,
+          "n_finite": 90
+        }
+      },
+      "per_slice": {
+        "suite2_MBPP": {
+          "n_rows": 20,
+          "n_finite_cells": 200,
+          "n_nan_matched": 20,
+          "n_nan_mismatch": 0,
+          "max_abs_diff": 0.0,
+          "seed_means": {
+            "Static-Lambda": {
+              "mean_quality_repro": 0.40462,
+              "mean_quality_primary": 0.40462,
+              "id_quality_repro": 0.40392222222222224,
+              "id_quality_primary": 0.40392222222222224,
+              "ood_quality_repro": 0.4056666666666667,
+              "ood_quality_primary": 0.4056666666666667,
+              "budget_ratio_repro": 1.0081557263417504,
+              "budget_ratio_primary": 1.0081557263417504,
+              "hard_cap_fallback_rate_repro": 0.8061333333333334,
+              "log_cost_mae_raw_repro": null,
+              "log_cost_mae_cal_repro": null
+            },
+            "PD-Base": {
+              "mean_quality_repro": 0.62826,
+              "mean_quality_primary": 0.62826,
+              "id_quality_repro": 0.6871,
+              "id_quality_primary": 0.6871,
+              "ood_quality_repro": 0.5399999999999999,
+              "ood_quality_primary": 0.5399999999999999,
+              "budget_ratio_repro": 1.0021575342968525,
+              "budget_ratio_primary": 1.0021575342968525,
+              "hard_cap_fallback_rate_repro": 0.008666666666666666,
+              "log_cost_mae_raw_repro": 0.7932610590956086,
+              "log_cost_mae_cal_repro": 0.7932610590956086
+            },
+            "BiCaR-Hier+PD": {
+              "mean_quality_repro": 0.6438133333333333,
+              "mean_quality_primary": 0.6438133333333333,
+              "id_quality_repro": 0.7268000000000001,
+              "id_quality_primary": 0.7268000000000001,
+              "ood_quality_repro": 0.5193333333333333,
+              "ood_quality_primary": 0.5193333333333333,
+              "budget_ratio_repro": 0.9995343936700328,
+              "budget_ratio_primary": 0.9995343936700328,
+              "hard_cap_fallback_rate_repro": 0.0021333333333333334,
+              "log_cost_mae_raw_repro": 0.7808511747657867,
+              "log_cost_mae_cal_repro": 0.23504505744011536
+            },
+            "TrueC-PD (OracleCost-UB)": {
+              "mean_quality_repro": 0.6495933333333335,
+              "mean_quality_primary": 0.6495933333333335,
+              "id_quality_repro": 0.7391,
+              "id_quality_primary": 0.7391,
+              "ood_quality_repro": 0.5153333333333333,
+              "ood_quality_primary": 0.5153333333333333,
+              "budget_ratio_repro": 0.995874019152031,
+              "budget_ratio_primary": 0.995874019152031,
+              "hard_cap_fallback_rate_repro": 0.002,
+              "log_cost_mae_raw_repro": null,
+              "log_cost_mae_cal_repro": null
+            }
+          },
+          "delta_bicar_vs_pd_mean_quality": 0.015553333333333308,
+          "delta_bicar_vs_pd_id_quality": 0.03970000000000007,
+          "delta_bicar_vs_pd_ood_quality": -0.02066666666666661
+        },
+        "suite2_Chinese-Eval": {
+          "n_rows": 20,
+          "n_finite_cells": 200,
+          "n_nan_matched": 20,
+          "n_nan_mismatch": 0,
+          "max_abs_diff": 0.0,
+          "seed_means": {
+            "Static-Lambda": {
+              "mean_quality_repro": 0.5972,
+              "mean_quality_primary": 0.5972,
+              "id_quality_repro": 0.7392777777777779,
+              "id_quality_primary": 0.7392777777777779,
+              "ood_quality_repro": 0.38408333333333333,
+              "ood_quality_primary": 0.38408333333333333,
+              "budget_ratio_repro": 1.000653198667369,
+              "budget_ratio_primary": 1.000653198667369,
+              "hard_cap_fallback_rate_repro": 0.06639999999999999,
+              "log_cost_mae_raw_repro": null,
+              "log_cost_mae_cal_repro": null
+            },
+            "PD-Base": {
+              "mean_quality_repro": 0.5934799999999999,
+              "mean_quality_primary": 0.5934799999999999,
+              "id_quality_repro": 0.7520222222222223,
+              "id_quality_primary": 0.7520222222222223,
+              "ood_quality_repro": 0.3556666666666667,
+              "ood_quality_primary": 0.3556666666666667,
+              "budget_ratio_repro": 0.9938521534503486,
+              "budget_ratio_primary": 0.9938521534503486,
+              "hard_cap_fallback_rate_repro": 0.0030666666666666663,
+              "log_cost_mae_raw_repro": 0.53123839641725,
+              "log_cost_mae_cal_repro": 0.53123839641725
+            },
+            "BiCaR-Hier+PD": {
+              "mean_quality_repro": 0.6018133333333333,
+              "mean_quality_primary": 0.6018133333333333,
+              "id_quality_repro": 0.7478,
+              "id_quality_primary": 0.7478,
+              "ood_quality_repro": 0.3828333333333333,
+              "ood_quality_primary": 0.3828333333333333,
+              "budget_ratio_repro": 0.9978259126828346,
+              "budget_ratio_primary": 0.9978259126828346,
+              "hard_cap_fallback_rate_repro": 0.0030666666666666663,
+              "log_cost_mae_raw_repro": 0.5416536514084985,
+              "log_cost_mae_cal_repro": 0.2133007600791461
+            },
+            "TrueC-PD (OracleCost-UB)": {
+              "mean_quality_repro": 0.6145133333333334,
+              "mean_quality_primary": 0.6145133333333334,
+              "id_quality_repro": 0.7543,
+              "id_quality_primary": 0.7543,
+              "ood_quality_repro": 0.4048333333333334,
+              "ood_quality_primary": 0.4048333333333334,
+              "budget_ratio_repro": 0.9945396597562901,
+              "budget_ratio_primary": 0.9945396597562901,
+              "hard_cap_fallback_rate_repro": 0.0,
+              "log_cost_mae_raw_repro": null,
+              "log_cost_mae_cal_repro": null
+            }
+          },
+          "delta_bicar_vs_pd_mean_quality": 0.008333333333333415,
+          "delta_bicar_vs_pd_id_quality": -0.004222222222222238,
+          "delta_bicar_vs_pd_ood_quality": 0.027166666666666617
+        }
+      }
+    },
+    "suite3_price_shocks": {
+      "suite": "suite3_price_shocks",
+      "primary_csv": "results/metrics/main_suite3_price_shocks.csv",
+      "verdict": "REPRODUCED",
+      "n_rows_compared": 40,
+      "n_total_cells": 440,
+      "n_finite_cells": 400,
+      "n_nan_matched_cells": 40,
+      "n_nan_mismatch_cells": 0,
+      "n_exact_zero_cells": 400,
+      "n_below_1e12_cells": 400,
+      "n_above_1e12_cells": 0,
+      "exact_csv_string_mismatches": 0,
+      "max_abs_diff": 0.0,
+      "max_rel_diff": 0.0,
+      "default_c_parser_max_abs_diff": 5.684341886080802e-14,
+      "worst_cell": {},
+      "per_metric": {
+        "mean_quality": {
+          "max_abs_diff": 0.0,
+          "n_finite": 40,
+          "n_exact_zero": 40,
+          "n_nan_matched": 0,
+          "n_nan_mismatch": 0
+        },
+        "id_quality": {
+          "max_abs_diff": 0.0,
+          "n_finite": 40,
+          "n_exact_zero": 40,
+          "n_nan_matched": 0,
+          "n_nan_mismatch": 0
+        },
+        "ood_quality": {
+          "max_abs_diff": 0.0,
+          "n_finite": 40,
+          "n_exact_zero": 40,
+          "n_nan_matched": 0,
+          "n_nan_mismatch": 0
+        },
+        "mean_cost": {
+          "max_abs_diff": 0.0,
+          "n_finite": 40,
+          "n_exact_zero": 40,
+          "n_nan_matched": 0,
+          "n_nan_mismatch": 0
+        },
+        "target_b": {
+          "max_abs_diff": 0.0,
+          "n_finite": 40,
+          "n_exact_zero": 40,
+          "n_nan_matched": 0,
+          "n_nan_mismatch": 0
+        },
+        "budget_ratio": {
+          "max_abs_diff": 0.0,
+          "n_finite": 40,
+          "n_exact_zero": 40,
+          "n_nan_matched": 0,
+          "n_nan_mismatch": 0
+        },
+        "budget_violation_pct": {
+          "max_abs_diff": 0.0,
+          "n_finite": 40,
+          "n_exact_zero": 40,
+          "n_nan_matched": 0,
+          "n_nan_mismatch": 0
+        },
+        "hard_cap_fallback_rate": {
+          "max_abs_diff": 0.0,
+          "n_finite": 40,
+          "n_exact_zero": 40,
+          "n_nan_matched": 0,
+          "n_nan_mismatch": 0
+        },
+        "mean_lambda": {
+          "max_abs_diff": 0.0,
+          "n_finite": 40,
+          "n_exact_zero": 40,
+          "n_nan_matched": 0,
+          "n_nan_mismatch": 0
+        },
+        "log_cost_mae_raw": {
+          "max_abs_diff": 0.0,
+          "n_finite": 20,
+          "n_exact_zero": 20,
+          "n_nan_matched": 20,
+          "n_nan_mismatch": 0
+        },
+        "log_cost_mae_cal": {
+          "max_abs_diff": 0.0,
+          "n_finite": 20,
+          "n_exact_zero": 20,
+          "n_nan_matched": 20,
+          "n_nan_mismatch": 0
+        }
+      },
+      "per_method": {
+        "Static-Lambda": {
+          "max_abs_diff": 0.0,
+          "n_finite": 90
+        },
+        "PD-Base": {
+          "max_abs_diff": 0.0,
+          "n_finite": 110
+        },
+        "BiCaR-Hier+PD": {
+          "max_abs_diff": 0.0,
+          "n_finite": 110
+        },
+        "TrueC-PD (OracleCost-UB)": {
+          "max_abs_diff": 0.0,
+          "n_finite": 90
+        }
+      },
+      "per_slice": {
+        "suite3_sprout_5x_gpt4omini": {
+          "n_rows": 20,
+          "n_finite_cells": 200,
+          "n_nan_matched": 20,
+          "n_nan_mismatch": 0,
+          "max_abs_diff": 0.0,
+          "seed_means": {
+            "Static-Lambda": {
+              "mean_quality_repro": 0.79637,
+              "mean_quality_primary": 0.79637,
+              "id_quality_repro": 0.8522100000000001,
+              "id_quality_primary": 0.8522100000000001,
+              "ood_quality_repro": 0.76845,
+              "ood_quality_primary": 0.76845,
+              "budget_ratio_repro": 1.0014277027190395,
+              "budget_ratio_primary": 1.0014277027190395,
+              "hard_cap_fallback_rate_repro": 0.268,
+              "log_cost_mae_raw_repro": null,
+              "log_cost_mae_cal_repro": null
+            },
+            "PD-Base": {
+              "mean_quality_repro": 0.7924833333333334,
+              "mean_quality_primary": 0.7924833333333334,
+              "id_quality_repro": 0.8294499999999999,
+              "id_quality_primary": 0.8294499999999999,
+              "ood_quality_repro": 0.7740000000000001,
+              "ood_quality_primary": 0.7740000000000001,
+              "budget_ratio_repro": 1.0004780808013745,
+              "budget_ratio_primary": 1.0004780808013745,
+              "hard_cap_fallback_rate_repro": 0.007200000000000001,
+              "log_cost_mae_raw_repro": 0.8340744087423617,
+              "log_cost_mae_cal_repro": 0.8340744087423617
+            },
+            "BiCaR-Hier+PD": {
+              "mean_quality_repro": 0.8297233333333333,
+              "mean_quality_primary": 0.8297233333333333,
+              "id_quality_repro": 0.8322499999999999,
+              "id_quality_primary": 0.8322499999999999,
+              "ood_quality_repro": 0.8284600000000001,
+              "ood_quality_primary": 0.8284600000000001,
+              "budget_ratio_repro": 1.000892448644683,
+              "budget_ratio_primary": 1.000892448644683,
+              "hard_cap_fallback_rate_repro": 0.0014666666666666667,
+              "log_cost_mae_raw_repro": 0.5660052150071189,
+              "log_cost_mae_cal_repro": 0.45737084517594795
+            },
+            "TrueC-PD (OracleCost-UB)": {
+              "mean_quality_repro": 0.8409766666666666,
+              "mean_quality_primary": 0.8409766666666666,
+              "id_quality_repro": 0.84329,
+              "id_quality_primary": 0.84329,
+              "ood_quality_repro": 0.8398200000000001,
+              "ood_quality_primary": 0.8398200000000001,
+              "budget_ratio_repro": 0.9983318685818194,
+              "budget_ratio_primary": 0.9983318685818194,
+              "hard_cap_fallback_rate_repro": 0.00013333333333333334,
+              "log_cost_mae_raw_repro": null,
+              "log_cost_mae_cal_repro": null
+            }
+          },
+          "delta_bicar_vs_pd_mean_quality": 0.03723999999999983,
+          "delta_bicar_vs_pd_id_quality": 0.0028000000000000247,
+          "delta_bicar_vs_pd_ood_quality": 0.05445999999999995
+        },
+        "suite3_rb_5x_gpt35turbo": {
+          "n_rows": 20,
+          "n_finite_cells": 200,
+          "n_nan_matched": 20,
+          "n_nan_mismatch": 0,
+          "max_abs_diff": 0.0,
+          "seed_means": {
+            "Static-Lambda": {
+              "mean_quality_repro": 0.6490466666666668,
+              "mean_quality_primary": 0.6490466666666668,
+              "id_quality_repro": 0.72878,
+              "id_quality_primary": 0.72878,
+              "ood_quality_repro": 0.6091799999999999,
+              "ood_quality_primary": 0.6091799999999999,
+              "budget_ratio_repro": 1.001852036425865,
+              "budget_ratio_primary": 1.001852036425865,
+              "hard_cap_fallback_rate_repro": 0.18733333333333332,
+              "log_cost_mae_raw_repro": null,
+              "log_cost_mae_cal_repro": null
+            },
+            "PD-Base": {
+              "mean_quality_repro": 0.7032533333333333,
+              "mean_quality_primary": 0.7032533333333333,
+              "id_quality_repro": 0.72478,
+              "id_quality_primary": 0.72478,
+              "ood_quality_repro": 0.6924899999999999,
+              "ood_quality_primary": 0.6924899999999999,
+              "budget_ratio_repro": 1.0005710913833386,
+              "budget_ratio_primary": 1.0005710913833386,
+              "hard_cap_fallback_rate_repro": 0.0016,
+              "log_cost_mae_raw_repro": 0.3540630917452699,
+              "log_cost_mae_cal_repro": 0.3540630917452699
+            },
+            "BiCaR-Hier+PD": {
+              "mean_quality_repro": 0.7173066666666666,
+              "mean_quality_primary": 0.7173066666666666,
+              "id_quality_repro": 0.7277000000000001,
+              "id_quality_primary": 0.7277000000000001,
+              "ood_quality_repro": 0.71211,
+              "ood_quality_primary": 0.71211,
+              "budget_ratio_repro": 0.999554817770125,
+              "budget_ratio_primary": 0.999554817770125,
+              "hard_cap_fallback_rate_repro": 0.0002666666666666667,
+              "log_cost_mae_raw_repro": 0.21310530743882694,
+              "log_cost_mae_cal_repro": 0.16742959586911668
+            },
+            "TrueC-PD (OracleCost-UB)": {
+              "mean_quality_repro": 0.7216266666666666,
+              "mean_quality_primary": 0.7216266666666666,
+              "id_quality_repro": 0.7282400000000001,
+              "id_quality_primary": 0.7282400000000001,
+              "ood_quality_repro": 0.71832,
+              "ood_quality_primary": 0.71832,
+              "budget_ratio_repro": 0.9997885196571925,
+              "budget_ratio_primary": 0.9997885196571925,
+              "hard_cap_fallback_rate_repro": 0.0004,
+              "log_cost_mae_raw_repro": null,
+              "log_cost_mae_cal_repro": null
+            }
+          },
+          "delta_bicar_vs_pd_mean_quality": 0.014053333333333362,
+          "delta_bicar_vs_pd_id_quality": 0.0029200000000001447,
+          "delta_bicar_vs_pd_ood_quality": 0.019620000000000082
+        }
+      }
+    },
+    "suite4_controls": {
+      "suite": "suite4_controls",
+      "primary_csv": "results/metrics/main_suite4_controls.csv",
+      "verdict": "REPRODUCED",
+      "n_rows_compared": 40,
+      "n_total_cells": 440,
+      "n_finite_cells": 380,
+      "n_nan_matched_cells": 60,
+      "n_nan_mismatch_cells": 0,
+      "n_exact_zero_cells": 380,
+      "n_below_1e12_cells": 380,
+      "n_above_1e12_cells": 0,
+      "exact_csv_string_mismatches": 0,
+      "max_abs_diff": 0.0,
+      "max_rel_diff": 0.0,
+      "default_c_parser_max_abs_diff": 7.105427357601002e-15,
+      "worst_cell": {},
+      "per_metric": {
+        "mean_quality": {
+          "max_abs_diff": 0.0,
+          "n_finite": 40,
+          "n_exact_zero": 40,
+          "n_nan_matched": 0,
+          "n_nan_mismatch": 0
+        },
+        "id_quality": {
+          "max_abs_diff": 0.0,
+          "n_finite": 40,
+          "n_exact_zero": 40,
+          "n_nan_matched": 0,
+          "n_nan_mismatch": 0
+        },
+        "ood_quality": {
+          "max_abs_diff": 0.0,
+          "n_finite": 20,
+          "n_exact_zero": 20,
+          "n_nan_matched": 20,
+          "n_nan_mismatch": 0
+        },
+        "mean_cost": {
+          "max_abs_diff": 0.0,
+          "n_finite": 40,
+          "n_exact_zero": 40,
+          "n_nan_matched": 0,
+          "n_nan_mismatch": 0
+        },
+        "target_b": {
+          "max_abs_diff": 0.0,
+          "n_finite": 40,
+          "n_exact_zero": 40,
+          "n_nan_matched": 0,
+          "n_nan_mismatch": 0
+        },
+        "budget_ratio": {
+          "max_abs_diff": 0.0,
+          "n_finite": 40,
+          "n_exact_zero": 40,
+          "n_nan_matched": 0,
+          "n_nan_mismatch": 0
+        },
+        "budget_violation_pct": {
+          "max_abs_diff": 0.0,
+          "n_finite": 40,
+          "n_exact_zero": 40,
+          "n_nan_matched": 0,
+          "n_nan_mismatch": 0
+        },
+        "hard_cap_fallback_rate": {
+          "max_abs_diff": 0.0,
+          "n_finite": 40,
+          "n_exact_zero": 40,
+          "n_nan_matched": 0,
+          "n_nan_mismatch": 0
+        },
+        "mean_lambda": {
+          "max_abs_diff": 0.0,
+          "n_finite": 40,
+          "n_exact_zero": 40,
+          "n_nan_matched": 0,
+          "n_nan_mismatch": 0
+        },
+        "log_cost_mae_raw": {
+          "max_abs_diff": 0.0,
+          "n_finite": 20,
+          "n_exact_zero": 20,
+          "n_nan_matched": 20,
+          "n_nan_mismatch": 0
+        },
+        "log_cost_mae_cal": {
+          "max_abs_diff": 0.0,
+          "n_finite": 20,
+          "n_exact_zero": 20,
+          "n_nan_matched": 20,
+          "n_nan_mismatch": 0
+        }
+      },
+      "per_method": {
+        "Static-Lambda": {
+          "max_abs_diff": 0.0,
+          "n_finite": 85
+        },
+        "PD-Base": {
+          "max_abs_diff": 0.0,
+          "n_finite": 105
+        },
+        "BiCaR-Hier+PD": {
+          "max_abs_diff": 0.0,
+          "n_finite": 105
+        },
+        "TrueC-PD (OracleCost-UB)": {
+          "max_abs_diff": 0.0,
+          "n_finite": 85
+        }
+      },
+      "per_slice": {
+        "suite4_uniform_5shot_visible": {
+          "n_rows": 20,
+          "n_finite_cells": 200,
+          "n_nan_matched": 20,
+          "n_nan_mismatch": 0,
+          "max_abs_diff": 0.0,
+          "seed_means": {
+            "Static-Lambda": {
+              "mean_quality_repro": 0.6621333333333334,
+              "mean_quality_primary": 0.6621333333333334,
+              "id_quality_repro": 0.5944,
+              "id_quality_primary": 0.5944,
+              "ood_quality_repro": 0.7298666666666668,
+              "ood_quality_primary": 0.7298666666666668,
+              "budget_ratio_repro": 1.0008080685433987,
+              "budget_ratio_primary": 1.0008080685433987,
+              "hard_cap_fallback_rate_repro": 0.43186666666666673,
+              "log_cost_mae_raw_repro": null,
+              "log_cost_mae_cal_repro": null
+            },
+            "PD-Base": {
+              "mean_quality_repro": 0.8312000000000002,
+              "mean_quality_primary": 0.8312000000000002,
+              "id_quality_repro": 0.8261333333333333,
+              "id_quality_primary": 0.8261333333333333,
+              "ood_quality_repro": 0.8362666666666666,
+              "ood_quality_primary": 0.8362666666666666,
+              "budget_ratio_repro": 0.9609290552851872,
+              "budget_ratio_primary": 0.9609290552851872,
+              "hard_cap_fallback_rate_repro": 0.0,
+              "log_cost_mae_raw_repro": 0.10124167518505452,
+              "log_cost_mae_cal_repro": 0.10124167518505452
+            },
+            "BiCaR-Hier+PD": {
+              "mean_quality_repro": 0.8311999999999999,
+              "mean_quality_primary": 0.8311999999999999,
+              "id_quality_repro": 0.8272,
+              "id_quality_primary": 0.8272,
+              "ood_quality_repro": 0.8352,
+              "ood_quality_primary": 0.8352,
+              "budget_ratio_repro": 0.9536646600950809,
+              "budget_ratio_primary": 0.9536646600950809,
+              "hard_cap_fallback_rate_repro": 0.0,
+              "log_cost_mae_raw_repro": 0.10106543844469554,
+              "log_cost_mae_cal_repro": 0.035142139240089444
+            },
+            "TrueC-PD (OracleCost-UB)": {
+              "mean_quality_repro": 0.8316000000000001,
+              "mean_quality_primary": 0.8316000000000001,
+              "id_quality_repro": 0.8274666666666667,
+              "id_quality_primary": 0.8274666666666667,
+              "ood_quality_repro": 0.8357333333333333,
+              "ood_quality_primary": 0.8357333333333333,
+              "budget_ratio_repro": 0.9540814061457169,
+              "budget_ratio_primary": 0.9540814061457169,
+              "hard_cap_fallback_rate_repro": 0.0,
+              "log_cost_mae_raw_repro": null,
+              "log_cost_mae_cal_repro": null
+            }
+          },
+          "delta_bicar_vs_pd_mean_quality": -2.220446049250313e-16,
+          "delta_bicar_vs_pd_id_quality": 0.0010666666666667712,
+          "delta_bicar_vs_pd_ood_quality": -0.0010666666666665492
+        },
+        "suite4_pure_id_sprout": {
+          "n_rows": 20,
+          "n_finite_cells": 180,
+          "n_nan_matched": 40,
+          "n_nan_mismatch": 0,
+          "max_abs_diff": 0.0,
+          "seed_means": {
+            "Static-Lambda": {
+              "mean_quality_repro": 0.8757866666666667,
+              "mean_quality_primary": 0.8757866666666667,
+              "id_quality_repro": 0.8757866666666667,
+              "id_quality_primary": 0.8757866666666667,
+              "ood_quality_repro": null,
+              "ood_quality_primary": null,
+              "budget_ratio_repro": 0.9761086254077886,
+              "budget_ratio_primary": 0.9761086254077886,
+              "hard_cap_fallback_rate_repro": 0.03626666666666667,
+              "log_cost_mae_raw_repro": null,
+              "log_cost_mae_cal_repro": null
+            },
+            "PD-Base": {
+              "mean_quality_repro": 0.8712533333333333,
+              "mean_quality_primary": 0.8712533333333333,
+              "id_quality_repro": 0.8712533333333333,
+              "id_quality_primary": 0.8712533333333333,
+              "ood_quality_repro": null,
+              "ood_quality_primary": null,
+              "budget_ratio_repro": 0.9814949940672886,
+              "budget_ratio_primary": 0.9814949940672886,
+              "hard_cap_fallback_rate_repro": 0.0,
+              "log_cost_mae_raw_repro": 0.4819419559364187,
+              "log_cost_mae_cal_repro": 0.4819419559364187
+            },
+            "BiCaR-Hier+PD": {
+              "mean_quality_repro": 0.87248,
+              "mean_quality_primary": 0.87248,
+              "id_quality_repro": 0.87248,
+              "id_quality_primary": 0.87248,
+              "ood_quality_repro": null,
+              "ood_quality_primary": null,
+              "budget_ratio_repro": 0.987662987350674,
+              "budget_ratio_primary": 0.987662987350674,
+              "hard_cap_fallback_rate_repro": 0.0,
+              "log_cost_mae_raw_repro": 0.49369526397784325,
+              "log_cost_mae_cal_repro": 0.4689189552132184
+            },
+            "TrueC-PD (OracleCost-UB)": {
+              "mean_quality_repro": 0.87712,
+              "mean_quality_primary": 0.87712,
+              "id_quality_repro": 0.87712,
+              "id_quality_primary": 0.87712,
+              "ood_quality_repro": null,
+              "ood_quality_primary": null,
+              "budget_ratio_repro": 0.9753472813283499,
+              "budget_ratio_primary": 0.9753472813283499,
+              "hard_cap_fallback_rate_repro": 0.0,
+              "log_cost_mae_raw_repro": null,
+              "log_cost_mae_cal_repro": null
+            }
+          },
+          "delta_bicar_vs_pd_mean_quality": 0.0012266666666667092,
+          "delta_bicar_vs_pd_id_quality": 0.0012266666666667092
+        }
+      }
+    }
+  },
+  "extended_all_8_methods_and_bonus_slices_summary": {
+    "verdict": "REPRODUCED",
+    "n_rows_compared": 400,
+    "n_total_cells": 4400,
+    "n_finite_cells": 4160,
+    "n_nan_matched_cells": 240,
+    "n_nan_mismatch_cells": 0,
+    "n_exact_zero_cells": 4160,
+    "n_below_1e12_cells": 4160,
+    "n_above_1e12_cells": 0,
+    "exact_csv_string_mismatches": 0,
+    "max_abs_diff": 0.0,
+    "max_rel_diff": 0.0,
+    "default_c_parser_max_abs_diff": 2.2737367544323206e-13,
+    "worst_cell": {}
+  },
+  "extended_all_8_methods_and_bonus_slices_by_suite": {
+    "suite1_sprout": {
+      "suite": "suite1_sprout",
+      "primary_csv": "results/metrics/main_suite1_sprout.csv",
+      "verdict": "REPRODUCED",
+      "n_rows_compared": 80,
+      "n_total_cells": 880,
+      "n_finite_cells": 840,
+      "n_nan_matched_cells": 40,
+      "n_nan_mismatch_cells": 0,
+      "n_exact_zero_cells": 840,
+      "n_below_1e12_cells": 840,
+      "n_above_1e12_cells": 0,
+      "exact_csv_string_mismatches": 0,
+      "max_abs_diff": 0.0,
+      "max_rel_diff": 0.0,
+      "default_c_parser_max_abs_diff": 2.842170943040401e-14,
+      "worst_cell": {},
+      "per_metric": {
+        "mean_quality": {
+          "max_abs_diff": 0.0,
+          "n_finite": 80,
+          "n_exact_zero": 80,
+          "n_nan_matched": 0,
+          "n_nan_mismatch": 0
+        },
+        "id_quality": {
+          "max_abs_diff": 0.0,
+          "n_finite": 80,
+          "n_exact_zero": 80,
+          "n_nan_matched": 0,
+          "n_nan_mismatch": 0
+        },
+        "ood_quality": {
+          "max_abs_diff": 0.0,
+          "n_finite": 80,
+          "n_exact_zero": 80,
+          "n_nan_matched": 0,
+          "n_nan_mismatch": 0
+        },
+        "mean_cost": {
+          "max_abs_diff": 0.0,
+          "n_finite": 80,
+          "n_exact_zero": 80,
+          "n_nan_matched": 0,
+          "n_nan_mismatch": 0
+        },
+        "target_b": {
+          "max_abs_diff": 0.0,
+          "n_finite": 80,
+          "n_exact_zero": 80,
+          "n_nan_matched": 0,
+          "n_nan_mismatch": 0
+        },
+        "budget_ratio": {
+          "max_abs_diff": 0.0,
+          "n_finite": 80,
+          "n_exact_zero": 80,
+          "n_nan_matched": 0,
+          "n_nan_mismatch": 0
+        },
+        "budget_violation_pct": {
+          "max_abs_diff": 0.0,
+          "n_finite": 80,
+          "n_exact_zero": 80,
+          "n_nan_matched": 0,
+          "n_nan_mismatch": 0
+        },
+        "hard_cap_fallback_rate": {
+          "max_abs_diff": 0.0,
+          "n_finite": 80,
+          "n_exact_zero": 80,
+          "n_nan_matched": 0,
+          "n_nan_mismatch": 0
+        },
+        "mean_lambda": {
+          "max_abs_diff": 0.0,
+          "n_finite": 80,
+          "n_exact_zero": 80,
+          "n_nan_matched": 0,
+          "n_nan_mismatch": 0
+        },
+        "log_cost_mae_raw": {
+          "max_abs_diff": 0.0,
+          "n_finite": 60,
+          "n_exact_zero": 60,
+          "n_nan_matched": 20,
+          "n_nan_mismatch": 0
+        },
+        "log_cost_mae_cal": {
+          "max_abs_diff": 0.0,
+          "n_finite": 60,
+          "n_exact_zero": 60,
+          "n_nan_matched": 20,
+          "n_nan_mismatch": 0
+        }
+      },
+      "per_method": {
+        "Static-Lambda": {
+          "max_abs_diff": 0.0,
+          "n_finite": 90
+        },
+        "PD-Base": {
+          "max_abs_diff": 0.0,
+          "n_finite": 110
+        },
+        "BiCaR-Hier+PD": {
+          "max_abs_diff": 0.0,
+          "n_finite": 110
+        },
+        "TrueC-PD (OracleCost-UB)": {
+          "max_abs_diff": 0.0,
+          "n_finite": 90
+        },
+        "EMA-Pacer": {
+          "max_abs_diff": 0.0,
+          "n_finite": 110
+        },
+        "BiCaR-Hier+EMA": {
+          "max_abs_diff": 0.0,
+          "n_finite": 110
+        },
+        "Pathwise-Pacer": {
+          "max_abs_diff": 0.0,
+          "n_finite": 110
+        },
+        "BiCaR-Hier+Pathwise": {
+          "max_abs_diff": 0.0,
+          "n_finite": 110
+        }
+      },
+      "per_slice": {
+        "suite1_RAGBench": {
+          "n_rows": 40,
+          "n_finite_cells": 420,
+          "n_nan_matched": 20,
+          "n_nan_mismatch": 0,
+          "max_abs_diff": 0.0,
+          "seed_means": {
+            "Static-Lambda": {
+              "mean_quality_repro": 0.8567466666666668,
+              "mean_quality_primary": 0.8567466666666668,
+              "id_quality_repro": 0.832311111111111,
+              "id_quality_primary": 0.832311111111111,
+              "ood_quality_repro": 0.8934000000000001,
+              "ood_quality_primary": 0.8934000000000001,
+              "budget_ratio_repro": 1.0094456197352706,
+              "budget_ratio_primary": 1.0094456197352706,
+              "hard_cap_fallback_rate_repro": 0.14306666666666668,
+              "log_cost_mae_raw_repro": null,
+              "log_cost_mae_cal_repro": null
+            },
+            "PD-Base": {
+              "mean_quality_repro": 0.8715066666666667,
+              "mean_quality_primary": 0.8715066666666667,
+              "id_quality_repro": 0.8465777777777778,
+              "id_quality_primary": 0.8465777777777778,
+              "ood_quality_repro": 0.9089,
+              "ood_quality_primary": 0.9089,
+              "budget_ratio_repro": 0.9982952993401597,
+              "budget_ratio_primary": 0.9982952993401597,
+              "hard_cap_fallback_rate_repro": 0.0014666666666666667,
+              "log_cost_mae_raw_repro": 0.5876953719139972,
+              "log_cost_mae_cal_repro": 0.5876953719139972
+            },
+            "BiCaR-Hier+PD": {
+              "mean_quality_repro": 0.8748666666666667,
+              "mean_quality_primary": 0.8748666666666667,
+              "id_quality_repro": 0.8499555555555556,
+              "id_quality_primary": 0.8499555555555556,
+              "ood_quality_repro": 0.9122333333333333,
+              "ood_quality_primary": 0.9122333333333333,
+              "budget_ratio_repro": 0.9984574133298129,
+              "budget_ratio_primary": 0.9984574133298129,
+              "hard_cap_fallback_rate_repro": 0.0,
+              "log_cost_mae_raw_repro": 0.6039615594407362,
+              "log_cost_mae_cal_repro": 0.48046067231007356
+            },
+            "TrueC-PD (OracleCost-UB)": {
+              "mean_quality_repro": 0.8801599999999998,
+              "mean_quality_primary": 0.8801599999999998,
+              "id_quality_repro": 0.8572222222222223,
+              "id_quality_primary": 0.8572222222222223,
+              "ood_quality_repro": 0.9145666666666667,
+              "ood_quality_primary": 0.9145666666666667,
+              "budget_ratio_repro": 0.9982534204684399,
+              "budget_ratio_primary": 0.9982534204684399,
+              "hard_cap_fallback_rate_repro": 0.0,
+              "log_cost_mae_raw_repro": null,
+              "log_cost_mae_cal_repro": null
+            },
+            "EMA-Pacer": {
+              "mean_quality_repro": 0.8644000000000001,
+              "mean_quality_primary": 0.8644000000000001,
+              "id_quality_repro": 0.8383777777777779,
+              "id_quality_primary": 0.8383777777777779,
+              "ood_quality_repro": 0.9034333333333333,
+              "ood_quality_primary": 0.9034333333333333,
+              "budget_ratio_repro": 0.9933634572320518,
+              "budget_ratio_primary": 0.9933634572320518,
+              "hard_cap_fallback_rate_repro": 0.0,
+              "log_cost_mae_raw_repro": 0.6079838161905415,
+              "log_cost_mae_cal_repro": 0.6079838161905415
+            },
+            "BiCaR-Hier+EMA": {
+              "mean_quality_repro": 0.8716933333333333,
+              "mean_quality_primary": 0.8716933333333333,
+              "id_quality_repro": 0.8420444444444446,
+              "id_quality_primary": 0.8420444444444446,
+              "ood_quality_repro": 0.9161666666666666,
+              "ood_quality_primary": 0.9161666666666666,
+              "budget_ratio_repro": 0.9942500407055469,
+              "budget_ratio_primary": 0.9942500407055469,
+              "hard_cap_fallback_rate_repro": 0.0,
+              "log_cost_mae_raw_repro": 0.645640166263479,
+              "log_cost_mae_cal_repro": 0.5073781984654956
+            },
+            "Pathwise-Pacer": {
+              "mean_quality_repro": 0.8710800000000001,
+              "mean_quality_primary": 0.8710800000000001,
+              "id_quality_repro": 0.8474444444444444,
+              "id_quality_primary": 0.8474444444444444,
+              "ood_quality_repro": 0.9065333333333333,
+              "ood_quality_primary": 0.9065333333333333,
+              "budget_ratio_repro": 0.9995140622297354,
+              "budget_ratio_primary": 0.9995140622297354,
+              "hard_cap_fallback_rate_repro": 0.0,
+              "log_cost_mae_raw_repro": 0.5846524500155313,
+              "log_cost_mae_cal_repro": 0.5846524500155313
+            },
+            "BiCaR-Hier+Pathwise": {
+              "mean_quality_repro": 0.8752533333333334,
+              "mean_quality_primary": 0.8752533333333334,
+              "id_quality_repro": 0.8498444444444445,
+              "id_quality_primary": 0.8498444444444445,
+              "ood_quality_repro": 0.9133666666666667,
+              "ood_quality_primary": 0.9133666666666667,
+              "budget_ratio_repro": 0.9990897891278838,
+              "budget_ratio_primary": 0.9990897891278838,
+              "hard_cap_fallback_rate_repro": 0.0,
+              "log_cost_mae_raw_repro": 0.605691883868196,
+              "log_cost_mae_cal_repro": 0.4815923645713047
+            }
+          },
+          "delta_bicar_vs_pd_mean_quality": 0.0033600000000000296,
+          "delta_bicar_vs_pd_id_quality": 0.003377777777777813,
+          "delta_bicar_vs_pd_ood_quality": 0.0033333333333332993
+        },
+        "suite1_GPQA": {
+          "n_rows": 40,
+          "n_finite_cells": 420,
+          "n_nan_matched": 20,
+          "n_nan_mismatch": 0,
+          "max_abs_diff": 0.0,
+          "seed_means": {
+            "Static-Lambda": {
+              "mean_quality_repro": 0.6374866666666668,
+              "mean_quality_primary": 0.6374866666666668,
+              "id_quality_repro": 0.7691000000000001,
+              "id_quality_primary": 0.7691000000000001,
+              "ood_quality_repro": 0.4400666666666666,
+              "ood_quality_primary": 0.4400666666666666,
+              "budget_ratio_repro": 1.0109683993096101,
+              "budget_ratio_primary": 1.0109683993096101,
+              "hard_cap_fallback_rate_repro": 0.4197333333333333,
+              "log_cost_mae_raw_repro": null,
+              "log_cost_mae_cal_repro": null
+            },
+            "PD-Base": {
+              "mean_quality_repro": 0.7153733333333333,
+              "mean_quality_primary": 0.7153733333333333,
+              "id_quality_repro": 0.8450222222222223,
+              "id_quality_primary": 0.8450222222222223,
+              "ood_quality_repro": 0.5208999999999999,
+              "ood_quality_primary": 0.5208999999999999,
+              "budget_ratio_repro": 1.0015309581066014,
+              "budget_ratio_primary": 1.0015309581066014,
+              "hard_cap_fallback_rate_repro": 0.0029333333333333334,
+              "log_cost_mae_raw_repro": 0.43986690961901675,
+              "log_cost_mae_cal_repro": 0.43986690961901675
+            },
+            "BiCaR-Hier+PD": {
+              "mean_quality_repro": 0.7073866666666666,
+              "mean_quality_primary": 0.7073866666666666,
+              "id_quality_repro": 0.8450222222222223,
+              "id_quality_primary": 0.8450222222222223,
+              "ood_quality_repro": 0.5009333333333333,
+              "ood_quality_primary": 0.5009333333333333,
+              "budget_ratio_repro": 1.0010348624394254,
+              "budget_ratio_primary": 1.0010348624394254,
+              "hard_cap_fallback_rate_repro": 0.0034666666666666665,
+              "log_cost_mae_raw_repro": 0.44415402404603765,
+              "log_cost_mae_cal_repro": 0.43656901746984744
+            },
+            "TrueC-PD (OracleCost-UB)": {
+              "mean_quality_repro": 0.7368133333333333,
+              "mean_quality_primary": 0.7368133333333333,
+              "id_quality_repro": 0.8646,
+              "id_quality_primary": 0.8646,
+              "ood_quality_repro": 0.5451333333333335,
+              "ood_quality_primary": 0.5451333333333335,
+              "budget_ratio_repro": 0.996200257347432,
+              "budget_ratio_primary": 0.996200257347432,
+              "hard_cap_fallback_rate_repro": 0.0,
+              "log_cost_mae_raw_repro": null,
+              "log_cost_mae_cal_repro": null
+            },
+            "EMA-Pacer": {
+              "mean_quality_repro": 0.7015866666666666,
+              "mean_quality_primary": 0.7015866666666666,
+              "id_quality_repro": 0.8366444444444445,
+              "id_quality_primary": 0.8366444444444445,
+              "ood_quality_repro": 0.499,
+              "ood_quality_primary": 0.499,
+              "budget_ratio_repro": 0.9987692200018629,
+              "budget_ratio_primary": 0.9987692200018629,
+              "hard_cap_fallback_rate_repro": 0.0,
+              "log_cost_mae_raw_repro": 0.44834085446747773,
+              "log_cost_mae_cal_repro": 0.44834085446747773
+            },
+            "BiCaR-Hier+EMA": {
+              "mean_quality_repro": 0.7003533333333334,
+              "mean_quality_primary": 0.7003533333333334,
+              "id_quality_repro": 0.8404555555555557,
+              "id_quality_primary": 0.8404555555555557,
+              "ood_quality_repro": 0.4902,
+              "ood_quality_primary": 0.4902,
+              "budget_ratio_repro": 0.9983322321860021,
+              "budget_ratio_primary": 0.9983322321860021,
+              "hard_cap_fallback_rate_repro": 0.0,
+              "log_cost_mae_raw_repro": 0.4537328922586096,
+              "log_cost_mae_cal_repro": 0.4397691975038116
+            },
+            "Pathwise-Pacer": {
+              "mean_quality_repro": 0.7136133333333333,
+              "mean_quality_primary": 0.7136133333333333,
+              "id_quality_repro": 0.843,
+              "id_quality_primary": 0.843,
+              "ood_quality_repro": 0.5195333333333333,
+              "ood_quality_primary": 0.5195333333333333,
+              "budget_ratio_repro": 1.0047854935179727,
+              "budget_ratio_primary": 1.0047854935179727,
+              "hard_cap_fallback_rate_repro": 0.003333333333333333,
+              "log_cost_mae_raw_repro": 0.4420577198403953,
+              "log_cost_mae_cal_repro": 0.4420577198403953
+            },
+            "BiCaR-Hier+Pathwise": {
+              "mean_quality_repro": 0.7083066666666665,
+              "mean_quality_primary": 0.7083066666666665,
+              "id_quality_repro": 0.8434222222222223,
+              "id_quality_primary": 0.8434222222222223,
+              "ood_quality_repro": 0.5056333333333333,
+              "ood_quality_primary": 0.5056333333333333,
+              "budget_ratio_repro": 1.0036372464300647,
+              "budget_ratio_primary": 1.0036372464300647,
+              "hard_cap_fallback_rate_repro": 0.0048000000000000004,
+              "log_cost_mae_raw_repro": 0.4502586570997146,
+              "log_cost_mae_cal_repro": 0.4393080874222055
+            }
+          },
+          "delta_bicar_vs_pd_mean_quality": -0.007986666666666697,
+          "delta_bicar_vs_pd_id_quality": 0.0,
+          "delta_bicar_vs_pd_ood_quality": -0.019966666666666577
+        }
+      }
+    },
+    "suite2_routerbench": {
+      "suite": "suite2_routerbench",
+      "primary_csv": "results/metrics/main_suite2_routerbench.csv",
+      "verdict": "REPRODUCED",
+      "n_rows_compared": 80,
+      "n_total_cells": 880,
+      "n_finite_cells": 840,
+      "n_nan_matched_cells": 40,
+      "n_nan_mismatch_cells": 0,
+      "n_exact_zero_cells": 840,
+      "n_below_1e12_cells": 840,
+      "n_above_1e12_cells": 0,
+      "exact_csv_string_mismatches": 0,
+      "max_abs_diff": 0.0,
+      "max_rel_diff": 0.0,
+      "default_c_parser_max_abs_diff": 5.684341886080802e-14,
+      "worst_cell": {},
+      "per_metric": {
+        "mean_quality": {
+          "max_abs_diff": 0.0,
+          "n_finite": 80,
+          "n_exact_zero": 80,
+          "n_nan_matched": 0,
+          "n_nan_mismatch": 0
+        },
+        "id_quality": {
+          "max_abs_diff": 0.0,
+          "n_finite": 80,
+          "n_exact_zero": 80,
+          "n_nan_matched": 0,
+          "n_nan_mismatch": 0
+        },
+        "ood_quality": {
+          "max_abs_diff": 0.0,
+          "n_finite": 80,
+          "n_exact_zero": 80,
+          "n_nan_matched": 0,
+          "n_nan_mismatch": 0
+        },
+        "mean_cost": {
+          "max_abs_diff": 0.0,
+          "n_finite": 80,
+          "n_exact_zero": 80,
+          "n_nan_matched": 0,
+          "n_nan_mismatch": 0
+        },
+        "target_b": {
+          "max_abs_diff": 0.0,
+          "n_finite": 80,
+          "n_exact_zero": 80,
+          "n_nan_matched": 0,
+          "n_nan_mismatch": 0
+        },
+        "budget_ratio": {
+          "max_abs_diff": 0.0,
+          "n_finite": 80,
+          "n_exact_zero": 80,
+          "n_nan_matched": 0,
+          "n_nan_mismatch": 0
+        },
+        "budget_violation_pct": {
+          "max_abs_diff": 0.0,
+          "n_finite": 80,
+          "n_exact_zero": 80,
+          "n_nan_matched": 0,
+          "n_nan_mismatch": 0
+        },
+        "hard_cap_fallback_rate": {
+          "max_abs_diff": 0.0,
+          "n_finite": 80,
+          "n_exact_zero": 80,
+          "n_nan_matched": 0,
+          "n_nan_mismatch": 0
+        },
+        "mean_lambda": {
+          "max_abs_diff": 0.0,
+          "n_finite": 80,
+          "n_exact_zero": 80,
+          "n_nan_matched": 0,
+          "n_nan_mismatch": 0
+        },
+        "log_cost_mae_raw": {
+          "max_abs_diff": 0.0,
+          "n_finite": 60,
+          "n_exact_zero": 60,
+          "n_nan_matched": 20,
+          "n_nan_mismatch": 0
+        },
+        "log_cost_mae_cal": {
+          "max_abs_diff": 0.0,
+          "n_finite": 60,
+          "n_exact_zero": 60,
+          "n_nan_matched": 20,
+          "n_nan_mismatch": 0
+        }
+      },
+      "per_method": {
+        "Static-Lambda": {
+          "max_abs_diff": 0.0,
+          "n_finite": 90
+        },
+        "PD-Base": {
+          "max_abs_diff": 0.0,
+          "n_finite": 110
+        },
+        "BiCaR-Hier+PD": {
+          "max_abs_diff": 0.0,
+          "n_finite": 110
+        },
+        "TrueC-PD (OracleCost-UB)": {
+          "max_abs_diff": 0.0,
+          "n_finite": 90
+        },
+        "EMA-Pacer": {
+          "max_abs_diff": 0.0,
+          "n_finite": 110
+        },
+        "BiCaR-Hier+EMA": {
+          "max_abs_diff": 0.0,
+          "n_finite": 110
+        },
+        "Pathwise-Pacer": {
+          "max_abs_diff": 0.0,
+          "n_finite": 110
+        },
+        "BiCaR-Hier+Pathwise": {
+          "max_abs_diff": 0.0,
+          "n_finite": 110
+        }
+      },
+      "per_slice": {
+        "suite2_MBPP": {
+          "n_rows": 40,
+          "n_finite_cells": 420,
+          "n_nan_matched": 20,
+          "n_nan_mismatch": 0,
+          "max_abs_diff": 0.0,
+          "seed_means": {
+            "Static-Lambda": {
+              "mean_quality_repro": 0.40462,
+              "mean_quality_primary": 0.40462,
+              "id_quality_repro": 0.40392222222222224,
+              "id_quality_primary": 0.40392222222222224,
+              "ood_quality_repro": 0.4056666666666667,
+              "ood_quality_primary": 0.4056666666666667,
+              "budget_ratio_repro": 1.0081557263417504,
+              "budget_ratio_primary": 1.0081557263417504,
+              "hard_cap_fallback_rate_repro": 0.8061333333333334,
+              "log_cost_mae_raw_repro": null,
+              "log_cost_mae_cal_repro": null
+            },
+            "PD-Base": {
+              "mean_quality_repro": 0.62826,
+              "mean_quality_primary": 0.62826,
+              "id_quality_repro": 0.6871,
+              "id_quality_primary": 0.6871,
+              "ood_quality_repro": 0.5399999999999999,
+              "ood_quality_primary": 0.5399999999999999,
+              "budget_ratio_repro": 1.0021575342968525,
+              "budget_ratio_primary": 1.0021575342968525,
+              "hard_cap_fallback_rate_repro": 0.008666666666666666,
+              "log_cost_mae_raw_repro": 0.7932610590956086,
+              "log_cost_mae_cal_repro": 0.7932610590956086
+            },
+            "BiCaR-Hier+PD": {
+              "mean_quality_repro": 0.6438133333333333,
+              "mean_quality_primary": 0.6438133333333333,
+              "id_quality_repro": 0.7268000000000001,
+              "id_quality_primary": 0.7268000000000001,
+              "ood_quality_repro": 0.5193333333333333,
+              "ood_quality_primary": 0.5193333333333333,
+              "budget_ratio_repro": 0.9995343936700328,
+              "budget_ratio_primary": 0.9995343936700328,
+              "hard_cap_fallback_rate_repro": 0.0021333333333333334,
+              "log_cost_mae_raw_repro": 0.7808511747657867,
+              "log_cost_mae_cal_repro": 0.23504505744011536
+            },
+            "TrueC-PD (OracleCost-UB)": {
+              "mean_quality_repro": 0.6495933333333335,
+              "mean_quality_primary": 0.6495933333333335,
+              "id_quality_repro": 0.7391,
+              "id_quality_primary": 0.7391,
+              "ood_quality_repro": 0.5153333333333333,
+              "ood_quality_primary": 0.5153333333333333,
+              "budget_ratio_repro": 0.995874019152031,
+              "budget_ratio_primary": 0.995874019152031,
+              "hard_cap_fallback_rate_repro": 0.002,
+              "log_cost_mae_raw_repro": null,
+              "log_cost_mae_cal_repro": null
+            },
+            "EMA-Pacer": {
+              "mean_quality_repro": 0.6279266666666666,
+              "mean_quality_primary": 0.6279266666666666,
+              "id_quality_repro": 0.6898777777777777,
+              "id_quality_primary": 0.6898777777777777,
+              "ood_quality_repro": 0.5349999999999999,
+              "ood_quality_primary": 0.5349999999999999,
+              "budget_ratio_repro": 1.000816998255485,
+              "budget_ratio_primary": 1.000816998255485,
+              "hard_cap_fallback_rate_repro": 0.007200000000000001,
+              "log_cost_mae_raw_repro": 0.7896584400391145,
+              "log_cost_mae_cal_repro": 0.7896584400391145
+            },
+            "BiCaR-Hier+EMA": {
+              "mean_quality_repro": 0.6332266666666666,
+              "mean_quality_primary": 0.6332266666666666,
+              "id_quality_repro": 0.7180444444444445,
+              "id_quality_primary": 0.7180444444444445,
+              "ood_quality_repro": 0.506,
+              "ood_quality_primary": 0.506,
+              "budget_ratio_repro": 0.9914052858299982,
+              "budget_ratio_primary": 0.9914052858299982,
+              "hard_cap_fallback_rate_repro": 0.0,
+              "log_cost_mae_raw_repro": 0.779773634368554,
+              "log_cost_mae_cal_repro": 0.2323762630981597
+            },
+            "Pathwise-Pacer": {
+              "mean_quality_repro": 0.6302933333333334,
+              "mean_quality_primary": 0.6302933333333334,
+              "id_quality_repro": 0.6927111111111112,
+              "id_quality_primary": 0.6927111111111112,
+              "ood_quality_repro": 0.5366666666666666,
+              "ood_quality_primary": 0.5366666666666666,
+              "budget_ratio_repro": 1.0014163389072976,
+              "budget_ratio_primary": 1.0014163389072976,
+              "hard_cap_fallback_rate_repro": 0.0012000000000000001,
+              "log_cost_mae_raw_repro": 0.7944308443829293,
+              "log_cost_mae_cal_repro": 0.7944308443829293
+            },
+            "BiCaR-Hier+Pathwise": {
+              "mean_quality_repro": 0.6418133333333333,
+              "mean_quality_primary": 0.6418133333333333,
+              "id_quality_repro": 0.7283555555555556,
+              "id_quality_primary": 0.7283555555555556,
+              "ood_quality_repro": 0.512,
+              "ood_quality_primary": 0.512,
+              "budget_ratio_repro": 1.00009435876744,
+              "budget_ratio_primary": 1.00009435876744,
+              "hard_cap_fallback_rate_repro": 0.003333333333333333,
+              "log_cost_mae_raw_repro": 0.7814272210724418,
+              "log_cost_mae_cal_repro": 0.2363253670990335
+            }
+          },
+          "delta_bicar_vs_pd_mean_quality": 0.015553333333333308,
+          "delta_bicar_vs_pd_id_quality": 0.03970000000000007,
+          "delta_bicar_vs_pd_ood_quality": -0.02066666666666661
+        },
+        "suite2_Chinese-Eval": {
+          "n_rows": 40,
+          "n_finite_cells": 420,
+          "n_nan_matched": 20,
+          "n_nan_mismatch": 0,
+          "max_abs_diff": 0.0,
+          "seed_means": {
+            "Static-Lambda": {
+              "mean_quality_repro": 0.5972,
+              "mean_quality_primary": 0.5972,
+              "id_quality_repro": 0.7392777777777779,
+              "id_quality_primary": 0.7392777777777779,
+              "ood_quality_repro": 0.38408333333333333,
+              "ood_quality_primary": 0.38408333333333333,
+              "budget_ratio_repro": 1.000653198667369,
+              "budget_ratio_primary": 1.000653198667369,
+              "hard_cap_fallback_rate_repro": 0.06639999999999999,
+              "log_cost_mae_raw_repro": null,
+              "log_cost_mae_cal_repro": null
+            },
+            "PD-Base": {
+              "mean_quality_repro": 0.5934799999999999,
+              "mean_quality_primary": 0.5934799999999999,
+              "id_quality_repro": 0.7520222222222223,
+              "id_quality_primary": 0.7520222222222223,
+              "ood_quality_repro": 0.3556666666666667,
+              "ood_quality_primary": 0.3556666666666667,
+              "budget_ratio_repro": 0.9938521534503486,
+              "budget_ratio_primary": 0.9938521534503486,
+              "hard_cap_fallback_rate_repro": 0.0030666666666666663,
+              "log_cost_mae_raw_repro": 0.53123839641725,
+              "log_cost_mae_cal_repro": 0.53123839641725
+            },
+            "BiCaR-Hier+PD": {
+              "mean_quality_repro": 0.6018133333333333,
+              "mean_quality_primary": 0.6018133333333333,
+              "id_quality_repro": 0.7478,
+              "id_quality_primary": 0.7478,
+              "ood_quality_repro": 0.3828333333333333,
+              "ood_quality_primary": 0.3828333333333333,
+              "budget_ratio_repro": 0.9978259126828346,
+              "budget_ratio_primary": 0.9978259126828346,
+              "hard_cap_fallback_rate_repro": 0.0030666666666666663,
+              "log_cost_mae_raw_repro": 0.5416536514084985,
+              "log_cost_mae_cal_repro": 0.2133007600791461
+            },
+            "TrueC-PD (OracleCost-UB)": {
+              "mean_quality_repro": 0.6145133333333334,
+              "mean_quality_primary": 0.6145133333333334,
+              "id_quality_repro": 0.7543,
+              "id_quality_primary": 0.7543,
+              "ood_quality_repro": 0.4048333333333334,
+              "ood_quality_primary": 0.4048333333333334,
+              "budget_ratio_repro": 0.9945396597562901,
+              "budget_ratio_primary": 0.9945396597562901,
+              "hard_cap_fallback_rate_repro": 0.0,
+              "log_cost_mae_raw_repro": null,
+              "log_cost_mae_cal_repro": null
+            },
+            "EMA-Pacer": {
+              "mean_quality_repro": 0.5787133333333333,
+              "mean_quality_primary": 0.5787133333333333,
+              "id_quality_repro": 0.7423,
+              "id_quality_primary": 0.7423,
+              "ood_quality_repro": 0.33333333333333337,
+              "ood_quality_primary": 0.33333333333333337,
+              "budget_ratio_repro": 0.9894562813193474,
+              "budget_ratio_primary": 0.9894562813193474,
+              "hard_cap_fallback_rate_repro": 0.0,
+              "log_cost_mae_raw_repro": 0.5211385639945465,
+              "log_cost_mae_cal_repro": 0.5211385639945465
+            },
+            "BiCaR-Hier+EMA": {
+              "mean_quality_repro": 0.5906133333333333,
+              "mean_quality_primary": 0.5906133333333333,
+              "id_quality_repro": 0.7425222222222222,
+              "id_quality_primary": 0.7425222222222222,
+              "ood_quality_repro": 0.36275,
+              "ood_quality_primary": 0.36275,
+              "budget_ratio_repro": 0.9901083499326724,
+              "budget_ratio_primary": 0.9901083499326724,
+              "hard_cap_fallback_rate_repro": 0.0030666666666666663,
+              "log_cost_mae_raw_repro": 0.53078256653494,
+              "log_cost_mae_cal_repro": 0.21306097806456142
+            },
+            "Pathwise-Pacer": {
+              "mean_quality_repro": 0.5923266666666667,
+              "mean_quality_primary": 0.5923266666666667,
+              "id_quality_repro": 0.7529333333333333,
+              "id_quality_primary": 0.7529333333333333,
+              "ood_quality_repro": 0.35141666666666665,
+              "ood_quality_primary": 0.35141666666666665,
+              "budget_ratio_repro": 1.0010552794479504,
+              "budget_ratio_primary": 1.0010552794479504,
+              "hard_cap_fallback_rate_repro": 0.0030666666666666663,
+              "log_cost_mae_raw_repro": 0.5314780965388801,
+              "log_cost_mae_cal_repro": 0.5314780965388801
+            },
+            "BiCaR-Hier+Pathwise": {
+              "mean_quality_repro": 0.6005666666666667,
+              "mean_quality_primary": 0.6005666666666667,
+              "id_quality_repro": 0.7477222222222222,
+              "id_quality_primary": 0.7477222222222222,
+              "ood_quality_repro": 0.37983333333333336,
+              "ood_quality_primary": 0.37983333333333336,
+              "budget_ratio_repro": 1.0005115186763935,
+              "budget_ratio_primary": 1.0005115186763935,
+              "hard_cap_fallback_rate_repro": 0.0030666666666666663,
+              "log_cost_mae_raw_repro": 0.5401550477319574,
+              "log_cost_mae_cal_repro": 0.2125425580652093
+            }
+          },
+          "delta_bicar_vs_pd_mean_quality": 0.008333333333333415,
+          "delta_bicar_vs_pd_id_quality": -0.004222222222222238,
+          "delta_bicar_vs_pd_ood_quality": 0.027166666666666617
+        }
+      }
+    },
+    "suite3_price_shocks": {
+      "suite": "suite3_price_shocks",
+      "primary_csv": "results/metrics/main_suite3_price_shocks.csv",
+      "verdict": "REPRODUCED",
+      "n_rows_compared": 120,
+      "n_total_cells": 1320,
+      "n_finite_cells": 1260,
+      "n_nan_matched_cells": 60,
+      "n_nan_mismatch_cells": 0,
+      "n_exact_zero_cells": 1260,
+      "n_below_1e12_cells": 1260,
+      "n_above_1e12_cells": 0,
+      "exact_csv_string_mismatches": 0,
+      "max_abs_diff": 0.0,
+      "max_rel_diff": 0.0,
+      "default_c_parser_max_abs_diff": 2.2737367544323206e-13,
+      "worst_cell": {},
+      "per_metric": {
+        "mean_quality": {
+          "max_abs_diff": 0.0,
+          "n_finite": 120,
+          "n_exact_zero": 120,
+          "n_nan_matched": 0,
+          "n_nan_mismatch": 0
+        },
+        "id_quality": {
+          "max_abs_diff": 0.0,
+          "n_finite": 120,
+          "n_exact_zero": 120,
+          "n_nan_matched": 0,
+          "n_nan_mismatch": 0
+        },
+        "ood_quality": {
+          "max_abs_diff": 0.0,
+          "n_finite": 120,
+          "n_exact_zero": 120,
+          "n_nan_matched": 0,
+          "n_nan_mismatch": 0
+        },
+        "mean_cost": {
+          "max_abs_diff": 0.0,
+          "n_finite": 120,
+          "n_exact_zero": 120,
+          "n_nan_matched": 0,
+          "n_nan_mismatch": 0
+        },
+        "target_b": {
+          "max_abs_diff": 0.0,
+          "n_finite": 120,
+          "n_exact_zero": 120,
+          "n_nan_matched": 0,
+          "n_nan_mismatch": 0
+        },
+        "budget_ratio": {
+          "max_abs_diff": 0.0,
+          "n_finite": 120,
+          "n_exact_zero": 120,
+          "n_nan_matched": 0,
+          "n_nan_mismatch": 0
+        },
+        "budget_violation_pct": {
+          "max_abs_diff": 0.0,
+          "n_finite": 120,
+          "n_exact_zero": 120,
+          "n_nan_matched": 0,
+          "n_nan_mismatch": 0
+        },
+        "hard_cap_fallback_rate": {
+          "max_abs_diff": 0.0,
+          "n_finite": 120,
+          "n_exact_zero": 120,
+          "n_nan_matched": 0,
+          "n_nan_mismatch": 0
+        },
+        "mean_lambda": {
+          "max_abs_diff": 0.0,
+          "n_finite": 120,
+          "n_exact_zero": 120,
+          "n_nan_matched": 0,
+          "n_nan_mismatch": 0
+        },
+        "log_cost_mae_raw": {
+          "max_abs_diff": 0.0,
+          "n_finite": 90,
+          "n_exact_zero": 90,
+          "n_nan_matched": 30,
+          "n_nan_mismatch": 0
+        },
+        "log_cost_mae_cal": {
+          "max_abs_diff": 0.0,
+          "n_finite": 90,
+          "n_exact_zero": 90,
+          "n_nan_matched": 30,
+          "n_nan_mismatch": 0
+        }
+      },
+      "per_method": {
+        "Static-Lambda": {
+          "max_abs_diff": 0.0,
+          "n_finite": 135
+        },
+        "PD-Base": {
+          "max_abs_diff": 0.0,
+          "n_finite": 165
+        },
+        "BiCaR-Hier+PD": {
+          "max_abs_diff": 0.0,
+          "n_finite": 165
+        },
+        "TrueC-PD (OracleCost-UB)": {
+          "max_abs_diff": 0.0,
+          "n_finite": 135
+        },
+        "EMA-Pacer": {
+          "max_abs_diff": 0.0,
+          "n_finite": 165
+        },
+        "BiCaR-Hier+EMA": {
+          "max_abs_diff": 0.0,
+          "n_finite": 165
+        },
+        "Pathwise-Pacer": {
+          "max_abs_diff": 0.0,
+          "n_finite": 165
+        },
+        "BiCaR-Hier+Pathwise": {
+          "max_abs_diff": 0.0,
+          "n_finite": 165
+        }
+      },
+      "per_slice": {
+        "suite3_sprout_5x_gpt4omini": {
+          "n_rows": 40,
+          "n_finite_cells": 420,
+          "n_nan_matched": 20,
+          "n_nan_mismatch": 0,
+          "max_abs_diff": 0.0,
+          "seed_means": {
+            "Static-Lambda": {
+              "mean_quality_repro": 0.79637,
+              "mean_quality_primary": 0.79637,
+              "id_quality_repro": 0.8522100000000001,
+              "id_quality_primary": 0.8522100000000001,
+              "ood_quality_repro": 0.76845,
+              "ood_quality_primary": 0.76845,
+              "budget_ratio_repro": 1.0014277027190395,
+              "budget_ratio_primary": 1.0014277027190395,
+              "hard_cap_fallback_rate_repro": 0.268,
+              "log_cost_mae_raw_repro": null,
+              "log_cost_mae_cal_repro": null
+            },
+            "PD-Base": {
+              "mean_quality_repro": 0.7924833333333334,
+              "mean_quality_primary": 0.7924833333333334,
+              "id_quality_repro": 0.8294499999999999,
+              "id_quality_primary": 0.8294499999999999,
+              "ood_quality_repro": 0.7740000000000001,
+              "ood_quality_primary": 0.7740000000000001,
+              "budget_ratio_repro": 1.0004780808013745,
+              "budget_ratio_primary": 1.0004780808013745,
+              "hard_cap_fallback_rate_repro": 0.007200000000000001,
+              "log_cost_mae_raw_repro": 0.8340744087423617,
+              "log_cost_mae_cal_repro": 0.8340744087423617
+            },
+            "BiCaR-Hier+PD": {
+              "mean_quality_repro": 0.8297233333333333,
+              "mean_quality_primary": 0.8297233333333333,
+              "id_quality_repro": 0.8322499999999999,
+              "id_quality_primary": 0.8322499999999999,
+              "ood_quality_repro": 0.8284600000000001,
+              "ood_quality_primary": 0.8284600000000001,
+              "budget_ratio_repro": 1.000892448644683,
+              "budget_ratio_primary": 1.000892448644683,
+              "hard_cap_fallback_rate_repro": 0.0014666666666666667,
+              "log_cost_mae_raw_repro": 0.5660052150071189,
+              "log_cost_mae_cal_repro": 0.45737084517594795
+            },
+            "TrueC-PD (OracleCost-UB)": {
+              "mean_quality_repro": 0.8409766666666666,
+              "mean_quality_primary": 0.8409766666666666,
+              "id_quality_repro": 0.84329,
+              "id_quality_primary": 0.84329,
+              "ood_quality_repro": 0.8398200000000001,
+              "ood_quality_primary": 0.8398200000000001,
+              "budget_ratio_repro": 0.9983318685818194,
+              "budget_ratio_primary": 0.9983318685818194,
+              "hard_cap_fallback_rate_repro": 0.00013333333333333334,
+              "log_cost_mae_raw_repro": null,
+              "log_cost_mae_cal_repro": null
+            },
+            "EMA-Pacer": {
+              "mean_quality_repro": 0.7815766666666667,
+              "mean_quality_primary": 0.7815766666666667,
+              "id_quality_repro": 0.8015700000000001,
+              "id_quality_primary": 0.8015700000000001,
+              "ood_quality_repro": 0.7715799999999999,
+              "ood_quality_primary": 0.7715799999999999,
+              "budget_ratio_repro": 0.9997954496288195,
+              "budget_ratio_primary": 0.9997954496288195,
+              "hard_cap_fallback_rate_repro": 0.0016,
+              "log_cost_mae_raw_repro": 0.8303918992340849,
+              "log_cost_mae_cal_repro": 0.8303918992340849
+            },
+            "BiCaR-Hier+EMA": {
+              "mean_quality_repro": 0.8004833333333334,
+              "mean_quality_primary": 0.8004833333333334,
+              "id_quality_repro": 0.8071300000000001,
+              "id_quality_primary": 0.8071300000000001,
+              "ood_quality_repro": 0.7971600000000001,
+              "ood_quality_primary": 0.7971600000000001,
+              "budget_ratio_repro": 1.0009313949059115,
+              "budget_ratio_primary": 1.0009313949059115,
+              "hard_cap_fallback_rate_repro": 0.0038666666666666667,
+              "log_cost_mae_raw_repro": 0.5736624408641495,
+              "log_cost_mae_cal_repro": 0.46946150974492584
+            },
+            "Pathwise-Pacer": {
+              "mean_quality_repro": 0.7894966666666666,
+              "mean_quality_primary": 0.7894966666666666,
+              "id_quality_repro": 0.82133,
+              "id_quality_primary": 0.82133,
+              "ood_quality_repro": 0.7735800000000002,
+              "ood_quality_primary": 0.7735800000000002,
+              "budget_ratio_repro": 0.9990175821124568,
+              "budget_ratio_primary": 0.9990175821124568,
+              "hard_cap_fallback_rate_repro": 0.0,
+              "log_cost_mae_raw_repro": 0.8355350986036025,
+              "log_cost_mae_cal_repro": 0.8355350986036025
+            },
+            "BiCaR-Hier+Pathwise": {
+              "mean_quality_repro": 0.8227633333333335,
+              "mean_quality_primary": 0.8227633333333335,
+              "id_quality_repro": 0.82409,
+              "id_quality_primary": 0.82409,
+              "ood_quality_repro": 0.8221,
+              "ood_quality_primary": 0.8221,
+              "budget_ratio_repro": 1.0018779270559797,
+              "budget_ratio_primary": 1.0018779270559797,
+              "hard_cap_fallback_rate_repro": 0.0030666666666666668,
+              "log_cost_mae_raw_repro": 0.562288766119729,
+              "log_cost_mae_cal_repro": 0.46172912862660204
+            }
+          },
+          "delta_bicar_vs_pd_mean_quality": 0.03723999999999983,
+          "delta_bicar_vs_pd_id_quality": 0.0028000000000000247,
+          "delta_bicar_vs_pd_ood_quality": 0.05445999999999995
+        },
+        "suite3_rb_5x_gpt35turbo": {
+          "n_rows": 40,
+          "n_finite_cells": 420,
+          "n_nan_matched": 20,
+          "n_nan_mismatch": 0,
+          "max_abs_diff": 0.0,
+          "seed_means": {
+            "Static-Lambda": {
+              "mean_quality_repro": 0.6490466666666668,
+              "mean_quality_primary": 0.6490466666666668,
+              "id_quality_repro": 0.72878,
+              "id_quality_primary": 0.72878,
+              "ood_quality_repro": 0.6091799999999999,
+              "ood_quality_primary": 0.6091799999999999,
+              "budget_ratio_repro": 1.001852036425865,
+              "budget_ratio_primary": 1.001852036425865,
+              "hard_cap_fallback_rate_repro": 0.18733333333333332,
+              "log_cost_mae_raw_repro": null,
+              "log_cost_mae_cal_repro": null
+            },
+            "PD-Base": {
+              "mean_quality_repro": 0.7032533333333333,
+              "mean_quality_primary": 0.7032533333333333,
+              "id_quality_repro": 0.72478,
+              "id_quality_primary": 0.72478,
+              "ood_quality_repro": 0.6924899999999999,
+              "ood_quality_primary": 0.6924899999999999,
+              "budget_ratio_repro": 1.0005710913833386,
+              "budget_ratio_primary": 1.0005710913833386,
+              "hard_cap_fallback_rate_repro": 0.0016,
+              "log_cost_mae_raw_repro": 0.3540630917452699,
+              "log_cost_mae_cal_repro": 0.3540630917452699
+            },
+            "BiCaR-Hier+PD": {
+              "mean_quality_repro": 0.7173066666666666,
+              "mean_quality_primary": 0.7173066666666666,
+              "id_quality_repro": 0.7277000000000001,
+              "id_quality_primary": 0.7277000000000001,
+              "ood_quality_repro": 0.71211,
+              "ood_quality_primary": 0.71211,
+              "budget_ratio_repro": 0.999554817770125,
+              "budget_ratio_primary": 0.999554817770125,
+              "hard_cap_fallback_rate_repro": 0.0002666666666666667,
+              "log_cost_mae_raw_repro": 0.21310530743882694,
+              "log_cost_mae_cal_repro": 0.16742959586911668
+            },
+            "TrueC-PD (OracleCost-UB)": {
+              "mean_quality_repro": 0.7216266666666666,
+              "mean_quality_primary": 0.7216266666666666,
+              "id_quality_repro": 0.7282400000000001,
+              "id_quality_primary": 0.7282400000000001,
+              "ood_quality_repro": 0.71832,
+              "ood_quality_primary": 0.71832,
+              "budget_ratio_repro": 0.9997885196571925,
+              "budget_ratio_primary": 0.9997885196571925,
+              "hard_cap_fallback_rate_repro": 0.0004,
+              "log_cost_mae_raw_repro": null,
+              "log_cost_mae_cal_repro": null
+            },
+            "EMA-Pacer": {
+              "mean_quality_repro": 0.6936200000000001,
+              "mean_quality_primary": 0.6936200000000001,
+              "id_quality_repro": 0.70348,
+              "id_quality_primary": 0.70348,
+              "ood_quality_repro": 0.68869,
+              "ood_quality_primary": 0.68869,
+              "budget_ratio_repro": 0.9985654093019922,
+              "budget_ratio_primary": 0.9985654093019922,
+              "hard_cap_fallback_rate_repro": 0.0005333333333333334,
+              "log_cost_mae_raw_repro": 0.3206754552906,
+              "log_cost_mae_cal_repro": 0.3206754552906
+            },
+            "BiCaR-Hier+EMA": {
+              "mean_quality_repro": 0.70788,
+              "mean_quality_primary": 0.70788,
+              "id_quality_repro": 0.7162,
+              "id_quality_primary": 0.7162,
+              "ood_quality_repro": 0.70372,
+              "ood_quality_primary": 0.70372,
+              "budget_ratio_repro": 1.0022668292908836,
+              "budget_ratio_primary": 1.0022668292908836,
+              "hard_cap_fallback_rate_repro": 0.004933333333333333,
+              "log_cost_mae_raw_repro": 0.19855088432921542,
+              "log_cost_mae_cal_repro": 0.1624073332211527
+            },
+            "Pathwise-Pacer": {
+              "mean_quality_repro": 0.7041933333333333,
+              "mean_quality_primary": 0.7041933333333333,
+              "id_quality_repro": 0.7270999999999999,
+              "id_quality_primary": 0.7270999999999999,
+              "ood_quality_repro": 0.6927399999999999,
+              "ood_quality_primary": 0.6927399999999999,
+              "budget_ratio_repro": 0.9999847222792514,
+              "budget_ratio_primary": 0.9999847222792514,
+              "hard_cap_fallback_rate_repro": 0.0004,
+              "log_cost_mae_raw_repro": 0.35388426254254063,
+              "log_cost_mae_cal_repro": 0.35388426254254063
+            },
+            "BiCaR-Hier+Pathwise": {
+              "mean_quality_repro": 0.7183666666666666,
+              "mean_quality_primary": 0.7183666666666666,
+              "id_quality_repro": 0.7264800000000001,
+              "id_quality_primary": 0.7264800000000001,
+              "ood_quality_repro": 0.71431,
+              "ood_quality_primary": 0.71431,
+              "budget_ratio_repro": 0.9996317441230527,
+              "budget_ratio_primary": 0.9996317441230527,
+              "hard_cap_fallback_rate_repro": 0.0,
+              "log_cost_mae_raw_repro": 0.2107462671769424,
+              "log_cost_mae_cal_repro": 0.1666933205913433
+            }
+          },
+          "delta_bicar_vs_pd_mean_quality": 0.014053333333333362,
+          "delta_bicar_vs_pd_id_quality": 0.0029200000000001447,
+          "delta_bicar_vs_pd_ood_quality": 0.019620000000000082
+        },
+        "suite3_ext_autobench_5x_deepseek": {
+          "n_rows": 40,
+          "n_finite_cells": 420,
+          "n_nan_matched": 20,
+          "n_nan_mismatch": 0,
+          "max_abs_diff": 0.0,
+          "seed_means": {
+            "Static-Lambda": {
+              "mean_quality_repro": 0.9398347694054101,
+              "mean_quality_primary": 0.9398347694054101,
+              "id_quality_repro": 0.9375466179882859,
+              "id_quality_primary": 0.9375466179882859,
+              "ood_quality_repro": 0.9409771298580376,
+              "ood_quality_primary": 0.9409771298580376,
+              "budget_ratio_repro": 0.33725326582325377,
+              "budget_ratio_primary": 0.33725326582325377,
+              "hard_cap_fallback_rate_repro": 0.0,
+              "log_cost_mae_raw_repro": null,
+              "log_cost_mae_cal_repro": null
+            },
+            "PD-Base": {
+              "mean_quality_repro": 0.9186286029705493,
+              "mean_quality_primary": 0.9186286029705493,
+              "id_quality_repro": 0.919077194323665,
+              "id_quality_primary": 0.919077194323665,
+              "ood_quality_repro": 0.9184046435693688,
+              "ood_quality_primary": 0.9184046435693688,
+              "budget_ratio_repro": 1.0025500898850859,
+              "budget_ratio_primary": 1.0025500898850859,
+              "hard_cap_fallback_rate_repro": 0.0078,
+              "log_cost_mae_raw_repro": 1.066870713865549,
+              "log_cost_mae_cal_repro": 1.066870713865549
+            },
+            "BiCaR-Hier+PD": {
+              "mean_quality_repro": 0.9199388844831793,
+              "mean_quality_primary": 0.9199388844831793,
+              "id_quality_repro": 0.9179403941891258,
+              "id_quality_primary": 0.9179403941891258,
+              "ood_quality_repro": 0.9209366315115449,
+              "ood_quality_primary": 0.9209366315115449,
+              "budget_ratio_repro": 1.0049270187626511,
+              "budget_ratio_primary": 1.0049270187626511,
+              "hard_cap_fallback_rate_repro": 0.002,
+              "log_cost_mae_raw_repro": 0.8471755226862661,
+              "log_cost_mae_cal_repro": 0.8203111119918987
+            },
+            "TrueC-PD (OracleCost-UB)": {
+              "mean_quality_repro": 0.9126814280683144,
+              "mean_quality_primary": 0.9126814280683144,
+              "id_quality_repro": 0.9121652865444695,
+              "id_quality_primary": 0.9121652865444695,
+              "ood_quality_repro": 0.9129391119175502,
+              "ood_quality_primary": 0.9129391119175502,
+              "budget_ratio_repro": 0.9930381280191215,
+              "budget_ratio_primary": 0.9930381280191215,
+              "hard_cap_fallback_rate_repro": 0.0,
+              "log_cost_mae_raw_repro": null,
+              "log_cost_mae_cal_repro": null
+            },
+            "EMA-Pacer": {
+              "mean_quality_repro": 0.9048402634142978,
+              "mean_quality_primary": 0.9048402634142978,
+              "id_quality_repro": 0.8987417348494349,
+              "id_quality_primary": 0.8987417348494349,
+              "ood_quality_repro": 0.9078849560861112,
+              "ood_quality_primary": 0.9078849560861112,
+              "budget_ratio_repro": 1.0294516148846236,
+              "budget_ratio_primary": 1.0294516148846236,
+              "hard_cap_fallback_rate_repro": 0.027800000000000002,
+              "log_cost_mae_raw_repro": 0.9370224434052238,
+              "log_cost_mae_cal_repro": 0.9370224434052238
+            },
+            "BiCaR-Hier+EMA": {
+              "mean_quality_repro": 0.9138846427368644,
+              "mean_quality_primary": 0.9138846427368644,
+              "id_quality_repro": 0.9139727340077629,
+              "id_quality_primary": 0.9139727340077629,
+              "ood_quality_repro": 0.913840663136851,
+              "ood_quality_primary": 0.913840663136851,
+              "budget_ratio_repro": 1.0060996494458698,
+              "budget_ratio_primary": 1.0060996494458698,
+              "hard_cap_fallback_rate_repro": 0.003,
+              "log_cost_mae_raw_repro": 0.7877542871752619,
+              "log_cost_mae_cal_repro": 0.7702284325425535
+            },
+            "Pathwise-Pacer": {
+              "mean_quality_repro": 0.9126838352392539,
+              "mean_quality_primary": 0.9126838352392539,
+              "id_quality_repro": 0.9128532910816688,
+              "id_quality_primary": 0.9128532910816688,
+              "ood_quality_repro": 0.9125992343464141,
+              "ood_quality_primary": 0.9125992343464141,
+              "budget_ratio_repro": 1.0311119803103923,
+              "budget_ratio_primary": 1.0311119803103923,
+              "hard_cap_fallback_rate_repro": 0.044,
+              "log_cost_mae_raw_repro": 0.9740512304750417,
+              "log_cost_mae_cal_repro": 0.9740512304750417
+            },
+            "BiCaR-Hier+Pathwise": {
+              "mean_quality_repro": 0.9143748122821169,
+              "mean_quality_primary": 0.9143748122821169,
+              "id_quality_repro": 0.9155804927149591,
+              "id_quality_primary": 0.9155804927149591,
+              "ood_quality_repro": 0.9137728758741162,
+              "ood_quality_primary": 0.9137728758741162,
+              "budget_ratio_repro": 1.0379563452392664,
+              "budget_ratio_primary": 1.0379563452392664,
+              "hard_cap_fallback_rate_repro": 0.0288,
+              "log_cost_mae_raw_repro": 0.8334042165847796,
+              "log_cost_mae_cal_repro": 0.8078105829642854
+            }
+          },
+          "delta_bicar_vs_pd_mean_quality": 0.0013102815126300182,
+          "delta_bicar_vs_pd_id_quality": -0.0011368001345392065,
+          "delta_bicar_vs_pd_ood_quality": 0.002531987942176128
+        }
+      }
+    },
+    "suite4_controls": {
+      "suite": "suite4_controls",
+      "primary_csv": "results/metrics/main_suite4_controls.csv",
+      "verdict": "REPRODUCED",
+      "n_rows_compared": 120,
+      "n_total_cells": 1320,
+      "n_finite_cells": 1220,
+      "n_nan_matched_cells": 100,
+      "n_nan_mismatch_cells": 0,
+      "n_exact_zero_cells": 1220,
+      "n_below_1e12_cells": 1220,
+      "n_above_1e12_cells": 0,
+      "exact_csv_string_mismatches": 0,
+      "max_abs_diff": 0.0,
+      "max_rel_diff": 0.0,
+      "default_c_parser_max_abs_diff": 7.105427357601002e-15,
+      "worst_cell": {},
+      "per_metric": {
+        "mean_quality": {
+          "max_abs_diff": 0.0,
+          "n_finite": 120,
+          "n_exact_zero": 120,
+          "n_nan_matched": 0,
+          "n_nan_mismatch": 0
+        },
+        "id_quality": {
+          "max_abs_diff": 0.0,
+          "n_finite": 120,
+          "n_exact_zero": 120,
+          "n_nan_matched": 0,
+          "n_nan_mismatch": 0
+        },
+        "ood_quality": {
+          "max_abs_diff": 0.0,
+          "n_finite": 80,
+          "n_exact_zero": 80,
+          "n_nan_matched": 40,
+          "n_nan_mismatch": 0
+        },
+        "mean_cost": {
+          "max_abs_diff": 0.0,
+          "n_finite": 120,
+          "n_exact_zero": 120,
+          "n_nan_matched": 0,
+          "n_nan_mismatch": 0
+        },
+        "target_b": {
+          "max_abs_diff": 0.0,
+          "n_finite": 120,
+          "n_exact_zero": 120,
+          "n_nan_matched": 0,
+          "n_nan_mismatch": 0
+        },
+        "budget_ratio": {
+          "max_abs_diff": 0.0,
+          "n_finite": 120,
+          "n_exact_zero": 120,
+          "n_nan_matched": 0,
+          "n_nan_mismatch": 0
+        },
+        "budget_violation_pct": {
+          "max_abs_diff": 0.0,
+          "n_finite": 120,
+          "n_exact_zero": 120,
+          "n_nan_matched": 0,
+          "n_nan_mismatch": 0
+        },
+        "hard_cap_fallback_rate": {
+          "max_abs_diff": 0.0,
+          "n_finite": 120,
+          "n_exact_zero": 120,
+          "n_nan_matched": 0,
+          "n_nan_mismatch": 0
+        },
+        "mean_lambda": {
+          "max_abs_diff": 0.0,
+          "n_finite": 120,
+          "n_exact_zero": 120,
+          "n_nan_matched": 0,
+          "n_nan_mismatch": 0
+        },
+        "log_cost_mae_raw": {
+          "max_abs_diff": 0.0,
+          "n_finite": 90,
+          "n_exact_zero": 90,
+          "n_nan_matched": 30,
+          "n_nan_mismatch": 0
+        },
+        "log_cost_mae_cal": {
+          "max_abs_diff": 0.0,
+          "n_finite": 90,
+          "n_exact_zero": 90,
+          "n_nan_matched": 30,
+          "n_nan_mismatch": 0
+        }
+      },
+      "per_method": {
+        "Static-Lambda": {
+          "max_abs_diff": 0.0,
+          "n_finite": 130
+        },
+        "PD-Base": {
+          "max_abs_diff": 0.0,
+          "n_finite": 160
+        },
+        "BiCaR-Hier+PD": {
+          "max_abs_diff": 0.0,
+          "n_finite": 160
+        },
+        "TrueC-PD (OracleCost-UB)": {
+          "max_abs_diff": 0.0,
+          "n_finite": 130
+        },
+        "EMA-Pacer": {
+          "max_abs_diff": 0.0,
+          "n_finite": 160
+        },
+        "BiCaR-Hier+EMA": {
+          "max_abs_diff": 0.0,
+          "n_finite": 160
+        },
+        "Pathwise-Pacer": {
+          "max_abs_diff": 0.0,
+          "n_finite": 160
+        },
+        "BiCaR-Hier+Pathwise": {
+          "max_abs_diff": 0.0,
+          "n_finite": 160
+        }
+      },
+      "per_slice": {
+        "suite4_uniform_5shot_visible": {
+          "n_rows": 40,
+          "n_finite_cells": 420,
+          "n_nan_matched": 20,
+          "n_nan_mismatch": 0,
+          "max_abs_diff": 0.0,
+          "seed_means": {
+            "Static-Lambda": {
+              "mean_quality_repro": 0.6621333333333334,
+              "mean_quality_primary": 0.6621333333333334,
+              "id_quality_repro": 0.5944,
+              "id_quality_primary": 0.5944,
+              "ood_quality_repro": 0.7298666666666668,
+              "ood_quality_primary": 0.7298666666666668,
+              "budget_ratio_repro": 1.0008080685433987,
+              "budget_ratio_primary": 1.0008080685433987,
+              "hard_cap_fallback_rate_repro": 0.43186666666666673,
+              "log_cost_mae_raw_repro": null,
+              "log_cost_mae_cal_repro": null
+            },
+            "PD-Base": {
+              "mean_quality_repro": 0.8312000000000002,
+              "mean_quality_primary": 0.8312000000000002,
+              "id_quality_repro": 0.8261333333333333,
+              "id_quality_primary": 0.8261333333333333,
+              "ood_quality_repro": 0.8362666666666666,
+              "ood_quality_primary": 0.8362666666666666,
+              "budget_ratio_repro": 0.9609290552851872,
+              "budget_ratio_primary": 0.9609290552851872,
+              "hard_cap_fallback_rate_repro": 0.0,
+              "log_cost_mae_raw_repro": 0.10124167518505452,
+              "log_cost_mae_cal_repro": 0.10124167518505452
+            },
+            "BiCaR-Hier+PD": {
+              "mean_quality_repro": 0.8311999999999999,
+              "mean_quality_primary": 0.8311999999999999,
+              "id_quality_repro": 0.8272,
+              "id_quality_primary": 0.8272,
+              "ood_quality_repro": 0.8352,
+              "ood_quality_primary": 0.8352,
+              "budget_ratio_repro": 0.9536646600950809,
+              "budget_ratio_primary": 0.9536646600950809,
+              "hard_cap_fallback_rate_repro": 0.0,
+              "log_cost_mae_raw_repro": 0.10106543844469554,
+              "log_cost_mae_cal_repro": 0.035142139240089444
+            },
+            "TrueC-PD (OracleCost-UB)": {
+              "mean_quality_repro": 0.8316000000000001,
+              "mean_quality_primary": 0.8316000000000001,
+              "id_quality_repro": 0.8274666666666667,
+              "id_quality_primary": 0.8274666666666667,
+              "ood_quality_repro": 0.8357333333333333,
+              "ood_quality_primary": 0.8357333333333333,
+              "budget_ratio_repro": 0.9540814061457169,
+              "budget_ratio_primary": 0.9540814061457169,
+              "hard_cap_fallback_rate_repro": 0.0,
+              "log_cost_mae_raw_repro": null,
+              "log_cost_mae_cal_repro": null
+            },
+            "EMA-Pacer": {
+              "mean_quality_repro": 0.8300000000000001,
+              "mean_quality_primary": 0.8300000000000001,
+              "id_quality_repro": 0.8277333333333333,
+              "id_quality_primary": 0.8277333333333333,
+              "ood_quality_repro": 0.8322666666666667,
+              "ood_quality_primary": 0.8322666666666667,
+              "budget_ratio_repro": 0.9764261513627078,
+              "budget_ratio_primary": 0.9764261513627078,
+              "hard_cap_fallback_rate_repro": 0.0,
+              "log_cost_mae_raw_repro": 0.10124471238446946,
+              "log_cost_mae_cal_repro": 0.10124471238446946
+            },
+            "BiCaR-Hier+EMA": {
+              "mean_quality_repro": 0.8291999999999999,
+              "mean_quality_primary": 0.8291999999999999,
+              "id_quality_repro": 0.8269333333333334,
+              "id_quality_primary": 0.8269333333333334,
+              "ood_quality_repro": 0.8314666666666668,
+              "ood_quality_primary": 0.8314666666666668,
+              "budget_ratio_repro": 0.9737314162657432,
+              "budget_ratio_primary": 0.9737314162657432,
+              "hard_cap_fallback_rate_repro": 0.0,
+              "log_cost_mae_raw_repro": 0.10117780794907812,
+              "log_cost_mae_cal_repro": 0.03514455207820184
+            },
+            "Pathwise-Pacer": {
+              "mean_quality_repro": 0.8349333333333332,
+              "mean_quality_primary": 0.8349333333333332,
+              "id_quality_repro": 0.8277333333333333,
+              "id_quality_primary": 0.8277333333333333,
+              "ood_quality_repro": 0.8421333333333333,
+              "ood_quality_primary": 0.8421333333333333,
+              "budget_ratio_repro": 0.9989017400476696,
+              "budget_ratio_primary": 0.9989017400476696,
+              "hard_cap_fallback_rate_repro": 0.0,
+              "log_cost_mae_raw_repro": 0.10157300489329228,
+              "log_cost_mae_cal_repro": 0.10157300489329228
+            },
+            "BiCaR-Hier+Pathwise": {
+              "mean_quality_repro": 0.8326666666666667,
+              "mean_quality_primary": 0.8326666666666667,
+              "id_quality_repro": 0.828,
+              "id_quality_primary": 0.828,
+              "ood_quality_repro": 0.8373333333333333,
+              "ood_quality_primary": 0.8373333333333333,
+              "budget_ratio_repro": 0.9985551115814195,
+              "budget_ratio_primary": 0.9985551115814195,
+              "hard_cap_fallback_rate_repro": 0.0,
+              "log_cost_mae_raw_repro": 0.10153936313717371,
+              "log_cost_mae_cal_repro": 0.03515881182756605
+            }
+          },
+          "delta_bicar_vs_pd_mean_quality": -2.220446049250313e-16,
+          "delta_bicar_vs_pd_id_quality": 0.0010666666666667712,
+          "delta_bicar_vs_pd_ood_quality": -0.0010666666666665492
+        },
+        "suite4_ext_uniform_5shot_hidden": {
+          "n_rows": 40,
+          "n_finite_cells": 420,
+          "n_nan_matched": 20,
+          "n_nan_mismatch": 0,
+          "max_abs_diff": 0.0,
+          "seed_means": {
+            "Static-Lambda": {
+              "mean_quality_repro": 0.6605333333333333,
+              "mean_quality_primary": 0.6605333333333333,
+              "id_quality_repro": 0.5941333333333333,
+              "id_quality_primary": 0.5941333333333333,
+              "ood_quality_repro": 0.7269333333333333,
+              "ood_quality_primary": 0.7269333333333333,
+              "budget_ratio_repro": 1.000550650562366,
+              "budget_ratio_primary": 1.000550650562366,
+              "hard_cap_fallback_rate_repro": 0.43679999999999997,
+              "log_cost_mae_raw_repro": null,
+              "log_cost_mae_cal_repro": null
+            },
+            "PD-Base": {
+              "mean_quality_repro": 0.818,
+              "mean_quality_primary": 0.818,
+              "id_quality_repro": 0.7890666666666667,
+              "id_quality_primary": 0.7890666666666667,
+              "ood_quality_repro": 0.8469333333333335,
+              "ood_quality_primary": 0.8469333333333335,
+              "budget_ratio_repro": 1.0013158553936696,
+              "budget_ratio_primary": 1.0013158553936696,
+              "hard_cap_fallback_rate_repro": 0.002666666666666667,
+              "log_cost_mae_raw_repro": 0.840791844047944,
+              "log_cost_mae_cal_repro": 0.840791844047944
+            },
+            "BiCaR-Hier+PD": {
+              "mean_quality_repro": 0.8174666666666667,
+              "mean_quality_primary": 0.8174666666666667,
+              "id_quality_repro": 0.7901333333333334,
+              "id_quality_primary": 0.7901333333333334,
+              "ood_quality_repro": 0.8448,
+              "ood_quality_primary": 0.8448,
+              "budget_ratio_repro": 0.9924764506345412,
+              "budget_ratio_primary": 0.9924764506345412,
+              "hard_cap_fallback_rate_repro": 0.0,
+              "log_cost_mae_raw_repro": 0.8409414984823391,
+              "log_cost_mae_cal_repro": 0.832436061234182
+            },
+            "TrueC-PD (OracleCost-UB)": {
+              "mean_quality_repro": 0.8304,
+              "mean_quality_primary": 0.8304,
+              "id_quality_repro": 0.8272,
+              "id_quality_primary": 0.8272,
+              "ood_quality_repro": 0.8336,
+              "ood_quality_primary": 0.8336,
+              "budget_ratio_repro": 0.9681178045943,
+              "budget_ratio_primary": 0.9681178045943,
+              "hard_cap_fallback_rate_repro": 0.0,
+              "log_cost_mae_raw_repro": null,
+              "log_cost_mae_cal_repro": null
+            },
+            "EMA-Pacer": {
+              "mean_quality_repro": 0.8155999999999999,
+              "mean_quality_primary": 0.8155999999999999,
+              "id_quality_repro": 0.7866666666666667,
+              "id_quality_primary": 0.7866666666666667,
+              "ood_quality_repro": 0.8445333333333334,
+              "ood_quality_primary": 0.8445333333333334,
+              "budget_ratio_repro": 0.998597299528311,
+              "budget_ratio_primary": 0.998597299528311,
+              "hard_cap_fallback_rate_repro": 0.0002666666666666667,
+              "log_cost_mae_raw_repro": 0.8408700485603505,
+              "log_cost_mae_cal_repro": 0.8408700485603505
+            },
+            "BiCaR-Hier+EMA": {
+              "mean_quality_repro": 0.8088000000000001,
+              "mean_quality_primary": 0.8088000000000001,
+              "id_quality_repro": 0.7781333333333333,
+              "id_quality_primary": 0.7781333333333333,
+              "ood_quality_repro": 0.8394666666666668,
+              "ood_quality_primary": 0.8394666666666668,
+              "budget_ratio_repro": 0.9859590051573075,
+              "budget_ratio_primary": 0.9859590051573075,
+              "hard_cap_fallback_rate_repro": 0.0,
+              "log_cost_mae_raw_repro": 0.841084694843216,
+              "log_cost_mae_cal_repro": 0.8309010788579252
+            },
+            "Pathwise-Pacer": {
+              "mean_quality_repro": 0.8189333333333334,
+              "mean_quality_primary": 0.8189333333333334,
+              "id_quality_repro": 0.7888000000000001,
+              "id_quality_primary": 0.7888000000000001,
+              "ood_quality_repro": 0.8490666666666666,
+              "ood_quality_primary": 0.8490666666666666,
+              "budget_ratio_repro": 0.9995890311156843,
+              "budget_ratio_primary": 0.9995890311156843,
+              "hard_cap_fallback_rate_repro": 0.0004,
+              "log_cost_mae_raw_repro": 0.8408279330184621,
+              "log_cost_mae_cal_repro": 0.8408279330184621
+            },
+            "BiCaR-Hier+Pathwise": {
+              "mean_quality_repro": 0.8165333333333333,
+              "mean_quality_primary": 0.8165333333333333,
+              "id_quality_repro": 0.7898666666666667,
+              "id_quality_primary": 0.7898666666666667,
+              "ood_quality_repro": 0.8432000000000001,
+              "ood_quality_primary": 0.8432000000000001,
+              "budget_ratio_repro": 0.9998256806310831,
+              "budget_ratio_primary": 0.9998256806310831,
+              "hard_cap_fallback_rate_repro": 0.0002666666666666667,
+              "log_cost_mae_raw_repro": 0.8409210647610305,
+              "log_cost_mae_cal_repro": 0.8324851277903932
+            }
+          },
+          "delta_bicar_vs_pd_mean_quality": -0.0005333333333332746,
+          "delta_bicar_vs_pd_id_quality": 0.0010666666666666602,
+          "delta_bicar_vs_pd_ood_quality": -0.0021333333333335425
+        },
+        "suite4_pure_id_sprout": {
+          "n_rows": 40,
+          "n_finite_cells": 380,
+          "n_nan_matched": 60,
+          "n_nan_mismatch": 0,
+          "max_abs_diff": 0.0,
+          "seed_means": {
+            "Static-Lambda": {
+              "mean_quality_repro": 0.8757866666666667,
+              "mean_quality_primary": 0.8757866666666667,
+              "id_quality_repro": 0.8757866666666667,
+              "id_quality_primary": 0.8757866666666667,
+              "ood_quality_repro": null,
+              "ood_quality_primary": null,
+              "budget_ratio_repro": 0.9761086254077886,
+              "budget_ratio_primary": 0.9761086254077886,
+              "hard_cap_fallback_rate_repro": 0.03626666666666667,
+              "log_cost_mae_raw_repro": null,
+              "log_cost_mae_cal_repro": null
+            },
+            "PD-Base": {
+              "mean_quality_repro": 0.8712533333333333,
+              "mean_quality_primary": 0.8712533333333333,
+              "id_quality_repro": 0.8712533333333333,
+              "id_quality_primary": 0.8712533333333333,
+              "ood_quality_repro": null,
+              "ood_quality_primary": null,
+              "budget_ratio_repro": 0.9814949940672886,
+              "budget_ratio_primary": 0.9814949940672886,
+              "hard_cap_fallback_rate_repro": 0.0,
+              "log_cost_mae_raw_repro": 0.4819419559364187,
+              "log_cost_mae_cal_repro": 0.4819419559364187
+            },
+            "BiCaR-Hier+PD": {
+              "mean_quality_repro": 0.87248,
+              "mean_quality_primary": 0.87248,
+              "id_quality_repro": 0.87248,
+              "id_quality_primary": 0.87248,
+              "ood_quality_repro": null,
+              "ood_quality_primary": null,
+              "budget_ratio_repro": 0.987662987350674,
+              "budget_ratio_primary": 0.987662987350674,
+              "hard_cap_fallback_rate_repro": 0.0,
+              "log_cost_mae_raw_repro": 0.49369526397784325,
+              "log_cost_mae_cal_repro": 0.4689189552132184
+            },
+            "TrueC-PD (OracleCost-UB)": {
+              "mean_quality_repro": 0.87712,
+              "mean_quality_primary": 0.87712,
+              "id_quality_repro": 0.87712,
+              "id_quality_primary": 0.87712,
+              "ood_quality_repro": null,
+              "ood_quality_primary": null,
+              "budget_ratio_repro": 0.9753472813283499,
+              "budget_ratio_primary": 0.9753472813283499,
+              "hard_cap_fallback_rate_repro": 0.0,
+              "log_cost_mae_raw_repro": null,
+              "log_cost_mae_cal_repro": null
+            },
+            "EMA-Pacer": {
+              "mean_quality_repro": 0.8695733333333333,
+              "mean_quality_primary": 0.8695733333333333,
+              "id_quality_repro": 0.8695733333333333,
+              "id_quality_primary": 0.8695733333333333,
+              "ood_quality_repro": null,
+              "ood_quality_primary": null,
+              "budget_ratio_repro": 0.9797423094365054,
+              "budget_ratio_primary": 0.9797423094365054,
+              "hard_cap_fallback_rate_repro": 0.0,
+              "log_cost_mae_raw_repro": 0.48265607141092437,
+              "log_cost_mae_cal_repro": 0.48265607141092437
+            },
+            "BiCaR-Hier+EMA": {
+              "mean_quality_repro": 0.8669866666666668,
+              "mean_quality_primary": 0.8669866666666668,
+              "id_quality_repro": 0.8669866666666668,
+              "id_quality_primary": 0.8669866666666668,
+              "ood_quality_repro": null,
+              "ood_quality_primary": null,
+              "budget_ratio_repro": 0.9809775205652622,
+              "budget_ratio_primary": 0.9809775205652622,
+              "hard_cap_fallback_rate_repro": 0.0,
+              "log_cost_mae_raw_repro": 0.4839966051671153,
+              "log_cost_mae_cal_repro": 0.4619786778722819
+            },
+            "Pathwise-Pacer": {
+              "mean_quality_repro": 0.8711733333333334,
+              "mean_quality_primary": 0.8711733333333334,
+              "id_quality_repro": 0.8711733333333334,
+              "id_quality_primary": 0.8711733333333334,
+              "ood_quality_repro": null,
+              "ood_quality_primary": null,
+              "budget_ratio_repro": 1.0001969514795317,
+              "budget_ratio_primary": 1.0001969514795317,
+              "hard_cap_fallback_rate_repro": 0.0002666666666666667,
+              "log_cost_mae_raw_repro": 0.48228617232036575,
+              "log_cost_mae_cal_repro": 0.48228617232036575
+            },
+            "BiCaR-Hier+Pathwise": {
+              "mean_quality_repro": 0.8733466666666667,
+              "mean_quality_primary": 0.8733466666666667,
+              "id_quality_repro": 0.8733466666666667,
+              "id_quality_primary": 0.8733466666666667,
+              "ood_quality_repro": null,
+              "ood_quality_primary": null,
+              "budget_ratio_repro": 0.9996055476096186,
+              "budget_ratio_primary": 0.9996055476096186,
+              "hard_cap_fallback_rate_repro": 0.0004,
+              "log_cost_mae_raw_repro": 0.4963849681709869,
+              "log_cost_mae_cal_repro": 0.47213441650968485
+            }
+          },
+          "delta_bicar_vs_pd_mean_quality": 0.0012266666666667092,
+          "delta_bicar_vs_pd_id_quality": 0.0012266666666667092
+        }
+      }
+    }
+  },
+  "theorems_1_2_3_numerical_verification": {
+    "thm1a_uniform_kkt_gap": 0.0,
+    "thm1a_lambda_scale_ratio": 3.0,
+    "thm1b_het_q_uncalibrated": 0.763260245041612,
+    "thm1b_het_q_kkt_calibrated": 0.7839291909760545,
+    "thm1b_het_kkt_gap": 0.020668945934442462,
+    "thm2a_lam_idonly": 0.31599766894650827,
+    "thm2a_lam_het_uncalibrated": 0.4277496442245621,
+    "thm2a_id_starvation_uncalibrated": 0.04669217735282605,
+    "thm2a_id_recovery_by_calibration": 0.06148812093217604,
+    "thm3_bounded_gram_max_norm": 0.43854881034380744,
+    "thm3_theoretical_upper_bound": 30.6186217847897,
+    "thm3_unbounded_rls_max_eig_after_1000": 5790.891275897701
+  }
+}

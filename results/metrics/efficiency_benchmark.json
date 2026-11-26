@@ -1,0 +1,65 @@
+{
+  "generated_at": "2026-11-26T16:04:42+05:30",
+  "hardware": "Apple M1 (8-core CPU, 8 GB RAM, macOS)",
+  "n_models_benchmarked": 14,
+  "bicar_ctx_dim": 18,
+  "peak_rss_mb": 669.26171875,
+  "methods": {
+    "Static": {
+      "stream_T": 1500,
+      "n_reps": 10,
+      "mean_stream_sec": 0.013641200101119466,
+      "ms_per_query": 0.00909413340074631,
+      "queries_per_sec": 109960.99968337115
+    },
+    "PD-Base": {
+      "stream_T": 1500,
+      "n_reps": 10,
+      "mean_stream_sec": 0.07826541250396986,
+      "ms_per_query": 0.05217694166931324,
+      "queries_per_sec": 19165.554131895944
+    },
+    "EMA-Pacer": {
+      "stream_T": 1500,
+      "n_reps": 10,
+      "mean_stream_sec": 0.0747340499976417,
+      "ms_per_query": 0.0498226999984278,
+      "queries_per_sec": 20071.17237788309
+    },
+    "Pathwise-Pacer": {
+      "stream_T": 1500,
+      "n_reps": 10,
+      "mean_stream_sec": 0.09708730430575088,
+      "ms_per_query": 0.06472486953716726,
+      "queries_per_sec": 15450.011829313391
+    },
+    "BiCaR-Shared": {
+      "stream_T": 1500,
+      "n_reps": 10,
+      "mean_stream_sec": 0.1967579417017987,
+      "ms_per_query": 0.13117196113453247,
+      "queries_per_sec": 7623.580461485827
+    },
+    "BiCaR-PerModel": {
+      "stream_T": 1500,
+      "n_reps": 10,
+      "mean_stream_sec": 0.15174452089704574,
+      "ms_per_query": 0.10116301393136383,
+      "queries_per_sec": 9885.035658175142
+    },
+    "BiCaR-Hier (PD)": {
+      "stream_T": 1500,
+      "n_reps": 10,
+      "mean_stream_sec": 0.25648466669372283,
+      "ms_per_query": 0.17098977779581523,
+      "queries_per_sec": 5848.302821903976
+    },
+    "BiCaR-Hier (EMA)": {
+      "stream_T": 1500,
+      "n_reps": 10,
+      "mean_stream_sec": 0.25797963740478735,
+      "ms_per_query": 0.1719864249365249,
+      "queries_per_sec": 5814.412389635231
+    }
+  }
+}

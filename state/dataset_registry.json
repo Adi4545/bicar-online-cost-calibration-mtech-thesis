@@ -1,0 +1,618 @@
+{
+  "generated_at": "2026-11-26T14:35:10+05:30",
+  "evidence_status": "OBSERVED",
+  "datasets": {
+    "sprout_o3mini": {
+      "name": "CARROT-LLM-Routing/SPROUT-o3mini",
+      "source_url": "https://huggingface.co/datasets/CARROT-LLM-Routing/SPROUT-o3mini",
+      "hf_commit_sha": "d803149c187872f473013dc36e6b9e913ff84202",
+      "license": "Academic release (CARROT / SPROUT, arXiv:2502.03261; pricing verified from somerstep/CARROT@970436b)",
+      "local_file": "data/raw/sprout_o3mini_compact.parquet",
+      "local_sha256": "feae58fba399427e49b565250f9cf3800ad36b6e80580d6bafcfb9657a19e8c2",
+      "local_bytes": 25268225,
+      "n_rows": 43288,
+      "n_unique_prompts": 43012,
+      "n_duplicate_prompts": 276,
+      "models": [
+        "aws-claude-3-5-sonnet-v1",
+        "aws-titan-text-premier-v1",
+        "openai-gpt-4o",
+        "openai-gpt-4o-mini",
+        "openai-o3-mini",
+        "wxai-granite-3-2b-instruct-8k-max-tokens",
+        "wxai-granite-3-8b-instruct-8k-max-tokens",
+        "wxai-llama-3-1-70b-instruct",
+        "wxai-llama-3-1-8b-instruct",
+        "wxai-llama-3-2-1b-instruct",
+        "wxai-llama-3-2-3b-instruct",
+        "wxai-llama-3-3-70b-instruct",
+        "wxai-llama-3-405b-instruct",
+        "wxai-mixtral-8x7b-instruct-v01"
+      ],
+      "n_models": 14,
+      "split_counts": {
+        "train": 30301,
+        "test": 6494,
+        "validation": 6493
+      },
+      "domain_counts": {
+        "OpenHermes": 18859,
+        "MMLU-Pro": 11745,
+        "MATH": 9651,
+        "RAGBench": 1827,
+        "MuSR": 730,
+        "GPQA": 476
+      },
+      "missing_scores_total": 0,
+      "missing_costs_total": 0,
+      "per_model_mean_score": {
+        "aws-claude-3-5-sonnet-v1": 0.8315,
+        "aws-titan-text-premier-v1": 0.5807,
+        "openai-gpt-4o": 0.8478,
+        "openai-gpt-4o-mini": 0.8098,
+        "openai-o3-mini": 0.9064,
+        "wxai-granite-3-2b-instruct-8k-max-tokens": 0.5556,
+        "wxai-granite-3-8b-instruct-8k-max-tokens": 0.6607,
+        "wxai-llama-3-1-70b-instruct": 0.8112,
+        "wxai-llama-3-1-8b-instruct": 0.6913,
+        "wxai-llama-3-2-1b-instruct": 0.4631,
+        "wxai-llama-3-2-3b-instruct": 0.6327,
+        "wxai-llama-3-3-70b-instruct": 0.8072,
+        "wxai-llama-3-405b-instruct": 0.7771,
+        "wxai-mixtral-8x7b-instruct-v01": 0.6188
+      },
+      "per_model_mean_cost_usd": {
+        "aws-claude-3-5-sonnet-v1": 0.00766,
+        "aws-titan-text-premier-v1": 0.000564,
+        "openai-gpt-4o": 0.004915,
+        "openai-gpt-4o-mini": 0.00034,
+        "openai-o3-mini": 0.005472,
+        "wxai-granite-3-2b-instruct-8k-max-tokens": 8.5e-05,
+        "wxai-granite-3-8b-instruct-8k-max-tokens": 0.00015,
+        "wxai-llama-3-1-70b-instruct": 0.000716,
+        "wxai-llama-3-1-8b-instruct": 0.000242,
+        "wxai-llama-3-2-1b-instruct": 6.6e-05,
+        "wxai-llama-3-2-3b-instruct": 6.4e-05,
+        "wxai-llama-3-3-70b-instruct": 0.000551,
+        "wxai-llama-3-405b-instruct": 0.002016,
+        "wxai-mixtral-8x7b-instruct-v01": 0.000375
+      },
+      "per_model_p99_cost_usd": {
+        "aws-claude-3-5-sonnet-v1": 0.019883,
+        "aws-titan-text-premier-v1": 0.00239,
+        "openai-gpt-4o": 0.016573,
+        "openai-gpt-4o-mini": 0.000976,
+        "openai-o3-mini": 0.031043,
+        "wxai-granite-3-2b-instruct-8k-max-tokens": 0.000835,
+        "wxai-granite-3-8b-instruct-8k-max-tokens": 0.000974,
+        "wxai-llama-3-1-70b-instruct": 0.007554,
+        "wxai-llama-3-1-8b-instruct": 0.001704,
+        "wxai-llama-3-2-1b-instruct": 0.000508,
+        "wxai-llama-3-2-3b-instruct": 0.00051,
+        "wxai-llama-3-3-70b-instruct": 0.002358,
+        "wxai-llama-3-405b-instruct": 0.014083,
+        "wxai-mixtral-8x7b-instruct-v01": 0.001688
+      }
+    },
+    "routerbench": {
+      "name": "withmartian/routerbench",
+      "source_url": "https://huggingface.co/datasets/withmartian/routerbench",
+      "github_url": "https://github.com/withmartian/routerbench",
+      "hf_commit_sha": "784021482c3f320c6619ed4b3bb3b41a21424fcb",
+      "license": "MIT (verified via GitHub API withmartian/routerbench)",
+      "variants": {
+        "0shot": {
+          "local_file": "data/raw/routerbench_0shot_compact.parquet",
+          "local_sha256": "7e9a4557ac552715be4b0855edcd1ddfddadd212430b78d0c93d627721723396",
+          "local_bytes": 12400811,
+          "n_rows": 36497,
+          "n_unique_prompts": 36481,
+          "n_duplicate_prompts": 16,
+          "n_duplicate_sample_ids": 0,
+          "models": [
+            "WizardLM/WizardLM-13B-V1.2",
+            "claude-instant-v1",
+            "claude-v1",
+            "claude-v2",
+            "gpt-3.5-turbo-1106",
+            "gpt-4-1106-preview",
+            "meta/code-llama-instruct-34b-chat",
+            "meta/llama-2-70b-chat",
+            "mistralai/mistral-7b-chat",
+            "mistralai/mixtral-8x7b-chat",
+            "zero-one-ai/Yi-34B-Chat"
+          ],
+          "n_models": 11,
+          "domain_counts": {
+            "MMLU": 14042,
+            "HellaSwag": 10042,
+            "grade-school-math": 7450,
+            "ARC-Challenge": 1470,
+            "Winogrande": 1267,
+            "MBPP": 427,
+            "chinese_zodiac": 394,
+            "consensus_summary": 362,
+            "bias_detection": 285,
+            "abstract2title": 254,
+            "Chinese_character_riddles": 100,
+            "MT-Bench": 80,
+            "chinese_tang_poetries": 37,
+            "chinese_shi_jing": 34,
+            "accounting_audit": 30,
+            "chinese_ancient_poetry": 25,
+            "chinese_hard_translations": 21,
+            "chinese_homonym": 21,
+            "chinese_modern_poem_identification": 21,
+            "chinese-lantern-riddles": 20,
+            "chinese_famous_novel": 20,
+            "chinese_song_ci": 16,
+            "chinese_ancient_masterpieces_dynasty": 16,
+            "chinese_poem": 15,
+            "chinese-remainder-theorem": 15,
+            "chinese_idioms": 15,
+            "chinese_chu_ci": 15,
+            "test": 3
+          },
+          "nan_scores_per_model": {
+            "WizardLM/WizardLM-13B-V1.2": 0,
+            "claude-instant-v1": 0,
+            "claude-v1": 0,
+            "claude-v2": 0,
+            "gpt-3.5-turbo-1106": 0,
+            "gpt-4-1106-preview": 0,
+            "meta/code-llama-instruct-34b-chat": 0,
+            "meta/llama-2-70b-chat": 0,
+            "mistralai/mistral-7b-chat": 0,
+            "mistralai/mixtral-8x7b-chat": 0,
+            "zero-one-ai/Yi-34B-Chat": 0
+          },
+          "nan_costs_per_model": {
+            "WizardLM/WizardLM-13B-V1.2": 0,
+            "claude-instant-v1": 0,
+            "claude-v1": 0,
+            "claude-v2": 0,
+            "gpt-3.5-turbo-1106": 0,
+            "gpt-4-1106-preview": 0,
+            "meta/code-llama-instruct-34b-chat": 0,
+            "meta/llama-2-70b-chat": 0,
+            "mistralai/mistral-7b-chat": 0,
+            "mistralai/mixtral-8x7b-chat": 0,
+            "zero-one-ai/Yi-34B-Chat": 0
+          },
+          "zero_costs_per_model": {
+            "WizardLM/WizardLM-13B-V1.2": 0,
+            "claude-instant-v1": 0,
+            "claude-v1": 0,
+            "claude-v2": 0,
+            "gpt-3.5-turbo-1106": 0,
+            "gpt-4-1106-preview": 0,
+            "meta/code-llama-instruct-34b-chat": 0,
+            "meta/llama-2-70b-chat": 0,
+            "mistralai/mistral-7b-chat": 0,
+            "mistralai/mixtral-8x7b-chat": 0,
+            "zero-one-ai/Yi-34B-Chat": 0
+          },
+          "per_model_mean_score": {
+            "WizardLM/WizardLM-13B-V1.2": 0.4311,
+            "claude-instant-v1": 0.5984,
+            "claude-v1": 0.6301,
+            "claude-v2": 0.6358,
+            "gpt-3.5-turbo-1106": 0.6193,
+            "gpt-4-1106-preview": 0.7814,
+            "meta/code-llama-instruct-34b-chat": 0.2022,
+            "meta/llama-2-70b-chat": 0.3287,
+            "mistralai/mistral-7b-chat": 0.3061,
+            "mistralai/mixtral-8x7b-chat": 0.5471,
+            "zero-one-ai/Yi-34B-Chat": 0.6475
+          },
+          "per_model_mean_cost_usd": {
+            "WizardLM/WizardLM-13B-V1.2": 7.3e-05,
+            "claude-instant-v1": 0.000233,
+            "claude-v1": 0.002145,
+            "claude-v2": 0.002419,
+            "gpt-3.5-turbo-1106": 0.000243,
+            "gpt-4-1106-preview": 0.003293,
+            "meta/code-llama-instruct-34b-chat": 0.000172,
+            "meta/llama-2-70b-chat": 0.000203,
+            "mistralai/mistral-7b-chat": 4.6e-05,
+            "mistralai/mixtral-8x7b-chat": 0.000135,
+            "zero-one-ai/Yi-34B-Chat": 0.000186
+          }
+        },
+        "5shot": {
+          "local_file": "data/raw/routerbench_5shot_compact.parquet",
+          "local_sha256": "1af3b5c8d890d9d69827c0582be517255dddfc6370760843a5ea9a0a02794ced",
+          "local_bytes": 19680595,
+          "n_rows": 36511,
+          "n_unique_prompts": 36497,
+          "n_duplicate_prompts": 14,
+          "n_duplicate_sample_ids": 14,
+          "models": [
+            "WizardLM/WizardLM-13B-V1.2",
+            "claude-instant-v1",
+            "claude-v1",
+            "claude-v2",
+            "gpt-3.5-turbo-1106",
+            "gpt-4-1106-preview",
+            "meta/code-llama-instruct-34b-chat",
+            "meta/llama-2-70b-chat",
+            "mistralai/mistral-7b-chat",
+            "mistralai/mixtral-8x7b-chat",
+            "zero-one-ai/Yi-34B-Chat"
+          ],
+          "n_models": 11,
+          "domain_counts": {
+            "MMLU": 14042,
+            "HellaSwag": 10042,
+            "grade-school-math": 7450,
+            "ARC-Challenge": 1484,
+            "Winogrande": 1267,
+            "MBPP": 427,
+            "chinese_zodiac": 394,
+            "consensus_summary": 362,
+            "bias_detection": 285,
+            "abstract2title": 254,
+            "Chinese_character_riddles": 100,
+            "MT-Bench": 80,
+            "chinese_tang_poetries": 37,
+            "chinese_shi_jing": 34,
+            "accounting_audit": 30,
+            "chinese_ancient_poetry": 25,
+            "chinese_hard_translations": 21,
+            "chinese_homonym": 21,
+            "chinese_modern_poem_identification": 21,
+            "chinese-lantern-riddles": 20,
+            "chinese_famous_novel": 20,
+            "chinese_song_ci": 16,
+            "chinese_ancient_masterpieces_dynasty": 16,
+            "chinese_poem": 15,
+            "chinese-remainder-theorem": 15,
+            "chinese_idioms": 15,
+            "chinese_chu_ci": 15,
+            "test": 3
+          },
+          "nan_scores_per_model": {
+            "WizardLM/WizardLM-13B-V1.2": 14,
+            "claude-instant-v1": 14,
+            "claude-v1": 14,
+            "claude-v2": 14,
+            "gpt-3.5-turbo-1106": 14,
+            "gpt-4-1106-preview": 14,
+            "meta/code-llama-instruct-34b-chat": 14,
+            "meta/llama-2-70b-chat": 14,
+            "mistralai/mistral-7b-chat": 14,
+            "mistralai/mixtral-8x7b-chat": 14,
+            "zero-one-ai/Yi-34B-Chat": 14
+          },
+          "nan_costs_per_model": {
+            "WizardLM/WizardLM-13B-V1.2": 0,
+            "claude-instant-v1": 0,
+            "claude-v1": 0,
+            "claude-v2": 0,
+            "gpt-3.5-turbo-1106": 0,
+            "gpt-4-1106-preview": 0,
+            "meta/code-llama-instruct-34b-chat": 0,
+            "meta/llama-2-70b-chat": 0,
+            "mistralai/mistral-7b-chat": 0,
+            "mistralai/mixtral-8x7b-chat": 0,
+            "zero-one-ai/Yi-34B-Chat": 0
+          },
+          "zero_costs_per_model": {
+            "WizardLM/WizardLM-13B-V1.2": 0,
+            "claude-instant-v1": 0,
+            "claude-v1": 0,
+            "claude-v2": 0,
+            "gpt-3.5-turbo-1106": 0,
+            "gpt-4-1106-preview": 0,
+            "meta/code-llama-instruct-34b-chat": 0,
+            "meta/llama-2-70b-chat": 0,
+            "mistralai/mistral-7b-chat": 0,
+            "mistralai/mixtral-8x7b-chat": 0,
+            "zero-one-ai/Yi-34B-Chat": 0
+          },
+          "per_model_mean_score": {
+            "WizardLM/WizardLM-13B-V1.2": 0.5392,
+            "claude-instant-v1": 0.59,
+            "claude-v1": 0.648,
+            "claude-v2": 0.5116,
+            "gpt-3.5-turbo-1106": 0.6867,
+            "gpt-4-1106-preview": 0.8048,
+            "meta/code-llama-instruct-34b-chat": 0.504,
+            "meta/llama-2-70b-chat": 0.6059,
+            "mistralai/mistral-7b-chat": 0.4999,
+            "mistralai/mixtral-8x7b-chat": 0.6504,
+            "zero-one-ai/Yi-34B-Chat": 0.7153
+          },
+          "per_model_mean_cost_usd": {
+            "WizardLM/WizardLM-13B-V1.2": 0.000213,
+            "claude-instant-v1": 0.000606,
+            "claude-v1": 0.005871,
+            "claude-v2": 0.006153,
+            "gpt-3.5-turbo-1106": 0.000709,
+            "gpt-4-1106-preview": 0.007943,
+            "meta/code-llama-instruct-34b-chat": 0.000534,
+            "meta/llama-2-70b-chat": 0.000622,
+            "mistralai/mistral-7b-chat": 0.000139,
+            "mistralai/mixtral-8x7b-chat": 0.000414,
+            "zero-one-ai/Yi-34B-Chat": 0.000558
+          }
+        }
+      },
+      "zero_vs_five_shot_audit": {
+        "n_common_unique_sample_ids": 36497,
+        "prompt_changed_fraction_by_domain": {
+          "ARC-Challenge": {
+            "n_common": 1470,
+            "frac_prompt_changed_0to5": 1.0
+          },
+          "Chinese_character_riddles": {
+            "n_common": 100,
+            "frac_prompt_changed_0to5": 0.0
+          },
+          "HellaSwag": {
+            "n_common": 10042,
+            "frac_prompt_changed_0to5": 1.0
+          },
+          "MBPP": {
+            "n_common": 427,
+            "frac_prompt_changed_0to5": 0.0
+          },
+          "MMLU": {
+            "n_common": 14042,
+            "frac_prompt_changed_0to5": 1.0
+          },
+          "MT-Bench": {
+            "n_common": 80,
+            "frac_prompt_changed_0to5": 0.0
+          },
+          "Winogrande": {
+            "n_common": 1267,
+            "frac_prompt_changed_0to5": 1.0
+          },
+          "abstract2title": {
+            "n_common": 254,
+            "frac_prompt_changed_0to5": 0.0
+          },
+          "accounting_audit": {
+            "n_common": 30,
+            "frac_prompt_changed_0to5": 0.0
+          },
+          "bias_detection": {
+            "n_common": 285,
+            "frac_prompt_changed_0to5": 0.0
+          },
+          "chinese-lantern-riddles": {
+            "n_common": 20,
+            "frac_prompt_changed_0to5": 0.0
+          },
+          "chinese-remainder-theorem": {
+            "n_common": 15,
+            "frac_prompt_changed_0to5": 0.0
+          },
+          "chinese_ancient_masterpieces_dynasty": {
+            "n_common": 16,
+            "frac_prompt_changed_0to5": 0.0
+          },
+          "chinese_ancient_poetry": {
+            "n_common": 25,
+            "frac_prompt_changed_0to5": 0.0
+          },
+          "chinese_chu_ci": {
+            "n_common": 15,
+            "frac_prompt_changed_0to5": 0.0
+          },
+          "chinese_famous_novel": {
+            "n_common": 20,
+            "frac_prompt_changed_0to5": 0.0
+          },
+          "chinese_hard_translations": {
+            "n_common": 21,
+            "frac_prompt_changed_0to5": 0.0
+          },
+          "chinese_homonym": {
+            "n_common": 21,
+            "frac_prompt_changed_0to5": 0.0
+          },
+          "chinese_idioms": {
+            "n_common": 15,
+            "frac_prompt_changed_0to5": 0.0
+          },
+          "chinese_modern_poem_identification": {
+            "n_common": 21,
+            "frac_prompt_changed_0to5": 0.0
+          },
+          "chinese_poem": {
+            "n_common": 15,
+            "frac_prompt_changed_0to5": 0.0
+          },
+          "chinese_shi_jing": {
+            "n_common": 34,
+            "frac_prompt_changed_0to5": 0.0
+          },
+          "chinese_song_ci": {
+            "n_common": 16,
+            "frac_prompt_changed_0to5": 0.0
+          },
+          "chinese_tang_poetries": {
+            "n_common": 37,
+            "frac_prompt_changed_0to5": 0.0
+          },
+          "chinese_zodiac": {
+            "n_common": 394,
+            "frac_prompt_changed_0to5": 0.0
+          },
+          "consensus_summary": {
+            "n_common": 362,
+            "frac_prompt_changed_0to5": 0.0
+          },
+          "grade-school-math": {
+            "n_common": 7450,
+            "frac_prompt_changed_0to5": 0.0
+          },
+          "test": {
+            "n_common": 3,
+            "frac_prompt_changed_0to5": 0.0
+          }
+        }
+      }
+    },
+    "autobench_2026": {
+      "name": "AutoBench/router-benchmark-2026-10",
+      "source_url": "https://huggingface.co/datasets/AutoBench/router-benchmark-2026-10",
+      "hf_commit_sha": "fd62968b8c7ef21206098c19ac4f8d3db867c044",
+      "license": "CC-BY-4.0",
+      "files": {
+        "answers.parquet": {
+          "url": "https://huggingface.co/datasets/AutoBench/router-benchmark-2026-10/resolve/fd62968b8c7ef21206098c19ac4f8d3db867c044/answers.parquet",
+          "local_file": "data/raw/autobench_2026_answers.parquet",
+          "bytes": 756122,
+          "sha256": "4a588e9f7d78847a8c83d759bdca5f60b4aced1c6192fcb7270895736b1dae14"
+        },
+        "decisions.parquet": {
+          "url": "https://huggingface.co/datasets/AutoBench/router-benchmark-2026-10/resolve/fd62968b8c7ef21206098c19ac4f8d3db867c044/decisions.parquet",
+          "local_file": "data/raw/autobench_2026_decisions.parquet",
+          "bytes": 82072,
+          "sha256": "fa930effbc2bf868bc4cf3169af8bd4cbd56e9fbae9c418e5f96c1e64ba74285"
+        },
+        "questions.csv": {
+          "url": "https://huggingface.co/datasets/AutoBench/router-benchmark-2026-10/resolve/fd62968b8c7ef21206098c19ac4f8d3db867c044/questions.csv",
+          "local_file": "data/raw/autobench_2026_questions.csv",
+          "bytes": 298329,
+          "sha256": "c09fff8818218333bb5773e5f96754b41a312c8aa733972cb68f6be024afccb2"
+        },
+        "matrix.parquet": {
+          "url": "https://huggingface.co/datasets/AutoBench/router-benchmark-2026-10/resolve/fd62968b8c7ef21206098c19ac4f8d3db867c044/matrix.parquet",
+          "local_file": "data/raw/autobench_2026_matrix.parquet",
+          "bytes": 446326,
+          "sha256": "a3e6b4891c67c322f199adaf5848e3aeb767ee12cbeb12ab209823e3bb3481d7"
+        }
+      },
+      "answers_shape": [
+        5040,
+        8
+      ],
+      "answers_columns": [
+        "prompt_id",
+        "model",
+        "answer",
+        "score",
+        "score_sd",
+        "n_judges",
+        "cost",
+        "judges_json"
+      ],
+      "decisions_shape": [
+        7046,
+        11
+      ],
+      "decisions_columns": [
+        "pass",
+        "subject",
+        "group",
+        "method",
+        "prompt_id",
+        "selected_model",
+        "scored",
+        "score",
+        "cost",
+        "delta_hit_signal",
+        "hole_reason"
+      ],
+      "questions_shape": [
+        252,
+        11
+      ],
+      "questions_columns": [
+        "prompt_id",
+        "source_run",
+        "source_iteration",
+        "question",
+        "ddc_domain",
+        "ddc_category",
+        "difficulty",
+        "has_context",
+        "register",
+        "intended_skill",
+        "topic"
+      ],
+      "matrix_shape": [
+        5428,
+        12
+      ],
+      "matrix_columns": [
+        "prompt_id",
+        "model",
+        "score",
+        "score_sd",
+        "n_judges",
+        "cost",
+        "input_tokens",
+        "output_tokens",
+        "reasoning_tokens",
+        "judges_json",
+        "source",
+        "has_answer"
+      ]
+    },
+    "fusionbench": {
+      "name": "ulab-ai/FusionBench",
+      "source_url": "https://huggingface.co/datasets/ulab-ai/FusionBench",
+      "hf_commit_sha": "3ccab4823df6c633891fec42aad74e75495f2f8b",
+      "raw_shard": "train/data-00000-of-00001.parquet",
+      "raw_url": "https://huggingface.co/datasets/ulab-ai/FusionBench/resolve/3ccab4823df6c633891fec42aad74e75495f2f8b/train/data-00000-of-00001.parquet",
+      "raw_bytes": 62731033,
+      "raw_sha256": "947168399dd431022e5604a795f70808efc61bf7b7f8c794718139c588efb0f0",
+      "local_file": "data/raw/fusionbench_compact.parquet",
+      "local_sha256": "268d666fdf796b0d43ec17b8594a26d4ff96efb2a8e4a23d020d1e43e58cb51f",
+      "local_bytes": 2849221,
+      "n_rows": 6286,
+      "n_models": 20,
+      "models": [
+        "codegemma-7b",
+        "deepseek-r1",
+        "gemma-2-9b-it",
+        "gemma-7b",
+        "granite-3.0-8b-instruct",
+        "granite-34b-code-instruct",
+        "llama-3.1-70b-instruct",
+        "llama-3.1-8b-instruct",
+        "llama-3.1-nemotron-51b-instruct",
+        "llama-3.3-nemotron-super-49b-v1",
+        "llama3-70b-instruct",
+        "llama3-chatqa-1.5-70b",
+        "llama3-chatqa-1.5-8b",
+        "mistral-7b-instruct-v0.3",
+        "mistral-nemo-12b-instruct",
+        "mixtral-8x22b-instruct-v0.1",
+        "mixtral-8x7b-instruct-v0.1",
+        "palmyra-creative-122b",
+        "qwen2-7b-instruct",
+        "qwen2.5-7b-instruct"
+      ],
+      "n_domains": 14,
+      "domain_counts": {
+        "math": 504,
+        "trivia_qa": 500,
+        "squad": 500,
+        "hellaswag": 500,
+        "openbook_qa": 500,
+        "commonsense_qa": 500,
+        "arc_challenge": 500,
+        "boolq": 500,
+        "mmlu": 500,
+        "gsm8k": 500,
+        "natural_qa": 427,
+        "gpqa": 400,
+        "mbpp": 335,
+        "human_eval": 120
+      },
+      "has_token_and_price_columns": true,
+      "overlap_with_sprout_or_routerbench": {
+        "hash_overlap": 0,
+        "prefix200_overlap": 0
+      },
+      "reference": "arXiv:2507.10540 (Feng et al., FusionFactory)"
+    }
+  },
+  "updated_at": "2026-11-26T18:50:33+05:30"
+}

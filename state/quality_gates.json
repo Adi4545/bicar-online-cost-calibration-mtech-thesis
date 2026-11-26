@@ -1,0 +1,33 @@
+{
+  "generated_at": "2026-11-26T17:16:00+05:30",
+  "audit_source": "validation/final_scientific_audit.md (Agent A31)",
+  "section_39_score": 88.0,
+  "section_12_summary": {"PASS": 12, "CONDITIONAL_PASS": 5, "FAIL": 0, "NOT_VERIFIED": 0, "NOT_APPLICABLE": 0},
+  "gates": [
+    {"id": "G01", "name": "Capability discovery recorded from actual environment", "status": "PASS", "evidence": "state/capability_report.json"},
+    {"id": "G02", "name": "Prior workspace isolated and untouched", "status": "PASS", "evidence": "validation/problem_resolution/preservation_audit.md"},
+    {"id": "G03", "name": "Unrestricted multi-frontier discovery executed", "status": "PASS", "evidence": "topic_selection/scoring_matrix.csv, state/agent_registry.json (A01-A08)"},
+    {"id": "G04", "name": "Hostile Stage E novelty destruction executed", "status": "PASS", "evidence": "novelty/novelty_destruction_report.md (A13-A16)"},
+    {"id": "G05", "name": "Evidence-driven Stage F pilot & honest OSPR/Hull pivot", "status": "PASS", "evidence": "results/metrics/stage_f_pilot.json, topic_selection/rejected_topic_analysis.md"},
+    {"id": "G06", "name": "Live 9-layer literature forensics & quarantine of bad seed IDs", "status": "PASS", "evidence": "literature/citation_forensics_audit.md (REF029/034/037 quarantined)"},
+    {"id": "G07", "name": "Authentic datasets acquired and SHA-256 verified ($0 API cost)", "status": "PASS", "evidence": "state/dataset_registry.json (5/5 VERIFIED)"},
+    {"id": "G08", "name": "EDA and anti-leakage audit passed", "status": "PASS", "evidence": "data/metadata/{dataset_provenance,eda_report,leakage_audit}.md"},
+    {"id": "G09", "name": "Frozen experimental protocol & falsifiable hypotheses H1-H5", "status": "PASS", "evidence": "state/{experimental_protocol,hypothesis_registry}.json"},
+    {"id": "G10", "name": "Formal proofs of Theorems 1a-3 & numerical verification", "status": "CONDITIONAL PASS", "evidence": "validation/mathematical_foundations.md (core proofs + 12-dec MC verified; coupled Gauss-Seidel scope noted)"},
+    {"id": "G11", "name": "Modular production implementation & automated unit/theorem tests", "status": "PASS", "evidence": "src/, tests/test_ospr_suite.py (8/8 PASSED)"},
+    {"id": "G12", "name": "Confirmatory Suites 1-4 genuinely executed across 3 benchmarks", "status": "PASS", "evidence": "results/metrics/main_suite{1,2,3,4}_*.csv (16,760 rows)"},
+    {"id": "G13", "name": "Ablations, sensitivity, backbones, H5 & CPU efficiency executed", "status": "PASS", "evidence": "results/metrics/{ablations_robustness,efficiency_benchmark}.json"},
+    {"id": "G14", "name": "Paired inferential statistics (Wilcoxon, Holm, Bootstrap CIs)", "status": "CONDITIONAL PASS", "evidence": "results/metrics/statistical_tests.json (single-split primary mitigated by 3-split spot check)"},
+    {"id": "G15", "name": "Publication tables (6 .md/.tex) & 300-DPI figures (8 PNGs) visually checked", "status": "PASS", "evidence": "results/tables/, results/figures/"},
+    {"id": "G16", "name": "Independent Adversarial War Room audit executed", "status": "PASS", "evidence": "validation/adversarial_review.md (A21 + A22)"},
+    {"id": "G17", "name": "War Room resolutions executed (representative Fig 2, 3-split, converged MLP, burst phase transition, AutoBench guard)", "status": "PASS", "evidence": "results/metrics/warroom_resolutions.json, validation/problem_resolution/problem_resolution_report.md"},
+    {"id": "G18", "name": "Independent Clean-Room Reproduction achieved exact parity", "status": "PASS", "evidence": "validation/reproduction_report.md (A23; max_abs_diff = 0.000e+00 across 400 rows / 4,160 cells)"},
+    {"id": "G19", "name": "Research paper (.md, .tex, .bib, PDF) with exact 1:1 citation bijection", "status": "CONDITIONAL PASS", "evidence": "paper/ (34/34 exact bijection; 25p Chrome PDF; local pdflatex absent)"},
+    {"id": "G20", "name": "Complete 8-chapter M.Tech thesis, appendices, reproduction guide & PDF", "status": "PASS", "evidence": "thesis/ (25,020 words, 53/53 verified refs, 39p PDF, institutional placeholders intact)"},
+    {"id": "G21", "name": "M.Tech Research Synopsis & Google Colab notebook AST-verified", "status": "PASS", "evidence": "synopsis/research_synopsis.md, experiments/colab_reproduction.ipynb (8 AST-clean cells)"},
+    {"id": "G22", "name": "Extreme Student Mastery Package (Levels 0-8 + Interactive HTML Lab + 35p PDF)", "status": "PASS", "evidence": "learning_guide/ (node --check & live JS simulation PASS)"},
+    {"id": "G23", "name": "Viva Defence Engine (20+4 slides, 125 Q&As, defence handbook)", "status": "PASS", "evidence": "viva/ (exact 125 Q001-Q125 verified)"},
+    {"id": "G24", "name": "Honest negative findings & regime boundaries transparently reported", "status": "PASS", "evidence": "OSPR, Hull, Naive-Greedy-Label, GPQA/MATH H5, MBPP burst boundary, AutoBench constant-prior disclosed everywhere"},
+    {"id": "G25", "name": "Institutional integrity preserved (no fabricated approvals/signatures)", "status": "PASS", "evidence": "53 [TO BE COMPLETED BY CANDIDATE / SUPERVISOR] placeholders verified; NOT YET INSTITUTIONALLY APPROVED"}
+  ]
+}
