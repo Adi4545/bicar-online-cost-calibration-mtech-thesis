@@ -1,0 +1,97 @@
+{
+  "fixtures": {
+    "oracle_quality_tie_repaired": 1.0,
+    "explicitly_infeasible": true,
+    "nonmonotonic_static_feasible": 1.0,
+    "quality_truth_changes_metric_not_cost_or_route_state": true,
+    "hard_stop_observes_realized_cost_precharge": {
+      "same_predicted_information_and_prior_receipts": true,
+      "normal_trace": {
+        "hard_stop_quality": 0.99,
+        "completion_rate": 1.0,
+        "budget_ratio": 1.0
+      },
+      "first_selected_call_cost_changed_only": {
+        "hard_stop_quality": 0.0,
+        "completion_rate": 0.0,
+        "budget_ratio": 0.0
+      }
+    },
+    "hardstop_reported_030_effective_fraction": 0.275
+  },
+  "alternative_data_smoke": {
+    "mode": "FusionBench local plumbing smoke only, distinct data and adopted deterministic subsetting",
+    "corpus_sha256": "69d4e7e6a4e699f15f4e3b2d6c2335ed43038fdf75fefc642f661795588be433",
+    "models": [
+      "codegemma-7b",
+      "deepseek-r1",
+      "gemma-2-9b-it",
+      "gemma-7b"
+    ],
+    "domains": [
+      "arc_challenge",
+      "boolq",
+      "commonsense_qa"
+    ],
+    "target": "arc_challenge",
+    "rows_train_val_test": [
+      500,
+      500,
+      290
+    ],
+    "eta": {
+      "identity": 0.02,
+      "ewma_pm": 0.01
+    },
+    "results": {
+      "x4v2_style_stationary": {
+        "identity": {
+          "mean_quality": 0.7275862068965517,
+          "mean_cost": 0.000247242275862069,
+          "budget_ratio": 1.0113143048748718,
+          "overrun_gt_105": false,
+          "fallback_rate": 0.010344827586206896
+        },
+        "ewma_pm": {
+          "mean_quality": 0.7103448275862069,
+          "mean_cost": 0.00024110489655172418,
+          "budget_ratio": 0.9862101050799404,
+          "overrun_gt_105": false,
+          "fallback_rate": 0.0
+        }
+      },
+      "x4v2_style_tariff": {
+        "identity": {
+          "mean_quality": 0.8,
+          "mean_cost": 0.00023202643103448274,
+          "budget_ratio": 0.9490757516936231,
+          "overrun_gt_105": false,
+          "fallback_rate": 0.0
+        },
+        "ewma_pm": {
+          "mean_quality": 0.8103448275862069,
+          "mean_cost": 0.0002445108879310345,
+          "budget_ratio": 1.0001418964459874,
+          "overrun_gt_105": false,
+          "fallback_rate": 0.0034482758620689655
+        }
+      },
+      "x5v2_style_uniform_scale": {
+        "identity": {
+          "mean_quality": 0.7068965517241379,
+          "mean_cost": 0.0002470720689655172,
+          "budget_ratio": 1.010618094371749,
+          "overrun_gt_105": false,
+          "fallback_rate": 0.010344827586206896
+        },
+        "ewma_pm": {
+          "mean_quality": 0.7103448275862069,
+          "mean_cost": 0.0002411674482758621,
+          "budget_ratio": 0.986465965260788,
+          "overrun_gt_105": false,
+          "fallback_rate": 0.0
+        }
+      }
+    }
+  }
+}
