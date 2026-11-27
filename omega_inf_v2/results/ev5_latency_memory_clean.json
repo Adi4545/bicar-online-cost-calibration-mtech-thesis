@@ -1,0 +1,91 @@
+{
+  "offline": {
+    "featurizer_ms_per_q": 0.1757686249911785,
+    "Ridge-Dense": {
+      "fit_sec_3k": 0.0048578749992884696,
+      "pred_ms_per_q": 0.0005057090020272881
+    },
+    "Spline-Ridge": {
+      "fit_sec_3k": 0.02389716700417921,
+      "pred_ms_per_q": 0.0030240000050980598
+    },
+    "GammaGLM-Dense": {
+      "fit_sec_3k": 0.08723595799528994,
+      "pred_ms_per_q": 0.0015529579832218587
+    },
+    "HistGBR-LogSq": {
+      "fit_sec_3k": 5.217548666987568,
+      "pred_ms_per_q": 0.13511220802320167
+    },
+    "HistGBR-Gamma": {
+      "fit_sec_3k": 4.65754408299108,
+      "pred_ms_per_q": 0.08358295797370374
+    },
+    "Factorized-Token-Ridge": {
+      "fit_sec_3k": 0.006171290995553136,
+      "pred_ms_per_q": 0.0010477089963387698
+    }
+  },
+  "online_step": {
+    "PD-Base": {
+      "ms_per_q_median": 0.06962925000698306,
+      "ms_per_q_mean": 0.06972017500083894,
+      "peak_kb": 217.076171875
+    },
+    "EWMA-PM": {
+      "ms_per_q_median": 0.084758334007347,
+      "ms_per_q_mean": 0.08501840840326622,
+      "peak_kb": 217.779296875
+    },
+    "BiCaR-Shared": {
+      "ms_per_q_median": 0.11360779200913385,
+      "ms_per_q_mean": 0.11504146680235863,
+      "peak_kb": 223.490234375
+    },
+    "BiCaR-Hier-Clip": {
+      "ms_per_q_median": 0.17276504199253395,
+      "ms_per_q_mean": 0.17248854999779722,
+      "peak_kb": 251.044921875
+    },
+    "Agg-Equal-Log": {
+      "ms_per_q_median": 0.15676287500537,
+      "ms_per_q_mean": 0.15675154980272055,
+      "peak_kb": 251.318359375
+    },
+    "Agg-FS-PerModel": {
+      "ms_per_q_median": 0.2376476660137996,
+      "ms_per_q_mean": 0.2386626834049821,
+      "peak_kb": 251.935546875
+    },
+    "Adaptive-EWMA-PM": {
+      "ms_per_q_median": 0.08797995900386013,
+      "ms_per_q_mean": 0.08814467519987375,
+      "peak_kb": 218.248046875
+    },
+    "SignRun-EWMA": {
+      "ms_per_q_median": 0.09151604201178998,
+      "ms_per_q_mean": 0.09376142500550486,
+      "peak_kb": 218.271484375
+    },
+    "Receipt-IO": {
+      "ms_per_q_median": 0.1577715830062516,
+      "ms_per_q_mean": 0.1570835581922438,
+      "peak_kb": 229.240234375
+    },
+    "FTTC-Receipt-PM": {
+      "ms_per_q_median": 0.18805787499877624,
+      "ms_per_q_mean": 0.18812260819249788,
+      "peak_kb": 229.240234375
+    },
+    "FTTC-Receipt-Shared": {
+      "ms_per_q_median": 0.21319312500418164,
+      "ms_per_q_mean": 0.21307614160468802,
+      "peak_kb": 229.9716796875
+    },
+    "FTTC-Receipt-PM+ACI-Q90": {
+      "ms_per_q_median": 0.23438583299866877,
+      "ms_per_q_mean": 0.23914472499745898,
+      "peak_kb": 229.7373046875
+    }
+  }
+}

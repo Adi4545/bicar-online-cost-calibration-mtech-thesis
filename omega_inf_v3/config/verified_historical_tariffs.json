@@ -1,0 +1,418 @@
+{
+  "metadata": {
+    "version": "1.0.0",
+    "verified_date": "2026-11-26",
+    "currency": "USD",
+    "unit": "per_1M_tokens",
+    "verification_policy": "Only independently verified historical rates and price-change transitions from authoritative provider sources or corroborated primary reporting are included. Unverified transitions are excluded and logged as UNVERIFIED in historical_pricing_verification_report.md.",
+    "summary_counts": {
+      "models_audited": 15,
+      "verified_price_change_events": 10,
+      "verified_static_baseline_models": 8
+    }
+  },
+  "verified_price_change_events": [
+    {
+      "event_id": "OPENAI_GPT4_TO_TURBO_2024_04",
+      "provider": "OpenAI",
+      "benchmark_suite": ["AutoBench", "RouterBench"],
+      "model_family": "gpt-4",
+      "event_type": "generational_model_price_reduction",
+      "effective_date": "2024-04-09",
+      "previous_model_id": "gpt-4",
+      "previous_rate_usd_per_1m": {
+        "input": 30.0,
+        "output": 60.0
+      },
+      "new_model_id": "gpt-4-turbo-2024-04-09",
+      "new_rate_usd_per_1m": {
+        "input": 10.0,
+        "output": 30.0
+      },
+      "pct_change": {
+        "input": -66.67,
+        "output": -50.0
+      },
+      "notes": "Original gpt-4 (8k context, launched March 2023) remained $30/$60; gpt-4-turbo GA reduced input by 66.7% and output by 50%.",
+      "source_urls": [
+        "https://platform.openai.com/docs/models",
+        "https://platform.openai.com/docs/changelog"
+      ]
+    },
+    {
+      "event_id": "OPENAI_GPT4O_2024_08_06",
+      "provider": "OpenAI",
+      "benchmark_suite": ["SPROUT"],
+      "model_family": "gpt-4o",
+      "event_type": "snapshot_price_cut",
+      "effective_date": "2024-08-06",
+      "previous_model_id": "gpt-4o-2024-05-13",
+      "previous_rate_usd_per_1m": {
+        "input": 5.0,
+        "output": 15.0
+      },
+      "new_model_id": "gpt-4o-2024-08-06",
+      "new_rate_usd_per_1m": {
+        "input": 2.5,
+        "output": 10.0,
+        "cached_input": 1.25
+      },
+      "pct_change": {
+        "input": -50.0,
+        "output": -33.33
+      },
+      "notes": "Announced with Structured Outputs on 2024-08-06. Prompt caching (50% cached input discount to $1.25/1M) added in Oct 2024.",
+      "source_urls": [
+        "https://openai.com/index/introducing-structured-outputs/"
+      ]
+    },
+    {
+      "event_id": "GOOGLE_GEMINI_1_5_FLASH_2024_08_12",
+      "provider": "Google",
+      "benchmark_suite": ["AutoBench", "RouterBench"],
+      "model_family": "gemini-1.5-flash",
+      "event_type": "in_place_price_cut",
+      "effective_date": "2024-08-12",
+      "previous_model_id": "gemini-1.5-flash",
+      "previous_rate_usd_per_1m": {
+        "input_le_128k": 0.35,
+        "output_le_128k": 1.05
+      },
+      "new_model_id": "gemini-1.5-flash",
+      "new_rate_usd_per_1m": {
+        "input_le_128k": 0.075,
+        "output_le_128k": 0.30
+      },
+      "pct_change": {
+        "input": -78.57,
+        "output": -71.43
+      },
+      "notes": "Google announced ~78% input and ~71% output cut for prompts <=128k tokens (effective 2024-08-12).",
+      "source_urls": [
+        "https://developers.googleblog.com/en/gemini-15-flash-price-drop-tuning-rollout-complete-and-more/"
+      ]
+    },
+    {
+      "event_id": "DEEPSEEK_V3_PROMO_END_2025_02_08",
+      "provider": "DeepSeek",
+      "benchmark_suite": ["Frontier"],
+      "model_family": "deepseek-v3",
+      "event_type": "promotional_tariff_expiration_hike",
+      "effective_date": "2025-02-08",
+      "previous_model_id": "deepseek-chat (V3 launch promo)",
+      "previous_rate_usd_per_1m": {
+        "input_cache_miss": 0.14,
+        "output": 0.28
+      },
+      "new_model_id": "deepseek-chat (V3 standard)",
+      "new_rate_usd_per_1m": {
+        "input_cache_miss": 0.27,
+        "output": 1.10
+      },
+      "pct_change": {
+        "input_cache_miss": 92.86,
+        "output": 292.86
+      },
+      "notes": "Real-world ~3.9x output price hike when DeepSeek-V3 introductory discount expired on 2025-02-08.",
+      "source_urls": [
+        "https://api-docs.deepseek.com/quick_start/pricing"
+      ]
+    },
+    {
+      "event_id": "DEEPSEEK_V3_OFFPEAK_2025_02_26",
+      "provider": "DeepSeek",
+      "benchmark_suite": ["Frontier"],
+      "model_family": "deepseek-v3",
+      "event_type": "time_of_day_offpeak_discount",
+      "effective_date": "2025-02-26",
+      "previous_model_id": "deepseek-chat (V3 peak)",
+      "previous_rate_usd_per_1m": {
+        "input_cache_miss": 0.27,
+        "output": 1.10
+      },
+      "new_model_id": "deepseek-chat (V3 off-peak 16:30-00:30 UTC)",
+      "new_rate_usd_per_1m": {
+        "input_cache_miss": 0.135,
+        "output": 0.55
+      },
+      "pct_change": {
+        "input_cache_miss": -50.0,
+        "output": -50.0
+      },
+      "notes": "Daily off-peak window 16:30-00:30 UTC introduced a recurring 50% diurnal tariff swing for DeepSeek-V3.",
+      "source_urls": [
+        "https://api-docs.deepseek.com/news/",
+        "https://api-docs.deepseek.com/quick_start/pricing"
+      ]
+    },
+    {
+      "event_id": "DEEPSEEK_R1_OFFPEAK_2025_02_26",
+      "provider": "DeepSeek",
+      "benchmark_suite": ["Frontier"],
+      "model_family": "deepseek-r1",
+      "event_type": "time_of_day_offpeak_discount",
+      "effective_date": "2025-02-26",
+      "previous_model_id": "deepseek-reasoner (R1 peak)",
+      "previous_rate_usd_per_1m": {
+        "input_cache_miss": 0.55,
+        "input_cache_hit": 0.14,
+        "output": 2.19
+      },
+      "new_model_id": "deepseek-reasoner (R1 off-peak 16:30-00:30 UTC)",
+      "new_rate_usd_per_1m": {
+        "input_cache_miss": 0.135,
+        "input_cache_hit": 0.035,
+        "output": 0.55
+      },
+      "pct_change": {
+        "input_cache_miss": -75.45,
+        "output": -74.89
+      },
+      "notes": "Daily off-peak window 16:30-00:30 UTC introduced a recurring 75% diurnal tariff swing (4x peak/off-peak ratio) for DeepSeek-R1.",
+      "source_urls": [
+        "https://api-docs.deepseek.com/news/",
+        "https://api-docs.deepseek.com/quick_start/pricing"
+      ]
+    },
+    {
+      "event_id": "OPENAI_O3_PRICE_CUT_2025_06_10",
+      "provider": "OpenAI",
+      "benchmark_suite": ["Frontier", "AutoBench"],
+      "model_family": "o3",
+      "event_type": "in_place_price_cut",
+      "effective_date": "2025-06-10",
+      "previous_model_id": "o3 (April 2025 launch)",
+      "previous_rate_usd_per_1m": {
+        "input": 10.0,
+        "output": 40.0
+      },
+      "new_model_id": "o3 (post-cut)",
+      "new_rate_usd_per_1m": {
+        "input": 2.0,
+        "output": 8.0,
+        "cached_input": 0.50
+      },
+      "pct_change": {
+        "input": -80.0,
+        "output": -80.0
+      },
+      "notes": "OpenAI announced an 80% price reduction for o3 on 2025-06-10 alongside o3-pro release.",
+      "source_urls": [
+        "https://platform.openai.com/docs/changelog",
+        "https://openai.com/index/introducing-o3-and-o4-mini/"
+      ]
+    },
+    {
+      "event_id": "GOOGLE_GEMINI_2_5_FLASH_GA_2025_06_17",
+      "provider": "Google",
+      "benchmark_suite": ["Frontier"],
+      "model_family": "gemini-2.5-flash",
+      "event_type": "preview_to_ga_tariff_restructure",
+      "effective_date": "2025-06-17",
+      "previous_model_id": "gemini-2.5-flash-preview-04-17",
+      "previous_rate_usd_per_1m": {
+        "input": 0.15,
+        "output_non_thinking": 0.60,
+        "output_thinking": 3.50
+      },
+      "new_model_id": "gemini-2.5-flash (GA)",
+      "new_rate_usd_per_1m": {
+        "input": 0.30,
+        "output": 2.50,
+        "cached_input": 0.03
+      },
+      "pct_change": {
+        "input": 100.0,
+        "output_non_thinking_to_unified": 316.67,
+        "output_thinking_to_unified": -28.57
+      },
+      "notes": "GA launch on 2025-06-17 doubled input rate ($0.15->$0.30) and unified thinking/non-thinking output rate at $2.50/1M (+316.7% for non-thinking, -28.6% for thinking).",
+      "source_urls": [
+        "https://developers.googleblog.com/en/start-building-with-gemini-2-5-flash/",
+        "https://developers.googleblog.com/en/gemini-2-5-updates-to-our-family-of-thinking-models/"
+      ]
+    },
+    {
+      "event_id": "DEEPSEEK_V3_1_UNIFIED_2025_09_05",
+      "provider": "DeepSeek",
+      "benchmark_suite": ["Frontier"],
+      "model_family": "deepseek-v3 / deepseek-r1",
+      "event_type": "unified_pricing_and_offpeak_end",
+      "effective_date": "2025-09-05",
+      "previous_model_id": "deepseek-chat (V3) / deepseek-reasoner (R1)",
+      "previous_rate_usd_per_1m": {
+        "v3_input_cache_miss": 0.27,
+        "v3_output": 1.10,
+        "r1_input_cache_miss": 0.55,
+        "r1_output": 2.19
+      },
+      "new_model_id": "DeepSeek-V3.1 (unified deepseek-chat & deepseek-reasoner)",
+      "new_rate_usd_per_1m": {
+        "input_cache_miss": 0.56,
+        "input_cache_hit": 0.07,
+        "output": 1.68
+      },
+      "pct_change": {
+        "v3_input_cache_miss": 107.41,
+        "v3_output": 52.73,
+        "r1_input_cache_miss": 1.82,
+        "r1_output": -23.29
+      },
+      "notes": "Effective 2025-09-05 16:00 UTC: terminated daily off-peak discounts and unified V3/R1 endpoints onto $0.56/$1.68 ($0.07 cache hit), causing a +107%/+53% hike on V3 peak (and >4x hike vs V3 off-peak).",
+      "source_urls": [
+        "https://api-docs.deepseek.com/news/",
+        "https://api-docs.deepseek.com/quick_start/pricing"
+      ]
+    },
+    {
+      "event_id": "DEEPSEEK_V3_2_EXP_CUT_2025_09_29",
+      "provider": "DeepSeek",
+      "benchmark_suite": ["Frontier"],
+      "model_family": "deepseek-v3 / deepseek-r1",
+      "event_type": "in_place_price_cut",
+      "effective_date": "2025-09-29",
+      "previous_model_id": "DeepSeek-V3.1",
+      "previous_rate_usd_per_1m": {
+        "input_cache_miss": 0.56,
+        "input_cache_hit": 0.07,
+        "output": 1.68
+      },
+      "new_model_id": "DeepSeek-V3.2-Exp",
+      "new_rate_usd_per_1m": {
+        "input_cache_miss": 0.28,
+        "input_cache_hit": 0.028,
+        "output": 0.42
+      },
+      "pct_change": {
+        "input_cache_miss": -50.0,
+        "input_cache_hit": -60.0,
+        "output": -75.0
+      },
+      "notes": "DeepSeek-V3.2-Exp (DeepSeek Sparse Attention) cut input by 50% and output by 75% on 2025-09-29.",
+      "source_urls": [
+        "https://api-docs.deepseek.com/quick_start/pricing"
+      ]
+    }
+  ],
+  "verified_static_baselines": [
+    {
+      "model_id": "gpt-4o-mini",
+      "provider": "OpenAI",
+      "benchmark_suite": ["SPROUT"],
+      "launch_date": "2024-07-18",
+      "rate_usd_per_1m": {
+        "input": 0.15,
+        "output": 0.60
+      },
+      "source_urls": [
+        "https://openai.com/index/gpt-4o-mini-advancing-cost-efficient-intelligence/"
+      ]
+    },
+    {
+      "model_id": "o3-mini",
+      "provider": "OpenAI",
+      "benchmark_suite": ["SPROUT"],
+      "launch_date": "2025-01-31",
+      "rate_usd_per_1m": {
+        "input": 1.10,
+        "output": 4.40
+      },
+      "source_urls": [
+        "https://openai.com/index/openai-o3-mini/"
+      ]
+    },
+    {
+      "model_id": "gpt-5",
+      "provider": "OpenAI",
+      "benchmark_suite": ["Frontier"],
+      "launch_date": "2025-08-07",
+      "rate_usd_per_1m": {
+        "input": 1.25,
+        "output": 10.0,
+        "cached_input": 0.125
+      },
+      "source_urls": [
+        "https://openai.com/index/gpt-5/"
+      ]
+    },
+    {
+      "model_id": "claude-3-5-sonnet",
+      "provider": "Anthropic",
+      "benchmark_suite": ["SPROUT"],
+      "launch_date": "2024-06-20",
+      "rate_usd_per_1m": {
+        "input": 3.0,
+        "output": 15.0,
+        "batch_input": 1.5,
+        "batch_output": 7.5,
+        "cache_read": 0.30
+      },
+      "source_urls": [
+        "https://www.anthropic.com/news/claude-3-5-sonnet"
+      ]
+    },
+    {
+      "model_id": "claude-sonnet-4",
+      "provider": "Anthropic",
+      "benchmark_suite": ["Frontier"],
+      "launch_date": "2025-05-22",
+      "rate_usd_per_1m": {
+        "input": 3.0,
+        "output": 15.0,
+        "batch_input": 1.5,
+        "batch_output": 7.5,
+        "cache_read": 0.30
+      },
+      "source_urls": [
+        "https://www.anthropic.com/news/claude-4"
+      ]
+    },
+    {
+      "model_id": "gemini-2.5-pro",
+      "provider": "Google",
+      "benchmark_suite": ["Frontier"],
+      "launch_date": "2025-06-17",
+      "rate_usd_per_1m": {
+        "input_le_200k": 1.25,
+        "output_le_200k": 10.0,
+        "input_gt_200k": 2.50,
+        "output_gt_200k": 15.0
+      },
+      "source_urls": [
+        "https://developers.googleblog.com/en/gemini-2-5-updates-to-our-family-of-thinking-models/"
+      ]
+    },
+    {
+      "model_id": "llama-3.1-70b",
+      "provider": "AWS Bedrock / Together AI",
+      "benchmark_suite": ["SPROUT"],
+      "launch_date": "2024-07-23",
+      "rate_usd_per_1m": {
+        "aws_bedrock_input": 0.72,
+        "aws_bedrock_output": 0.72,
+        "together_ai_input": 0.88,
+        "together_ai_output": 0.88
+      },
+      "notes": "No single in-place provider tariff-cut event verified; cross-provider dispersion ($0.72 Bedrock vs $0.88 Together) is verified.",
+      "source_urls": [
+        "https://aws.amazon.com/blogs/aws/llama-3-1-foundation-models-from-meta-are-now-available-in-amazon-bedrock/"
+      ]
+    },
+    {
+      "model_id": "llama-3.1-405b",
+      "provider": "Together AI / Fireworks AI",
+      "benchmark_suite": ["SPROUT"],
+      "launch_date": "2024-07-23",
+      "rate_usd_per_1m": {
+        "together_ai_input": 3.50,
+        "together_ai_output": 3.50,
+        "fireworks_ai_input": 3.00,
+        "fireworks_ai_output": 3.00
+      },
+      "notes": "AWS Bedrock 405B exact historical adjustment date/rate excluded as UNVERIFIED (conflicting $2.13-$2.50 aggregator reports without official changelog).",
+      "source_urls": [
+        "https://aws.amazon.com/blogs/aws/llama-3-1-foundation-models-from-meta-are-now-available-in-amazon-bedrock/"
+      ]
+    }
+  ]
+}

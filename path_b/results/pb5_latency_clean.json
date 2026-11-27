@@ -1,0 +1,53 @@
+{
+  "featurizer_ms_per_q": 2.761,
+  "ridge_pred_ms_per_q": 0.2241,
+  "hgb_pred_ms_per_q": 49.2307,
+  "methods_ms_per_q_clean": {
+    "PD-Base": 0.05121,
+    "EWMA-PM": 0.07117,
+    "BiCaR-Shared": 0.10923,
+    "BiCaR-Hier-Clip": 0.21976,
+    "EFRA-Shared": 0.26942,
+    "Agg-Equal-Log": 0.19311,
+    "Agg-FS-Global": 0.27825,
+    "Agg-FS-PerModel": 0.66435,
+    "EWMA-BA-Explore": 0.17554,
+    "Agg-FS-PM+Explore": 0.55341
+  },
+  "methods_peak_kb": {
+    "PD-Base": 161.46,
+    "EWMA-PM": 78.28,
+    "BiCaR-Shared": 243.07,
+    "BiCaR-Hier-Clip": 251.04,
+    "EFRA-Shared": 245.24,
+    "Agg-Equal-Log": 251.96,
+    "Agg-FS-Global": 252.18,
+    "Agg-FS-PerModel": 252.73,
+    "EWMA-BA-Explore": 237.63,
+    "Agg-FS-PM+Explore": 253.04
+  },
+  "e2e_ridge_ms_per_q": {
+    "PD-Base": 3.0364,
+    "EWMA-PM": 3.0563,
+    "BiCaR-Shared": 3.0944,
+    "BiCaR-Hier-Clip": 3.2049,
+    "EFRA-Shared": 3.2546,
+    "Agg-Equal-Log": 3.1783,
+    "Agg-FS-Global": 3.2634,
+    "Agg-FS-PerModel": 3.6495,
+    "EWMA-BA-Explore": 3.1607,
+    "Agg-FS-PM+Explore": 3.5386
+  },
+  "e2e_hgb_ms_per_q": {
+    "PD-Base": 52.0429,
+    "EWMA-PM": 52.0629,
+    "BiCaR-Shared": 52.101,
+    "BiCaR-Hier-Clip": 52.2115,
+    "EFRA-Shared": 52.2612,
+    "Agg-Equal-Log": 52.1848,
+    "Agg-FS-Global": 52.27,
+    "Agg-FS-PerModel": 52.6561,
+    "EWMA-BA-Explore": 52.1673,
+    "Agg-FS-PM+Explore": 52.5451
+  }
+}

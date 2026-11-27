@@ -1,0 +1,29 @@
+{
+  "featurizer_ms_per_q": 2.2985,
+  "ridge_pred_ms_per_q": 0.1471,
+  "hgb_pred_ms_per_q": 27.609,
+  "methods_ms_per_q": {
+    "PD-Base": 0.15512,
+    "EWMA-PM": 0.56537,
+    "BiCaR-Shared": 0.56154,
+    "BiCaR-Hier-Clip": 1.54702,
+    "EFRA-Shared": 0.69936,
+    "Agg-Equal-Log": 0.67403,
+    "Agg-FS-Global": 1.04659,
+    "Agg-FS-PerModel": 0.92461,
+    "EWMA-BA-Explore": 0.60557,
+    "Agg-FS-PM+Explore": 0.946
+  },
+  "methods_peak_kb": {
+    "PD-Base": 161.62,
+    "EWMA-PM": 78.49,
+    "BiCaR-Shared": 243.44,
+    "BiCaR-Hier-Clip": 251.36,
+    "EFRA-Shared": 245.56,
+    "Agg-Equal-Log": 252.59,
+    "Agg-FS-Global": 252.73,
+    "Agg-FS-PerModel": 253.35,
+    "EWMA-BA-Explore": 237.96,
+    "Agg-FS-PM+Explore": 253.65
+  }
+}

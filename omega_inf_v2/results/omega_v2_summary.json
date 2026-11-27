@@ -1,0 +1,2953 @@
+{
+  "row_counts": {
+    "ev1": 1032,
+    "ev2": 3354,
+    "ev3": 5088,
+    "ev4": 2280,
+    "ev5": 1890
+  },
+  "holm_families": {
+    "F1_Sealed_Prospective_FTTC": [
+      {
+        "method_a": "FTTC-Receipt-PM",
+        "method_b": "Receipt-IO",
+        "metric": "post_quality",
+        "n": 58,
+        "p_min_exact": 6.938893903907228e-18,
+        "mean_a": 60.493150383754916,
+        "mean_b": 60.177435497026124,
+        "mean_diff": 0.31571488672878945,
+        "median_diff": 0.23923845193507987,
+        "ci_lo": 0.14821719939623298,
+        "ci_hi": 0.49835357955264586,
+        "wins": "38/58",
+        "win_count": 38,
+        "wilcoxon_p": 0.0009895373182181655,
+        "sign_p": 0.003838265880326097,
+        "perm_p": 0.0006499675016249188,
+        "family": "F1_Sealed_Prospective_FTTC",
+        "p_holm_family": 0.005937223909308993,
+        "p_holm_global": 0.020780283682581478
+      },
+      {
+        "method_a": "FTTC-Receipt-PM",
+        "method_b": "EWMA-PM",
+        "metric": "post_quality",
+        "n": 58,
+        "p_min_exact": 6.938893903907228e-18,
+        "mean_a": 60.493150383754916,
+        "mean_b": 60.60157574359211,
+        "mean_diff": -0.10842535983719588,
+        "median_diff": 0.01249375312343659,
+        "ci_lo": -0.3126228393576379,
+        "ci_hi": 0.08764009507135977,
+        "wins": "29/58",
+        "win_count": 29,
+        "wilcoxon_p": 0.803517592674085,
+        "sign_p": 0.8938530948350217,
+        "perm_p": 0.29983500824958753,
+        "family": "F1_Sealed_Prospective_FTTC",
+        "p_holm_family": 0.803517592674085,
+        "p_holm_global": 1.0
+      },
+      {
+        "method_a": "FTTC-Receipt-PM",
+        "method_b": "PD-Base",
+        "metric": "post_quality",
+        "n": 58,
+        "p_min_exact": 6.938893903907228e-18,
+        "mean_a": 60.493150383754916,
+        "mean_b": 60.2254056401994,
+        "mean_diff": 0.26774474355550837,
+        "median_diff": 0.19162293853074175,
+        "ci_lo": 0.06728858232077603,
+        "ci_hi": 0.5248572537434939,
+        "wins": "37/58",
+        "win_count": 37,
+        "wilcoxon_p": 0.010161191726586015,
+        "sign_p": 0.033143967787505446,
+        "perm_p": 0.010149492525373732,
+        "family": "F1_Sealed_Prospective_FTTC",
+        "p_holm_family": 0.050805958632930075,
+        "p_holm_global": 0.2032238345317203
+      },
+      {
+        "method_a": "FTTC-Receipt-Shared",
+        "method_b": "Receipt-IO",
+        "metric": "post_quality",
+        "n": 58,
+        "p_min_exact": 6.938893903907228e-18,
+        "mean_a": 60.02940016269794,
+        "mean_b": 60.177435497026124,
+        "mean_diff": -0.1480353343281863,
+        "median_diff": -0.03611111111110077,
+        "ci_lo": -0.34220598620843284,
+        "ci_hi": 0.041136168706134436,
+        "wins": "25/58",
+        "win_count": 25,
+        "wilcoxon_p": 0.2308347849472301,
+        "sign_p": 0.5900533317766357,
+        "perm_p": 0.1425428728563572,
+        "family": "F1_Sealed_Prospective_FTTC",
+        "p_holm_family": 0.4616695698944602,
+        "p_holm_global": 1.0
+      },
+      {
+        "method_a": "FTTC-Receipt-Shared",
+        "method_b": "EWMA-PM",
+        "metric": "post_quality",
+        "n": 58,
+        "p_min_exact": 6.938893903907228e-18,
+        "mean_a": 60.02940016269794,
+        "mean_b": 60.60157574359211,
+        "mean_diff": -0.5721755808941716,
+        "median_diff": -0.12493753123438367,
+        "ci_lo": -0.9026880782777923,
+        "ci_hi": -0.26400548498836207,
+        "wins": "22/58",
+        "win_count": 22,
+        "wilcoxon_p": 0.03322397665822662,
+        "sign_p": 0.11116111910399348,
+        "perm_p": 0.0006999650017499125,
+        "family": "F1_Sealed_Prospective_FTTC",
+        "p_holm_family": 0.13289590663290649,
+        "p_holm_global": 0.5980315798480792
+      },
+      {
+        "method_a": "FTTC-Receipt-Shared",
+        "method_b": "PD-Base",
+        "metric": "post_quality",
+        "n": 58,
+        "p_min_exact": 6.938893903907228e-18,
+        "mean_a": 60.02940016269794,
+        "mean_b": 60.2254056401994,
+        "mean_diff": -0.19600547750146743,
+        "median_diff": -0.039999999999995595,
+        "ci_lo": -0.47539145267786675,
+        "ci_hi": 0.11246784312383121,
+        "wins": "28/58",
+        "win_count": 28,
+        "wilcoxon_p": 0.14267171006601165,
+        "sign_p": 1.0,
+        "perm_p": 0.20583970801459928,
+        "family": "F1_Sealed_Prospective_FTTC",
+        "p_holm_family": 0.42801513019803494,
+        "p_holm_global": 1.0
+      }
+    ],
+    "F2_NonDev_Retrospective_FTTC": [
+      {
+        "method_a": "FTTC-Receipt-PM",
+        "method_b": "Receipt-IO",
+        "metric": "post_quality",
+        "n": 44,
+        "p_min_exact": 1.1368683772161603e-13,
+        "mean_a": 62.6904213991489,
+        "mean_b": 62.65113780231097,
+        "mean_diff": 0.039283596837944336,
+        "median_diff": 0.13413293353324107,
+        "ci_lo": -0.2062787285334603,
+        "ci_hi": 0.2598175557107799,
+        "wins": "28/44",
+        "win_count": 28,
+        "wilcoxon_p": 0.2771492028809157,
+        "sign_p": 0.0659940344557981,
+        "perm_p": 0.7655617219139043,
+        "family": "F2_NonDev_Retrospective_FTTC",
+        "p_holm_family": 1.0,
+        "p_holm_global": 1.0
+      },
+      {
+        "method_a": "FTTC-Receipt-PM",
+        "method_b": "EWMA-PM",
+        "metric": "post_quality",
+        "n": 44,
+        "p_min_exact": 1.1368683772161603e-13,
+        "mean_a": 62.6904213991489,
+        "mean_b": 62.81262923462511,
+        "mean_diff": -0.1222078354762024,
+        "median_diff": -0.14117941029486047,
+        "ci_lo": -0.4856643354459153,
+        "ci_hi": 0.27181791253994037,
+        "wins": "18/44",
+        "win_count": 18,
+        "wilcoxon_p": 0.2576105296764222,
+        "sign_p": 0.2912152365458951,
+        "perm_p": 0.5338233088345583,
+        "family": "F2_NonDev_Retrospective_FTTC",
+        "p_holm_family": 1.0,
+        "p_holm_global": 1.0
+      },
+      {
+        "method_a": "FTTC-Receipt-PM",
+        "method_b": "PD-Base",
+        "metric": "post_quality",
+        "n": 44,
+        "p_min_exact": 1.1368683772161603e-13,
+        "mean_a": 62.6904213991489,
+        "mean_b": 61.66351905486651,
+        "mean_diff": 1.0269023442824041,
+        "median_diff": -0.24237881059470823,
+        "ci_lo": 0.018739228397163965,
+        "ci_hi": 2.2797897500113558,
+        "wins": "19/44",
+        "win_count": 19,
+        "wilcoxon_p": 0.8702171264229133,
+        "sign_p": 0.4513808323961257,
+        "perm_p": 0.10409479526023699,
+        "family": "F2_NonDev_Retrospective_FTTC",
+        "p_holm_family": 1.0,
+        "p_holm_global": 1.0
+      },
+      {
+        "method_a": "FTTC-Receipt-Shared",
+        "method_b": "Receipt-IO",
+        "metric": "post_quality",
+        "n": 44,
+        "p_min_exact": 1.1368683772161603e-13,
+        "mean_a": 62.85793156452076,
+        "mean_b": 62.65113780231097,
+        "mean_diff": 0.2067937622098042,
+        "median_diff": 0.07081459270364121,
+        "ci_lo": 0.012564092953521512,
+        "ci_hi": 0.40370971048566473,
+        "wins": "25/44",
+        "win_count": 25,
+        "wilcoxon_p": 0.08206836579504632,
+        "sign_p": 0.3603776529357674,
+        "perm_p": 0.046597670116494176,
+        "family": "F2_NonDev_Retrospective_FTTC",
+        "p_holm_family": 0.4924101947702779,
+        "p_holm_global": 1.0
+      },
+      {
+        "method_a": "FTTC-Receipt-Shared",
+        "method_b": "EWMA-PM",
+        "metric": "post_quality",
+        "n": 44,
+        "p_min_exact": 1.1368683772161603e-13,
+        "mean_a": 62.85793156452076,
+        "mean_b": 62.81262923462511,
+        "mean_diff": 0.04530232989565745,
+        "median_diff": 0.0036111111111107874,
+        "ci_lo": -0.4415372862811022,
+        "ci_hi": 0.5633134162085622,
+        "wins": "22/44",
+        "win_count": 22,
+        "wilcoxon_p": 0.9488216426647125,
+        "sign_p": 1.0,
+        "perm_p": 0.8587070646467677,
+        "family": "F2_NonDev_Retrospective_FTTC",
+        "p_holm_family": 1.0,
+        "p_holm_global": 1.0
+      },
+      {
+        "method_a": "FTTC-Receipt-Shared",
+        "method_b": "PD-Base",
+        "metric": "post_quality",
+        "n": 44,
+        "p_min_exact": 1.1368683772161603e-13,
+        "mean_a": 62.85793156452076,
+        "mean_b": 61.66351905486651,
+        "mean_diff": 1.194412509654264,
+        "median_diff": 0.12118940529734346,
+        "ci_lo": 0.11633399209486063,
+        "ci_hi": 2.5374913878288137,
+        "wins": "23/44",
+        "win_count": 23,
+        "wilcoxon_p": 0.39866630527536107,
+        "sign_p": 0.6439689563703723,
+        "perm_p": 0.07289635518224089,
+        "family": "F2_NonDev_Retrospective_FTTC",
+        "p_holm_family": 1.0,
+        "p_holm_global": 1.0
+      }
+    ],
+    "F3_Tier1_Opaque_Calibrators": [
+      {
+        "method_a": "Adaptive-EWMA-PM",
+        "method_b": "EWMA-PM",
+        "metric": "post_quality",
+        "n": 72,
+        "p_min_exact": 4.235164736271502e-22,
+        "mean_a": 63.27436150554105,
+        "mean_b": 63.18342497691996,
+        "mean_diff": 0.09093652862109242,
+        "median_diff": 0.049975012493749915,
+        "ci_lo": 0.014162843057637988,
+        "ci_hi": 0.17286987769444973,
+        "wins": "39/72",
+        "win_count": 39,
+        "wilcoxon_p": 0.16448567232276967,
+        "sign_p": 0.33555761823401514,
+        "perm_p": 0.029498525073746312,
+        "family": "F3_Tier1_Opaque_Calibrators",
+        "p_holm_family": 0.16448567232276967,
+        "p_holm_global": 1.0
+      },
+      {
+        "method_a": "Adaptive-EWMA-PM",
+        "method_b": "PD-Base",
+        "metric": "post_quality",
+        "n": 72,
+        "p_min_exact": 4.235164736271502e-22,
+        "mean_a": 63.27436150554105,
+        "mean_b": 62.815208166161796,
+        "mean_diff": 0.45915333937925823,
+        "median_diff": 0.18870002498749727,
+        "ci_lo": 0.2540625395693995,
+        "ci_hi": 0.6803020411959989,
+        "wins": "51/72",
+        "win_count": 51,
+        "wilcoxon_p": 7.884861512795433e-05,
+        "sign_p": 0.0005349642016498918,
+        "perm_p": 9.99950002499875e-05,
+        "family": "F3_Tier1_Opaque_Calibrators",
+        "p_holm_family": 0.00023654584538386296,
+        "p_holm_global": 0.0017346695328149951
+      },
+      {
+        "method_a": "SignRun-EWMA",
+        "method_b": "EWMA-PM",
+        "metric": "post_quality",
+        "n": 72,
+        "p_min_exact": 4.235164736271502e-22,
+        "mean_a": 63.27771072298133,
+        "mean_b": 63.18342497691996,
+        "mean_diff": 0.09428574606137335,
+        "median_diff": 0.08333333333333925,
+        "ci_lo": 0.027652704564475623,
+        "ci_hi": 0.16454633726136686,
+        "wins": "45/72",
+        "win_count": 45,
+        "wilcoxon_p": 0.017453056280702907,
+        "sign_p": 0.01033766119369546,
+        "perm_p": 0.007499625018749062,
+        "family": "F3_Tier1_Opaque_Calibrators",
+        "p_holm_family": 0.034906112561405814,
+        "p_holm_global": 0.33160806933335524
+      },
+      {
+        "method_a": "SignRun-EWMA",
+        "method_b": "PD-Base",
+        "metric": "post_quality",
+        "n": 72,
+        "p_min_exact": 4.235164736271502e-22,
+        "mean_a": 63.27771072298133,
+        "mean_b": 62.815208166161796,
+        "mean_diff": 0.46250255681953917,
+        "median_diff": 0.24993753123437656,
+        "ci_lo": 0.2679092451350579,
+        "ci_hi": 0.6709196331507099,
+        "wins": "51/72",
+        "win_count": 51,
+        "wilcoxon_p": 1.819651596984625e-05,
+        "sign_p": 0.00030316341355849296,
+        "perm_p": 4.999750012499375e-05,
+        "family": "F3_Tier1_Opaque_Calibrators",
+        "p_holm_family": 7.2786063879385e-05,
+        "p_holm_global": 0.00043671638327630997
+      }
+    ],
+    "F4_Offline_Predictors": [
+      {
+        "method_a": "Spline-Ridge",
+        "method_b": "Ridge-Dense",
+        "metric": "mean_quality",
+        "n": 24,
+        "p_min_exact": 1.1920928955078125e-07,
+        "mean_a": 76.87153645833334,
+        "mean_b": 76.89830729166667,
+        "mean_diff": -0.02677083333333326,
+        "median_diff": -0.06562499999999716,
+        "ci_lo": -0.223385416666666,
+        "ci_hi": 0.18631510416666636,
+        "wins": "7/24",
+        "win_count": 7,
+        "wilcoxon_p": 0.4274179935455322,
+        "sign_p": 0.0931396484375,
+        "perm_p": 0.8023098845057747,
+        "family": "F4_Offline_Predictors",
+        "p_holm_family": 1.0,
+        "p_holm_global": 1.0
+      },
+      {
+        "method_a": "GammaGLM-Dense",
+        "method_b": "Ridge-Dense",
+        "metric": "mean_quality",
+        "n": 24,
+        "p_min_exact": 1.1920928955078125e-07,
+        "mean_a": 76.95684895833334,
+        "mean_b": 76.89830729166667,
+        "mean_diff": 0.05854166666666701,
+        "median_diff": 0.05000000000000426,
+        "ci_lo": -0.15094531249999713,
+        "ci_hi": 0.24969401041666686,
+        "wins": "14/24",
+        "win_count": 14,
+        "wilcoxon_p": 0.3902466297149658,
+        "sign_p": 0.5412561893463135,
+        "perm_p": 0.5795710214489276,
+        "family": "F4_Offline_Predictors",
+        "p_holm_family": 1.0,
+        "p_holm_global": 1.0
+      },
+      {
+        "method_a": "HistGBR-Gamma",
+        "method_b": "Ridge-Dense",
+        "metric": "mean_quality",
+        "n": 24,
+        "p_min_exact": 1.1920928955078125e-07,
+        "mean_a": 76.64138020833333,
+        "mean_b": 76.89830729166667,
+        "mean_diff": -0.256927083333335,
+        "median_diff": -0.04812499999999886,
+        "ci_lo": -0.8333867187500044,
+        "ci_hi": 0.2103359374999984,
+        "wins": "11/24",
+        "win_count": 11,
+        "wilcoxon_p": 0.9664472341537476,
+        "sign_p": 0.8388197422027588,
+        "perm_p": 0.3993800309984501,
+        "family": "F4_Offline_Predictors",
+        "p_holm_family": 1.0,
+        "p_holm_global": 1.0
+      },
+      {
+        "method_a": "HistGBR-Gamma",
+        "method_b": "HistGBR-LogSq",
+        "metric": "mean_quality",
+        "n": 24,
+        "p_min_exact": 1.1920928955078125e-07,
+        "mean_a": 76.64138020833333,
+        "mean_b": 76.62596354166666,
+        "mean_diff": 0.01541666666666508,
+        "median_diff": -0.09687500000000782,
+        "ci_lo": -0.1776562500000001,
+        "ci_hi": 0.29932812499999917,
+        "wins": "6/24",
+        "win_count": 6,
+        "wilcoxon_p": 0.18954229354858398,
+        "sign_p": 0.03468966484069824,
+        "perm_p": 0.9664516774161291,
+        "family": "F4_Offline_Predictors",
+        "p_holm_family": 0.7581691741943359,
+        "p_holm_global": 1.0
+      }
+    ],
+    "F5_Risk_Guards_MaxBR": [
+      {
+        "method_a": "EWMA-PM+ACI-Q90",
+        "method_b": "EWMA-PM+NoGuard",
+        "metric": "max_br",
+        "n": 36,
+        "p_min_exact": 2.9103830456733704e-11,
+        "mean_a": 0.9959989361586593,
+        "mean_b": 0.9995671526658622,
+        "mean_diff": -0.003568216507202805,
+        "median_diff": 0.0,
+        "ci_lo": -0.008428398152459458,
+        "ci_hi": -0.00014724699866989794,
+        "wins": "6/36",
+        "win_count": 6,
+        "wilcoxon_p": 0.0390625,
+        "sign_p": 0.2890625,
+        "perm_p": 0.030598470076496177,
+        "family": "F5_Risk_Guards_MaxBR",
+        "p_holm_family": 0.1171875,
+        "p_holm_global": 0.6640625
+      },
+      {
+        "method_a": "EWMA-PM+ACI-Q90",
+        "method_b": "EWMA-PM+TrainP99",
+        "metric": "max_br",
+        "n": 36,
+        "p_min_exact": 2.9103830456733704e-11,
+        "mean_a": 0.9959989361586593,
+        "mean_b": 0.9839694280208238,
+        "mean_diff": 0.01202950813783559,
+        "median_diff": 0.0,
+        "ci_lo": 0.0046680819864264745,
+        "ci_hi": 0.022206280900614092,
+        "wins": "2/36",
+        "win_count": 2,
+        "wilcoxon_p": 5.340576171875e-05,
+        "sign_p": 0.001312255859375,
+        "perm_p": 0.00014999250037498125,
+        "family": "F5_Risk_Guards_MaxBR",
+        "p_holm_family": 0.000213623046875,
+        "p_holm_global": 0.00122833251953125
+      },
+      {
+        "method_a": "FTTC-Receipt-PM+ACI-Q90",
+        "method_b": "FTTC-Receipt-PM+NoGuard",
+        "metric": "max_br",
+        "n": 12,
+        "p_min_exact": 0.00048828125,
+        "mean_a": 1.0176505990745106,
+        "mean_b": 1.023178328737438,
+        "mean_diff": -0.005527729662927676,
+        "median_diff": 0.0,
+        "ci_lo": -0.013484204829143661,
+        "ci_hi": -0.0001275800387952788,
+        "wins": "5/12",
+        "win_count": 5,
+        "wilcoxon_p": 0.0625,
+        "sign_p": 0.21875,
+        "perm_p": 0.0625,
+        "family": "F5_Risk_Guards_MaxBR",
+        "p_holm_family": 0.125,
+        "p_holm_global": 1.0
+      },
+      {
+        "method_a": "FTTC-Receipt-PM+ACI-Q90",
+        "method_b": "FTTC-Receipt-PM+TrainP99",
+        "metric": "max_br",
+        "n": 12,
+        "p_min_exact": 0.00048828125,
+        "mean_a": 1.0176505990745106,
+        "mean_b": 1.0067776063747829,
+        "mean_diff": 0.010872992699727737,
+        "median_diff": 0.00950941768112934,
+        "ci_lo": -0.0015285763062578197,
+        "ci_hi": 0.02339110789884476,
+        "wins": "3/12",
+        "win_count": 3,
+        "wilcoxon_p": 0.10986328125,
+        "sign_p": 0.14599609375,
+        "perm_p": 0.12841796875,
+        "family": "F5_Risk_Guards_MaxBR",
+        "p_holm_family": 0.125,
+        "p_holm_global": 1.0
+      }
+    ]
+  },
+  "all_24_holm_tests": [
+    {
+      "method_a": "FTTC-Receipt-PM",
+      "method_b": "Receipt-IO",
+      "metric": "post_quality",
+      "n": 58,
+      "p_min_exact": 6.938893903907228e-18,
+      "mean_a": 60.493150383754916,
+      "mean_b": 60.177435497026124,
+      "mean_diff": 0.31571488672878945,
+      "median_diff": 0.23923845193507987,
+      "ci_lo": 0.14821719939623298,
+      "ci_hi": 0.49835357955264586,
+      "wins": "38/58",
+      "win_count": 38,
+      "wilcoxon_p": 0.0009895373182181655,
+      "sign_p": 0.003838265880326097,
+      "perm_p": 0.0006499675016249188,
+      "family": "F1_Sealed_Prospective_FTTC",
+      "p_holm_family": 0.005937223909308993,
+      "p_holm_global": 0.020780283682581478
+    },
+    {
+      "method_a": "FTTC-Receipt-PM",
+      "method_b": "EWMA-PM",
+      "metric": "post_quality",
+      "n": 58,
+      "p_min_exact": 6.938893903907228e-18,
+      "mean_a": 60.493150383754916,
+      "mean_b": 60.60157574359211,
+      "mean_diff": -0.10842535983719588,
+      "median_diff": 0.01249375312343659,
+      "ci_lo": -0.3126228393576379,
+      "ci_hi": 0.08764009507135977,
+      "wins": "29/58",
+      "win_count": 29,
+      "wilcoxon_p": 0.803517592674085,
+      "sign_p": 0.8938530948350217,
+      "perm_p": 0.29983500824958753,
+      "family": "F1_Sealed_Prospective_FTTC",
+      "p_holm_family": 0.803517592674085,
+      "p_holm_global": 1.0
+    },
+    {
+      "method_a": "FTTC-Receipt-PM",
+      "method_b": "PD-Base",
+      "metric": "post_quality",
+      "n": 58,
+      "p_min_exact": 6.938893903907228e-18,
+      "mean_a": 60.493150383754916,
+      "mean_b": 60.2254056401994,
+      "mean_diff": 0.26774474355550837,
+      "median_diff": 0.19162293853074175,
+      "ci_lo": 0.06728858232077603,
+      "ci_hi": 0.5248572537434939,
+      "wins": "37/58",
+      "win_count": 37,
+      "wilcoxon_p": 0.010161191726586015,
+      "sign_p": 0.033143967787505446,
+      "perm_p": 0.010149492525373732,
+      "family": "F1_Sealed_Prospective_FTTC",
+      "p_holm_family": 0.050805958632930075,
+      "p_holm_global": 0.2032238345317203
+    },
+    {
+      "method_a": "FTTC-Receipt-Shared",
+      "method_b": "Receipt-IO",
+      "metric": "post_quality",
+      "n": 58,
+      "p_min_exact": 6.938893903907228e-18,
+      "mean_a": 60.02940016269794,
+      "mean_b": 60.177435497026124,
+      "mean_diff": -0.1480353343281863,
+      "median_diff": -0.03611111111110077,
+      "ci_lo": -0.34220598620843284,
+      "ci_hi": 0.041136168706134436,
+      "wins": "25/58",
+      "win_count": 25,
+      "wilcoxon_p": 0.2308347849472301,
+      "sign_p": 0.5900533317766357,
+      "perm_p": 0.1425428728563572,
+      "family": "F1_Sealed_Prospective_FTTC",
+      "p_holm_family": 0.4616695698944602,
+      "p_holm_global": 1.0
+    },
+    {
+      "method_a": "FTTC-Receipt-Shared",
+      "method_b": "EWMA-PM",
+      "metric": "post_quality",
+      "n": 58,
+      "p_min_exact": 6.938893903907228e-18,
+      "mean_a": 60.02940016269794,
+      "mean_b": 60.60157574359211,
+      "mean_diff": -0.5721755808941716,
+      "median_diff": -0.12493753123438367,
+      "ci_lo": -0.9026880782777923,
+      "ci_hi": -0.26400548498836207,
+      "wins": "22/58",
+      "win_count": 22,
+      "wilcoxon_p": 0.03322397665822662,
+      "sign_p": 0.11116111910399348,
+      "perm_p": 0.0006999650017499125,
+      "family": "F1_Sealed_Prospective_FTTC",
+      "p_holm_family": 0.13289590663290649,
+      "p_holm_global": 0.5980315798480792
+    },
+    {
+      "method_a": "FTTC-Receipt-Shared",
+      "method_b": "PD-Base",
+      "metric": "post_quality",
+      "n": 58,
+      "p_min_exact": 6.938893903907228e-18,
+      "mean_a": 60.02940016269794,
+      "mean_b": 60.2254056401994,
+      "mean_diff": -0.19600547750146743,
+      "median_diff": -0.039999999999995595,
+      "ci_lo": -0.47539145267786675,
+      "ci_hi": 0.11246784312383121,
+      "wins": "28/58",
+      "win_count": 28,
+      "wilcoxon_p": 0.14267171006601165,
+      "sign_p": 1.0,
+      "perm_p": 0.20583970801459928,
+      "family": "F1_Sealed_Prospective_FTTC",
+      "p_holm_family": 0.42801513019803494,
+      "p_holm_global": 1.0
+    },
+    {
+      "method_a": "FTTC-Receipt-PM",
+      "method_b": "Receipt-IO",
+      "metric": "post_quality",
+      "n": 44,
+      "p_min_exact": 1.1368683772161603e-13,
+      "mean_a": 62.6904213991489,
+      "mean_b": 62.65113780231097,
+      "mean_diff": 0.039283596837944336,
+      "median_diff": 0.13413293353324107,
+      "ci_lo": -0.2062787285334603,
+      "ci_hi": 0.2598175557107799,
+      "wins": "28/44",
+      "win_count": 28,
+      "wilcoxon_p": 0.2771492028809157,
+      "sign_p": 0.0659940344557981,
+      "perm_p": 0.7655617219139043,
+      "family": "F2_NonDev_Retrospective_FTTC",
+      "p_holm_family": 1.0,
+      "p_holm_global": 1.0
+    },
+    {
+      "method_a": "FTTC-Receipt-PM",
+      "method_b": "EWMA-PM",
+      "metric": "post_quality",
+      "n": 44,
+      "p_min_exact": 1.1368683772161603e-13,
+      "mean_a": 62.6904213991489,
+      "mean_b": 62.81262923462511,
+      "mean_diff": -0.1222078354762024,
+      "median_diff": -0.14117941029486047,
+      "ci_lo": -0.4856643354459153,
+      "ci_hi": 0.27181791253994037,
+      "wins": "18/44",
+      "win_count": 18,
+      "wilcoxon_p": 0.2576105296764222,
+      "sign_p": 0.2912152365458951,
+      "perm_p": 0.5338233088345583,
+      "family": "F2_NonDev_Retrospective_FTTC",
+      "p_holm_family": 1.0,
+      "p_holm_global": 1.0
+    },
+    {
+      "method_a": "FTTC-Receipt-PM",
+      "method_b": "PD-Base",
+      "metric": "post_quality",
+      "n": 44,
+      "p_min_exact": 1.1368683772161603e-13,
+      "mean_a": 62.6904213991489,
+      "mean_b": 61.66351905486651,
+      "mean_diff": 1.0269023442824041,
+      "median_diff": -0.24237881059470823,
+      "ci_lo": 0.018739228397163965,
+      "ci_hi": 2.2797897500113558,
+      "wins": "19/44",
+      "win_count": 19,
+      "wilcoxon_p": 0.8702171264229133,
+      "sign_p": 0.4513808323961257,
+      "perm_p": 0.10409479526023699,
+      "family": "F2_NonDev_Retrospective_FTTC",
+      "p_holm_family": 1.0,
+      "p_holm_global": 1.0
+    },
+    {
+      "method_a": "FTTC-Receipt-Shared",
+      "method_b": "Receipt-IO",
+      "metric": "post_quality",
+      "n": 44,
+      "p_min_exact": 1.1368683772161603e-13,
+      "mean_a": 62.85793156452076,
+      "mean_b": 62.65113780231097,
+      "mean_diff": 0.2067937622098042,
+      "median_diff": 0.07081459270364121,
+      "ci_lo": 0.012564092953521512,
+      "ci_hi": 0.40370971048566473,
+      "wins": "25/44",
+      "win_count": 25,
+      "wilcoxon_p": 0.08206836579504632,
+      "sign_p": 0.3603776529357674,
+      "perm_p": 0.046597670116494176,
+      "family": "F2_NonDev_Retrospective_FTTC",
+      "p_holm_family": 0.4924101947702779,
+      "p_holm_global": 1.0
+    },
+    {
+      "method_a": "FTTC-Receipt-Shared",
+      "method_b": "EWMA-PM",
+      "metric": "post_quality",
+      "n": 44,
+      "p_min_exact": 1.1368683772161603e-13,
+      "mean_a": 62.85793156452076,
+      "mean_b": 62.81262923462511,
+      "mean_diff": 0.04530232989565745,
+      "median_diff": 0.0036111111111107874,
+      "ci_lo": -0.4415372862811022,
+      "ci_hi": 0.5633134162085622,
+      "wins": "22/44",
+      "win_count": 22,
+      "wilcoxon_p": 0.9488216426647125,
+      "sign_p": 1.0,
+      "perm_p": 0.8587070646467677,
+      "family": "F2_NonDev_Retrospective_FTTC",
+      "p_holm_family": 1.0,
+      "p_holm_global": 1.0
+    },
+    {
+      "method_a": "FTTC-Receipt-Shared",
+      "method_b": "PD-Base",
+      "metric": "post_quality",
+      "n": 44,
+      "p_min_exact": 1.1368683772161603e-13,
+      "mean_a": 62.85793156452076,
+      "mean_b": 61.66351905486651,
+      "mean_diff": 1.194412509654264,
+      "median_diff": 0.12118940529734346,
+      "ci_lo": 0.11633399209486063,
+      "ci_hi": 2.5374913878288137,
+      "wins": "23/44",
+      "win_count": 23,
+      "wilcoxon_p": 0.39866630527536107,
+      "sign_p": 0.6439689563703723,
+      "perm_p": 0.07289635518224089,
+      "family": "F2_NonDev_Retrospective_FTTC",
+      "p_holm_family": 1.0,
+      "p_holm_global": 1.0
+    },
+    {
+      "method_a": "Adaptive-EWMA-PM",
+      "method_b": "EWMA-PM",
+      "metric": "post_quality",
+      "n": 72,
+      "p_min_exact": 4.235164736271502e-22,
+      "mean_a": 63.27436150554105,
+      "mean_b": 63.18342497691996,
+      "mean_diff": 0.09093652862109242,
+      "median_diff": 0.049975012493749915,
+      "ci_lo": 0.014162843057637988,
+      "ci_hi": 0.17286987769444973,
+      "wins": "39/72",
+      "win_count": 39,
+      "wilcoxon_p": 0.16448567232276967,
+      "sign_p": 0.33555761823401514,
+      "perm_p": 0.029498525073746312,
+      "family": "F3_Tier1_Opaque_Calibrators",
+      "p_holm_family": 0.16448567232276967,
+      "p_holm_global": 1.0
+    },
+    {
+      "method_a": "Adaptive-EWMA-PM",
+      "method_b": "PD-Base",
+      "metric": "post_quality",
+      "n": 72,
+      "p_min_exact": 4.235164736271502e-22,
+      "mean_a": 63.27436150554105,
+      "mean_b": 62.815208166161796,
+      "mean_diff": 0.45915333937925823,
+      "median_diff": 0.18870002498749727,
+      "ci_lo": 0.2540625395693995,
+      "ci_hi": 0.6803020411959989,
+      "wins": "51/72",
+      "win_count": 51,
+      "wilcoxon_p": 7.884861512795433e-05,
+      "sign_p": 0.0005349642016498918,
+      "perm_p": 9.99950002499875e-05,
+      "family": "F3_Tier1_Opaque_Calibrators",
+      "p_holm_family": 0.00023654584538386296,
+      "p_holm_global": 0.0017346695328149951
+    },
+    {
+      "method_a": "SignRun-EWMA",
+      "method_b": "EWMA-PM",
+      "metric": "post_quality",
+      "n": 72,
+      "p_min_exact": 4.235164736271502e-22,
+      "mean_a": 63.27771072298133,
+      "mean_b": 63.18342497691996,
+      "mean_diff": 0.09428574606137335,
+      "median_diff": 0.08333333333333925,
+      "ci_lo": 0.027652704564475623,
+      "ci_hi": 0.16454633726136686,
+      "wins": "45/72",
+      "win_count": 45,
+      "wilcoxon_p": 0.017453056280702907,
+      "sign_p": 0.01033766119369546,
+      "perm_p": 0.007499625018749062,
+      "family": "F3_Tier1_Opaque_Calibrators",
+      "p_holm_family": 0.034906112561405814,
+      "p_holm_global": 0.33160806933335524
+    },
+    {
+      "method_a": "SignRun-EWMA",
+      "method_b": "PD-Base",
+      "metric": "post_quality",
+      "n": 72,
+      "p_min_exact": 4.235164736271502e-22,
+      "mean_a": 63.27771072298133,
+      "mean_b": 62.815208166161796,
+      "mean_diff": 0.46250255681953917,
+      "median_diff": 0.24993753123437656,
+      "ci_lo": 0.2679092451350579,
+      "ci_hi": 0.6709196331507099,
+      "wins": "51/72",
+      "win_count": 51,
+      "wilcoxon_p": 1.819651596984625e-05,
+      "sign_p": 0.00030316341355849296,
+      "perm_p": 4.999750012499375e-05,
+      "family": "F3_Tier1_Opaque_Calibrators",
+      "p_holm_family": 7.2786063879385e-05,
+      "p_holm_global": 0.00043671638327630997
+    },
+    {
+      "method_a": "Spline-Ridge",
+      "method_b": "Ridge-Dense",
+      "metric": "mean_quality",
+      "n": 24,
+      "p_min_exact": 1.1920928955078125e-07,
+      "mean_a": 76.87153645833334,
+      "mean_b": 76.89830729166667,
+      "mean_diff": -0.02677083333333326,
+      "median_diff": -0.06562499999999716,
+      "ci_lo": -0.223385416666666,
+      "ci_hi": 0.18631510416666636,
+      "wins": "7/24",
+      "win_count": 7,
+      "wilcoxon_p": 0.4274179935455322,
+      "sign_p": 0.0931396484375,
+      "perm_p": 0.8023098845057747,
+      "family": "F4_Offline_Predictors",
+      "p_holm_family": 1.0,
+      "p_holm_global": 1.0
+    },
+    {
+      "method_a": "GammaGLM-Dense",
+      "method_b": "Ridge-Dense",
+      "metric": "mean_quality",
+      "n": 24,
+      "p_min_exact": 1.1920928955078125e-07,
+      "mean_a": 76.95684895833334,
+      "mean_b": 76.89830729166667,
+      "mean_diff": 0.05854166666666701,
+      "median_diff": 0.05000000000000426,
+      "ci_lo": -0.15094531249999713,
+      "ci_hi": 0.24969401041666686,
+      "wins": "14/24",
+      "win_count": 14,
+      "wilcoxon_p": 0.3902466297149658,
+      "sign_p": 0.5412561893463135,
+      "perm_p": 0.5795710214489276,
+      "family": "F4_Offline_Predictors",
+      "p_holm_family": 1.0,
+      "p_holm_global": 1.0
+    },
+    {
+      "method_a": "HistGBR-Gamma",
+      "method_b": "Ridge-Dense",
+      "metric": "mean_quality",
+      "n": 24,
+      "p_min_exact": 1.1920928955078125e-07,
+      "mean_a": 76.64138020833333,
+      "mean_b": 76.89830729166667,
+      "mean_diff": -0.256927083333335,
+      "median_diff": -0.04812499999999886,
+      "ci_lo": -0.8333867187500044,
+      "ci_hi": 0.2103359374999984,
+      "wins": "11/24",
+      "win_count": 11,
+      "wilcoxon_p": 0.9664472341537476,
+      "sign_p": 0.8388197422027588,
+      "perm_p": 0.3993800309984501,
+      "family": "F4_Offline_Predictors",
+      "p_holm_family": 1.0,
+      "p_holm_global": 1.0
+    },
+    {
+      "method_a": "HistGBR-Gamma",
+      "method_b": "HistGBR-LogSq",
+      "metric": "mean_quality",
+      "n": 24,
+      "p_min_exact": 1.1920928955078125e-07,
+      "mean_a": 76.64138020833333,
+      "mean_b": 76.62596354166666,
+      "mean_diff": 0.01541666666666508,
+      "median_diff": -0.09687500000000782,
+      "ci_lo": -0.1776562500000001,
+      "ci_hi": 0.29932812499999917,
+      "wins": "6/24",
+      "win_count": 6,
+      "wilcoxon_p": 0.18954229354858398,
+      "sign_p": 0.03468966484069824,
+      "perm_p": 0.9664516774161291,
+      "family": "F4_Offline_Predictors",
+      "p_holm_family": 0.7581691741943359,
+      "p_holm_global": 1.0
+    },
+    {
+      "method_a": "EWMA-PM+ACI-Q90",
+      "method_b": "EWMA-PM+NoGuard",
+      "metric": "max_br",
+      "n": 36,
+      "p_min_exact": 2.9103830456733704e-11,
+      "mean_a": 0.9959989361586593,
+      "mean_b": 0.9995671526658622,
+      "mean_diff": -0.003568216507202805,
+      "median_diff": 0.0,
+      "ci_lo": -0.008428398152459458,
+      "ci_hi": -0.00014724699866989794,
+      "wins": "6/36",
+      "win_count": 6,
+      "wilcoxon_p": 0.0390625,
+      "sign_p": 0.2890625,
+      "perm_p": 0.030598470076496177,
+      "family": "F5_Risk_Guards_MaxBR",
+      "p_holm_family": 0.1171875,
+      "p_holm_global": 0.6640625
+    },
+    {
+      "method_a": "EWMA-PM+ACI-Q90",
+      "method_b": "EWMA-PM+TrainP99",
+      "metric": "max_br",
+      "n": 36,
+      "p_min_exact": 2.9103830456733704e-11,
+      "mean_a": 0.9959989361586593,
+      "mean_b": 0.9839694280208238,
+      "mean_diff": 0.01202950813783559,
+      "median_diff": 0.0,
+      "ci_lo": 0.0046680819864264745,
+      "ci_hi": 0.022206280900614092,
+      "wins": "2/36",
+      "win_count": 2,
+      "wilcoxon_p": 5.340576171875e-05,
+      "sign_p": 0.001312255859375,
+      "perm_p": 0.00014999250037498125,
+      "family": "F5_Risk_Guards_MaxBR",
+      "p_holm_family": 0.000213623046875,
+      "p_holm_global": 0.00122833251953125
+    },
+    {
+      "method_a": "FTTC-Receipt-PM+ACI-Q90",
+      "method_b": "FTTC-Receipt-PM+NoGuard",
+      "metric": "max_br",
+      "n": 12,
+      "p_min_exact": 0.00048828125,
+      "mean_a": 1.0176505990745106,
+      "mean_b": 1.023178328737438,
+      "mean_diff": -0.005527729662927676,
+      "median_diff": 0.0,
+      "ci_lo": -0.013484204829143661,
+      "ci_hi": -0.0001275800387952788,
+      "wins": "5/12",
+      "win_count": 5,
+      "wilcoxon_p": 0.0625,
+      "sign_p": 0.21875,
+      "perm_p": 0.0625,
+      "family": "F5_Risk_Guards_MaxBR",
+      "p_holm_family": 0.125,
+      "p_holm_global": 1.0
+    },
+    {
+      "method_a": "FTTC-Receipt-PM+ACI-Q90",
+      "method_b": "FTTC-Receipt-PM+TrainP99",
+      "metric": "max_br",
+      "n": 12,
+      "p_min_exact": 0.00048828125,
+      "mean_a": 1.0176505990745106,
+      "mean_b": 1.0067776063747829,
+      "mean_diff": 0.010872992699727737,
+      "median_diff": 0.00950941768112934,
+      "ci_lo": -0.0015285763062578197,
+      "ci_hi": 0.02339110789884476,
+      "wins": "3/12",
+      "win_count": 3,
+      "wilcoxon_p": 0.10986328125,
+      "sign_p": 0.14599609375,
+      "perm_p": 0.12841796875,
+      "family": "F5_Risk_Guards_MaxBR",
+      "p_holm_family": 0.125,
+      "p_holm_global": 1.0
+    }
+  ],
+  "secondary_diagnostics": {
+    "EV3_SignRun_vs_EWMA": {
+      "method_a": "SignRun-EWMA",
+      "method_b": "EWMA-PM",
+      "metric": "post_quality",
+      "n": 58,
+      "p_min_exact": 6.938893903907228e-18,
+      "mean_a": 60.68778651541787,
+      "mean_b": 60.60157574359211,
+      "mean_diff": 0.08621077182576162,
+      "median_diff": 0.08333333333333925,
+      "ci_lo": 0.012518039782252457,
+      "ci_hi": 0.16130741477382074,
+      "wins": "36/58",
+      "win_count": 36,
+      "wilcoxon_p": 0.03750686223066216,
+      "sign_p": 0.04404654610215078,
+      "perm_p": 0.028698565071746413
+    },
+    "EV3_SignRun_vs_PD": {
+      "method_a": "SignRun-EWMA",
+      "method_b": "PD-Base",
+      "metric": "post_quality",
+      "n": 58,
+      "p_min_exact": 6.938893903907228e-18,
+      "mean_a": 60.68778651541787,
+      "mean_b": 60.2254056401994,
+      "mean_diff": 0.4623808752184658,
+      "median_diff": 0.2934862156936475,
+      "ci_lo": 0.24581830046449996,
+      "ci_hi": 0.7074847185388774,
+      "wins": "41/58",
+      "win_count": 41,
+      "wilcoxon_p": 0.00017952635448000384,
+      "sign_p": 0.0012635594724354632,
+      "perm_p": 0.00014999250037498125
+    },
+    "EV1B_SignRun_vs_EWMA": {
+      "method_a": "SignRun-EWMA",
+      "method_b": "EWMA-PM",
+      "metric": "post_quality",
+      "n": 14,
+      "p_min_exact": 0.0001220703125,
+      "mean_a": 74.00739672574426,
+      "mean_b": 73.8796575149925,
+      "mean_diff": 0.12773921075176478,
+      "median_diff": 0.08312499999998835,
+      "ci_lo": -0.027082726493900783,
+      "ci_hi": 0.30321682908545305,
+      "wins": "9/14",
+      "win_count": 9,
+      "wilcoxon_p": 0.2333984375,
+      "sign_p": 0.14599609375,
+      "perm_p": 0.1748046875
+    },
+    "EV2_SignRun_vs_EWMA": {
+      "method_a": "SignRun-EWMA",
+      "method_b": "EWMA-PM",
+      "metric": "post_quality",
+      "n": 44,
+      "p_min_exact": 1.1368683772161603e-13,
+      "mean_a": 62.843578987021644,
+      "mean_b": 62.81262923462511,
+      "mean_diff": 0.03094975239652875,
+      "median_diff": -0.03416666666665691,
+      "ci_lo": -0.174551751586327,
+      "ci_hi": 0.2498878283396164,
+      "wins": "20/44",
+      "win_count": 20,
+      "wilcoxon_p": 0.6463401815929486,
+      "sign_p": 0.7607916425613439,
+      "perm_p": 0.7845107744612769
+    },
+    "EV4_TrainP99_vs_NoGuard_EWMA_maxbr": {
+      "method_a": "EWMA-PM+TrainP99",
+      "method_b": "EWMA-PM+NoGuard",
+      "metric": "max_br",
+      "n": 36,
+      "p_min_exact": 2.9103830456733704e-11,
+      "mean_a": 0.9839694280208238,
+      "mean_b": 0.9995671526658622,
+      "mean_diff": -0.015597724645038395,
+      "median_diff": -1.805882861249941e-05,
+      "ci_lo": -0.026732495321651156,
+      "ci_hi": -0.00669365779646931,
+      "wins": "18/36",
+      "win_count": 18,
+      "wilcoxon_p": 1.1444091796875e-05,
+      "sign_p": 7.62939453125e-05,
+      "perm_p": 4.999750012499375e-05
+    },
+    "EV4_TrainP99_vs_NoGuard_FTTC_maxbr": {
+      "method_a": "FTTC-Receipt-PM+TrainP99",
+      "method_b": "FTTC-Receipt-PM+NoGuard",
+      "metric": "max_br",
+      "n": 12,
+      "p_min_exact": 0.00048828125,
+      "mean_a": 1.0067776063747829,
+      "mean_b": 1.023178328737438,
+      "mean_diff": -0.016400722362655412,
+      "median_diff": -0.015613765779251054,
+      "ci_lo": -0.028119757858625846,
+      "ci_hi": -0.0043809489254063565,
+      "wins": "10/12",
+      "win_count": 10,
+      "wilcoxon_p": 0.02099609375,
+      "sign_p": 0.03857421875,
+      "perm_p": 0.0263671875
+    }
+  },
+  "spend_confounding": {
+    "EV3_FTTC_PM_vs_EWMA": {
+      "n": 10,
+      "mean_dq": -0.0008002248875562279,
+      "mean_dbr": -0.0042049166512601825,
+      "spearman_rho": -0.3701322545186992,
+      "spearman_p": 0.2924377244847032
+    },
+    "EV3_FTTC_PM_vs_ReceiptIO": {
+      "n": 19,
+      "mean_dq": 5.26710329045867e-05,
+      "mean_dbr": 0.0010998009521288102,
+      "spearman_rho": 0.1289333018771241,
+      "spearman_p": 0.5988482231175737
+    },
+    "EV3_FTTC_Shared_vs_ReceiptIO": {
+      "n": 11,
+      "mean_dq": 0.0006814774430966362,
+      "mean_dbr": 0.002859435056485711,
+      "spearman_rho": -0.17472418615124713,
+      "spearman_p": 0.6073660161230034
+    },
+    "EV2_FTTC_PM_vs_ReceiptIO": {
+      "n": 6,
+      "mean_dq": 0.0012493753123438145,
+      "mean_dbr": 0.0010507715991289375,
+      "spearman_rho": -0.18516401995451032,
+      "spearman_p": 0.7254282104103118
+    },
+    "EV3_AdaptEWMA_vs_EWMA": {
+      "n": 48,
+      "mean_dq": -0.0001276216994498952,
+      "mean_dbr": 0.00022184770624560785,
+      "spearman_rho": 0.0950343888414376,
+      "spearman_p": 0.5205365283893404
+    },
+    "EV3_SignRun_vs_EWMA": {
+      "n": 43,
+      "mean_dq": 1.1593040688955745e-05,
+      "mean_dbr": -0.0006128094935862478,
+      "spearman_rho": -0.00025144113169685295,
+      "spearman_p": 0.9987232076868786
+    },
+    "EV3_SignRun_vs_PD": {
+      "n": 13,
+      "mean_dq": 3.834621150961858e-05,
+      "mean_dbr": 0.005516223438998149,
+      "spearman_rho": -0.1612752447870818,
+      "spearman_p": 0.5986364534338959
+    },
+    "EV2_SignRun_vs_EWMA": {
+      "n": 23,
+      "mean_dq": 2.413528314402514e-18,
+      "mean_dbr": -0.0001854238316962129,
+      "spearman_rho": -0.04915949053274468,
+      "spearman_p": 0.8237321601676596
+    },
+    "EV1B_SignRun_vs_EWMA": {
+      "n": 8,
+      "mean_dq": 0.0,
+      "mean_dbr": 0.0,
+      "spearman_rho": 0.0,
+      "spearman_p": 1.0
+    }
+  },
+  "pareto_deltas_pp": [
+    {
+      "regime": "Frontier_202_Combined_HLE+asym",
+      "backbone": "hgb",
+      "method": "BiCaR-Shared",
+      "ref": "PD-Base",
+      "pareto_dq_pp": -0.07823373503866304
+    },
+    {
+      "regime": "Frontier_202_Combined_HLE+asym",
+      "backbone": "hgb",
+      "method": "BiCaR-Shared",
+      "ref": "EWMA-PM",
+      "pareto_dq_pp": 0.7066430256519769
+    },
+    {
+      "regime": "Frontier_202_Combined_HLE+asym",
+      "backbone": "hgb",
+      "method": "BiCaR-Shared",
+      "ref": "Receipt-IO",
+      "pareto_dq_pp": 0.26247506037982327
+    },
+    {
+      "regime": "Frontier_202_Combined_HLE+asym",
+      "backbone": "hgb",
+      "method": "BiCaR-Hier-Clip",
+      "ref": "PD-Base",
+      "pareto_dq_pp": -0.6511056758632445
+    },
+    {
+      "regime": "Frontier_202_Combined_HLE+asym",
+      "backbone": "hgb",
+      "method": "BiCaR-Hier-Clip",
+      "ref": "EWMA-PM",
+      "pareto_dq_pp": 0.13191862165421275
+    },
+    {
+      "regime": "Frontier_202_Combined_HLE+asym",
+      "backbone": "hgb",
+      "method": "BiCaR-Hier-Clip",
+      "ref": "Receipt-IO",
+      "pareto_dq_pp": -0.2971521114811888
+    },
+    {
+      "regime": "Frontier_202_Combined_HLE+asym",
+      "backbone": "hgb",
+      "method": "Agg-FS-PerModel",
+      "ref": "PD-Base",
+      "pareto_dq_pp": -0.5648019517126301
+    },
+    {
+      "regime": "Frontier_202_Combined_HLE+asym",
+      "backbone": "hgb",
+      "method": "Agg-FS-PerModel",
+      "ref": "EWMA-PM",
+      "pareto_dq_pp": 0.22179911016401518
+    },
+    {
+      "regime": "Frontier_202_Combined_HLE+asym",
+      "backbone": "hgb",
+      "method": "Agg-FS-PerModel",
+      "ref": "Receipt-IO",
+      "pareto_dq_pp": -0.20611597051561037
+    },
+    {
+      "regime": "Frontier_202_Combined_HLE+asym",
+      "backbone": "hgb",
+      "method": "Adaptive-EWMA-PM",
+      "ref": "PD-Base",
+      "pareto_dq_pp": -0.7964829813538216
+    },
+    {
+      "regime": "Frontier_202_Combined_HLE+asym",
+      "backbone": "hgb",
+      "method": "Adaptive-EWMA-PM",
+      "ref": "EWMA-PM",
+      "pareto_dq_pp": -0.021975157768657105
+    },
+    {
+      "regime": "Frontier_202_Combined_HLE+asym",
+      "backbone": "hgb",
+      "method": "Adaptive-EWMA-PM",
+      "ref": "Receipt-IO",
+      "pareto_dq_pp": -0.45136627066180346
+    },
+    {
+      "regime": "Frontier_202_Combined_HLE+asym",
+      "backbone": "hgb",
+      "method": "SignRun-EWMA",
+      "ref": "PD-Base",
+      "pareto_dq_pp": -0.7715841697740649
+    },
+    {
+      "regime": "Frontier_202_Combined_HLE+asym",
+      "backbone": "hgb",
+      "method": "SignRun-EWMA",
+      "ref": "EWMA-PM",
+      "pareto_dq_pp": -0.00010258703967980232
+    },
+    {
+      "regime": "Frontier_202_Combined_HLE+asym",
+      "backbone": "hgb",
+      "method": "SignRun-EWMA",
+      "ref": "Receipt-IO",
+      "pareto_dq_pp": -0.42607526657081235
+    },
+    {
+      "regime": "Frontier_202_Combined_HLE+asym",
+      "backbone": "hgb",
+      "method": "FTTC-Receipt-PM",
+      "ref": "PD-Base",
+      "pareto_dq_pp": -0.9569507925095193
+    },
+    {
+      "regime": "Frontier_202_Combined_HLE+asym",
+      "backbone": "hgb",
+      "method": "FTTC-Receipt-PM",
+      "ref": "EWMA-PM",
+      "pareto_dq_pp": -0.19432467746997983
+    },
+    {
+      "regime": "Frontier_202_Combined_HLE+asym",
+      "backbone": "hgb",
+      "method": "FTTC-Receipt-PM",
+      "ref": "Receipt-IO",
+      "pareto_dq_pp": -0.6254626402877999
+    },
+    {
+      "regime": "Frontier_202_Combined_HLE+asym",
+      "backbone": "hgb",
+      "method": "FTTC-Receipt-Shared",
+      "ref": "PD-Base",
+      "pareto_dq_pp": -0.351649676894057
+    },
+    {
+      "regime": "Frontier_202_Combined_HLE+asym",
+      "backbone": "hgb",
+      "method": "FTTC-Receipt-Shared",
+      "ref": "EWMA-PM",
+      "pareto_dq_pp": 0.411983368076811
+    },
+    {
+      "regime": "Frontier_202_Combined_HLE+asym",
+      "backbone": "hgb",
+      "method": "FTTC-Receipt-Shared",
+      "ref": "Receipt-IO",
+      "pareto_dq_pp": -0.006707636341719115
+    },
+    {
+      "regime": "Frontier_202_Combined_HLE+asym",
+      "backbone": "hgb",
+      "method": "EWMA-PM+ACI-Q90",
+      "ref": "PD-Base",
+      "pareto_dq_pp": -0.7867248910278131
+    },
+    {
+      "regime": "Frontier_202_Combined_HLE+asym",
+      "backbone": "hgb",
+      "method": "EWMA-PM+ACI-Q90",
+      "ref": "EWMA-PM",
+      "pareto_dq_pp": -0.0018537217707987883
+    },
+    {
+      "regime": "Frontier_202_Combined_HLE+asym",
+      "backbone": "hgb",
+      "method": "EWMA-PM+ACI-Q90",
+      "ref": "Receipt-IO",
+      "pareto_dq_pp": -0.4313279629396509
+    },
+    {
+      "regime": "Frontier_202_Combined_HLE+asym",
+      "backbone": "hgb",
+      "method": "TrueC-PD",
+      "ref": "PD-Base",
+      "pareto_dq_pp": -0.6687772460942213
+    },
+    {
+      "regime": "Frontier_202_Combined_HLE+asym",
+      "backbone": "hgb",
+      "method": "TrueC-PD",
+      "ref": "EWMA-PM",
+      "pareto_dq_pp": 0.09920305987033295
+    },
+    {
+      "regime": "Frontier_202_Combined_HLE+asym",
+      "backbone": "hgb",
+      "method": "TrueC-PD",
+      "ref": "Receipt-IO",
+      "pareto_dq_pp": -0.32712921668088213
+    },
+    {
+      "regime": "Frontier_202_Combined_HLE+asym",
+      "backbone": "ridge_dense",
+      "method": "BiCaR-Shared",
+      "ref": "PD-Base",
+      "pareto_dq_pp": -0.08149926447845146
+    },
+    {
+      "regime": "Frontier_202_Combined_HLE+asym",
+      "backbone": "ridge_dense",
+      "method": "BiCaR-Shared",
+      "ref": "EWMA-PM",
+      "pareto_dq_pp": 0.3274415230948067
+    },
+    {
+      "regime": "Frontier_202_Combined_HLE+asym",
+      "backbone": "ridge_dense",
+      "method": "BiCaR-Shared",
+      "ref": "Receipt-IO",
+      "pareto_dq_pp": 0.22867038002819706
+    },
+    {
+      "regime": "Frontier_202_Combined_HLE+asym",
+      "backbone": "ridge_dense",
+      "method": "BiCaR-Hier-Clip",
+      "ref": "PD-Base",
+      "pareto_dq_pp": -0.39476126653049104
+    },
+    {
+      "regime": "Frontier_202_Combined_HLE+asym",
+      "backbone": "ridge_dense",
+      "method": "BiCaR-Hier-Clip",
+      "ref": "EWMA-PM",
+      "pareto_dq_pp": -0.0004489797701947573
+    },
+    {
+      "regime": "Frontier_202_Combined_HLE+asym",
+      "backbone": "ridge_dense",
+      "method": "BiCaR-Hier-Clip",
+      "ref": "Receipt-IO",
+      "pareto_dq_pp": -0.0979244329638651
+    },
+    {
+      "regime": "Frontier_202_Combined_HLE+asym",
+      "backbone": "ridge_dense",
+      "method": "Agg-FS-PerModel",
+      "ref": "PD-Base",
+      "pareto_dq_pp": -0.20313814850040002
+    },
+    {
+      "regime": "Frontier_202_Combined_HLE+asym",
+      "backbone": "ridge_dense",
+      "method": "Agg-FS-PerModel",
+      "ref": "EWMA-PM",
+      "pareto_dq_pp": 0.19574358955405435
+    },
+    {
+      "regime": "Frontier_202_Combined_HLE+asym",
+      "backbone": "ridge_dense",
+      "method": "Agg-FS-PerModel",
+      "ref": "Receipt-IO",
+      "pareto_dq_pp": 0.09972310448256715
+    },
+    {
+      "regime": "Frontier_202_Combined_HLE+asym",
+      "backbone": "ridge_dense",
+      "method": "Adaptive-EWMA-PM",
+      "ref": "PD-Base",
+      "pareto_dq_pp": -0.4174930937079198
+    },
+    {
+      "regime": "Frontier_202_Combined_HLE+asym",
+      "backbone": "ridge_dense",
+      "method": "Adaptive-EWMA-PM",
+      "ref": "EWMA-PM",
+      "pareto_dq_pp": -0.02148337636740516
+    },
+    {
+      "regime": "Frontier_202_Combined_HLE+asym",
+      "backbone": "ridge_dense",
+      "method": "Adaptive-EWMA-PM",
+      "ref": "Receipt-IO",
+      "pareto_dq_pp": -0.11876951691460558
+    },
+    {
+      "regime": "Frontier_202_Combined_HLE+asym",
+      "backbone": "ridge_dense",
+      "method": "SignRun-EWMA",
+      "ref": "PD-Base",
+      "pareto_dq_pp": -0.24349642101668634
+    },
+    {
+      "regime": "Frontier_202_Combined_HLE+asym",
+      "backbone": "ridge_dense",
+      "method": "SignRun-EWMA",
+      "ref": "EWMA-PM",
+      "pareto_dq_pp": 0.1534281115960756
+    },
+    {
+      "regime": "Frontier_202_Combined_HLE+asym",
+      "backbone": "ridge_dense",
+      "method": "SignRun-EWMA",
+      "ref": "Receipt-IO",
+      "pareto_dq_pp": 0.05664993238188032
+    },
+    {
+      "regime": "Frontier_202_Combined_HLE+asym",
+      "backbone": "ridge_dense",
+      "method": "FTTC-Receipt-PM",
+      "ref": "PD-Base",
+      "pareto_dq_pp": -0.4331321227265337
+    },
+    {
+      "regime": "Frontier_202_Combined_HLE+asym",
+      "backbone": "ridge_dense",
+      "method": "FTTC-Receipt-PM",
+      "ref": "EWMA-PM",
+      "pareto_dq_pp": -0.036819738210597364
+    },
+    {
+      "regime": "Frontier_202_Combined_HLE+asym",
+      "backbone": "ridge_dense",
+      "method": "FTTC-Receipt-PM",
+      "ref": "Receipt-IO",
+      "pareto_dq_pp": -0.13387012045539282
+    },
+    {
+      "regime": "Frontier_202_Combined_HLE+asym",
+      "backbone": "ridge_dense",
+      "method": "FTTC-Receipt-Shared",
+      "ref": "PD-Base",
+      "pareto_dq_pp": -0.3736645983614104
+    },
+    {
+      "regime": "Frontier_202_Combined_HLE+asym",
+      "backbone": "ridge_dense",
+      "method": "FTTC-Receipt-Shared",
+      "ref": "EWMA-PM",
+      "pareto_dq_pp": 0.022700855752865956
+    },
+    {
+      "regime": "Frontier_202_Combined_HLE+asym",
+      "backbone": "ridge_dense",
+      "method": "FTTC-Receipt-Shared",
+      "ref": "Receipt-IO",
+      "pareto_dq_pp": -0.07658457486631809
+    },
+    {
+      "regime": "Frontier_202_Combined_HLE+asym",
+      "backbone": "ridge_dense",
+      "method": "EWMA-PM+ACI-Q90",
+      "ref": "PD-Base",
+      "pareto_dq_pp": -0.3958017747166419
+    },
+    {
+      "regime": "Frontier_202_Combined_HLE+asym",
+      "backbone": "ridge_dense",
+      "method": "EWMA-PM+ACI-Q90",
+      "ref": "EWMA-PM",
+      "pareto_dq_pp": 0.0012491715570899231
+    },
+    {
+      "regime": "Frontier_202_Combined_HLE+asym",
+      "backbone": "ridge_dense",
+      "method": "EWMA-PM+ACI-Q90",
+      "ref": "Receipt-IO",
+      "pareto_dq_pp": -0.09561152074067647
+    },
+    {
+      "regime": "Frontier_202_Combined_HLE+asym",
+      "backbone": "ridge_dense",
+      "method": "TrueC-PD",
+      "ref": "PD-Base",
+      "pareto_dq_pp": -0.7530765833843944
+    },
+    {
+      "regime": "Frontier_202_Combined_HLE+asym",
+      "backbone": "ridge_dense",
+      "method": "TrueC-PD",
+      "ref": "EWMA-PM",
+      "pareto_dq_pp": -0.33944937685673326
+    },
+    {
+      "regime": "Frontier_202_Combined_HLE+asym",
+      "backbone": "ridge_dense",
+      "method": "TrueC-PD",
+      "ref": "Receipt-IO",
+      "pareto_dq_pp": -0.4423173390356457
+    },
+    {
+      "regime": "Frontier_202_HLE_LODO",
+      "backbone": "hgb",
+      "method": "BiCaR-Shared",
+      "ref": "PD-Base",
+      "pareto_dq_pp": -0.0661785222944643
+    },
+    {
+      "regime": "Frontier_202_HLE_LODO",
+      "backbone": "hgb",
+      "method": "BiCaR-Shared",
+      "ref": "EWMA-PM",
+      "pareto_dq_pp": 0.794677110051528
+    },
+    {
+      "regime": "Frontier_202_HLE_LODO",
+      "backbone": "hgb",
+      "method": "BiCaR-Shared",
+      "ref": "Receipt-IO",
+      "pareto_dq_pp": 0.17872353498319193
+    },
+    {
+      "regime": "Frontier_202_HLE_LODO",
+      "backbone": "hgb",
+      "method": "BiCaR-Hier-Clip",
+      "ref": "PD-Base",
+      "pareto_dq_pp": -0.6146633630756483
+    },
+    {
+      "regime": "Frontier_202_HLE_LODO",
+      "backbone": "hgb",
+      "method": "BiCaR-Hier-Clip",
+      "ref": "EWMA-PM",
+      "pareto_dq_pp": 0.2451634553733205
+    },
+    {
+      "regime": "Frontier_202_HLE_LODO",
+      "backbone": "hgb",
+      "method": "BiCaR-Hier-Clip",
+      "ref": "Receipt-IO",
+      "pareto_dq_pp": -0.3712961345607837
+    },
+    {
+      "regime": "Frontier_202_HLE_LODO",
+      "backbone": "hgb",
+      "method": "Agg-FS-PerModel",
+      "ref": "PD-Base",
+      "pareto_dq_pp": -0.45934846798505075
+    },
+    {
+      "regime": "Frontier_202_HLE_LODO",
+      "backbone": "hgb",
+      "method": "Agg-FS-PerModel",
+      "ref": "EWMA-PM",
+      "pareto_dq_pp": 0.4008667732716049
+    },
+    {
+      "regime": "Frontier_202_HLE_LODO",
+      "backbone": "hgb",
+      "method": "Agg-FS-PerModel",
+      "ref": "Receipt-IO",
+      "pareto_dq_pp": -0.21334902530881017
+    },
+    {
+      "regime": "Frontier_202_HLE_LODO",
+      "backbone": "hgb",
+      "method": "Adaptive-EWMA-PM",
+      "ref": "PD-Base",
+      "pareto_dq_pp": -0.9104833643386298
+    },
+    {
+      "regime": "Frontier_202_HLE_LODO",
+      "backbone": "hgb",
+      "method": "Adaptive-EWMA-PM",
+      "ref": "EWMA-PM",
+      "pareto_dq_pp": -0.049747422676848174
+    },
+    {
+      "regime": "Frontier_202_HLE_LODO",
+      "backbone": "hgb",
+      "method": "Adaptive-EWMA-PM",
+      "ref": "Receipt-IO",
+      "pareto_dq_pp": -0.6639217275535715
+    },
+    {
+      "regime": "Frontier_202_HLE_LODO",
+      "backbone": "hgb",
+      "method": "SignRun-EWMA",
+      "ref": "PD-Base",
+      "pareto_dq_pp": -0.6376178133125128
+    },
+    {
+      "regime": "Frontier_202_HLE_LODO",
+      "backbone": "hgb",
+      "method": "SignRun-EWMA",
+      "ref": "EWMA-PM",
+      "pareto_dq_pp": 0.22209146248560677
+    },
+    {
+      "regime": "Frontier_202_HLE_LODO",
+      "backbone": "hgb",
+      "method": "SignRun-EWMA",
+      "ref": "Receipt-IO",
+      "pareto_dq_pp": -0.3951201129192573
+    },
+    {
+      "regime": "Frontier_202_HLE_LODO",
+      "backbone": "hgb",
+      "method": "FTTC-Receipt-PM",
+      "ref": "PD-Base",
+      "pareto_dq_pp": -1.1477555366356154
+    },
+    {
+      "regime": "Frontier_202_HLE_LODO",
+      "backbone": "hgb",
+      "method": "FTTC-Receipt-PM",
+      "ref": "EWMA-PM",
+      "pareto_dq_pp": -0.28990327444124075
+    },
+    {
+      "regime": "Frontier_202_HLE_LODO",
+      "backbone": "hgb",
+      "method": "FTTC-Receipt-PM",
+      "ref": "Receipt-IO",
+      "pareto_dq_pp": -0.9042960400452958
+    },
+    {
+      "regime": "Frontier_202_HLE_LODO",
+      "backbone": "hgb",
+      "method": "FTTC-Receipt-Shared",
+      "ref": "PD-Base",
+      "pareto_dq_pp": -0.5053507327814382
+    },
+    {
+      "regime": "Frontier_202_HLE_LODO",
+      "backbone": "hgb",
+      "method": "FTTC-Receipt-Shared",
+      "ref": "EWMA-PM",
+      "pareto_dq_pp": 0.34083256464158374
+    },
+    {
+      "regime": "Frontier_202_HLE_LODO",
+      "backbone": "hgb",
+      "method": "FTTC-Receipt-Shared",
+      "ref": "Receipt-IO",
+      "pareto_dq_pp": -0.26187502471984136
+    },
+    {
+      "regime": "Frontier_202_HLE_LODO",
+      "backbone": "hgb",
+      "method": "EWMA-PM+ACI-Q90",
+      "ref": "PD-Base",
+      "pareto_dq_pp": -0.8493991675273397
+    },
+    {
+      "regime": "Frontier_202_HLE_LODO",
+      "backbone": "hgb",
+      "method": "EWMA-PM+ACI-Q90",
+      "ref": "EWMA-PM",
+      "pareto_dq_pp": 0.011926555470490596
+    },
+    {
+      "regime": "Frontier_202_HLE_LODO",
+      "backbone": "hgb",
+      "method": "EWMA-PM+ACI-Q90",
+      "ref": "Receipt-IO",
+      "pareto_dq_pp": -0.6035331105439227
+    },
+    {
+      "regime": "Frontier_202_HLE_LODO",
+      "backbone": "hgb",
+      "method": "TrueC-PD",
+      "ref": "PD-Base",
+      "pareto_dq_pp": -0.5710764297209893
+    },
+    {
+      "regime": "Frontier_202_HLE_LODO",
+      "backbone": "hgb",
+      "method": "TrueC-PD",
+      "ref": "EWMA-PM",
+      "pareto_dq_pp": 0.3093332078461347
+    },
+    {
+      "regime": "Frontier_202_HLE_LODO",
+      "backbone": "hgb",
+      "method": "TrueC-PD",
+      "ref": "Receipt-IO",
+      "pareto_dq_pp": -0.3243667119812981
+    },
+    {
+      "regime": "Frontier_202_HLE_LODO",
+      "backbone": "ridge_dense",
+      "method": "BiCaR-Shared",
+      "ref": "PD-Base",
+      "pareto_dq_pp": -0.040807309844419604
+    },
+    {
+      "regime": "Frontier_202_HLE_LODO",
+      "backbone": "ridge_dense",
+      "method": "BiCaR-Shared",
+      "ref": "EWMA-PM",
+      "pareto_dq_pp": 0.27399882305153844
+    },
+    {
+      "regime": "Frontier_202_HLE_LODO",
+      "backbone": "ridge_dense",
+      "method": "BiCaR-Shared",
+      "ref": "Receipt-IO",
+      "pareto_dq_pp": 0.21157369584847038
+    },
+    {
+      "regime": "Frontier_202_HLE_LODO",
+      "backbone": "ridge_dense",
+      "method": "BiCaR-Hier-Clip",
+      "ref": "PD-Base",
+      "pareto_dq_pp": -0.3089969826854959
+    },
+    {
+      "regime": "Frontier_202_HLE_LODO",
+      "backbone": "ridge_dense",
+      "method": "BiCaR-Hier-Clip",
+      "ref": "EWMA-PM",
+      "pareto_dq_pp": -0.006597718417469589
+    },
+    {
+      "regime": "Frontier_202_HLE_LODO",
+      "backbone": "ridge_dense",
+      "method": "BiCaR-Hier-Clip",
+      "ref": "Receipt-IO",
+      "pareto_dq_pp": -0.06095982576793724
+    },
+    {
+      "regime": "Frontier_202_HLE_LODO",
+      "backbone": "ridge_dense",
+      "method": "Agg-FS-PerModel",
+      "ref": "PD-Base",
+      "pareto_dq_pp": -0.22842692782804852
+    },
+    {
+      "regime": "Frontier_202_HLE_LODO",
+      "backbone": "ridge_dense",
+      "method": "Agg-FS-PerModel",
+      "ref": "EWMA-PM",
+      "pareto_dq_pp": 0.08324543018677089
+    },
+    {
+      "regime": "Frontier_202_HLE_LODO",
+      "backbone": "ridge_dense",
+      "method": "Agg-FS-PerModel",
+      "ref": "Receipt-IO",
+      "pareto_dq_pp": 0.026022792827896657
+    },
+    {
+      "regime": "Frontier_202_HLE_LODO",
+      "backbone": "ridge_dense",
+      "method": "Adaptive-EWMA-PM",
+      "ref": "PD-Base",
+      "pareto_dq_pp": -0.2674286405599653
+    },
+    {
+      "regime": "Frontier_202_HLE_LODO",
+      "backbone": "ridge_dense",
+      "method": "Adaptive-EWMA-PM",
+      "ref": "EWMA-PM",
+      "pareto_dq_pp": 0.04360442665909148
+    },
+    {
+      "regime": "Frontier_202_HLE_LODO",
+      "backbone": "ridge_dense",
+      "method": "Adaptive-EWMA-PM",
+      "ref": "Receipt-IO",
+      "pareto_dq_pp": -0.013340268380420683
+    },
+    {
+      "regime": "Frontier_202_HLE_LODO",
+      "backbone": "ridge_dense",
+      "method": "SignRun-EWMA",
+      "ref": "PD-Base",
+      "pareto_dq_pp": -0.20847767275796672
+    },
+    {
+      "regime": "Frontier_202_HLE_LODO",
+      "backbone": "ridge_dense",
+      "method": "SignRun-EWMA",
+      "ref": "EWMA-PM",
+      "pareto_dq_pp": 0.10300252234657359
+    },
+    {
+      "regime": "Frontier_202_HLE_LODO",
+      "backbone": "ridge_dense",
+      "method": "SignRun-EWMA",
+      "ref": "Receipt-IO",
+      "pareto_dq_pp": 0.04595708953247335
+    },
+    {
+      "regime": "Frontier_202_HLE_LODO",
+      "backbone": "ridge_dense",
+      "method": "FTTC-Receipt-PM",
+      "ref": "PD-Base",
+      "pareto_dq_pp": -0.5008300943454541
+    },
+    {
+      "regime": "Frontier_202_HLE_LODO",
+      "backbone": "ridge_dense",
+      "method": "FTTC-Receipt-PM",
+      "ref": "EWMA-PM",
+      "pareto_dq_pp": -0.1934159129870865
+    },
+    {
+      "regime": "Frontier_202_HLE_LODO",
+      "backbone": "ridge_dense",
+      "method": "FTTC-Receipt-PM",
+      "ref": "Receipt-IO",
+      "pareto_dq_pp": -0.24954851933069092
+    },
+    {
+      "regime": "Frontier_202_HLE_LODO",
+      "backbone": "ridge_dense",
+      "method": "FTTC-Receipt-Shared",
+      "ref": "PD-Base",
+      "pareto_dq_pp": -0.3073348262762221
+    },
+    {
+      "regime": "Frontier_202_HLE_LODO",
+      "backbone": "ridge_dense",
+      "method": "FTTC-Receipt-Shared",
+      "ref": "EWMA-PM",
+      "pareto_dq_pp": 0.015298515514721276
+    },
+    {
+      "regime": "Frontier_202_HLE_LODO",
+      "backbone": "ridge_dense",
+      "method": "FTTC-Receipt-Shared",
+      "ref": "Receipt-IO",
+      "pareto_dq_pp": -0.04183513979661346
+    },
+    {
+      "regime": "Frontier_202_HLE_LODO",
+      "backbone": "ridge_dense",
+      "method": "EWMA-PM+ACI-Q90",
+      "ref": "PD-Base",
+      "pareto_dq_pp": -0.31349576754061004
+    },
+    {
+      "regime": "Frontier_202_HLE_LODO",
+      "backbone": "ridge_dense",
+      "method": "EWMA-PM+ACI-Q90",
+      "ref": "EWMA-PM",
+      "pareto_dq_pp": 0.0019943310508683254
+    },
+    {
+      "regime": "Frontier_202_HLE_LODO",
+      "backbone": "ridge_dense",
+      "method": "EWMA-PM+ACI-Q90",
+      "ref": "Receipt-IO",
+      "pareto_dq_pp": -0.05497021428752191
+    },
+    {
+      "regime": "Frontier_202_HLE_LODO",
+      "backbone": "ridge_dense",
+      "method": "TrueC-PD",
+      "ref": "PD-Base",
+      "pareto_dq_pp": -0.7527469995346586
+    },
+    {
+      "regime": "Frontier_202_HLE_LODO",
+      "backbone": "ridge_dense",
+      "method": "TrueC-PD",
+      "ref": "EWMA-PM",
+      "pareto_dq_pp": -0.4273654480631599
+    },
+    {
+      "regime": "Frontier_202_HLE_LODO",
+      "backbone": "ridge_dense",
+      "method": "TrueC-PD",
+      "ref": "Receipt-IO",
+      "pareto_dq_pp": -0.4848395625092292
+    },
+    {
+      "regime": "RB_202_MBPP_mixed",
+      "backbone": "hgb",
+      "method": "BiCaR-Shared",
+      "ref": "PD-Base",
+      "pareto_dq_pp": -0.03934013057743657
+    },
+    {
+      "regime": "RB_202_MBPP_mixed",
+      "backbone": "hgb",
+      "method": "BiCaR-Shared",
+      "ref": "EWMA-PM",
+      "pareto_dq_pp": -0.06393113980163245
+    },
+    {
+      "regime": "RB_202_MBPP_mixed",
+      "backbone": "hgb",
+      "method": "BiCaR-Hier-Clip",
+      "ref": "PD-Base",
+      "pareto_dq_pp": -0.0993644515431702
+    },
+    {
+      "regime": "RB_202_MBPP_mixed",
+      "backbone": "hgb",
+      "method": "BiCaR-Hier-Clip",
+      "ref": "EWMA-PM",
+      "pareto_dq_pp": -0.1238908498585316
+    },
+    {
+      "regime": "RB_202_MBPP_mixed",
+      "backbone": "hgb",
+      "method": "Agg-FS-PerModel",
+      "ref": "PD-Base",
+      "pareto_dq_pp": 0.10462729029701312
+    },
+    {
+      "regime": "RB_202_MBPP_mixed",
+      "backbone": "hgb",
+      "method": "Agg-FS-PerModel",
+      "ref": "EWMA-PM",
+      "pareto_dq_pp": 0.07531068841377286
+    },
+    {
+      "regime": "RB_202_MBPP_mixed",
+      "backbone": "hgb",
+      "method": "Adaptive-EWMA-PM",
+      "ref": "PD-Base",
+      "pareto_dq_pp": 0.07799479692951472
+    },
+    {
+      "regime": "RB_202_MBPP_mixed",
+      "backbone": "hgb",
+      "method": "Adaptive-EWMA-PM",
+      "ref": "EWMA-PM",
+      "pareto_dq_pp": 0.05089110944042096
+    },
+    {
+      "regime": "RB_202_MBPP_mixed",
+      "backbone": "hgb",
+      "method": "SignRun-EWMA",
+      "ref": "PD-Base",
+      "pareto_dq_pp": 0.10443838825093212
+    },
+    {
+      "regime": "RB_202_MBPP_mixed",
+      "backbone": "hgb",
+      "method": "SignRun-EWMA",
+      "ref": "EWMA-PM",
+      "pareto_dq_pp": 0.0770136088938107
+    },
+    {
+      "regime": "RB_202_MBPP_mixed",
+      "backbone": "hgb",
+      "method": "EWMA-PM+ACI-Q90",
+      "ref": "PD-Base",
+      "pareto_dq_pp": 0.026982484042942678
+    },
+    {
+      "regime": "RB_202_MBPP_mixed",
+      "backbone": "hgb",
+      "method": "EWMA-PM+ACI-Q90",
+      "ref": "EWMA-PM",
+      "pareto_dq_pp": 0.0007043242495856639
+    },
+    {
+      "regime": "RB_202_MBPP_mixed",
+      "backbone": "hgb",
+      "method": "TrueC-PD",
+      "ref": "PD-Base",
+      "pareto_dq_pp": -0.059001910760884346
+    },
+    {
+      "regime": "RB_202_MBPP_mixed",
+      "backbone": "hgb",
+      "method": "TrueC-PD",
+      "ref": "EWMA-PM",
+      "pareto_dq_pp": -0.08004539492747176
+    },
+    {
+      "regime": "RB_202_MBPP_mixed",
+      "backbone": "ridge_dense",
+      "method": "BiCaR-Shared",
+      "ref": "PD-Base",
+      "pareto_dq_pp": 2.157906571690079
+    },
+    {
+      "regime": "RB_202_MBPP_mixed",
+      "backbone": "ridge_dense",
+      "method": "BiCaR-Shared",
+      "ref": "EWMA-PM",
+      "pareto_dq_pp": 2.2392087056546766
+    },
+    {
+      "regime": "RB_202_MBPP_mixed",
+      "backbone": "ridge_dense",
+      "method": "BiCaR-Hier-Clip",
+      "ref": "PD-Base",
+      "pareto_dq_pp": 1.9528986780204076
+    },
+    {
+      "regime": "RB_202_MBPP_mixed",
+      "backbone": "ridge_dense",
+      "method": "BiCaR-Hier-Clip",
+      "ref": "EWMA-PM",
+      "pareto_dq_pp": 2.040913344641738
+    },
+    {
+      "regime": "RB_202_MBPP_mixed",
+      "backbone": "ridge_dense",
+      "method": "Agg-FS-PerModel",
+      "ref": "PD-Base",
+      "pareto_dq_pp": 2.179446739571338
+    },
+    {
+      "regime": "RB_202_MBPP_mixed",
+      "backbone": "ridge_dense",
+      "method": "Agg-FS-PerModel",
+      "ref": "EWMA-PM",
+      "pareto_dq_pp": 2.2585730231223065
+    },
+    {
+      "regime": "RB_202_MBPP_mixed",
+      "backbone": "ridge_dense",
+      "method": "Adaptive-EWMA-PM",
+      "ref": "PD-Base",
+      "pareto_dq_pp": 0.12930787666148147
+    },
+    {
+      "regime": "RB_202_MBPP_mixed",
+      "backbone": "ridge_dense",
+      "method": "Adaptive-EWMA-PM",
+      "ref": "EWMA-PM",
+      "pareto_dq_pp": 0.2004620365713401
+    },
+    {
+      "regime": "RB_202_MBPP_mixed",
+      "backbone": "ridge_dense",
+      "method": "SignRun-EWMA",
+      "ref": "PD-Base",
+      "pareto_dq_pp": -0.05212782652176684
+    },
+    {
+      "regime": "RB_202_MBPP_mixed",
+      "backbone": "ridge_dense",
+      "method": "SignRun-EWMA",
+      "ref": "EWMA-PM",
+      "pareto_dq_pp": 0.018832758940610317
+    },
+    {
+      "regime": "RB_202_MBPP_mixed",
+      "backbone": "ridge_dense",
+      "method": "EWMA-PM+ACI-Q90",
+      "ref": "PD-Base",
+      "pareto_dq_pp": -0.07408722272835688
+    },
+    {
+      "regime": "RB_202_MBPP_mixed",
+      "backbone": "ridge_dense",
+      "method": "EWMA-PM+ACI-Q90",
+      "ref": "EWMA-PM",
+      "pareto_dq_pp": -0.004407338394242011
+    },
+    {
+      "regime": "RB_202_MBPP_mixed",
+      "backbone": "ridge_dense",
+      "method": "TrueC-PD",
+      "ref": "PD-Base",
+      "pareto_dq_pp": 2.651595029386076
+    },
+    {
+      "regime": "RB_202_MBPP_mixed",
+      "backbone": "ridge_dense",
+      "method": "TrueC-PD",
+      "ref": "EWMA-PM",
+      "pareto_dq_pp": 2.7481554903246006
+    },
+    {
+      "regime": "SPROUT_202_Combined_LODO+asym",
+      "backbone": "hgb",
+      "method": "BiCaR-Shared",
+      "ref": "PD-Base",
+      "pareto_dq_pp": -0.08614630142771995
+    },
+    {
+      "regime": "SPROUT_202_Combined_LODO+asym",
+      "backbone": "hgb",
+      "method": "BiCaR-Shared",
+      "ref": "EWMA-PM",
+      "pareto_dq_pp": -1.2543613309726196
+    },
+    {
+      "regime": "SPROUT_202_Combined_LODO+asym",
+      "backbone": "hgb",
+      "method": "BiCaR-Shared",
+      "ref": "Receipt-IO",
+      "pareto_dq_pp": -0.6786903152361876
+    },
+    {
+      "regime": "SPROUT_202_Combined_LODO+asym",
+      "backbone": "hgb",
+      "method": "BiCaR-Hier-Clip",
+      "ref": "PD-Base",
+      "pareto_dq_pp": 0.6957610671046597
+    },
+    {
+      "regime": "SPROUT_202_Combined_LODO+asym",
+      "backbone": "hgb",
+      "method": "BiCaR-Hier-Clip",
+      "ref": "EWMA-PM",
+      "pareto_dq_pp": -0.4686592834644834
+    },
+    {
+      "regime": "SPROUT_202_Combined_LODO+asym",
+      "backbone": "hgb",
+      "method": "BiCaR-Hier-Clip",
+      "ref": "Receipt-IO",
+      "pareto_dq_pp": 0.12219877813002779
+    },
+    {
+      "regime": "SPROUT_202_Combined_LODO+asym",
+      "backbone": "hgb",
+      "method": "Agg-FS-PerModel",
+      "ref": "PD-Base",
+      "pareto_dq_pp": 1.1247902977580047
+    },
+    {
+      "regime": "SPROUT_202_Combined_LODO+asym",
+      "backbone": "hgb",
+      "method": "Agg-FS-PerModel",
+      "ref": "EWMA-PM",
+      "pareto_dq_pp": -0.044356880206580795
+    },
+    {
+      "regime": "SPROUT_202_Combined_LODO+asym",
+      "backbone": "hgb",
+      "method": "Agg-FS-PerModel",
+      "ref": "Receipt-IO",
+      "pareto_dq_pp": 0.5495476744004277
+    },
+    {
+      "regime": "SPROUT_202_Combined_LODO+asym",
+      "backbone": "hgb",
+      "method": "Adaptive-EWMA-PM",
+      "ref": "PD-Base",
+      "pareto_dq_pp": 1.2293093624092153
+    },
+    {
+      "regime": "SPROUT_202_Combined_LODO+asym",
+      "backbone": "hgb",
+      "method": "Adaptive-EWMA-PM",
+      "ref": "EWMA-PM",
+      "pareto_dq_pp": 0.0628828887370636
+    },
+    {
+      "regime": "SPROUT_202_Combined_LODO+asym",
+      "backbone": "hgb",
+      "method": "Adaptive-EWMA-PM",
+      "ref": "Receipt-IO",
+      "pareto_dq_pp": 0.6557362478269231
+    },
+    {
+      "regime": "SPROUT_202_Combined_LODO+asym",
+      "backbone": "hgb",
+      "method": "SignRun-EWMA",
+      "ref": "PD-Base",
+      "pareto_dq_pp": 1.357391781065357
+    },
+    {
+      "regime": "SPROUT_202_Combined_LODO+asym",
+      "backbone": "hgb",
+      "method": "SignRun-EWMA",
+      "ref": "EWMA-PM",
+      "pareto_dq_pp": 0.18844693136607749
+    },
+    {
+      "regime": "SPROUT_202_Combined_LODO+asym",
+      "backbone": "hgb",
+      "method": "SignRun-EWMA",
+      "ref": "Receipt-IO",
+      "pareto_dq_pp": 0.7860828607443607
+    },
+    {
+      "regime": "SPROUT_202_Combined_LODO+asym",
+      "backbone": "hgb",
+      "method": "FTTC-Receipt-PM",
+      "ref": "PD-Base",
+      "pareto_dq_pp": 0.9177164221258081
+    },
+    {
+      "regime": "SPROUT_202_Combined_LODO+asym",
+      "backbone": "hgb",
+      "method": "FTTC-Receipt-PM",
+      "ref": "EWMA-PM",
+      "pareto_dq_pp": -0.2557310918631608
+    },
+    {
+      "regime": "SPROUT_202_Combined_LODO+asym",
+      "backbone": "hgb",
+      "method": "FTTC-Receipt-PM",
+      "ref": "Receipt-IO",
+      "pareto_dq_pp": 0.33607813322996294
+    },
+    {
+      "regime": "SPROUT_202_Combined_LODO+asym",
+      "backbone": "hgb",
+      "method": "FTTC-Receipt-Shared",
+      "ref": "PD-Base",
+      "pareto_dq_pp": 1.3488028382811788
+    },
+    {
+      "regime": "SPROUT_202_Combined_LODO+asym",
+      "backbone": "hgb",
+      "method": "FTTC-Receipt-Shared",
+      "ref": "EWMA-PM",
+      "pareto_dq_pp": 0.18124310336865346
+    },
+    {
+      "regime": "SPROUT_202_Combined_LODO+asym",
+      "backbone": "hgb",
+      "method": "FTTC-Receipt-Shared",
+      "ref": "Receipt-IO",
+      "pareto_dq_pp": 0.7813565961444358
+    },
+    {
+      "regime": "SPROUT_202_Combined_LODO+asym",
+      "backbone": "hgb",
+      "method": "EWMA-PM+ACI-Q90",
+      "ref": "PD-Base",
+      "pareto_dq_pp": 1.2081379862698904
+    },
+    {
+      "regime": "SPROUT_202_Combined_LODO+asym",
+      "backbone": "hgb",
+      "method": "EWMA-PM+ACI-Q90",
+      "ref": "EWMA-PM",
+      "pareto_dq_pp": 0.04160286161408777
+    },
+    {
+      "regime": "SPROUT_202_Combined_LODO+asym",
+      "backbone": "hgb",
+      "method": "EWMA-PM+ACI-Q90",
+      "ref": "Receipt-IO",
+      "pareto_dq_pp": 0.633768753367717
+    },
+    {
+      "regime": "SPROUT_202_Combined_LODO+asym",
+      "backbone": "hgb",
+      "method": "TrueC-PD",
+      "ref": "PD-Base",
+      "pareto_dq_pp": 1.3064512400863546
+    },
+    {
+      "regime": "SPROUT_202_Combined_LODO+asym",
+      "backbone": "hgb",
+      "method": "TrueC-PD",
+      "ref": "EWMA-PM",
+      "pareto_dq_pp": 0.12333078150466137
+    },
+    {
+      "regime": "SPROUT_202_Combined_LODO+asym",
+      "backbone": "hgb",
+      "method": "TrueC-PD",
+      "ref": "Receipt-IO",
+      "pareto_dq_pp": 0.7155117534739968
+    },
+    {
+      "regime": "SPROUT_202_Combined_LODO+asym",
+      "backbone": "ridge_dense",
+      "method": "BiCaR-Shared",
+      "ref": "PD-Base",
+      "pareto_dq_pp": 0.49615599599578725
+    },
+    {
+      "regime": "SPROUT_202_Combined_LODO+asym",
+      "backbone": "ridge_dense",
+      "method": "BiCaR-Shared",
+      "ref": "EWMA-PM",
+      "pareto_dq_pp": 0.08278530787818306
+    },
+    {
+      "regime": "SPROUT_202_Combined_LODO+asym",
+      "backbone": "ridge_dense",
+      "method": "BiCaR-Shared",
+      "ref": "Receipt-IO",
+      "pareto_dq_pp": 0.7005549614149036
+    },
+    {
+      "regime": "SPROUT_202_Combined_LODO+asym",
+      "backbone": "ridge_dense",
+      "method": "BiCaR-Hier-Clip",
+      "ref": "PD-Base",
+      "pareto_dq_pp": 0.5708894673330349
+    },
+    {
+      "regime": "SPROUT_202_Combined_LODO+asym",
+      "backbone": "ridge_dense",
+      "method": "BiCaR-Hier-Clip",
+      "ref": "EWMA-PM",
+      "pareto_dq_pp": 0.1648901486035499
+    },
+    {
+      "regime": "SPROUT_202_Combined_LODO+asym",
+      "backbone": "ridge_dense",
+      "method": "BiCaR-Hier-Clip",
+      "ref": "Receipt-IO",
+      "pareto_dq_pp": 0.7812148821293883
+    },
+    {
+      "regime": "SPROUT_202_Combined_LODO+asym",
+      "backbone": "ridge_dense",
+      "method": "Agg-FS-PerModel",
+      "ref": "PD-Base",
+      "pareto_dq_pp": 0.7442375980923945
+    },
+    {
+      "regime": "SPROUT_202_Combined_LODO+asym",
+      "backbone": "ridge_dense",
+      "method": "Agg-FS-PerModel",
+      "ref": "EWMA-PM",
+      "pareto_dq_pp": 0.32904378762899755
+    },
+    {
+      "regime": "SPROUT_202_Combined_LODO+asym",
+      "backbone": "ridge_dense",
+      "method": "Agg-FS-PerModel",
+      "ref": "Receipt-IO",
+      "pareto_dq_pp": 0.9439076175797867
+    },
+    {
+      "regime": "SPROUT_202_Combined_LODO+asym",
+      "backbone": "ridge_dense",
+      "method": "Adaptive-EWMA-PM",
+      "ref": "PD-Base",
+      "pareto_dq_pp": 0.5284985689098856
+    },
+    {
+      "regime": "SPROUT_202_Combined_LODO+asym",
+      "backbone": "ridge_dense",
+      "method": "Adaptive-EWMA-PM",
+      "ref": "EWMA-PM",
+      "pareto_dq_pp": 0.11712551486744616
+    },
+    {
+      "regime": "SPROUT_202_Combined_LODO+asym",
+      "backbone": "ridge_dense",
+      "method": "Adaptive-EWMA-PM",
+      "ref": "Receipt-IO",
+      "pareto_dq_pp": 0.7245703115833575
+    },
+    {
+      "regime": "SPROUT_202_Combined_LODO+asym",
+      "backbone": "ridge_dense",
+      "method": "SignRun-EWMA",
+      "ref": "PD-Base",
+      "pareto_dq_pp": 0.4546365030336881
+    },
+    {
+      "regime": "SPROUT_202_Combined_LODO+asym",
+      "backbone": "ridge_dense",
+      "method": "SignRun-EWMA",
+      "ref": "EWMA-PM",
+      "pareto_dq_pp": 0.04143689809199658
+    },
+    {
+      "regime": "SPROUT_202_Combined_LODO+asym",
+      "backbone": "ridge_dense",
+      "method": "SignRun-EWMA",
+      "ref": "Receipt-IO",
+      "pareto_dq_pp": 0.6604663739644048
+    },
+    {
+      "regime": "SPROUT_202_Combined_LODO+asym",
+      "backbone": "ridge_dense",
+      "method": "FTTC-Receipt-PM",
+      "ref": "PD-Base",
+      "pareto_dq_pp": 0.13764550136247777
+    },
+    {
+      "regime": "SPROUT_202_Combined_LODO+asym",
+      "backbone": "ridge_dense",
+      "method": "FTTC-Receipt-PM",
+      "ref": "EWMA-PM",
+      "pareto_dq_pp": -0.27388795412166633
+    },
+    {
+      "regime": "SPROUT_202_Combined_LODO+asym",
+      "backbone": "ridge_dense",
+      "method": "FTTC-Receipt-PM",
+      "ref": "Receipt-IO",
+      "pareto_dq_pp": 0.3336538665292321
+    },
+    {
+      "regime": "SPROUT_202_Combined_LODO+asym",
+      "backbone": "ridge_dense",
+      "method": "FTTC-Receipt-Shared",
+      "ref": "PD-Base",
+      "pareto_dq_pp": 0.9031736057847047
+    },
+    {
+      "regime": "SPROUT_202_Combined_LODO+asym",
+      "backbone": "ridge_dense",
+      "method": "FTTC-Receipt-Shared",
+      "ref": "EWMA-PM",
+      "pareto_dq_pp": 0.49506230354010555
+    },
+    {
+      "regime": "SPROUT_202_Combined_LODO+asym",
+      "backbone": "ridge_dense",
+      "method": "FTTC-Receipt-Shared",
+      "ref": "Receipt-IO",
+      "pareto_dq_pp": 1.1092050082252862
+    },
+    {
+      "regime": "SPROUT_202_Combined_LODO+asym",
+      "backbone": "ridge_dense",
+      "method": "EWMA-PM+ACI-Q90",
+      "ref": "PD-Base",
+      "pareto_dq_pp": 0.42257984244804364
+    },
+    {
+      "regime": "SPROUT_202_Combined_LODO+asym",
+      "backbone": "ridge_dense",
+      "method": "EWMA-PM+ACI-Q90",
+      "ref": "EWMA-PM",
+      "pareto_dq_pp": 0.006094961994502546
+    },
+    {
+      "regime": "SPROUT_202_Combined_LODO+asym",
+      "backbone": "ridge_dense",
+      "method": "EWMA-PM+ACI-Q90",
+      "ref": "Receipt-IO",
+      "pareto_dq_pp": 0.6232436006139523
+    },
+    {
+      "regime": "SPROUT_202_Combined_LODO+asym",
+      "backbone": "ridge_dense",
+      "method": "TrueC-PD",
+      "ref": "PD-Base",
+      "pareto_dq_pp": 1.3355572505161306
+    },
+    {
+      "regime": "SPROUT_202_Combined_LODO+asym",
+      "backbone": "ridge_dense",
+      "method": "TrueC-PD",
+      "ref": "EWMA-PM",
+      "pareto_dq_pp": 0.9348112671590313
+    },
+    {
+      "regime": "SPROUT_202_Combined_LODO+asym",
+      "backbone": "ridge_dense",
+      "method": "TrueC-PD",
+      "ref": "Receipt-IO",
+      "pareto_dq_pp": 1.5468363762878148
+    }
+  ],
+  "heavy_tail_summary": [
+    {
+      "sub_suite": "EV4A_AutoBench_Sealed25",
+      "method": "EWMA-PM+NoGuard",
+      "n": 60,
+      "mean_q": 0.9257666843306994,
+      "mean_br": 0.870317994094092,
+      "p95_br": 1.0670133270011415,
+      "p99_br": 1.1517487214964128,
+      "max_br": 1.2131530674560285,
+      "pct_gt_102": 6.666666666666667,
+      "pct_gt_105": 6.666666666666667,
+      "pct_gt_110": 3.3333333333333335,
+      "fb_rate": 0.016125
+    },
+    {
+      "sub_suite": "EV4A_AutoBench_Sealed25",
+      "method": "EWMA-PM+TrainP99",
+      "n": 60,
+      "mean_q": 0.9260323566937287,
+      "mean_br": 0.8660082437217104,
+      "p95_br": 1.0102746661552053,
+      "p99_br": 1.0862591413718308,
+      "max_br": 1.109077904812613,
+      "pct_gt_102": 5.0,
+      "pct_gt_105": 5.0,
+      "pct_gt_110": 1.6666666666666667,
+      "fb_rate": 0.014083333333333335
+    },
+    {
+      "sub_suite": "EV4A_AutoBench_Sealed25",
+      "method": "EWMA-PM+TrainP99-PM",
+      "n": 60,
+      "mean_q": 0.9260323566937287,
+      "mean_br": 0.8660082437217104,
+      "p95_br": 1.0102746661552053,
+      "p99_br": 1.0862591413718308,
+      "max_br": 1.109077904812613,
+      "pct_gt_102": 5.0,
+      "pct_gt_105": 5.0,
+      "pct_gt_110": 1.6666666666666667,
+      "fb_rate": 0.014083333333333335
+    },
+    {
+      "sub_suite": "EV4A_AutoBench_Sealed25",
+      "method": "EWMA-PM+ACI-Q90",
+      "n": 60,
+      "mean_q": 0.9257666843306994,
+      "mean_br": 0.870317994094092,
+      "p95_br": 1.0670133270011415,
+      "p99_br": 1.1517487214964128,
+      "max_br": 1.2131530674560285,
+      "pct_gt_102": 6.666666666666667,
+      "pct_gt_105": 6.666666666666667,
+      "pct_gt_110": 3.3333333333333335,
+      "fb_rate": 0.016125
+    },
+    {
+      "sub_suite": "EV4A_AutoBench_Sealed25",
+      "method": "BiCaR-Shared+NoGuard",
+      "n": 60,
+      "mean_q": 0.9280160080282329,
+      "mean_br": 0.8729262154774617,
+      "p95_br": 1.064810077320191,
+      "p99_br": 1.1340735588903879,
+      "max_br": 1.211984534725684,
+      "pct_gt_102": 6.666666666666667,
+      "pct_gt_105": 6.666666666666667,
+      "pct_gt_110": 1.6666666666666667,
+      "fb_rate": 0.015500000000000003
+    },
+    {
+      "sub_suite": "EV4A_AutoBench_Sealed25",
+      "method": "BiCaR-Shared+ACI-Q90",
+      "n": 60,
+      "mean_q": 0.9280153263934227,
+      "mean_br": 0.8729113653879997,
+      "p95_br": 1.064810077320191,
+      "p99_br": 1.1340735588903879,
+      "max_br": 1.211984534725684,
+      "pct_gt_102": 6.666666666666667,
+      "pct_gt_105": 6.666666666666667,
+      "pct_gt_110": 1.6666666666666667,
+      "fb_rate": 0.015500000000000003
+    },
+    {
+      "sub_suite": "EV4A_AutoBench_Sealed25",
+      "method": "Adaptive-EWMA-PM+ACI-Q90",
+      "n": 60,
+      "mean_q": 0.9263187690994674,
+      "mean_br": 0.8692550945194825,
+      "p95_br": 1.0049779257665312,
+      "p99_br": 1.1549049868736685,
+      "max_br": 1.2209791957783085,
+      "pct_gt_102": 5.0,
+      "pct_gt_105": 5.0,
+      "pct_gt_110": 3.3333333333333335,
+      "fb_rate": 0.012833333333333334
+    },
+    {
+      "sub_suite": "EV4A_AutoBench_Sealed25",
+      "method": "TrueC-PD",
+      "n": 60,
+      "mean_q": 0.9235758391487857,
+      "mean_br": 0.8476384594639175,
+      "p95_br": 0.9729673457676682,
+      "p99_br": 1.001864798536572,
+      "max_br": 1.01582196886499,
+      "pct_gt_102": 0.0,
+      "pct_gt_105": 0.0,
+      "pct_gt_110": 0.0,
+      "fb_rate": 0.001
+    },
+    {
+      "sub_suite": "EV4A_AutoBench_NonDev35",
+      "method": "EWMA-PM+NoGuard",
+      "n": 120,
+      "mean_q": 0.9256126980269436,
+      "mean_br": 0.8957369607545599,
+      "p95_br": 1.057475845788773,
+      "p99_br": 1.139225699950571,
+      "max_br": 1.2883277122864836,
+      "pct_gt_102": 8.333333333333332,
+      "pct_gt_105": 5.833333333333333,
+      "pct_gt_110": 2.5,
+      "fb_rate": 0.011541666666666667
+    },
+    {
+      "sub_suite": "EV4A_AutoBench_NonDev35",
+      "method": "EWMA-PM+TrainP99",
+      "n": 120,
+      "mean_q": 0.9259509325968485,
+      "mean_br": 0.8922647172508711,
+      "p95_br": 1.0119525515582162,
+      "p99_br": 1.139225699950571,
+      "max_br": 1.2883277122864836,
+      "pct_gt_102": 5.0,
+      "pct_gt_105": 3.3333333333333335,
+      "pct_gt_110": 2.5,
+      "fb_rate": 0.008895833333333332
+    },
+    {
+      "sub_suite": "EV4A_AutoBench_NonDev35",
+      "method": "EWMA-PM+TrainP99-PM",
+      "n": 120,
+      "mean_q": 0.9260394432072621,
+      "mean_br": 0.8923692818239964,
+      "p95_br": 1.0275411863460815,
+      "p99_br": 1.139225699950571,
+      "max_br": 1.2883277122864836,
+      "pct_gt_102": 5.833333333333333,
+      "pct_gt_105": 4.166666666666666,
+      "pct_gt_110": 2.5,
+      "fb_rate": 0.008749999999999999
+    },
+    {
+      "sub_suite": "EV4A_AutoBench_NonDev35",
+      "method": "EWMA-PM+ACI-Q90",
+      "n": 120,
+      "mean_q": 0.9256384051798832,
+      "mean_br": 0.8951860878623871,
+      "p95_br": 1.057475845788773,
+      "p99_br": 1.139225699950571,
+      "max_br": 1.2883277122864836,
+      "pct_gt_102": 7.5,
+      "pct_gt_105": 5.833333333333333,
+      "pct_gt_110": 2.5,
+      "fb_rate": 0.011020833333333332
+    },
+    {
+      "sub_suite": "EV4A_AutoBench_NonDev35",
+      "method": "BiCaR-Shared+NoGuard",
+      "n": 120,
+      "mean_q": 0.9260054985884046,
+      "mean_br": 0.9019539928515791,
+      "p95_br": 1.0736178342782423,
+      "p99_br": 1.2769182764372367,
+      "max_br": 1.3702390589934976,
+      "pct_gt_102": 11.666666666666666,
+      "pct_gt_105": 6.666666666666667,
+      "pct_gt_110": 3.3333333333333335,
+      "fb_rate": 0.019291666666666665
+    },
+    {
+      "sub_suite": "EV4A_AutoBench_NonDev35",
+      "method": "BiCaR-Shared+ACI-Q90",
+      "n": 120,
+      "mean_q": 0.9261252163263545,
+      "mean_br": 0.9010457458537656,
+      "p95_br": 1.0736178342782423,
+      "p99_br": 1.2769182764372367,
+      "max_br": 1.3702390589934976,
+      "pct_gt_102": 10.833333333333334,
+      "pct_gt_105": 6.666666666666667,
+      "pct_gt_110": 3.3333333333333335,
+      "fb_rate": 0.016687500000000004
+    },
+    {
+      "sub_suite": "EV4A_AutoBench_NonDev35",
+      "method": "Adaptive-EWMA-PM+ACI-Q90",
+      "n": 120,
+      "mean_q": 0.925420127423312,
+      "mean_br": 0.90056879234563,
+      "p95_br": 1.079977375203737,
+      "p99_br": 1.2388872315256898,
+      "max_br": 1.339612438462604,
+      "pct_gt_102": 9.166666666666666,
+      "pct_gt_105": 8.333333333333332,
+      "pct_gt_110": 4.166666666666666,
+      "fb_rate": 0.015166666666666665
+    },
+    {
+      "sub_suite": "EV4A_AutoBench_NonDev35",
+      "method": "TrueC-PD",
+      "n": 120,
+      "mean_q": 0.9253819136777004,
+      "mean_br": 0.8742727811486943,
+      "p95_br": 0.9971608111971304,
+      "p99_br": 1.021308489415146,
+      "max_br": 1.0405552975217038,
+      "pct_gt_102": 1.6666666666666667,
+      "pct_gt_105": 0.0,
+      "pct_gt_110": 0.0,
+      "fb_rate": 0.006
+    },
+    {
+      "sub_suite": "EV4B_Frontier_HeavyTails",
+      "method": "EWMA-PM+NoGuard",
+      "n": 120,
+      "mean_q": 0.7280416666666667,
+      "mean_br": 0.9935501455532105,
+      "p95_br": 1.0158309143856212,
+      "p99_br": 1.0847758707095925,
+      "max_br": 1.1079534346841935,
+      "pct_gt_102": 5.0,
+      "pct_gt_105": 1.6666666666666667,
+      "pct_gt_110": 0.8333333333333334,
+      "fb_rate": 0.011770833333333335
+    },
+    {
+      "sub_suite": "EV4B_Frontier_HeavyTails",
+      "method": "EWMA-PM+TrainP99",
+      "n": 120,
+      "mean_q": 0.7288020833333334,
+      "mean_br": 0.985156087096359,
+      "p95_br": 0.9945354654208065,
+      "p99_br": 1.0149541236959776,
+      "max_br": 1.038908176606481,
+      "pct_gt_102": 0.8333333333333334,
+      "pct_gt_105": 0.0,
+      "pct_gt_110": 0.0,
+      "fb_rate": 0.00146875
+    },
+    {
+      "sub_suite": "EV4B_Frontier_HeavyTails",
+      "method": "EWMA-PM+ACI-Q90",
+      "n": 120,
+      "mean_q": 0.7280625000000001,
+      "mean_br": 0.9919788455369719,
+      "p95_br": 1.008805919255826,
+      "p99_br": 1.0279401464967297,
+      "max_br": 1.1079534346841935,
+      "pct_gt_102": 2.5,
+      "pct_gt_105": 0.8333333333333334,
+      "pct_gt_110": 0.8333333333333334,
+      "fb_rate": 0.00940625
+    },
+    {
+      "sub_suite": "EV4B_Frontier_HeavyTails",
+      "method": "FTTC-Receipt-PM+NoGuard",
+      "n": 120,
+      "mean_q": 0.7283020833333332,
+      "mean_br": 0.9945440658224031,
+      "p95_br": 1.0380345330354634,
+      "p99_br": 1.0428589283273215,
+      "max_br": 1.0699133954903344,
+      "pct_gt_102": 10.833333333333334,
+      "pct_gt_105": 0.8333333333333334,
+      "pct_gt_110": 0.0,
+      "fb_rate": 0.0113125
+    },
+    {
+      "sub_suite": "EV4B_Frontier_HeavyTails",
+      "method": "FTTC-Receipt-PM+TrainP99",
+      "n": 120,
+      "mean_q": 0.72865625,
+      "mean_br": 0.9855530421232376,
+      "p95_br": 1.0176450746802277,
+      "p99_br": 1.036942851446798,
+      "max_br": 1.043764095254571,
+      "pct_gt_102": 5.0,
+      "pct_gt_105": 0.0,
+      "pct_gt_110": 0.0,
+      "fb_rate": 0.0038124999999999995
+    },
+    {
+      "sub_suite": "EV4B_Frontier_HeavyTails",
+      "method": "FTTC-Receipt-PM+ACI-Q90",
+      "n": 120,
+      "mean_q": 0.7283020833333335,
+      "mean_br": 0.99153034300589,
+      "p95_br": 1.0250077468650693,
+      "p99_br": 1.0428350872802317,
+      "max_br": 1.0699133954903344,
+      "pct_gt_102": 5.833333333333333,
+      "pct_gt_105": 0.8333333333333334,
+      "pct_gt_110": 0.0,
+      "fb_rate": 0.00853125
+    },
+    {
+      "sub_suite": "EV4B_Frontier_HeavyTails",
+      "method": "TrueC-PD",
+      "n": 120,
+      "mean_q": 0.7216458333333333,
+      "mean_br": 0.9845797936816593,
+      "p95_br": 0.9996560548827395,
+      "p99_br": 1.006561346650256,
+      "max_br": 1.0117183658216489,
+      "pct_gt_102": 0.0,
+      "pct_gt_105": 0.0,
+      "pct_gt_110": 0.0,
+      "fb_rate": 0.003072916666666667
+    }
+  ],
+  "latency_clean": {
+    "offline": {
+      "featurizer_ms_per_q": 0.1757686249911785,
+      "Ridge-Dense": {
+        "fit_sec_3k": 0.0048578749992884696,
+        "pred_ms_per_q": 0.0005057090020272881
+      },
+      "Spline-Ridge": {
+        "fit_sec_3k": 0.02389716700417921,
+        "pred_ms_per_q": 0.0030240000050980598
+      },
+      "GammaGLM-Dense": {
+        "fit_sec_3k": 0.08723595799528994,
+        "pred_ms_per_q": 0.0015529579832218587
+      },
+      "HistGBR-LogSq": {
+        "fit_sec_3k": 5.217548666987568,
+        "pred_ms_per_q": 0.13511220802320167
+      },
+      "HistGBR-Gamma": {
+        "fit_sec_3k": 4.65754408299108,
+        "pred_ms_per_q": 0.08358295797370374
+      },
+      "Factorized-Token-Ridge": {
+        "fit_sec_3k": 0.006171290995553136,
+        "pred_ms_per_q": 0.0010477089963387698
+      }
+    },
+    "online_step": {
+      "PD-Base": {
+        "ms_per_q_median": 0.06962925000698306,
+        "ms_per_q_mean": 0.06972017500083894,
+        "peak_kb": 217.076171875
+      },
+      "EWMA-PM": {
+        "ms_per_q_median": 0.084758334007347,
+        "ms_per_q_mean": 0.08501840840326622,
+        "peak_kb": 217.779296875
+      },
+      "BiCaR-Shared": {
+        "ms_per_q_median": 0.11360779200913385,
+        "ms_per_q_mean": 0.11504146680235863,
+        "peak_kb": 223.490234375
+      },
+      "BiCaR-Hier-Clip": {
+        "ms_per_q_median": 0.17276504199253395,
+        "ms_per_q_mean": 0.17248854999779722,
+        "peak_kb": 251.044921875
+      },
+      "Agg-Equal-Log": {
+        "ms_per_q_median": 0.15676287500537,
+        "ms_per_q_mean": 0.15675154980272055,
+        "peak_kb": 251.318359375
+      },
+      "Agg-FS-PerModel": {
+        "ms_per_q_median": 0.2376476660137996,
+        "ms_per_q_mean": 0.2386626834049821,
+        "peak_kb": 251.935546875
+      },
+      "Adaptive-EWMA-PM": {
+        "ms_per_q_median": 0.08797995900386013,
+        "ms_per_q_mean": 0.08814467519987375,
+        "peak_kb": 218.248046875
+      },
+      "SignRun-EWMA": {
+        "ms_per_q_median": 0.09151604201178998,
+        "ms_per_q_mean": 0.09376142500550486,
+        "peak_kb": 218.271484375
+      },
+      "Receipt-IO": {
+        "ms_per_q_median": 0.1577715830062516,
+        "ms_per_q_mean": 0.1570835581922438,
+        "peak_kb": 229.240234375
+      },
+      "FTTC-Receipt-PM": {
+        "ms_per_q_median": 0.18805787499877624,
+        "ms_per_q_mean": 0.18812260819249788,
+        "peak_kb": 229.240234375
+      },
+      "FTTC-Receipt-Shared": {
+        "ms_per_q_median": 0.21319312500418164,
+        "ms_per_q_mean": 0.21307614160468802,
+        "peak_kb": 229.9716796875
+      },
+      "FTTC-Receipt-PM+ACI-Q90": {
+        "ms_per_q_median": 0.23438583299866877,
+        "ms_per_q_mean": 0.23914472499745898,
+        "peak_kb": 229.7373046875
+      }
+    }
+  }
+}

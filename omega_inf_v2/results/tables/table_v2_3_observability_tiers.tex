@@ -1,0 +1,23 @@
+\begin{table}[t]
+\centering
+\caption{EV-2 Non-Dev {202, 303} & PartialTest Observability-Tier Comparison}
+\begin{tabular}{lrrrrrrr}
+\toprule
+method & EV2\_Mean\_PostQ & EV2\_LogMAE & EV2\_RecDelay & EV2\_MaxBR & EV2A\_SPROUT\_NonDev & EV2B\_LLMRouterQA\_NonDev & EV2C\_FusionBench\_PartialTest \\
+\midrule
+TrueC-PD & 0.6278 & 0.0000 & 90.9167 & 1.0009 & 0.8548 & 0.4188 & 0.6467 \\
+FTTC-Receipt-Shared & 0.6008 & 0.4794 & 88.2667 & 1.0141 & 0.8443 & 0.3764 & 0.6217 \\
+FTTC-KnownTariff+OutTok & 0.5999 & 0.4850 & 72.8722 & 1.0644 & 0.8433 & 0.3738 & 0.6281 \\
+Agg-FS-PerModel & 0.5999 & 0.4414 & 105.5778 & 1.0962 & 0.8446 & 0.3684 & 0.6448 \\
+SignRun-EWMA & 0.5987 & 0.4554 & 90.1389 & 1.0726 & 0.8441 & 0.3680 & 0.6382 \\
+Receipt-IO & 0.5985 & 0.5166 & 82.3722 & 1.0251 & 0.8405 & 0.3746 & 0.6228 \\
+Receipt-Scalar & 0.5981 & 0.5043 & 81.2167 & 1.0251 & 0.8402 & 0.3740 & 0.6232 \\
+FTTC-Receipt-PM & 0.5980 & 0.4955 & 85.7222 & 1.0661 & 0.8424 & 0.3707 & 0.6272 \\
+Adaptive-EWMA-PM & 0.5978 & 0.4653 & 103.0889 & 1.0718 & 0.8455 & 0.3647 & 0.6383 \\
+EWMA-PM & 0.5977 & 0.4603 & 101.9778 & 1.1018 & 0.8435 & 0.3649 & 0.6435 \\
+BiCaR-Shared & 0.5884 & 0.4843 & 202.0389 & 1.0767 & 0.8404 & 0.3478 & 0.6434 \\
+PD-Base & 0.5869 & 0.5369 & 204.2222 & 1.0747 & 0.8409 & 0.3451 & 0.6394 \\
+Factorized-Offline+PD & 0.5819 & 0.5790 & 206.5389 & 1.0405 & 0.8386 & 0.3407 & 0.6225 \\
+\bottomrule
+\end{tabular}
+\end{table}

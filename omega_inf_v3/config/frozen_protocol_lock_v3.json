@@ -1,0 +1,18 @@
+{
+  "branch": "omega-bottleneck-v3",
+  "n_locked_files": 11,
+  "sha256": {
+    "omega_inf_v3/config/frozen_protocol_v3.json": "72e47faac8afbe74f128080c84b8b60d7b4a1279baa6bf3dfbb78b134e1e570e",
+    "omega_inf_v3/config/verified_historical_tariffs.json": "ba5b1ee4e4b62a5e47332df93e499a4a1ba0f846c8a42bd1f991fdce93967330",
+    "omega_inf_v3/data/r2bench_routerarena_compact.parquet": "2a83b63849ccc9a3728b22174486c36e48c4b9f4f564287dfb2cb904f910cff0",
+    "omega_inf_v3/data/xroutebench_memory_ts_compact.parquet": "9c61ab8e60d6a13a79f2db4a2786fd6ca361ca8672985080fc802e5b086ce9b1",
+    "omega_inf_v3/src/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "omega_inf_v3/src/fresh_loaders_v3.py": "7297b9ffaef8bd2b5dcf25d84ae03941e2f833a99a4259649960295253a53b64",
+    "omega_inf_v3/src/historical_tariffs_v3.py": "f0c5b5a9384b081227d265e1479e7873e58997210a50ca08a04715bc2e99e17a",
+    "omega_inf_v3/src/mechanisms_v3.py": "3fb40029bfbd0c75c075e78fa0be702d38309de82cd539f21bdf3fe95c517020",
+    "omega_inf_v3/src/reference_core_v3.py": "e8b72c2449344d6711946db86527d276e79bcdcf1a554a7756893e8bb4e2889a",
+    "omega_inf_v3/src/router_v3.py": "a714e2f2206ba6a655e0de15004447a735b1f21c0769043ea66f470b3ba9b9fc",
+    "omega_inf_v3/tests/test_omega_v3.py": "14542c41e20f8eaae442ca1274ae9ec6ca50479a7dbcd8292133dfef7c0cdbb4"
+  },
+  "pre_eval_commit_note": "Recorded before V3-EV1..V3-EV5 execution"
+}
