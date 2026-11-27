@@ -1,0 +1,309 @@
+{
+  "input_sha256": {
+    "causal_bottleneck_v4.csv": "355dabbe580f89f612193ac1951ccdd38951b99a2bdf6fdac0732a3c6a87392a",
+    "controller_horizon_dev.csv": "6039e9e8468eea60cb653f613dd4db5040aa7e27681d72016a4345a30101d465",
+    "factorial_2x3_eval.csv": "e56c0a9e3a8fa94389317d43f1187fd68fed761bb83ec02653e2bad06b60a760",
+    "probe_adaptation_dev.csv": "ce2e2b2d1cc51ec256827485cdcce74e003662c9bbf34535c5c877cad4b15552",
+    "probe_adaptation_eval.csv": "4b13ea2838888ceb4278d2695c15233222f9370ba1eb50ef37f34f9074ff72c1",
+    "quality_tournament_dev.csv": "577d6f2fe473ae85cdc3e1caeb7284a72ddf4a15699a598298131bea29a6ed40",
+    "quality_tournament_eval.csv": "b80f863e73f5fd4d42b9c9f59bb4fa5c6ba1102fe6a2f21d9bdd8778f0583c75"
+  },
+  "causal_status": "retrospective; original budget knots may use different workloads",
+  "quality": {
+    "curves": 92,
+    "supported": 82,
+    "positive": 73,
+    "curve_weighted_pp": 1.6817915172953855,
+    "family_mean_pp": {
+      "LLMRouterBench-Frontier": 3.573502108675691,
+      "R2-Bench-RouterArena": 0.889882364526508,
+      "RouterBench-0shot": 2.2811425476481157,
+      "SPROUT-o3mini": 0.7960924037490898,
+      "xRouteBench-MemoryTS": 0.5458716624311446
+    },
+    "leave_one_family_out_pp": {
+      "LLMRouterBench-Frontier": 1.1282472445887146,
+      "R2-Bench-RouterArena": 1.7991521806260102,
+      "RouterBench-0shot": 1.4513371348456083,
+      "SPROUT-o3mini": 1.822599670820365,
+      "xRouteBench-MemoryTS": 1.8851548561498512
+    },
+    "median_spend_overlap_usd_per_query": 0.001639683
+  },
+  "quality_ridge_only": {
+    "curves": 46,
+    "supported": 40,
+    "positive": 35,
+    "curve_weighted_pp": 1.0021034339474248,
+    "family_mean_pp": {
+      "LLMRouterBench-Frontier": 1.5837718192957753,
+      "R2-Bench-RouterArena": 0.6549093846675158,
+      "RouterBench-0shot": 1.7166544131817079,
+      "SPROUT-o3mini": 0.4304321149047138,
+      "xRouteBench-MemoryTS": 0.6146961220273771
+    },
+    "leave_one_family_out_pp": {
+      "LLMRouterBench-Frontier": 0.8541730086953286,
+      "R2-Bench-RouterArena": 1.0863886173523936,
+      "RouterBench-0shot": 0.8209523602238455,
+      "SPROUT-o3mini": 1.142507934793094,
+      "xRouteBench-MemoryTS": 1.0964419330124282
+    },
+    "median_spend_overlap_usd_per_query": 0.001669017
+  },
+  "pacing": {
+    "curves": 92,
+    "supported": 92,
+    "positive": 66,
+    "curve_weighted_pp": 0.45151994046532573,
+    "family_mean_pp": {
+      "LLMRouterBench-Frontier": 0.09562055993344525,
+      "R2-Bench-RouterArena": 0.4976355724660606,
+      "RouterBench-0shot": 1.5400757854140203,
+      "SPROUT-o3mini": 0.2667770567225939,
+      "xRouteBench-MemoryTS": 0.038253320031701066
+    },
+    "leave_one_family_out_pp": {
+      "LLMRouterBench-Frontier": 0.585685433658594,
+      "R2-Bench-RouterArena": 0.48518168052544014,
+      "RouterBench-0shot": 0.2245716272884502,
+      "SPROUT-o3mini": 0.5428963094613068,
+      "xRouteBench-MemoryTS": 0.60002724363403
+    },
+    "median_spend_overlap_usd_per_query": 0.0014314365
+  },
+  "ewma_on_extra_trees": {
+    "curves": 92,
+    "supported": 92,
+    "positive": 53,
+    "curve_weighted_pp": 0.11611091752378162,
+    "family_mean_pp": {
+      "LLMRouterBench-Frontier": -0.550130878241745,
+      "R2-Bench-RouterArena": 0.025553906213367856,
+      "RouterBench-0shot": 0.9111595499404227,
+      "SPROUT-o3mini": 0.2618717518408574,
+      "xRouteBench-MemoryTS": 0.12026215121274855
+    },
+    "leave_one_family_out_pp": {
+      "LLMRouterBench-Frontier": 0.32971183980184915,
+      "R2-Bench-RouterArena": 0.1857906436880709,
+      "RouterBench-0shot": -0.0356107672436928,
+      "SPROUT-o3mini": 0.12671118228119851,
+      "xRouteBench-MemoryTS": 0.16211358243822574
+    },
+    "median_spend_overlap_usd_per_query": 0.001715013
+  },
+  "quality_by_ewma": {
+    "curves": 92,
+    "supported": 82,
+    "positive": 42,
+    "curve_weighted_pp": 0.050912808328451443,
+    "family_mean_pp": {
+      "LLMRouterBench-Frontier": 0.026741578883082016,
+      "R2-Bench-RouterArena": -0.11781139789716373,
+      "RouterBench-0shot": 0.36487211068097636,
+      "SPROUT-o3mini": -0.18413439602091503,
+      "xRouteBench-MemoryTS": 0.263160532201653
+    },
+    "leave_one_family_out_pp": {
+      "LLMRouterBench-Frontier": 0.08152171224113765,
+      "R2-Bench-RouterArena": 0.11765995643619909,
+      "RouterBench-0shot": -0.0030109207083359457,
+      "SPROUT-o3mini": 0.1342407059671369,
+      "xRouteBench-MemoryTS": 0.0224169739114949
+    },
+    "median_spend_overlap_usd_per_query": 0.0016037834999999999
+  },
+  "tournament_vs_Ridge-Dense": {
+    "curves": 23,
+    "supported": 20,
+    "positive": 16,
+    "curve_weighted_pp": 1.4039744212627787,
+    "family_mean_pp": {
+      "FusionBench": 2.631560671537718,
+      "LLMRouterBench-Frontier": 3.34648839508504,
+      "R2-Bench-RouterArena": 0.47963202332057886,
+      "RouterBench-0shot": 0.1784417514702359,
+      "SPROUT-o3mini": 0.5923488058610852,
+      "xRouteBench-MemoryTS": 0.6176751138262201
+    },
+    "leave_one_family_out_pp": {
+      "FusionBench": 1.0429172179126318,
+      "LLMRouterBench-Frontier": 0.8999316732031677,
+      "R2-Bench-RouterArena": 1.4733029475560597,
+      "RouterBench-0shot": 1.5335410019261284,
+      "SPROUT-o3mini": 1.4507595910479585,
+      "xRouteBench-MemoryTS": 1.4456943294549316
+    },
+    "median_spend_overlap_usd_per_query": 0.0015316550479166
+  },
+  "tournament_vs_Domain-Mean": {
+    "curves": 23,
+    "supported": 22,
+    "positive": 13,
+    "curve_weighted_pp": 1.3017100261475287,
+    "family_mean_pp": {
+      "FusionBench": -0.3655831519872409,
+      "LLMRouterBench-Frontier": -0.009068895396821505,
+      "R2-Bench-RouterArena": 0.5142560565940941,
+      "RouterBench-0shot": 6.270272855654728,
+      "SPROUT-o3mini": 2.604712690688023,
+      "xRouteBench-MemoryTS": 0.07565444320077196
+    },
+    "leave_one_family_out_pp": {
+      "FusionBench": 1.891165430148159,
+      "LLMRouterBench-Frontier": 1.8198625788300753,
+      "R2-Bench-RouterArena": 1.7151975884318922,
+      "RouterBench-0shot": 0.5639942286197652,
+      "SPROUT-o3mini": 1.2971062616131064,
+      "xRouteBench-MemoryTS": 1.8029179111105567
+    },
+    "median_spend_overlap_usd_per_query": 0.00168654520833335
+  },
+  "tournament_vs_Global-Mean": {
+    "curves": 23,
+    "supported": 22,
+    "positive": 13,
+    "curve_weighted_pp": 2.0907172634806916,
+    "family_mean_pp": {
+      "FusionBench": 4.065590348035634,
+      "LLMRouterBench-Frontier": 0.119797581830498,
+      "R2-Bench-RouterArena": 0.9823943963078537,
+      "RouterBench-0shot": 6.894033935026571,
+      "SPROUT-o3mini": 3.657933475552275,
+      "xRouteBench-MemoryTS": 0.192646465415047
+    },
+    "leave_one_family_out_pp": {
+      "FusionBench": 2.369361170826449,
+      "LLMRouterBench-Frontier": 3.158519724067476,
+      "R2-Bench-RouterArena": 2.986000361172005,
+      "RouterBench-0shot": 1.8036724534282615,
+      "SPROUT-o3mini": 2.4508925453231205,
+      "xRouteBench-MemoryTS": 3.143949947350566
+    },
+    "median_spend_overlap_usd_per_query": 0.0016876378548611
+  },
+  "tost_EWMA-PM": {
+    "domain_clusters": {
+      "n": 20,
+      "margin_pp": 0.3,
+      "status": "retrospective",
+      "effect_pp": 0.0861589063942387,
+      "ci90_pp": [
+        -0.06218686422580369,
+        0.23450467701428107
+      ],
+      "p_tost": 0.01104212456351006,
+      "within_margin_under_model": true
+    },
+    "family_sensitivity": {
+      "n": 6,
+      "margin_pp": 0.3,
+      "status": "retrospective",
+      "effect_pp": 0.2391243513837694,
+      "ci90_pp": [
+        -0.0655793235503154,
+        0.5438280263178541
+      ],
+      "p_tost": 0.3519462764463844,
+      "within_margin_under_model": false
+    },
+    "family_effect_pp": {
+      "LLMRouterBench-Frontier": -0.10103423839898817,
+      "LLMRouterBench-WinoGrande": 0.7791096939360407,
+      "R2-Bench-RouterArena": 0.028389529040769544,
+      "RouterBench-0shot": 0.6285821306682879,
+      "SPROUT-o3mini": 0.12381700721189333,
+      "xRouteBench-MemoryTS": -0.024118014155386884
+    },
+    "support": {
+      "curves": 268,
+      "supported": 268,
+      "positive": 165,
+      "curve_weighted_pp": 0.19217674474402766,
+      "family_mean_pp": {
+        "LLMRouterBench-Frontier": 0.007665786470823424,
+        "LLMRouterBench-WinoGrande": 0.7791096939360407,
+        "R2-Bench-RouterArena": 0.03853749917524782,
+        "RouterBench-0shot": 0.6962920404645252,
+        "SPROUT-o3mini": 0.11034618624166512,
+        "xRouteBench-MemoryTS": -0.008916519372380154
+      },
+      "leave_one_family_out_pp": {
+        "LLMRouterBench-Frontier": 0.3230737800890197,
+        "LLMRouterBench-WinoGrande": 0.1687849985959763,
+        "R2-Bench-RouterArena": 0.3168994375481348,
+        "RouterBench-0shot": 0.1853485292902794,
+        "SPROUT-o3mini": 0.3025377001348514,
+        "xRouteBench-MemoryTS": 0.3263902412576604
+      },
+      "median_spend_overlap_usd_per_query": 0.0015073032
+    },
+    "comparison": "tuned controller, seed 202, same-calibrator pair support; reused dataset domains"
+  },
+  "tost_BiCaR-Shared": {
+    "domain_clusters": {
+      "n": 20,
+      "margin_pp": 0.3,
+      "status": "retrospective",
+      "effect_pp": 0.20356433243037264,
+      "ci90_pp": [
+        -0.06470284882356647,
+        0.47183151368431164
+      ],
+      "p_tost": 0.27080184538215657,
+      "within_margin_under_model": false
+    },
+    "family_sensitivity": {
+      "n": 6,
+      "margin_pp": 0.3,
+      "status": "retrospective",
+      "effect_pp": 0.27332502324052804,
+      "ci90_pp": [
+        -0.1656373666991099,
+        0.7122874131801659
+      ],
+      "p_tost": 0.45365569047838433,
+      "within_margin_under_model": false
+    },
+    "family_effect_pp": {
+      "LLMRouterBench-Frontier": 0.22628196009472576,
+      "LLMRouterBench-WinoGrande": 0.10071893811945598,
+      "R2-Bench-RouterArena": 0.053101807728454506,
+      "RouterBench-0shot": 1.3417469625875245,
+      "SPROUT-o3mini": 0.004264448774854724,
+      "xRouteBench-MemoryTS": -0.08616397786184693
+    },
+    "support": {
+      "curves": 268,
+      "supported": 268,
+      "positive": 146,
+      "curve_weighted_pp": 0.22033112766240942,
+      "family_mean_pp": {
+        "LLMRouterBench-Frontier": 0.03094434821144187,
+        "LLMRouterBench-WinoGrande": 0.10071893811945598,
+        "R2-Bench-RouterArena": 0.034382326186586015,
+        "RouterBench-0shot": 1.490228201764954,
+        "SPROUT-o3mini": 0.0019690913253655033,
+        "xRouteBench-MemoryTS": -0.036438293568627066
+      },
+      "leave_one_family_out_pp": {
+        "LLMRouterBench-Frontier": 0.3181720527655469,
+        "LLMRouterBench-WinoGrande": 0.3042171347839441,
+        "R2-Bench-RouterArena": 0.3174844571705181,
+        "RouterBench-0shot": 0.026315282054844458,
+        "SPROUT-o3mini": 0.32396710414276214,
+        "xRouteBench-MemoryTS": 0.3316485811215607
+      },
+      "median_spend_overlap_usd_per_query": 0.0015052996
+    },
+    "comparison": "tuned controller, seed 202, same-calibrator pair support; reused dataset domains"
+  },
+  "archived_lp": {
+    "rows": 460,
+    "mean_ratio_gt_1_00005": 168,
+    "mean_ratio_gt_1_05": 146,
+    "max_mean_ratio": 6.3557,
+    "max_reported_trace_ratio": 11.5134
+  }
+}

@@ -247,6 +247,7 @@ def run_horizon_policy(
     tariff_mult_sched: Optional[np.ndarray] = None,
     enforce_reserve_guard: bool = True,
     clip_y: float = 3.0,
+    receipt_reserve: bool = False,
 ) -> Dict[str, object]:
     """Execute one causal, 0%-quality-label online routing stream.
 
@@ -254,6 +255,9 @@ def run_horizon_policy(
     residuals `log(c_t / c_hat_adj)`. When `tariff_mult_sched` is provided (TariffInformed A1
     baseline), `c_base[t] = C_hat[t] * tariff_mult_sched[t]` incorporates the announced tariff
     step ex-ante while remaining 100% blind to realized output tokens and `C_true`.
+
+    With `receipt_reserve`, use a running selected-fallback receipt mean and
+    fall back explicitly when the mask is empty. It remains a soft guard.
     """
     T, M = stream.Q_true.shape
     X_arr = np.asarray(X_ctx, dtype=np.float64)
@@ -284,12 +288,20 @@ def run_horizon_policy(
     if np.ndim(prior_c_mean) > 0:
         c_fallback = float(np.asarray(prior_c_mean, dtype=np.float64)[cheapest_idx])
     else:
-        c_fallback = float(prior_c_mean) if float(prior_c_mean) > 0 else float(np.mean(C_hat_arr[:, cheapest_idx]))
+        c_fallback = float(prior_c_mean)
+        if c_fallback <= 0:
+            if not receipt_reserve:
+                c_fallback = float(np.mean(C_hat_arr[:, cheapest_idx]))
+    if receipt_reserve and (not np.isfinite(c_fallback) or c_fallback <= 0):
+        raise ValueError("receipt reserve requires a positive train-only fallback prior")
 
     scale_b = max(float(target_b), 1e-6)
     lam_max = 100.0 / scale_b
     lam = float(np.clip(float(lambda_init), 0.0, lam_max))
     cum_cost = 0.0
+    fallback_count = 0
+    empty_mask = np.zeros(T, dtype=bool)
+    initial_reserve_feasible = total_budget >= T * c_fallback
 
     chosen = np.empty(T, dtype=np.int64)
     q_real = np.empty(T, dtype=np.float64)
@@ -363,7 +375,8 @@ def run_horizon_policy(
         else:
             c_eff = c_base_row * np.exp(cal.predict_log_corr(psi))
 
-        if enforce_reserve_guard and rem_budget <= (rem_steps - 1) * c_fallback + c_fb_thresh:
+        reserve_floor = 0.5 * c_fallback if receipt_reserve else c_fb_thresh
+        if enforce_reserve_guard and rem_budget <= (rem_steps - 1) * c_fallback + reserve_floor:
             m_t = int(cheapest_idx)
             forced_fb[t] = True
             c_eff_chosen = float(c_eff[m_t])
@@ -393,11 +406,16 @@ def run_horizon_policy(
                         scores = np.where(aff_mask, scores, -1e18)
                     valid_scores = scores[aff_mask] if needs_mu_norm else None
                 else:
-                    valid_scores = scores if needs_mu_norm else None
+                    if receipt_reserve:
+                        forced_fb[t] = True
+                        empty_mask[t] = True
+                        valid_scores = None
+                    else:
+                        valid_scores = scores if needs_mu_norm else None
             else:
                 valid_scores = scores if needs_mu_norm else None
 
-            m_t = int(np.argmax(scores))
+            m_t = cheapest_idx if empty_mask[t] else int(np.argmax(scores))
             c_eff_chosen = float(c_eff[m_t])
             if needs_mu_norm and valid_scores is not None and len(valid_scores) >= 2:
                 s_sorted = np.sort(valid_scores)
@@ -412,6 +430,9 @@ def run_horizon_policy(
         c_real[t] = c_t
         q_real[t] = q_t
         cum_cost += c_t
+        if receipt_reserve and m_t == cheapest_idx:
+            fallback_count += 1
+            c_fallback += (c_t - c_fallback) / (fallback_count + 1)
 
         c_hat_m = float(C_hat_arr[t, m_t])
         c_base_m = float(c_base_row[m_t])
@@ -473,16 +494,23 @@ def run_horizon_policy(
     id_mask = ~stream.is_ood
     ood_mask = stream.is_ood
     mean_c = float(c_real.mean())
+    budget_ratio = float(mean_c / max(target_b, 1e-12))
     return {
         "mean_quality": float(q_real.mean()),
         "id_quality": float(q_real[id_mask].mean()) if id_mask.any() else float("nan"),
         "ood_quality": float(q_real[ood_mask].mean()) if ood_mask.any() else float("nan"),
         "mean_cost": mean_c,
         "target_b": float(target_b),
-        "budget_ratio": float(mean_c / max(target_b, 1e-12)),
+        "budget_ratio": budget_ratio,
         "log_cost_mae_raw": float(log_err_raw.mean()),
         "log_cost_mae_cal": float(log_err_cal.mean()),
         "hard_cap_fallback_rate": float(forced_fb.mean()),
+        "fallback_rate": float(forced_fb.mean()),
+        "empty_affordability_rate": float(empty_mask.mean()),
+        "initial_reserve_feasible": bool(initial_reserve_feasible),
+        "trace_budget_feasible": bool(C_true_arr.min(axis=1).mean() <= target_b),
+        "budget_exceeded": bool(mean_c > target_b),
+        "budget_exceeded_105": bool(budget_ratio > 1.05),
         "std_lambda": float(np.std(lam_trace)),
         "mean_lambda": float(lam_trace.mean()),
         "final_lambda": float(lam_trace[-1]),
