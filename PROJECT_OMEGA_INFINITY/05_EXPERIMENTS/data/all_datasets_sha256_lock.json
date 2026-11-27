@@ -1,0 +1,145 @@
+{
+  "total_datasets": 14,
+  "datasets": [
+    {
+      "name": "SPROUT",
+      "path": "data/raw/sprout_o3mini_compact.parquet",
+      "source": "CARROT-LLM-Routing/SPROUT",
+      "license": "Apache-2.0 / MIT",
+      "status": "retrospective_legacy",
+      "bytes": 25268225,
+      "n_rows": 43288,
+      "sha256": "feae58fba399427e49b565250f9cf3800ad36b6e80580d6bafcfb9657a19e8c2"
+    },
+    {
+      "name": "RouterBench-0shot",
+      "path": "data/raw/routerbench_0shot_compact.parquet",
+      "source": "withmartian/routerbench",
+      "license": "Apache-2.0",
+      "status": "retrospective_legacy",
+      "bytes": 12400811,
+      "n_rows": 36497,
+      "sha256": "7e9a4557ac552715be4b0855edcd1ddfddadd212430b78d0c93d627721723396"
+    },
+    {
+      "name": "RouterBench-5shot",
+      "path": "data/raw/routerbench_5shot_compact.parquet",
+      "source": "withmartian/routerbench",
+      "license": "Apache-2.0",
+      "status": "retrospective_legacy",
+      "bytes": 19680595,
+      "n_rows": 36511,
+      "sha256": "1af3b5c8d890d9d69827c0582be517255dddfc6370760843a5ea9a0a02794ced"
+    },
+    {
+      "name": "FusionBench",
+      "path": "data/raw/fusionbench_compact.parquet",
+      "source": "FusionBench",
+      "license": "MIT / Apache-2.0",
+      "status": "retrospective_legacy",
+      "bytes": 2849221,
+      "n_rows": 6286,
+      "sha256": "268d666fdf796b0d43ec17b8594a26d4ff96efb2a8e4a23d020d1e43e58cb51f"
+    },
+    {
+      "name": "FusionBench-PartialTest",
+      "path": "path_b/data/fusionbench_partial_test_compact.parquet",
+      "source": "FusionBench",
+      "license": "MIT / Apache-2.0",
+      "status": "retrospective_overlaps_think",
+      "bytes": 383629,
+      "n_rows": 661,
+      "sha256": "1571eb595d975a24df1371391b31d7058f7be1f280f0e35847d51e7b180e2371"
+    },
+    {
+      "name": "LLMRouter-QA",
+      "path": "path_b/data/llmrouter_qa_compact.parquet",
+      "source": "luisrui/LLMRouter-QA-Bench",
+      "license": "Apache-2.0",
+      "status": "retrospective_legacy",
+      "bytes": 483135,
+      "n_rows": 6313,
+      "sha256": "208fb64ac05070bd411ce481719ba932a6a177ff3faf606f03e1f11048482f0d"
+    },
+    {
+      "name": "LLMRouter-QA-Multihop",
+      "path": "path_b/data/llmrouter_qa_multihop_compact.parquet",
+      "source": "luisrui/LLMRouter-QA-Bench",
+      "license": "Apache-2.0",
+      "status": "retrospective_legacy",
+      "bytes": 379651,
+      "n_rows": 4036,
+      "sha256": "2912df1ab24ab865bb7d95508780d356d86e8fe6038b2af4af37071bd5b80808"
+    },
+    {
+      "name": "FusionBench-ThinkTest",
+      "path": "omega_inf_v2/data/fusionbench_think_test_compact.parquet",
+      "source": "FusionBench",
+      "license": "MIT / Apache-2.0",
+      "status": "retrospective_overlaps_partial",
+      "bytes": 150902,
+      "n_rows": 126,
+      "sha256": "39724718091ec107090dcc6ddc29c9b6bad7e367a45105eb1f24142be122c595"
+    },
+    {
+      "name": "LLMRouterBench-Frontier",
+      "path": "omega_inf_v2/data/llmrouterbench_frontier_compact.parquet",
+      "source": "GL3MON/llmrouterbench-modernbert-embeddings",
+      "license": "MIT",
+      "status": "retrospective_legacy",
+      "bytes": 2509202,
+      "n_rows": 4303,
+      "sha256": "7ddbdd0b3801121994a35139f4e28a25b1c4578088b9f49ef8759082d370892c"
+    },
+    {
+      "name": "LLMRouterBench-WinoGrande",
+      "path": "omega_inf_v2/data/llmrouterbench_winogrande_compact.parquet",
+      "source": "GL3MON/llmrouterbench-modernbert-embeddings",
+      "license": "MIT",
+      "status": "retrospective_legacy",
+      "bytes": 347000,
+      "n_rows": 1267,
+      "sha256": "8f25af2fc97cd9aec468e41098ca4e0a4e4b64c34a2bb9dba7ff8cdedaab2d53"
+    },
+    {
+      "name": "R2Bench-RouterArena",
+      "path": "omega_inf_v3/data/r2bench_routerarena_compact.parquet",
+      "source": "AutoBench / RouterArena",
+      "license": "Apache-2.0",
+      "status": "retrospective_legacy",
+      "bytes": 2529617,
+      "n_rows": 8392,
+      "sha256": "2a83b63849ccc9a3728b22174486c36e48c4b9f4f564287dfb2cb904f910cff0"
+    },
+    {
+      "name": "xRouteBench-MemoryTS",
+      "path": "omega_inf_v3/data/xroutebench_memory_ts_compact.parquet",
+      "source": "ulab-ai/xRouteBench",
+      "license": "MIT",
+      "status": "retrospective_legacy",
+      "bytes": 2372634,
+      "n_rows": 2680,
+      "sha256": "9c61ab8e60d6a13a79f2db4a2786fd6ca361ca8672985080fc802e5b086ce9b1"
+    },
+    {
+      "name": "xRouteBench-Generic",
+      "path": "PROJECT_OMEGA_INFINITY/05_EXPERIMENTS/data/xroutebench_generic_fresh.parquet",
+      "source": "ulab-ai/xRouteBench@ea4b6e1b29d9a734f55f0a637baf326bad6aa681",
+      "license": "MIT",
+      "status": "fresh_zero_overlap_confirmatory",
+      "bytes": 2224931,
+      "n_rows": 4323,
+      "sha256": "03a19331efcfd770a5fc71bef4a9c377e96a7f33cc79d12d426c46c450456374"
+    },
+    {
+      "name": "LLMRouterBench-Untouched20",
+      "path": "PROJECT_OMEGA_INFINITY/05_EXPERIMENTS/data/llmrouterbench_untouched20_fresh.parquet",
+      "source": "GL3MON/llmrouterbench-modernbert-embeddings@634ce7927a1f5d060644ba90f74f16c5caf3510f",
+      "license": "MIT",
+      "status": "fresh_zero_overlap_confirmatory",
+      "bytes": 3094084,
+      "n_rows": 5725,
+      "sha256": "a505b00d762d2c270b3f3d0c70e3f27d08b398c95a1c7ce5925d359b5b2711d9"
+    }
+  ]
+}

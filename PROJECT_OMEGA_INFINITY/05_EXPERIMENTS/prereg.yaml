@@ -1,0 +1,78 @@
+# Pre-Registered Confirmatory Protocol (`X4` & `X5`) — PROJECT OMEGA INFINITY
+# Committed & locked on branch `omega-infinity-final` BEFORE running `run_e04_fresh_confirmation.py` or `run_e05_absorption_mechanism.py`.
+
+project: "PROJECT_OMEGA_INFINITY"
+official_title: "Online Cost Calibration for Budget-Constrained Multi-LLM Routing: A Theoretical and Empirical Study of Price Drift, Domain Shift, and Predictor Strength"
+branch: "omega-infinity-final"
+prereg_date: "2026-11-27"
+selected_primary_candidate: "C01_Measurement_Boundary_Theory"
+explicit_fallback_candidate: "C02_Verified_Null_and_Negative_Result_Compendium"
+
+datasets:
+  - name: "xRouteBench-Generic"
+    hf_repo: "ulab-ai/xRouteBench"
+    hf_revision: "ea4b6e1b29d9a734f55f0a637baf326bad6aa681"
+    license: "MIT"
+    path: "PROJECT_OMEGA_INFINITY/05_EXPERIMENTS/data/xroutebench_generic_fresh.parquet"
+    sha256: "03a19331efcfd770a5fc71bef4a9c377e96a7f33cc79d12d426c46c450456374"
+    n_rows: 4323
+    n_models: 18
+    domains_count: 9
+    lodo_target_domains: ["openbook_qa", "mmlu", "gsm8k", "squad", "hellaswag", "boolq"]
+    overlap_checks: {raw_hash: 0, core_stem100: 0, shingle10: 0}
+  - name: "LLMRouterBench-Untouched20"
+    hf_repo: "GL3MON/llmrouterbench-modernbert-embeddings"
+    hf_revision: "634ce7927a1f5d060644ba90f74f16c5caf3510f"
+    license: "MIT"
+    path: "PROJECT_OMEGA_INFINITY/05_EXPERIMENTS/data/llmrouterbench_untouched20_fresh.parquet"
+    sha256: "a505b00d762d2c270b3f3d0c70e3f27d08b398c95a1c7ce5925d359b5b2711d9"
+    n_rows: 5725
+    n_models: 11
+    domains_count: 6
+    lodo_target_domains: ["meld", "korbench", "bbh", "medqa", "kandk", "emorynlp"]
+    overlap_checks: {raw_hash: 0, core_stem100: 0, shingle10: 0}
+
+design_locks:
+  split_seeds: [404, 505, 606]   # Fresh unseen seeds; NEVER 202
+  horizon_T_primary: 300
+  budget_fracs: [0.10, 0.20, 0.35, 0.50, 0.70]
+  shared_rng_across_knots: true
+  shared_rng_across_methods: true
+  predictor_ladder: ["GlobalMean", "DomainMean", "kNN", "Ridge", "HistGBR", "ExtraTrees", "Random2ModelMix"]
+  controller_grid_id_val: [0.001, 0.002, 0.005, 0.01, 0.02, 0.05]
+  calibrators_tier1_blind: ["None", "EWMA-PM", "BiCaR-Shared"]
+  calibrators_tier2_tariff: ["TariffInformed"]
+  baselines_oracle_and_static: ["StaticLambda_Safe", "TrueC_PD [ORACLE]", "OfflineLP_TrueCQ_Exact [ORACLE]"]
+  shock_rule_train_only:
+    # Fixing F-P0-03: shock arms selected strictly from id_train mean q/c and mean cost (never test set)
+    up_arms_count: 2
+    up_mult: 4.0
+    down_arms_count: 2
+    down_mult: 0.25
+    note: "Explicitly labeled as a counterfactual price-revision simulation with fixed authentic prompts and outcomes."
+
+primary_confirmatory_endpoints:   # Strictly <= 4
+  EP1_ewma_vs_none_under_tuned_eta:
+    contrast: "EWMA-PM vs None under ValTunedFixed eta (LODO+Shift & ID+Shift)"
+    metric: "Cluster-level common-spend matched delta_Q (pp) & TOST equivalence (±0.30 pp)"
+  EP2_shift_minus_stationary:
+    contrast: "(EWMA-PM - None)|Shift - (EWMA-PM - None)|Stationary; plus secondary BiCaR-Shared check"
+    metric: "Paired cluster-level difference-in-differences (pp)"
+  EP3_causal_lever_hierarchy:
+    contrast: "ExtraTrees vs BestSimpleQ; ValTunedFixed vs PD-Base(0.02); EWMA-PM vs None; TariffInformed vs EWMA-PM"
+    metric: "Mean matched-spend gain (pp) + exact cluster/family sign & Wilcoxon tests"
+  EP4_budget_safety_co_primary:
+    metrics: ["mean_br", "overrun_gt_105_rate", "max_trace_br", "fallback_rate"]
+
+secondary_diagnostics:
+  - "E06 frozen-state zero-switch polytope validation: verify f_sw == 0 => |delta_Q| <= 1e-12; rank correlation between pre-decision boundary proximity / score margin and switch rate; margin-binned delta_Q."
+  - "F-P0-07 resolution: compare Platt & Isotonic on id_val with FROZEN eta vs RETUNED eta."
+  - "E05/X5 mechanism matrix: uniform scale kappa in {0.5, 2.0, 4.0} vs heterogeneous per-arm log-spread sigma in {0.25, 0.5, 1.0} vs i.i.d. zero-mean log-noise; passive price-cut blindness vs Tier-2 TariffInformed recovery; RepairedGuard_TrainP99 tail-risk."
+
+decision_rules:
+  P1_receipt_calibrator_positive_rule:
+    criterion: "EWMA-PM vs None (tuned eta) >= +0.25 pp in BOTH fresh families under asymmetric shift AND positive (Shift - Stationary) AND no excess >1.05x overrun AND non-worsening fallback_rate."
+    if_false: "Conclude regime-limited / practical TOST null cleanly."
+  C01_vs_C02_gate:
+    confirm_C01_if: "TOST equivalence on stationary traffic + (f_sw == 0 => |delta_Q| <= 1e-12) + causal lever hierarchy (Q > eta > cal) + X5 kappa-invariance & Tier-2 TariffInformed recovery of passive price cuts."
+    fallback_to_C02_if: "C01 mechanistic/polytope/absorption predictions fail empirical verification OR ExtraTrees collapses below simple DomainMean/kNN/Random2ModelMix."
