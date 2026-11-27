@@ -30,6 +30,7 @@ from fresh_exp_common import (  # noqa: E402
     select_train_only_shock,
 )
 from run_e04_fresh_confirmation import budget_from_train_quantiles, tune_eta_on_val  # noqa: E402
+from run_x4_v2_clean import ALL_DOMAINS, ex_ante_target_budget_grid, tune_eta_pair_on_val  # noqa: E402
 
 
 def sha256_file(path: Path) -> str:
@@ -159,22 +160,72 @@ def verify_x5b_slice() -> float:
     return max_diff
 
 
+def verify_x4v2_and_x5v2_slices() -> tuple[float, float]:
+    """Recompute LODO slice (LLMRouterBench-Untouched20|meld, seed=404) in X4_v2 (bf=0.20) and X5_v2 (kappa=2.0, bf=0.10)."""
+    x4_df = pd.read_csv(ROOT / "PROJECT_OMEGA_INFINITY" / "05_EXPERIMENTS" / "results" / "x4_v2_curves.csv")
+    x5_df = pd.read_csv(ROOT / "PROJECT_OMEGA_INFINITY" / "05_EXPERIMENTS" / "results" / "x5_v2_soft_curves.csv")
+    fam_name = "LLMRouterBench-Untouched20"
+    seed = 404
+    dom_idx = 0
+    ood_dom = ALL_DOMAINS[fam_name][dom_idx]
+    assert ood_dom == "meld"
+
+    data = load_fresh_family(fam_name)
+    prompts, domains, Q_all, C_all = data["prompts"], data["domains"], data["Q"], data["C"]
+    ood_idx = np.where(domains == ood_dom)[0]
+    src_idx = np.where(domains != ood_dom)[0]
+    sss_l = StratifiedShuffleSplit(n_splits=1, test_size=0.25, random_state=seed + dom_idx)
+    tr_r, val_r = next(sss_l.split(np.zeros(len(src_idx)), domains[src_idx]))
+    l_tr, l_val = src_idx[tr_r], src_idx[val_r]
+
+    rng_lv = np.random.default_rng(seed * 2000 + dom_idx * 19 + 1)
+    rng_lt = np.random.default_rng(seed * 2000 + dom_idx * 19 + 2)
+    lv_sub = l_val[rng_lv.permutation(len(l_val))[: min(400, len(l_val))]]
+    lt_sub = ood_idx[rng_lt.permutation(len(ood_idx))[:290]]
+
+    X_ltr, [X_lv, X_lt] = build_causal_features(prompts[l_tr], [prompts[lv_sub], prompts[lt_sub]])
+    fit_l = fit_predictors_train_only(
+        X_ltr, [X_lv, X_lt], Q_all[l_tr], C_all[l_tr],
+        data["out_tok"][l_tr], data["in_tok"][l_tr], domains[l_tr], [domains[lv_sub], domains[lt_sub]],
+        seed=seed + dom_idx, p_in_known=data["p_in"], p_out_known=data["p_out"],
+    )
+    pv_l, pt_l = fit_l["splits"]
+    bfs = [0.10, 0.20, 0.35, 0.50, 0.70]
+    b_map_lval = ex_ante_target_budget_grid(pv_l["C_hat"], bfs)
+    b_map_ltgt = ex_ante_target_budget_grid(pt_l["C_hat"], bfs)
+    eta_ewma = tune_eta_pair_on_val(pv_l["Q"]["ExtraTrees"], pv_l["C_hat"], C_all[lv_sub], Q_all[lv_sub], X_lv, b_map_lval, "ewma_pm")
+
+    r4 = eval_ewma_with_diagnostics(pt_l["Q"]["ExtraTrees"], pt_l["C_hat"], C_all[lt_sub], Q_all[lt_sub], b_map_ltgt[0.20], eta=eta_ewma, calibrator_mode="ewma_pm")
+    ref4 = x4_df[(x4_df["family"] == fam_name) & (x4_df["regime"] == "LODO_Stationary") & (x4_df["domain"] == ood_dom) & (x4_df["seed"] == seed) & (x4_df["bf"] == 0.20) & (x4_df["policy"] == "ExtraTrees|ValTuned|EWMA-PM")].iloc[0]
+    diff4 = max(abs(float(r4["mean_quality"]) - float(ref4["mean_quality"])), abs(float(r4["mean_cost"]) - float(ref4["mean_cost"])))
+    assert diff4 < 1e-9, f"X4_v2 reproduction diff {diff4} >= 1e-9"
+
+    r5 = eval_ewma_with_diagnostics(pt_l["Q"]["ExtraTrees"], pt_l["C_hat"] / 2.0, C_all[lt_sub], Q_all[lt_sub], b_map_ltgt[0.10], eta=eta_ewma, calibrator_mode="ewma_pm")
+    ref5 = x5_df[(x5_df["family"] == fam_name) & (x5_df["cluster_id"] == f"{fam_name}|{ood_dom}") & (x5_df["seed"] == seed) & (x5_df["scenario"] == "uniform_kappa_2.0") & (x5_df["bf"] == 0.10) & (x5_df["policy"] == "EWMA-PM")].iloc[0]
+    diff5 = max(abs(float(r5["mean_quality"]) - float(ref5["mean_quality"])), abs(float(r5["mean_cost"]) - float(ref5["mean_cost"])))
+    assert diff5 < 1e-9, f"X5_v2 reproduction diff {diff5} >= 1e-9"
+    return diff4, diff5
+
+
 def main() -> None:
     sha_res = verify_all_sha256()
     x12_res = verify_x1_and_x2()
     x4_diff = verify_x4_slice()
     x5_diff = verify_x5b_slice()
+    x4v2_diff, x5v2_diff = verify_x4v2_and_x5v2_slices()
     out = {
         "status": "PASS",
         **sha_res,
         **x12_res,
-        "x4_max_abs_diff": x4_diff,
-        "x5b_max_abs_diff": x5_diff,
+        "x4_legacy_max_abs_diff": x4_diff,
+        "x5b_legacy_max_abs_diff": x5_diff,
+        "x4_v2_max_abs_diff": x4v2_diff,
+        "x5_v2_max_abs_diff": x5v2_diff,
         "tolerance": 1e-9,
     }
     out_p = ROOT / "PROJECT_OMEGA_INFINITY" / "06_INDEPENDENT_VERIFICATION" / "reproduce_x3_summary.json"
     out_p.write_text(json.dumps(out, indent=2), encoding="utf-8")
-    print("X3 CLEAN-ROOM REPRODUCTION PASS:", json.dumps(out, indent=2))
+    print("X3 SPOT REPRODUCTION CHECK PASS:", json.dumps(out, indent=2))
 
 
 if __name__ == "__main__":
