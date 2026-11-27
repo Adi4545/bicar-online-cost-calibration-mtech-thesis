@@ -1,0 +1,2348 @@
+{
+  "generated_at": "2026-11-27T17:49:38.045287",
+  "branch": "omega-infinity-final",
+  "base_commit": "fecbd1822c550ac43eb6e9af43dc5f50868fb4da",
+  "remote_audit_ref": "9514d5718ee8f2183dbeaf638c6b96a957873d8b",
+  "total_agents": 100,
+  "agents": [
+    {
+      "agent_id": "A001",
+      "num": 1,
+      "department": "A",
+      "department_name": "Complete research intelligence and forensic investigation",
+      "role": "Supreme research orchestrator",
+      "execution_mode": "coordinator_direct",
+      "status": "completed",
+      "findings": [
+        "Orchestrated Phases 0-5 across Departments A-J, repaired codebases, executed X1-X5 + E04b/E05b + E08/E09, merged registry."
+      ],
+      "supporting_evidence_ids": [],
+      "contradictions": [],
+      "required_followup": "",
+      "resource_consumption": {
+        "wall_s": 0.0,
+        "api_cost_usd": 0.0
+      }
+    },
+    {
+      "agent_id": "A002",
+      "num": 2,
+      "department": "A",
+      "department_name": "Complete research intelligence and forensic investigation",
+      "role": "Research history reconstruction specialist",
+      "execution_mode": "run_workflow_agent",
+      "status": "completed",
+      "findings": [
+        "# Chronological Research Reconstruction (`main` -> `rescue_v3` -> `path_b` -> `omega_inf_v2` -> `omega_inf_v3` -> `omega_inf_v4`)\n\n---\n\n## F01 \u2014 Phase 1: Original (`main`)\n- **CLAIM:** Built `BiCaR` (contextual/hierarchical cost-residual calibration atop `PD-Base` `eta=0.02`) to prevent RLS blow-up (`BiCaR-UnboundedRLS`, `Joseph-Unreg-RLS`) and outperform uncalibrated pacing across LODO domain shifts and price shocks, originally framed around `BiCaR-Hier-Clip` universality.\n- **HYPOTHESIS & OBJECTIVE:** Hypotheses `H1`\u2013`H5` (`state/hypothesis_registry.json:3-36`): `Static-lambda` collapses; `PD-Base` trails `TrueC-PD` on heterogeneous shifts (`H1`); `BiCaR-Hier-Clip` calibrates both shared prompt shifts and arm shocks (`H2`); uniform-shift invariance `<=0.50 pp` (`H3`); Bounded-Gram Ridge "
+      ],
+      "supporting_evidence_ids": [
+        "forensics_e02_x2_summary.json",
+        "BiCaR_scientific_audit.md",
+        "Project_Omega_Final_Review.pdf"
+      ],
+      "contradictions": [],
+      "required_followup": "",
+      "resource_consumption": {
+        "wall_s": 89.95,
+        "api_cost_usd": 0.0,
+        "model": "flash"
+      }
+    },
+    {
+      "agent_id": "A003",
+      "num": 3,
+      "department": "A",
+      "department_name": "Complete research intelligence and forensic investigation",
+      "role": "Complete repository forensic investigator",
+      "execution_mode": "run_workflow_agent",
+      "status": "completed",
+      "findings": [
+        "# Forensic Audit Findings (Agent A003) \u2014 `omega_absolute`\n\n## 1. Tracked vs. Untracked / Gitignored Layout\n- **`.gitignore` (`31` lines):** Excludes Python/pytest caches, macOS `.DS_Store`/`._*`, **`data/raw/*.parquet`** (`L18`), `archive/`, `rescue_v3/archive_pre_v3/`, `author_omega/archive_pre_author/`, `rescue_v3/repro_v3/` (`L24`), `scratch/`, and TeX build artifacts.\n- **Git Branch & Commit State (`.git/HEAD`, `.git/logs/HEAD`, `.git/logs/refs/heads/omega-absolute-v4`):**\n  - Active `HEAD` -> `omega-infinity-final` at `fecbd1822c550ac43eb6e9af43dc5f50868fb4da` (branched from `omega-absolute-v4`, which added `path_b/` + `omega_inf_v2/` + `omega_inf_v3/` in `aca4d8047c78ed64ae6dde65a746bb9784929337` and `omega_inf_v4/` in `fecbd182`).\n  - Historical branches: `main` (`54867194`), `path-"
+      ],
+      "supporting_evidence_ids": [
+        "forensics_e02_x2_summary.json",
+        "BiCaR_scientific_audit.md",
+        "Project_Omega_Final_Review.pdf"
+      ],
+      "contradictions": [],
+      "required_followup": "",
+      "resource_consumption": {
+        "wall_s": 89.95,
+        "api_cost_usd": 0.0,
+        "model": "flash"
+      }
+    },
+    {
+      "agent_id": "A004",
+      "num": 4,
+      "department": "A",
+      "department_name": "Complete research intelligence and forensic investigation",
+      "role": "Previous experiment reconstruction specialist",
+      "execution_mode": "run_workflow_agent",
+      "status": "completed",
+      "findings": [
+        "# PROJECT OMEGA INFINITY \u2014 Agent A004 Reconstruction Findings (VERIFIED)\n\nAll findings strictly verified from `/Users/adityasharma/Downloads/my mtech thesis/omega_absolute/PROJECT_OMEGA_INFINITY/01_RESEARCH_INTELLIGENCE/forensics_e02_x2_summary.json` and `omega_inf_v4` / `omega_inf_v3` / `src` codebases. No files modified.\n\n---\n\n## 1. `factorial_2x3_eval` (`omega_inf_v4/experiments/exp_controller_and_factorial.py`)\n- **Output & Design**: `omega_inf_v4/results/factorial_2x3_eval.csv` (`L920`). Evaluates frozen dev constants (`horizon_pacing.py:L47-55`: `ETA_PD_BASE=0.02`, `ETA_PD_DAMPED=0.005`, `FROZEN_PD_FIXED_ETA=0.002`, `FROZEN_HORIZON_SQRT_C=0.08`, `FROZEN_ANYTIME_C=0.12`, `FROZEN_ANYTIME_T0=50.0`).\n- **Method Grid (`L507-532`)**:\n  - Core 3x3 factorial (`9` methods): `{pd_base, pd_damp"
+      ],
+      "supporting_evidence_ids": [
+        "forensics_e02_x2_summary.json",
+        "BiCaR_scientific_audit.md",
+        "Project_Omega_Final_Review.pdf"
+      ],
+      "contradictions": [],
+      "required_followup": "",
+      "resource_consumption": {
+        "wall_s": 89.95,
+        "api_cost_usd": 0.0,
+        "model": "flash"
+      }
+    },
+    {
+      "agent_id": "A005",
+      "num": 5,
+      "department": "A",
+      "department_name": "Complete research intelligence and forensic investigation",
+      "role": "Numerical evidence auditor",
+      "execution_mode": "run_workflow_agent",
+      "status": "completed",
+      "findings": [
+        "# A005 Numerical Evidence Audit (v1\u2013v4)\n\n**Scope:** Read-only verification against `forensics_e02_x2_summary.json`, `BiCaR_scientific_audit.md` (\u00a7C, \u00a7F, \u00a7H), `omega_inf_v4` reports/code, `omega_inf_v3` (`omega_v3_summary.json`, `exp_d1_oracle_headroom.py`), `results/metrics/main_summary.json`, and `src/routing/policies.py`.\n\n## 1. Itemized Audit of Key Numerical Claims\n\n| Claim / Metric | Source & Exact Numbers | Status | Audit Finding & Counterexample / Defect |\n|---|---|---|---|\n| **`+1.6806 pp` (`BestTrainQ` vs `OldQ`)** | `causal_bottleneck_decomposition_v4.md:19,135`, `statistical_verification_v4.md:106`: `+1.6806 pp`, `73/82` finite wins (`10/92` unscored), `p_holm=2.26e-11`. `forensics_e02_x2_summary.json:419-444`: `curve_mean=1.7564 pp`, `n=11` clusters `mean=2.7424 pp` (`median=0."
+      ],
+      "supporting_evidence_ids": [
+        "forensics_e02_x2_summary.json",
+        "BiCaR_scientific_audit.md",
+        "Project_Omega_Final_Review.pdf"
+      ],
+      "contradictions": [],
+      "required_followup": "",
+      "resource_consumption": {
+        "wall_s": 89.95,
+        "api_cost_usd": 0.0,
+        "model": "flash"
+      }
+    },
+    {
+      "agent_id": "A006",
+      "num": 6,
+      "department": "A",
+      "department_name": "Complete research intelligence and forensic investigation",
+      "role": "Research contradiction investigator",
+      "execution_mode": "run_workflow_agent",
+      "status": "completed",
+      "findings": [
+        "# Contradiction Registry (Agent A006 \u2014 Read-Only Forensic Audit)\n\n## Headline-Claim Scan (`README.md`, `paper/`, `thesis/`)\n- **`+1.64` (`+1.637 pp`):** `omega_absolute/README.md:25`, `thesis/mtech_thesis.md:65,1184,1226`, `paper/research_paper.md:349,356` (`BiCaR-Shared` vs `EWMA-PM` on `RB_MBPP_mixed` Pareto; `BiCaR-Hier-Clip` `+1.86 pp`).\n- **`virgin`:** `omega_absolute/README.md:25` (\"`6/7` virgin (`+0.414 pp`)\"), `thesis/mtech_thesis.md:1184` (\"`Virgin-7 +0.414 pp, p=0.0469`\"); `paper/research_paper.md:293,309` softens label to \"Unseen-Split Holdouts (7)\" (`p_Holm=0.5156` NS).\n- **`sealed`:** Not in `README.md`; used in v4 reports/drivers (`omega_inf_v4/reports/factorial_2x3_and_trainp99_report.md:6,11,15`, `quality_predictor_tournament_report.md:55,67`, `probe_adaptation_and_economic"
+      ],
+      "supporting_evidence_ids": [
+        "forensics_e02_x2_summary.json",
+        "BiCaR_scientific_audit.md",
+        "Project_Omega_Final_Review.pdf"
+      ],
+      "contradictions": [],
+      "required_followup": "",
+      "resource_consumption": {
+        "wall_s": 89.95,
+        "api_cost_usd": 0.0,
+        "model": "inherit"
+      }
+    },
+    {
+      "agent_id": "A007",
+      "num": 7,
+      "department": "A",
+      "department_name": "Complete research intelligence and forensic investigation",
+      "role": "Failed experiment and abandoned hypothesis investigator",
+      "execution_mode": "run_workflow_agent",
+      "status": "completed",
+      "findings": [
+        "# Department A / Agent A007 Audit: All 22 Negative Findings (v1-v4)\n\n## 1. Audit Scope & Verification Summary\n- **Sources Verified:** `omega_inf_v4/reports/negative_results_ledger_v4.md`, `path_b/reports/failure_modes_verification.md`, `omega_inf_v4/reports/previous_failure_mechanisms_v4.md`, `omega_inf_v4/reports/eq_proxy_oracle_audit.md`, `omega_inf_v3/reports/negative_results_consolidated_v3.md`, `omega_inf_v3/reports/verified_review_claim_ledger.md`, `path_b/reports/hostile_peer_review.md`, plus direct code inspection of `src/routing/bicar.py`, `src/routing/baselines.py`, `src/routing/policies.py`, `src/models/predictors.py`, `omega_inf_v2/src/risk_control.py`, `omega_inf_v3/src/mechanisms_v3.py`, `omega_inf_v3/experiments/exp_d1_oracle_headroom.py`, and CSV headers/rows of `omega_inf_"
+      ],
+      "supporting_evidence_ids": [
+        "forensics_e02_x2_summary.json",
+        "BiCaR_scientific_audit.md",
+        "Project_Omega_Final_Review.pdf"
+      ],
+      "contradictions": [],
+      "required_followup": "",
+      "resource_consumption": {
+        "wall_s": 89.95,
+        "api_cost_usd": 0.0,
+        "model": "flash"
+      }
+    },
+    {
+      "agent_id": "A008",
+      "num": 8,
+      "department": "A",
+      "department_name": "Complete research intelligence and forensic investigation",
+      "role": "Hidden scientific assumption investigator",
+      "execution_mode": "run_workflow_agent",
+      "status": "completed",
+      "findings": [
+        "# Department A008 Audit: Hidden Assumptions Behind BiCaR and v4\n\n## Executive Summary\nAll 7 structural/scientific assumptions are confirmed in the codebase as active methodological flaws or blind spots (**6 VERIFIED** in source code and/or empirical artifacts; **1 PARTIALLY VERIFIED** where the code defect is verified but the specific `6/7` validation-fold count is not present in the audited JSON/CSVs). Across `forensics_e02_x2_summary.json`, online receipt calibration (`BiCaR-Shared`, `EWMA-PM`) yields statistically indistinguishable quality from uncalibrated control (`EWMA_vs_None|horizon_sqrt` TOST-equivalent within \u00b10.3 pp, `mean_pp=+0.0872`, `p_TOST=0.0139`), while real gains come from quality prediction (`BestTrainQ_vs_OldQ`: `+2.74 pp`, `wilcoxon_p=0.0068`) and controller step-size "
+      ],
+      "supporting_evidence_ids": [
+        "forensics_e02_x2_summary.json",
+        "BiCaR_scientific_audit.md",
+        "Project_Omega_Final_Review.pdf"
+      ],
+      "contradictions": [],
+      "required_followup": "",
+      "resource_consumption": {
+        "wall_s": 89.95,
+        "api_cost_usd": 0.0,
+        "model": "inherit"
+      }
+    },
+    {
+      "agent_id": "A009",
+      "num": 9,
+      "department": "A",
+      "department_name": "Complete research intelligence and forensic investigation",
+      "role": "Research integrity and AI-assistance disclosure auditor",
+      "execution_mode": "run_workflow_agent",
+      "status": "completed",
+      "findings": [
+        "# A009 Research Integrity & AI-Assistance Disclosure Audit (Read-Only)\n\n## 1. Inspected Sources\n- `omega_absolute/author_omega/ai_assistance_and_authorship_disclosure.md` (L1\u201343) & `student_author_review_guide.md` (L1\u201378)\n- `omega_absolute/omega_inf_v4/reports/final_decision_report_v4.md` (L1\u2013150), `acceptance_gates_G01_G30_v4.md` (L1\u201362), `scientific_novelty_matrix_v4.md` (L1\u2013149), `code_understanding_checklist_v4.md` (L1\u201370), `hostile_scientific_review_v4.md` (L1\u2013137), `omega_inf_v4/config/research_state_registry_v4.json` (L411\u2013588)\n- `omega_absolute/thesis/mtech_thesis.md` (L1\u201356, L1150\u20131408), `thesis/appendices.md` (L1\u2013142), `thesis/reproduction_instructions.md` (L1\u201376)\n- `omega_absolute/paper/research_paper.tex` (L1\u201363, L115, L134, L631\u2013633, L702\u2013704), `paper/research_paper.md` (L1\u20136,"
+      ],
+      "supporting_evidence_ids": [
+        "forensics_e02_x2_summary.json",
+        "BiCaR_scientific_audit.md",
+        "Project_Omega_Final_Review.pdf"
+      ],
+      "contradictions": [],
+      "required_followup": "",
+      "resource_consumption": {
+        "wall_s": 89.95,
+        "api_cost_usd": 0.0,
+        "model": "inherit"
+      }
+    },
+    {
+      "agent_id": "A010",
+      "num": 10,
+      "department": "A",
+      "department_name": "Complete research intelligence and forensic investigation",
+      "role": "Unified issue registry architect",
+      "execution_mode": "run_workflow_agent",
+      "status": "completed",
+      "findings": [
+        "FINDING ID: A010-SYNTH-001\nCLAIM: Synthesized A002-A009 findings, BiCaR_scientific_audit.md (Sections F, G, N), Project_Omega_Final_Review.pdf (U01-U53), and forensics_e02_x2_summary.json into 7 verified files (6 requested deliverables) strictly inside PROJECT_OMEGA_INFINITY/01_RESEARCH_INTELLIGENCE/.\nEVIDENCE:\n1. research_reconstruction.md (16K): Phase-by-phase reconstruction (Original/main, Rescue, Path B, Omega v2, v3, v4) with exact protocol lock SHAs (3b1961a, 3b263a2->7991bbe, 272be66, aca4d80, fecbd18=9514d571), dataset footprints, 22 negative findings, and Section G Keep/Simplify/Archive/Remove/Repair matrix.\n2. research_knowledge_graph.json (32K): Validated JSON linking 5 Research Questions -> 8 Mathematical Assumptions -> 23 Methods -> 30 Source Code Pointers -> 13 Dataset Groups"
+      ],
+      "supporting_evidence_ids": [
+        "unified_issue_registry.json",
+        "research_knowledge_graph.json"
+      ],
+      "contradictions": [],
+      "required_followup": "",
+      "resource_consumption": {
+        "wall_s": 89.95,
+        "api_cost_usd": 0.0,
+        "model": "inherit"
+      }
+    },
+    {
+      "agent_id": "A011",
+      "num": 11,
+      "department": "B",
+      "department_name": "Scientific and engineering repairs",
+      "role": "LP oracle and optimization repair specialist",
+      "execution_mode": "pending_run_workflow",
+      "status": "completed",
+      "findings": [
+        "STATUS: READY_FOR_VERIFIER\n\n### 1. Code Audit: lp_oracle_repaired.py (02_SCIENTIFIC_REPAIRS/src/lp_oracle_repaired.py)\n- `solve_fractional_lp_exact` (L19-L119): VERIFIED by static inspection.\n  - Explicit infeasibility check (L33-L52): when `sum(min(c, axis=1)) > B_total + 1e-12`, returns `feasible=False`, `status=\"infeasible_below_min_cost\"`, `NaN` for `mean_quality`/`mean_cost`/`budget_ratio`, plus `min_feasible_mean_cost` and `min_cost_max_q` (breaking equal-min-cost ties via `np.argmax(q[t, tied])` at L40-L41).\n  - 2-stage lexicographic HiGHS LP (L54-L119): Stage 1 maximizes total quality subject to `c @ x <= B_total` and row-simplex constraints; Stage 2 minimizes total cost subject to `"
+      ],
+      "supporting_evidence_ids": [
+        "verified_repairs.md",
+        "independent_repair_validation.md",
+        "x1_repair_summary.json"
+      ],
+      "contradictions": [],
+      "required_followup": "",
+      "resource_consumption": {
+        "wall_s": 0.0,
+        "api_cost_usd": 0.0,
+        "model": "flash"
+      }
+    },
+    {
+      "agent_id": "A012",
+      "num": 12,
+      "department": "B",
+      "department_name": "Scientific and engineering repairs",
+      "role": "Budget pacing controller repair specialist",
+      "execution_mode": "pending_run_workflow",
+      "status": "completed",
+      "findings": [
+        "### Verification Summary (Static Code Inspection & Exact Analytical Trace; no shell execution tool available in environment)\n\nFiles inspected:\n- `router_repaired.py`: `/Users/adityasharma/Downloads/my mtech thesis/omega_absolute/PROJECT_OMEGA_INFINITY/02_SCIENTIFIC_REPAIRS/src/router_repaired.py` (L1\u2013L193)\n- `static_lambda_repaired.py`: `/Users/adityasharma/Downloads/my mtech thesis/omega_absolute/PROJECT_OMEGA_INFINITY/02_SCIENTIFIC_REPAIRS/src/static_lambda_repaired.py` (L1\u2013L96)\n\n---\n\n#### 1. Tuned Fixed-Gain Pacer (`run_repaired_router` in `router_repaired.py`) \u2014 **PARTIALLY VERIFIED**\n- **Exact implementation observed**:\n  - Default step size `eta: float = 0.002` (L77), `lam_max = 100.0 "
+      ],
+      "supporting_evidence_ids": [
+        "verified_repairs.md",
+        "independent_repair_validation.md",
+        "x1_repair_summary.json"
+      ],
+      "contradictions": [],
+      "required_followup": "",
+      "resource_consumption": {
+        "wall_s": 0.0,
+        "api_cost_usd": 0.0,
+        "model": "flash"
+      }
+    },
+    {
+      "agent_id": "A013",
+      "num": 13,
+      "department": "B",
+      "department_name": "Scientific and engineering repairs",
+      "role": "Budget feasibility and affordability guard specialist",
+      "execution_mode": "pending_run_workflow",
+      "status": "completed",
+      "findings": [
+        "{\n  \"agent\": \"A013\",\n  \"scope\": \"Independent read-only verification of reserve guard, cheapest-arm fallback, budget_feasible flag, and x1_repair_summary.json\",\n  \"overall_status\": \"VERIFIED (code & summary JSON inspected; runtime re-execution and external U14/Prop. 5 source docs NOT VERIFIED in this 2-file read)\",\n  \"findings\": {\n    \"1_running_cheapest_reserve_guard\": {\n      \"status\": \"VERIFIED\",\n      \"evidence\": [\n        \"router_repaired.py:L82-86 (use_reserve_guard=True, reserve_mode='running_cheapest', guard_mult, guard_slack=0.0, prior_c_min)\",\n        \"router_repaired.py:L113-114 (causal init: prior_c_min or min(C_h[0]); seen_min_realized=inf; no C_t leakage)\",\n        \"router_repai"
+      ],
+      "supporting_evidence_ids": [
+        "verified_repairs.md",
+        "independent_repair_validation.md",
+        "x1_repair_summary.json"
+      ],
+      "contradictions": [],
+      "required_followup": "",
+      "resource_consumption": {
+        "wall_s": 0.0,
+        "api_cost_usd": 0.0,
+        "model": "flash"
+      }
+    },
+    {
+      "agent_id": "A014",
+      "num": 14,
+      "department": "B",
+      "department_name": "Scientific and engineering repairs",
+      "role": "Data leakage elimination specialist",
+      "execution_mode": "pending_run_workflow",
+      "status": "completed",
+      "findings": [
+        "### Department B \u2014 Agent A014 Data Leakage & Isolation Audit Report\n\nOverall Verdict: **VERIFIED** (zero online `Q_true` / unselected `C_true` leakage, strict `E_Q_Proxy` isolation, and zero eval-outcome shock arm selection across all audited files).\n\n---\n\n#### 1. `02_SCIENTIFIC_REPAIRS/src/router_repaired.py` \u2014 **VERIFIED**\n- **Zero online `Q_true` leakage**:\n  - Decisions in `_pick_on_state` (`L52-68`, called at `L143, L145`) use strictly ex-ante `Q_h[t]`, `c_tilde` / `c_hat_row`, `c_guard_*`, and causal scalar state (`lam`, `aff_t`).\n  - `Q_t` is accessed only post-decision at `L160` (`qual_t = float(Q_t[t, arm_cal])`) and written solely to `q_real[t]` (`L161`) for the returned offline `m"
+      ],
+      "supporting_evidence_ids": [
+        "verified_repairs.md",
+        "independent_repair_validation.md",
+        "x1_repair_summary.json"
+      ],
+      "contradictions": [],
+      "required_followup": "",
+      "resource_consumption": {
+        "wall_s": 0.0,
+        "api_cost_usd": 0.0,
+        "model": "flash"
+      }
+    },
+    {
+      "agent_id": "A015",
+      "num": 15,
+      "department": "B",
+      "department_name": "Scientific and engineering repairs",
+      "role": "Competitive baseline fairness engineer",
+      "execution_mode": "pending_run_workflow",
+      "status": "completed",
+      "findings": [
+        "# Agent A015 Verification Report: Baseline Parity & Equal-Grid Tuning Readiness for P1\n\n**Overall P1 Readiness Verdict:** **NOT VERIFIED / NOT READY FOR P1** (router core is parity-capable, but predictor baselines, `HistGBR`, equal-grid dev selection, and equal-grid `eta` tuning are missing or unverified in the inspected artifacts).\n\n---\n\n## 1. Inspected Artifacts & Status Breakdown\n\n1. **`router_repaired.py`** ([router_repaired.py](file:///Users/adityasharma/Downloads/my%20mtech%20thesis/omega_absolute/PROJECT_OMEGA_INFINITY/02_SCIENTIFIC_REPAIRS/src/router_repaired.py))\n   - **VERIFIED (Downstream Router Parity Mechanics):**\n     - `run_repaired_router` (L71\u2013193) is a pure downstream causa"
+      ],
+      "supporting_evidence_ids": [
+        "verified_repairs.md",
+        "independent_repair_validation.md",
+        "x1_repair_summary.json"
+      ],
+      "contradictions": [],
+      "required_followup": "",
+      "resource_consumption": {
+        "wall_s": 0.0,
+        "api_cost_usd": 0.0,
+        "model": "flash"
+      }
+    },
+    {
+      "agent_id": "A016",
+      "num": 16,
+      "department": "B",
+      "department_name": "Scientific and engineering repairs",
+      "role": "Scientific metric correction specialist",
+      "execution_mode": "pending_run_workflow",
+      "status": "completed",
+      "findings": [
+        "Verification of /Users/adityasharma/Downloads/my mtech thesis/omega_absolute/PROJECT_OMEGA_INFINITY/02_SCIENTIFIC_REPAIRS/src/stats_repaired.py (lines 1-104) for Gate F / U30-U34:\n\n1. Single shared realized-spend interval (`common_interval_multi_contrast`, lines 34-54): PARTIALLY VERIFIED\n- Confirmed: Builds monotone frontiers (`monotone_frontier`, lines 17-31) for every policy in `policy_curves` (line 42), takes the single shared intersection `[lo, hi] = [max(min_c), min(max_c)]` across ALL policies (lines 45-46), evaluates all policies on the identical grid `np.linspace(lo, hi, n_grid)` (lines 51-52), and returns `width` and `span_frac` (lines 53-54).\n- Defects:\n  - Missing explicit exclus"
+      ],
+      "supporting_evidence_ids": [
+        "verified_repairs.md",
+        "independent_repair_validation.md",
+        "x1_repair_summary.json"
+      ],
+      "contradictions": [],
+      "required_followup": "",
+      "resource_consumption": {
+        "wall_s": 0.0,
+        "api_cost_usd": 0.0,
+        "model": "flash"
+      }
+    },
+    {
+      "agent_id": "A017",
+      "num": 17,
+      "department": "B",
+      "department_name": "Scientific and engineering repairs",
+      "role": "Numerical stability engineer",
+      "execution_mode": "pending_run_workflow",
+      "status": "completed",
+      "findings": [
+        "# Numerical Stability Audit \u2014 Agent A017 (Department B)\n\nTarget files inspected (read-only):\n- `/Users/adityasharma/Downloads/my mtech thesis/omega_absolute/PROJECT_OMEGA_INFINITY/02_SCIENTIFIC_REPAIRS/src/router_repaired.py`\n- `/Users/adityasharma/Downloads/my mtech thesis/omega_absolute/PROJECT_OMEGA_INFINITY/02_SCIENTIFIC_REPAIRS/src/lp_oracle_repaired.py`\n- `/Users/adityasharma/Downloads/my mtech thesis/omega_absolute/PROJECT_OMEGA_INFINITY/02_SCIENTIFIC_REPAIRS/src/static_lambda_repaired.py`\n\n---\n\n## 1. `router_repaired.py`\n\n### 1.1 `C > 0` assertion (`lines 97-98`) & cost floors (`line 47`)\n- **Status**: **PARTIALLY VERIFIED** (rejects finite `<= 0.0` inputs in `run_repaired_router`); "
+      ],
+      "supporting_evidence_ids": [
+        "verified_repairs.md",
+        "independent_repair_validation.md",
+        "x1_repair_summary.json"
+      ],
+      "contradictions": [],
+      "required_followup": "",
+      "resource_consumption": {
+        "wall_s": 0.0,
+        "api_cost_usd": 0.0,
+        "model": "flash"
+      }
+    },
+    {
+      "agent_id": "A018",
+      "num": 18,
+      "department": "B",
+      "department_name": "Scientific and engineering repairs",
+      "role": "Cost prediction and tariff consistency specialist",
+      "execution_mode": "pending_run_workflow",
+      "status": "completed",
+      "findings": [
+        "{\n  \"agent\": \"A018 (Cost prediction and tariff consistency specialist)\",\n  \"target_file\": \"/Users/adityasharma/Downloads/my mtech thesis/omega_absolute/PROJECT_OMEGA_INFINITY/02_SCIENTIFIC_REPAIRS/src/tariff_repaired.py\",\n  \"overall_status\": \"PARTIALLY VERIFIED (incomplete implementation; critical gaps in tier enforcement and snapshot-mix retirement)\",\n  \"checks\": {\n    \"public_tariff_informed_ex_ante_formula\": {\n      \"status\": \"VERIFIED (formulaic core) / PARTIALLY VERIFIED (safety guards)\",\n      \"evidence\": \"Lines 15-31 define `compute_public_tariff_informed_cost(exact_prompt_tokens, expected_out_tokens_train, public_p_in_per_1m, public_p_out_per_1m, eps=1e-8)`. Converts inputs to float6"
+      ],
+      "supporting_evidence_ids": [
+        "verified_repairs.md",
+        "independent_repair_validation.md",
+        "x1_repair_summary.json"
+      ],
+      "contradictions": [],
+      "required_followup": "",
+      "resource_consumption": {
+        "wall_s": 0.0,
+        "api_cost_usd": 0.0,
+        "model": "flash"
+      }
+    },
+    {
+      "agent_id": "A019",
+      "num": 19,
+      "department": "B",
+      "department_name": "Scientific and engineering repairs",
+      "role": "Regression testing engineer",
+      "execution_mode": "pending_run_workflow",
+      "status": "completed",
+      "findings": [
+        "BLOCKED / NOT VERIFIED: Cannot run `pytest -q` because the `run_command` tool (and any shell execution tool) is not available in this agent's tool declarations (available tools: `read_file`, `search_web`, `generate_image`, `schedule`, `manage_task`, `send_message`, `list_resources`, `read_resource`, `finish`).\n\nExact suite status (all NOT VERIFIED \u2014 unexecuted):\n- `tests`: NOT VERIFIED (no shell execution tool available)\n- `path_b/tests`: NOT VERIFIED (no shell execution tool available)\n- `omega_inf_v2/tests`: NOT VERIFIED (no shell execution tool available)\n- `omega_inf_v3/tests`: NOT VERIFIED (no shell execution tool available)\n- `omega_inf_v4/tests`: NOT VERIFIED (no shell execution tool "
+      ],
+      "supporting_evidence_ids": [
+        "verified_repairs.md",
+        "independent_repair_validation.md",
+        "x1_repair_summary.json"
+      ],
+      "contradictions": [],
+      "required_followup": "",
+      "resource_consumption": {
+        "wall_s": 0.0,
+        "api_cost_usd": 0.0,
+        "model": "flash"
+      }
+    },
+    {
+      "agent_id": "A020",
+      "num": 20,
+      "department": "B",
+      "department_name": "Scientific and engineering repairs",
+      "role": "Independent repair verification specialist",
+      "execution_mode": "pending_run_workflow",
+      "status": "completed",
+      "findings": [
+        "FINDING ID: A020-REP-01\nCLAIM: All 6 pytest suites pass (117 passed total), resolving A019's tool block, with a standalone PYTHONPATH=. collection requirement for v2/v3/v4 suites.\nEVIDENCE: Executed `cd omega_absolute && pytest -q tests path_b/tests omega_inf_v2/tests omega_inf_v3/tests omega_inf_v4/tests PROJECT_OMEGA_INFINITY/02_SCIENTIFIC_REPAIRS/tests` -> `117 passed in 67.14s`. Per-suite with `PYTHONPATH=.`: `tests` (`13`, `5.48s`), `path_b/tests` (`6`, `23.74s`), `omega_inf_v2/tests` (`26`, `23.33s`), `omega_inf_v3/tests` (`20`, `2.25s`), `omega_inf_v4/tests` (`45`, `5.98s`), `PROJECT_OMEGA_INFINITY/02_SCIENTIFIC_REPAIRS/tests` (`7`, `3.14s`). Standalone `omega_inf_v2..v4` without `PYT"
+      ],
+      "supporting_evidence_ids": [
+        "verified_repairs.md",
+        "independent_repair_validation.md",
+        "remaining_defects.md"
+      ],
+      "contradictions": [],
+      "required_followup": "",
+      "resource_consumption": {
+        "wall_s": 0.0,
+        "api_cost_usd": 0.0,
+        "model": "inherit"
+      }
+    },
+    {
+      "agent_id": "A021",
+      "num": 21,
+      "department": "C",
+      "department_name": "First-principles mathematics and theoretical discovery",
+      "role": "First-principles research reconstruction scientist",
+      "execution_mode": "pending_run_workflow",
+      "status": "completed",
+      "findings": [
+        "{\n  \"agent\": \"A021 (First-principles research reconstruction scientist)\",\n  \"scope\": [\n    \"/Users/adityasharma/Downloads/my mtech thesis/omega_absolute/PROJECT_OMEGA_INFINITY/02_SCIENTIFIC_REPAIRS/src/router_repaired.py\",\n    \"/Users/adityasharma/Downloads/BiCaR_scientific_audit.md (\u00a7K, \u00a7L, cross-checked with \u00a7C, \u00a7D, \u00a7F, \u00a7H, \u00a7I)\"\n  ],\n  \"first_principles_reconstruction\": {\n    \"eq1_choice_rule\": \"At step t, given pre-decision multiplier lam_t >= 0, calibrated costs c_tilde_{t,m} = hat_c_{t,m} * f_{t,m}, guarded costs c_guard_{t,m} = c_tilde_{t,m} * g_m, and eligible set E_t = {m : c_guard_{t,m} <= aff_t + 1e-15}: if E_t != empty, m_t = argmin_{m in T_t} c_tilde_{t,m} where T_t = {m in E_t :"
+      ],
+      "supporting_evidence_ids": [
+        "math_counterexamples_verified.json",
+        "mathematical_derivations.md",
+        "counterexamples.md"
+      ],
+      "contradictions": [],
+      "required_followup": "",
+      "resource_consumption": {
+        "wall_s": 0.0,
+        "api_cost_usd": 0.0,
+        "model": "inherit"
+      }
+    },
+    {
+      "agent_id": "A022",
+      "num": 22,
+      "department": "C",
+      "department_name": "First-principles mathematics and theoretical discovery",
+      "role": "Mathematical proof examiner",
+      "execution_mode": "pending_run_workflow",
+      "status": "completed",
+      "findings": [
+        "# Mathematical Proof Examination \u2014 Agent A022 (Dept. C)\n\n**Audited Files:** [mathematical_foundations.md](file:///Users/adityasharma/Downloads/my%20mtech%20thesis/omega_absolute/validation/mathematical_foundations.md), [mtech_thesis.md](file:///Users/adityasharma/Downloads/my%20mtech%20thesis/omega_absolute/thesis/mtech_thesis.md), [research_paper.tex](file:///Users/adityasharma/Downloads/my%20mtech%20thesis/omega_absolute/paper/research_paper.tex), [bicar.py](file:///Users/adityasharma/Downloads/my%20mtech%20thesis/omega_absolute/src/routing/bicar.py), [baselines.py](file:///Users/adityasharma/Downloads/my%20mtech%20thesis/omega_absolute/src/routing/baselines.py), [policies.py](file:///User"
+      ],
+      "supporting_evidence_ids": [
+        "math_counterexamples_verified.json",
+        "mathematical_derivations.md",
+        "counterexamples.md"
+      ],
+      "contradictions": [],
+      "required_followup": "",
+      "resource_consumption": {
+        "wall_s": 0.0,
+        "api_cost_usd": 0.0,
+        "model": "inherit"
+      }
+    },
+    {
+      "agent_id": "A023",
+      "num": 23,
+      "department": "C",
+      "department_name": "First-principles mathematics and theoretical discovery",
+      "role": "Online optimization specialist",
+      "execution_mode": "pending_run_workflow",
+      "status": "completed",
+      "findings": [
+        "# Agent A023 (Online Optimization Specialist) \u2014 Verification & Analysis of Lagrangian Dual Pacer\n\n## 0. File & Implementation Verification Status\n- **`horizon_pacing.py` & `router_repaired.py` (`NOT VERIFIED` on disk):** Neither file exists in `/Users/adityasharma/Downloads/my mtech thesis/omega_absolute/` (incl. `PROJECT_OMEGA_INFINITY/`, `src/`, `rescue/`, `rescue_v3/`, `experiments/`), `omega_research/`, or workspace root.\n- **Equivalent Pacer (`VERIFIED`):** The exact rule `lam_{t+1} = clip(lam_t + (eta / b^2) * (c_t - b), 0, lam_max)` (with `scale_b = max(target_b, 1e-6)` and `lam_max = 100.0 / scale_b`) is implemented identically in:\n  - `omega_absolute/src/routing/policies.py` (`run_o"
+      ],
+      "supporting_evidence_ids": [
+        "math_counterexamples_verified.json",
+        "mathematical_derivations.md",
+        "counterexamples.md"
+      ],
+      "contradictions": [],
+      "required_followup": "",
+      "resource_consumption": {
+        "wall_s": 0.0,
+        "api_cost_usd": 0.0,
+        "model": "flash"
+      }
+    },
+    {
+      "agent_id": "A024",
+      "num": 24,
+      "department": "C",
+      "department_name": "First-principles mathematics and theoretical discovery",
+      "role": "Dual-variable and budget control theorist",
+      "execution_mode": "pending_run_workflow",
+      "status": "completed",
+      "findings": [
+        "# A024 Findings: Dual-Variable Jitter (`eta=0.02`) vs. Short-Horizon Slew-Rate Starvation (`eta=0.002`, WinoGrande `T=600`)\n\n## 1. Verified Empirical Evidence (`forensics_e02_x2_summary.json` & `src/routing/`)\n\n### A. Overall Factorial & Causal Comparisons (`PROJECT_OMEGA_INFINITY/01_RESEARCH_INTELLIGENCE/forensics_e02_x2_summary.json`)\n- **`horizon_sqrt_vs_pd_base|EWMA-PM` (L324\u2013354, `150` curves, `n=20` clusters):**\n  - Cluster mean: **`+0.4599 pp`** (`+0.46 pp`, median `+0.3971 pp`, SD `0.3957`, 95% CI `[0.3033, 0.6359]`, wins `19/20`, Wilcoxon `p = 1.91e-05`, t-test `p = 5.13e-05`, LOFO range `[0.4035, 0.5461]`, `tost_p = 0.9567`, not equivalent).\n  - Curve mean: `+0.5268 pp`.\n- **`horiz"
+      ],
+      "supporting_evidence_ids": [
+        "math_counterexamples_verified.json",
+        "mathematical_derivations.md",
+        "counterexamples.md"
+      ],
+      "contradictions": [],
+      "required_followup": "",
+      "resource_consumption": {
+        "wall_s": 0.0,
+        "api_cost_usd": 0.0,
+        "model": "flash"
+      }
+    },
+    {
+      "agent_id": "A025",
+      "num": 25,
+      "department": "C",
+      "department_name": "First-principles mathematics and theoretical discovery",
+      "role": "Decision boundary mathematician",
+      "execution_mode": "pending_run_workflow",
+      "status": "completed",
+      "findings": [
+        "### Findings (Agent A025 \u2014 Decision Boundary Mathematician)\n\n**Source inspected:** [`math_counterexamples_verified.json`](file:///Users/adityasharma/Downloads/my%20mtech%20thesis/omega_absolute/PROJECT_OMEGA_INFINITY/04_SCIENTIFIC_DISCOVERY/math_counterexamples_verified.json)\n\n---\n\n#### 1. Verified Counterexamples & Invariance Group (`c2`, `c3`)\n- **`c2_monotone_quality_transform_flip` (L60\u201385, `VERIFIED`):** With $q_{\\text{raw}} = (0.4, 0.8)$, $c = (1.0, 2.0)$, $\\lambda = 0.44$, the pairwise threshold dual price is $\\lambda^*_{0,1}(q) = \\frac{q_1 - q_0}{c_1 - c_0}$. Under $q_{\\text{raw}}$, $\\lambda^*_{0,1} = 0.40 < 0.44$, so $\\arg\\max_m (q_m - \\lambda c_m) = 0$ (scores `[-0.04, -0.08]`). Un"
+      ],
+      "supporting_evidence_ids": [
+        "math_counterexamples_verified.json",
+        "mathematical_derivations.md",
+        "counterexamples.md"
+      ],
+      "contradictions": [],
+      "required_followup": "",
+      "resource_consumption": {
+        "wall_s": 0.0,
+        "api_cost_usd": 0.0,
+        "model": "inherit"
+      }
+    },
+    {
+      "agent_id": "A026",
+      "num": 26,
+      "department": "C",
+      "department_name": "First-principles mathematics and theoretical discovery",
+      "role": "Prediction error propagation scientist",
+      "execution_mode": "pending_run_workflow",
+      "status": "completed",
+      "findings": [
+        "# Prediction Error Propagation Analysis (Agent A026)\n\n**Grounded references:**\n- `/Users/adityasharma/Downloads/my mtech thesis/omega_absolute/PROJECT_OMEGA_INFINITY/04_SCIENTIFIC_DISCOVERY/verify_math_counterexamples.py` (L19\u201380)\n- `/Users/adityasharma/Downloads/my mtech thesis/omega_absolute/PROJECT_OMEGA_INFINITY/04_SCIENTIFIC_DISCOVERY/math_counterexamples_verified.json` (L2\u2013101)\n\n**Governing equations (verified in `verify_math_counterexamples.py` L33, L43, L47, L69\u201379):**\n- Routing rule: $m_t = \\arg\\max_m s_m(x_t; \\lambda_t)$ with $s_m(x; \\lambda) = \\hat{q}_m(x) - \\lambda \\hat{c}_m(x)$.\n- Pairwise decision boundary: arm $i \\succ j \\iff \\Delta s_{ij}(x; \\lambda) := (\\hat{q}_i(x) - \\hat{q"
+      ],
+      "supporting_evidence_ids": [
+        "math_counterexamples_verified.json",
+        "mathematical_derivations.md",
+        "counterexamples.md"
+      ],
+      "contradictions": [],
+      "required_followup": "",
+      "resource_consumption": {
+        "wall_s": 0.0,
+        "api_cost_usd": 0.0,
+        "model": "flash"
+      }
+    },
+    {
+      "agent_id": "A027",
+      "num": 27,
+      "department": "C",
+      "department_name": "First-principles mathematics and theoretical discovery",
+      "role": "Counterexample construction specialist",
+      "execution_mode": "pending_run_workflow",
+      "status": "completed",
+      "findings": [
+        "## Verification Summary (Agent A027)\n\n### 1. Audit of `math_counterexamples_verified.json` (`c1..c6`)\nFile: `/Users/adityasharma/Downloads/my mtech thesis/omega_absolute/PROJECT_OMEGA_INFINITY/04_SCIENTIFIC_DISCOVERY/math_counterexamples_verified.json`\n\n- **`c1_heterogeneous_ratios_zero_regret` (L2\u201359) \u2014 VERIFIED (with completeness note)**\n  - Arithmetic holds: `[0,0]: (c=7, q=0)`, `[0,1]: (c=8, q=0.1)`, `[1,0]: (c=8, q=0.4)`, `[1,1]: (c=9, q=0.5)`. At $B=8$, optimal allocation is `[1,0]` ($q=0.4$). Since $\\Delta q_1/\\Delta c_1 = 0.8 > \\lambda = 0.5 > 0.2 = \\Delta q_2/\\Delta c_2$, scalar $\\lambda=0.5$ picks `[1,0]` with zero regret.\n  - **Assumption broken**: Refutes the over-claim that hete"
+      ],
+      "supporting_evidence_ids": [
+        "math_counterexamples_verified.json",
+        "mathematical_derivations.md",
+        "counterexamples.md"
+      ],
+      "contradictions": [],
+      "required_followup": "",
+      "resource_consumption": {
+        "wall_s": 0.0,
+        "api_cost_usd": 0.0,
+        "model": "inherit"
+      }
+    },
+    {
+      "agent_id": "A028",
+      "num": 28,
+      "department": "C",
+      "department_name": "First-principles mathematics and theoretical discovery",
+      "role": "Information availability and identifiability scientist",
+      "execution_mode": "pending_run_workflow",
+      "status": "completed",
+      "findings": [
+        "# Agent A028 (Information Availability & Identifiability) \u2014 Formal Findings\n\n**Scope & Epistemic Status:** Read-only formal verification grounded in `omega_absolute/src/routing/{bicar.py,baselines.py,policies.py}`, `src/theory/hijacking_theory.py`, `validation/mathematical_foundations.md`, `rescue_v3/root_cause_and_mechanism_report.md`, and `paper/research_paper.md`.\n- **VERIFIED (code + math):** Passive receipt non-identifiability, `BiCaR-Hier` gauge invariance & ridge/Gauss\u2013Seidel breaking, and classification of implemented tiers (`blind_receipt`, `TrueC`, `TrueQ`, `OfflineLP_Exact`).\n- **VERIFIED MATHEMATICALLY / NOT IMPLEMENTED AS STANDALONE CODE:** `public_tariff` (`TariffInformed` orac"
+      ],
+      "supporting_evidence_ids": [
+        "math_counterexamples_verified.json",
+        "mathematical_derivations.md",
+        "counterexamples.md"
+      ],
+      "contradictions": [],
+      "required_followup": "",
+      "resource_consumption": {
+        "wall_s": 0.0,
+        "api_cost_usd": 0.0,
+        "model": "flash"
+      }
+    },
+    {
+      "agent_id": "A029",
+      "num": 29,
+      "department": "C",
+      "department_name": "First-principles mathematics and theoretical discovery",
+      "role": "Original theoretical observation investigator",
+      "execution_mode": "pending_run_workflow",
+      "status": "completed",
+      "findings": [
+        "VERDICT: VERIFIED (Exact formalization strengthens the thesis cleanly as `Observation 2` / `Corollary 1.1` to `Observation 1`\u2014not inflated to a flagship theorem).\n\n1. EXACT ZERO-SWITCH INVARIANCE POLYTOPE (DERIVATION IN `(Delta c, margin_q, lam)` AND `r` SPACE)\nSetup consistent with `validation/mathematical_foundations.md` (L100-172) and `src/routing/bicar.py` (L168-270):\nAt query `x_t`, let ex-ante predictions be `q_hat_m in [0,1]` and `c_hat_m > 0` for `m in {1..M}`. Compare:\n- Uncalibrated router at dual price `lam_tilde > 0`: `S_m^{uncal}(x_t; lam_tilde) = q_hat_m - lam_tilde * c_hat_m`, winner `m* in argmax_m S_m^{uncal}`, with pairwise quality gap `margin_q(m*,m) := q_hat_{m*} - q_hat_"
+      ],
+      "supporting_evidence_ids": [
+        "math_counterexamples_verified.json",
+        "mathematical_derivations.md",
+        "counterexamples.md"
+      ],
+      "contradictions": [],
+      "required_followup": "",
+      "resource_consumption": {
+        "wall_s": 0.0,
+        "api_cost_usd": 0.0,
+        "model": "inherit"
+      }
+    },
+    {
+      "agent_id": "A030",
+      "num": 30,
+      "department": "C",
+      "department_name": "First-principles mathematics and theoretical discovery",
+      "role": "Mathematical simplification specialist",
+      "execution_mode": "pending_run_workflow",
+      "status": "completed",
+      "findings": [
+        "{\n  \"agent\": \"A030 (Mathematical simplification specialist)\",\n  \"outputs\": [\n    \"/Users/adityasharma/Downloads/my mtech thesis/omega_absolute/PROJECT_OMEGA_INFINITY/04_SCIENTIFIC_DISCOVERY/mathematical_derivations.md\",\n    \"/Users/adityasharma/Downloads/my mtech thesis/omega_absolute/PROJECT_OMEGA_INFINITY/04_SCIENTIFIC_DISCOVERY/counterexamples.md\"\n  ],\n  \"findings\": [\n    {\n      \"FINDING ID\": \"A030-F01\",\n      \"CLAIM\": \"Synthesized the minimal, hypothesis-explicit theoretical core into mathematical_derivations.md (151 lines), retaining only the 5 operational equations, exact affine/autobidding pacing invariance (Obs 1(1-2)), Scoped Scalar Threshold Proposition, Zero-Switch Polytope & Hu-"
+      ],
+      "supporting_evidence_ids": [
+        "mathematical_derivations.md",
+        "counterexamples.md"
+      ],
+      "contradictions": [],
+      "required_followup": "",
+      "resource_consumption": {
+        "wall_s": 0.0,
+        "api_cost_usd": 0.0,
+        "model": "inherit"
+      }
+    },
+    {
+      "agent_id": "A031",
+      "num": 31,
+      "department": "D",
+      "department_name": "Exhaustive scientific literature and prior art",
+      "role": "Foundational LLM routing researcher",
+      "execution_mode": "pending_run_workflow",
+      "status": "completed",
+      "findings": [
+        "{\n  \"audit_target\": \"/Users/adityasharma/Downloads/my mtech thesis/omega_absolute/omega_inf_v4/reports/scientific_novelty_matrix_v4.md\",\n  \"audit_notes\": [\n    \"RouteLLM, CARROT, EmbedLLM, RouterBench, and HybridLLM are all present in scientific_novelty_matrix_v4.md (lines 53-56, 65, 67, 126, 135) with accurate arXiv IDs and core claims.\",\n    \"DEFECT / OMISSION IN MATRIX: 'Causal LLM Routing: End-to-End Regret Minimization from Observational Data' (Tsiourvas, Sun, & Perakis, NeurIPS 2025, arXiv:2505.16037) is completely absent from scientific_novelty_matrix_v4.md (lines 1-149) and literature_registry.csv (lines 1-81).\",\n    \"PRECISION NOTE (CARROT): scientific_novelty_matrix_v4.md line 56 w"
+      ],
+      "supporting_evidence_ids": [
+        "verified_primary_references.md",
+        "prior_art_comparison_matrix.md",
+        "research_gap_analysis.md"
+      ],
+      "contradictions": [],
+      "required_followup": "",
+      "resource_consumption": {
+        "wall_s": 0.0,
+        "api_cost_usd": 0.0,
+        "model": "flash"
+      }
+    },
+    {
+      "agent_id": "A032",
+      "num": 32,
+      "department": "D",
+      "department_name": "Exhaustive scientific literature and prior art",
+      "role": "Latest frontier research investigator",
+      "execution_mode": "pending_run_workflow",
+      "status": "completed",
+      "findings": [
+        "# Agent A032 \u2014 Frontier LLM Routing & Budget Literature Verification Report\n\n## 0. Local Target Files Status\n- `BiCaR_scientific_audit.md` and `Project_Omega_Final_Review.pdf`: **NOT VERIFIED locally** \u2014 `read_file` returned `file does not exist` at `/Users/adityasharma/Downloads/my mtech thesis/omega_absolute/PROJECT_OMEGA_INFINITY/`, `.../omega_absolute/`, and `/Users/adityasharma/Downloads/my mtech thesis/`. In-file line citations cannot be audited without valid paths.\n\n---\n\n## 1. Paper-by-Paper Verification & Provenance Matrix\n\n| Cited Reference | Status | Provenance Tier | Exact Verified Metadata & Audit Findings |\n|---|---|---|---|\n| **ParetoBandit** (`arXiv:2604.00136`, Appendix B \"co"
+      ],
+      "supporting_evidence_ids": [
+        "verified_primary_references.md",
+        "prior_art_comparison_matrix.md",
+        "research_gap_analysis.md"
+      ],
+      "contradictions": [],
+      "required_followup": "",
+      "resource_consumption": {
+        "wall_s": 0.0,
+        "api_cost_usd": 0.0,
+        "model": "inherit"
+      }
+    },
+    {
+      "agent_id": "A033",
+      "num": 33,
+      "department": "D",
+      "department_name": "Exhaustive scientific literature and prior art",
+      "role": "Budget-constrained learning researcher",
+      "execution_mode": "pending_run_workflow",
+      "status": "completed",
+      "findings": [
+        "# Agent A033 Verification Report: Prior Art vs. BiCaR PD Pacer & Step Size\n\n## 1. Local Workspace & Literature Audit (`omega_absolute/`)\n*Note: `PROJECT_OMEGA_INFINITY/` contains no files; the active repository root is `omega_absolute/` (`/Users/adityasharma/Downloads/my mtech thesis/omega_absolute/`).*\n\n| Item | Status | Evidence & Exact Defect / Finding |\n|---|---|---|\n| **Balseiro, Lu & Mirrokni (ICML 2020 & Operations Research 2023)** | **PARTIALLY VERIFIED** *(Bib fixed; CSV & prose stale)* | **Web-verified:** ICML 2020 conference version *\"Dual Mirror Descent for Online Allocation Problems\"* (PMLR 119:613\u2013628, preprint `arXiv:2002.10421`); expanded journal version *\"The Best of Many Wo"
+      ],
+      "supporting_evidence_ids": [
+        "verified_primary_references.md",
+        "prior_art_comparison_matrix.md",
+        "research_gap_analysis.md"
+      ],
+      "contradictions": [],
+      "required_followup": "",
+      "resource_consumption": {
+        "wall_s": 0.0,
+        "api_cost_usd": 0.0,
+        "model": "flash"
+      }
+    },
+    {
+      "agent_id": "A034",
+      "num": 34,
+      "department": "D",
+      "department_name": "Exhaustive scientific literature and prior art",
+      "role": "Adaptive calibration and filtering researcher",
+      "execution_mode": "pending_run_workflow",
+      "status": "completed",
+      "findings": [
+        "# Prior-Art Verification Report (Agent A034 \u2014 Department D)\n\n## 1. Exponential Forgetting EWMA Residuals vs. Discounted Ridge (`D-LinUCB`)\n- **D-LinUCB / Weighted Linear Bandits \u2014 VERIFIED:**\n  - **Russac, Vernade, & Capp\u00e9 (NeurIPS 2019)**, *\"Weighted Linear Bandits for Non-Stationary Environments\"*, introduces **D-LinUCB**, solving online weighted regularized least squares with discount factor $\\gamma \\in (0, 1)$ and $L_2$ regularization $\\lambda > 0$.\n  - **Mathematical Structure:** Maintains a weighted Gram/design matrix (and variance-weighted counterpart $\\tilde{V}_t = \\sum_{s=1}^t \\gamma^{2(t-s)} A_s A_s^\\top + \\lambda I_d$) recursively, constructing a high-probability confidence ellips"
+      ],
+      "supporting_evidence_ids": [
+        "verified_primary_references.md",
+        "prior_art_comparison_matrix.md",
+        "research_gap_analysis.md"
+      ],
+      "contradictions": [],
+      "required_followup": "",
+      "resource_consumption": {
+        "wall_s": 0.0,
+        "api_cost_usd": 0.0,
+        "model": "flash"
+      }
+    },
+    {
+      "agent_id": "A035",
+      "num": 35,
+      "department": "D",
+      "department_name": "Exhaustive scientific literature and prior art",
+      "role": "Decision-focused machine learning researcher",
+      "execution_mode": "pending_run_workflow",
+      "status": "completed",
+      "findings": [
+        "# Agent A035 Verification Report \u2014 Decision-Focused ML Literature vs. Margin-vs-MAE Findings\n\n**Role:** Agent A035 (Decision-focused ML researcher, PROJECT OMEGA INFINITY Department D \u2014 Read-Only Verifier)\n**Workspace Inspected:** `/Users/adityasharma/Downloads/my mtech thesis/omega_absolute/` (note: no directory-listing tool was available to enumerate `PROJECT_OMEGA_INFINITY/` filenames directly; local findings below are traced directly to observed files in `omega_absolute/`).\n\n---\n\n## 1. External Literature Verification (`search_web`)\n\n| Reference | Verification Status | Verified Bibliographic Details | Verified Technical Core & Caveats |\n|---|---|---|---|\n| **Elmachtoub & Grigas (2022)** "
+      ],
+      "supporting_evidence_ids": [
+        "verified_primary_references.md",
+        "prior_art_comparison_matrix.md",
+        "research_gap_analysis.md"
+      ],
+      "contradictions": [],
+      "required_followup": "",
+      "resource_consumption": {
+        "wall_s": 0.0,
+        "api_cost_usd": 0.0,
+        "model": "flash"
+      }
+    },
+    {
+      "agent_id": "A036",
+      "num": 36,
+      "department": "D",
+      "department_name": "Exhaustive scientific literature and prior art",
+      "role": "Distribution shift and online drift researcher",
+      "execution_mode": "pending_run_workflow",
+      "status": "completed",
+      "findings": [
+        "{\n  \"agent\": \"A036\",\n  \"role\": \"Distribution shift and online drift researcher (Department D)\",\n  \"verification_summary\": {\n    \"external_literature_web_search\": \"VERIFIED\",\n    \"bicar_local_files_inspection\": \"NOT VERIFIED (toolset lacks directory listing/shell search; direct read_file probes for README.md, 00_MASTER_INDEX.md, STATE.md, BiCaR.md, SPEC.md, ARCHITECTURE.md, main.tex, MISSION.md, INDEX.md under PROJECT_OMEGA_INFINITY/ and thesis README.md returned file-not-found, and search_web found no public LLM-routing framework named BiCaR)\"\n  },\n  \"findings\": {\n    \"1_distribution_shift_and_evaluation_pitfalls\": {\n      \"status\": \"VERIFIED\",\n      \"evidence\": [\n        \"Request/data drift"
+      ],
+      "supporting_evidence_ids": [
+        "verified_primary_references.md",
+        "prior_art_comparison_matrix.md",
+        "research_gap_analysis.md"
+      ],
+      "contradictions": [],
+      "required_followup": "",
+      "resource_consumption": {
+        "wall_s": 0.0,
+        "api_cost_usd": 0.0,
+        "model": "flash"
+      }
+    },
+    {
+      "agent_id": "A037",
+      "num": 37,
+      "department": "D",
+      "department_name": "Exhaustive scientific literature and prior art",
+      "role": "Thesis and dissertation investigator",
+      "execution_mode": "pending_run_workflow",
+      "status": "completed",
+      "findings": [
+        "### Agent A037 Verification Report: Thesis/Dissertation & Empirical Router Failure Audit\n\n**Scope Audited (Read-Only):**\n- [scientific_novelty_matrix_v4.md](file:///Users/adityasharma/Downloads/my%20mtech%20thesis/omega_absolute/omega_inf_v4/reports/scientific_novelty_matrix_v4.md) (`L1\u2013L149`)\n- [literature_review_report.md](file:///Users/adityasharma/Downloads/my%20mtech%20thesis/omega_absolute/literature/literature_review_report.md) (`L1\u2013L42`)\n- Cross-checked against [citation_forensics_audit.md](file:///Users/adityasharma/Downloads/my%20mtech%20thesis/omega_absolute/literature/citation_forensics_audit.md) (`L1\u2013L143`), [thesis_survey.md](file:///Users/adityasharma/Downloads/my%20mtech%20th"
+      ],
+      "supporting_evidence_ids": [
+        "verified_primary_references.md",
+        "prior_art_comparison_matrix.md",
+        "research_gap_analysis.md"
+      ],
+      "contradictions": [],
+      "required_followup": "",
+      "resource_consumption": {
+        "wall_s": 0.0,
+        "api_cost_usd": 0.0,
+        "model": "flash"
+      }
+    },
+    {
+      "agent_id": "A038",
+      "num": 38,
+      "department": "D",
+      "department_name": "Exhaustive scientific literature and prior art",
+      "role": "Scientific citation-network investigator",
+      "execution_mode": "pending_run_workflow",
+      "status": "completed",
+      "findings": [
+        "# Citation-Network & Bibliography Forensic Report (Agent A038)\n\n**Inspected Files:**\n- `omega_absolute/literature/citation_forensics_audit.md` (L1\u2013L143)\n- `omega_absolute/omega_inf_v4/reports/scientific_novelty_matrix_v4.md` (L1\u2013L149)\n- Cross-checked against `omega_absolute/literature/literature_registry.csv` (L1\u2013L84), `omega_absolute/literature/literature_funnel.json` (L1\u2013L104), `omega_absolute/literature/search_log.md` (L1\u2013L30), `omega_absolute/literature/literature_review_report.md` (L1\u2013L42), `omega_absolute/paper/references_verified_seed.bib` (L1\u2013L581), `omega_absolute/paper/references.bib` (L1\u2013L628), `omega_absolute/paper/references_clean_pool.bib` (L1\u2013L628), `omega_absolute/experiments"
+      ],
+      "supporting_evidence_ids": [
+        "verified_primary_references.md",
+        "prior_art_comparison_matrix.md",
+        "research_gap_analysis.md"
+      ],
+      "contradictions": [],
+      "required_followup": "",
+      "resource_consumption": {
+        "wall_s": 0.0,
+        "api_cost_usd": 0.0,
+        "model": "flash"
+      }
+    },
+    {
+      "agent_id": "A039",
+      "num": 39,
+      "department": "D",
+      "department_name": "Exhaustive scientific literature and prior art",
+      "role": "Novelty collision and equivalent-method detector",
+      "execution_mode": "pending_run_workflow",
+      "status": "completed",
+      "findings": [
+        "# Agent A039 Novelty Collision & Equivalent-Method Audit Report (Department D)\n\n**Audited Sources:**\n- `/Users/adityasharma/Downloads/BiCaR_scientific_audit.md` (\u00a7E lines 67\u201380, \u00a7C\u2013D, \u00a7F, \u00a7L)\n- `/Users/adityasharma/Downloads/Project_Omega_Final_Review.pdf` (\u00a7F pp. 6\u20137, \u00a7A\u2013E, \u00a7G\u2013H, \u00a716)\n- Cross-checked against `/Users/adityasharma/Downloads/my mtech thesis/omega_absolute/validation/mathematical_foundations.md`, `/Users/adityasharma/Downloads/my mtech thesis/omega_absolute/src/theory/hijacking_theory.py`, `/Users/adityasharma/Downloads/my mtech thesis/omega_absolute/novelty/novelty_destruction_report.md`, `/Users/adityasharma/Downloads/my mtech thesis/omega_absolute/paper/references.bib`, and "
+      ],
+      "supporting_evidence_ids": [
+        "verified_primary_references.md",
+        "prior_art_comparison_matrix.md",
+        "research_gap_analysis.md"
+      ],
+      "contradictions": [],
+      "required_followup": "",
+      "resource_consumption": {
+        "wall_s": 0.0,
+        "api_cost_usd": 0.0,
+        "model": "inherit"
+      }
+    },
+    {
+      "agent_id": "A040",
+      "num": 40,
+      "department": "D",
+      "department_name": "Exhaustive scientific literature and prior art",
+      "role": "Independent literature verification adjudicator",
+      "execution_mode": "pending_run_workflow",
+      "status": "completed",
+      "findings": [
+        "Agent A040 adjudication complete. Synthesized Agents A031\u2013A039 strictly into the three deliverables inside PROJECT_OMEGA_INFINITY/03_LITERATURE_AND_NOVELTY/ with zero external repository modifications (`git status --short` = `?? PROJECT_OMEGA_INFINITY/`).\n\n- FINDING ID: A040-DELIV-01 (`verified_primary_references.md`)\n  - CLAIM: Consolidated master reference ledger with verified IDs/DOIs, exact venues/years, 4-tier provenance tags (`WEB_VERIFIED_FULL`, `WEB_VERIFIED_ABSTRACT`, `REPO_METADATA_ONLY`, `UNVERIFIED_EXTERNAL`), Balseiro fix (`arXiv:2011.10124 / DOI:10.1287/opre.2021.2242`), banned `arXiv:2604.09613` exclusion (`-> arXiv:2604.08075`), catch of `Ou et al.` / `ParetoBandit` App B / `"
+      ],
+      "supporting_evidence_ids": [
+        "verified_primary_references.md",
+        "prior_art_comparison_matrix.md",
+        "research_gap_analysis.md"
+      ],
+      "contradictions": [],
+      "required_followup": "",
+      "resource_consumption": {
+        "wall_s": 0.0,
+        "api_cost_usd": 0.0,
+        "model": "inherit"
+      }
+    },
+    {
+      "agent_id": "A041",
+      "num": 41,
+      "department": "E",
+      "department_name": "Hidden observations and mechanism discovery",
+      "role": "Hidden experimental pattern investigator",
+      "execution_mode": "pending_run_workflow",
+      "status": "completed",
+      "findings": [
+        "# Agent A041 Audit Report: Hidden Experimental Patterns Across v1\u2013v4 Tables & PDF \u00a7G\n\n**Role:** Agent 41 (`41 Hidden experimental pattern investigator`), Department E (`PROJECT OMEGA INFINITY`) \u2014 strictly read-only.  \n**Primary Sources Verified:**  \n- `PROJECT_OMEGA_INFINITY/01_RESEARCH_INTELLIGENCE/forensics_e02_x2_summary.json` (lines `109\u2013340`, `418\u2013782`)  \n- `/Users/adityasharma/Downloads/Project_Omega_Final_Review.pdf` (\u00a7Resolution, \u00a7A\u2013\u00a7E, \u00a7G, \u00a7J\u2013\u00a7L, \u00a7S)  \n- v1\u2013v4 tables & code: `validation/final_scientific_audit.md`, `results/tables/table11_master_holm_multilevel.md`, `rescue_v3/root_cau"
+      ],
+      "supporting_evidence_ids": [
+        "hidden_scientific_observations.md",
+        "mechanism_analysis.md"
+      ],
+      "contradictions": [],
+      "required_followup": "",
+      "resource_consumption": {
+        "wall_s": 0.0,
+        "api_cost_usd": 0.0,
+        "model": "flash"
+      }
+    },
+    {
+      "agent_id": "A042",
+      "num": 42,
+      "department": "E",
+      "department_name": "Hidden observations and mechanism discovery",
+      "role": "Negative-result discovery scientist",
+      "execution_mode": "pending_run_workflow",
+      "status": "completed",
+      "findings": [
+        "## Verification & File Access Status\n\n- **VERIFIED (Directly Read):**\n  - `PROJECT_OMEGA_INFINITY/01_RESEARCH_INTELLIGENCE/historical_result_analysis.md` (and `forensics_e02_x2_summary.json`, `scripts/run_forensics_and_e02.py`)\n  - `omega_inf_v4/reports/negative_results_ledger_v4.md` (resolved `v4/reports/negative_results_ledger_v4.md`)\n  - Supporting `v4`/`v3`/`src` artifacts directly cross-referenced by those files: `omega_inf_v4/reports/previous_failure_mechanisms_v4.md`, `omega_inf_v4/reports/causal_bottleneck_decomposition_v4.md`, `omega_inf_v4/reports/controller_horizon_report.md`, `omeg"
+      ],
+      "supporting_evidence_ids": [
+        "hidden_scientific_observations.md",
+        "mechanism_analysis.md"
+      ],
+      "contradictions": [],
+      "required_followup": "",
+      "resource_consumption": {
+        "wall_s": 0.0,
+        "api_cost_usd": 0.0,
+        "model": "flash"
+      }
+    },
+    {
+      "agent_id": "A043",
+      "num": 43,
+      "department": "E",
+      "department_name": "Hidden observations and mechanism discovery",
+      "role": "Cost calibration mechanism scientist",
+      "execution_mode": "pending_run_workflow",
+      "status": "completed",
+      "findings": [
+        "### Agent A043 (Department E \u2014 Cost Calibration Mechanism Scientist) Verification & Mechanism Analysis\n\n#### 0. Artifact & Epistemic Verification Scope\n- **Workspace inspected (read-only):** `/Users/adityasharma/Downloads/my mtech thesis/omega_absolute/` and `/Users/adityasharma/Downloads/my mtech thesis/omega_absolute/PROJECT_OMEGA_INFINITY/` (the latter exists as a directory, but no `TOST`, `U50`, or `Dept_E`/`A043` manifest/report files were present under probed paths).\n- **Primary code & proofs audited:** [baselines.py](file:///Users/adityasharma/Downloads/my%20mtech%20thesis/omega_absolut"
+      ],
+      "supporting_evidence_ids": [
+        "hidden_scientific_observations.md",
+        "mechanism_analysis.md"
+      ],
+      "contradictions": [],
+      "required_followup": "",
+      "resource_consumption": {
+        "wall_s": 0.0,
+        "api_cost_usd": 0.0,
+        "model": "inherit"
+      }
+    },
+    {
+      "agent_id": "A044",
+      "num": 44,
+      "department": "E",
+      "department_name": "Hidden observations and mechanism discovery",
+      "role": "Controller error-absorption investigator",
+      "execution_mode": "pending_run_workflow",
+      "status": "completed",
+      "findings": [
+        "# Agent A044 \u2014 Controller Error-Absorption Split (Verified Audit)\n\n**Primary Sources Inspected:**\n- `/Users/adityasharma/Downloads/my mtech thesis/omega_absolute/PROJECT_OMEGA_INFINITY/04_SCIENTIFIC_DISCOVERY/mathematical_derivations.md`\n- `/Users/adityasharma/Downloads/my mtech thesis/omega_absolute/PROJECT_OMEGA_INFINITY/01_RESEARCH_INTELLIGENCE/forensics_e02_x2_summary.json`\n- Companion verification sources: `04_SCIENTIFIC_DISCOVERY/math_counterexamples_verified.json`, `04_SCIENTIFIC_DISCOVERY/counterexamples.md`, `02_SCIENTIFIC_REPAIRS/src/router_repaired.py`, `01_RESEARCH_INTELLIGENCE/con"
+      ],
+      "supporting_evidence_ids": [
+        "hidden_scientific_observations.md",
+        "mechanism_analysis.md"
+      ],
+      "contradictions": [],
+      "required_followup": "",
+      "resource_consumption": {
+        "wall_s": 0.0,
+        "api_cost_usd": 0.0,
+        "model": "inherit"
+      }
+    },
+    {
+      "agent_id": "A045",
+      "num": 45,
+      "department": "E",
+      "department_name": "Hidden observations and mechanism discovery",
+      "role": "Quality predictor bottleneck investigator",
+      "execution_mode": "pending_run_workflow",
+      "status": "completed",
+      "findings": [
+        "# Agent A045 Report \u2014 Quality Predictor Bottleneck Investigation (`E02` / `X2`)\n\n**Primary Source Audited:** [`forensics_e02_x2_summary.json`](file:///Users/adityasharma/Downloads/my%20mtech%20thesis/omega_absolute/PROJECT_OMEGA_INFINITY/01_RESEARCH_INTELLIGENCE/forensics_e02_x2_summary.json)\n\n---\n\n## 1. Verification Status Summary\n\n- **VERIFIED (`quality_tournament_e02`, L694\u2013L780):**\n  - `pair_inv_corr_uncal_pooled = -0.5929` (L773)\n  - `pair_inv_corr_uncal_demeaned = -0.7834` (L774)\n  - `cal_delta_vs_none`: `intercept = -0.1253` (L776), `isotonic = -1.197` (`-1.20 pp`, L777), `platt = -0.08"
+      ],
+      "supporting_evidence_ids": [
+        "hidden_scientific_observations.md",
+        "mechanism_analysis.md"
+      ],
+      "contradictions": [],
+      "required_followup": "",
+      "resource_consumption": {
+        "wall_s": 0.0,
+        "api_cost_usd": 0.0,
+        "model": "flash"
+      }
+    },
+    {
+      "agent_id": "A046",
+      "num": 46,
+      "department": "E",
+      "department_name": "Hidden observations and mechanism discovery",
+      "role": "Cross-component interaction scientist",
+      "execution_mode": "pending_run_workflow",
+      "status": "completed",
+      "findings": [
+        "### Verification Status & Missing-File Disclosure (`Agent A046`, Department E)\n\n1. **`NOT VERIFIED` \u2014 `forensics_e02_x2_summary.json` and `v4` Unaligned-Interval Artifacts Could Not Be Located:**\n   - `/Users/adityasharma/Downloads/my mtech thesis/omega_absolute/PROJECT_OMEGA_INFINITY` exists as a directory (`read_file` returned `path is a directory, not a file`), and `omega_absolute/state/deliverable_manifest.json` (lines 1\u20131326, 264 files, timestamped 2026-11-26) contains no `PROJECT_OMEGA_INFINITY/`, `rescue_v4/`, or `forensics_e02_x2_summary.json` entries.\n   - Because this read-only envir"
+      ],
+      "supporting_evidence_ids": [
+        "hidden_scientific_observations.md",
+        "mechanism_analysis.md"
+      ],
+      "contradictions": [],
+      "required_followup": "",
+      "resource_consumption": {
+        "wall_s": 0.0,
+        "api_cost_usd": 0.0,
+        "model": "flash"
+      }
+    },
+    {
+      "agent_id": "A047",
+      "num": 47,
+      "department": "E",
+      "department_name": "Hidden observations and mechanism discovery",
+      "role": "Decision-switch and score-margin investigator",
+      "execution_mode": "pending_run_workflow",
+      "status": "completed",
+      "findings": [
+        "### Formulation: Frozen-State Same-Step Switch Logging vs. Trajectory Drift & Close-Call Conflation\n\nSource verified: `/Users/adityasharma/Downloads/my mtech thesis/omega_absolute/PROJECT_OMEGA_INFINITY/02_SCIENTIFIC_REPAIRS/src/router_repaired.py` (`_pick_on_state` L52-68, `run_repaired_router` L71-193).\n\n#### 1. Exact Mechanism in `router_repaired.py` [VERIFIED]\nAt each step $t \\in \\{0,\\dots,T-1\\}$, given pre-decision state $s_t = (\\hat{q}_t, \\lambda_t, \\text{aff}_t)$ where $\\text{aff}_t = (B_{\\text{total}} - \\sum_{\\tau<t} c_\\tau) - \\text{reserve}_t$ (L138-141) and $\\lambda_t$ is the dual pa"
+      ],
+      "supporting_evidence_ids": [
+        "hidden_scientific_observations.md",
+        "mechanism_analysis.md"
+      ],
+      "contradictions": [],
+      "required_followup": "",
+      "resource_consumption": {
+        "wall_s": 0.0,
+        "api_cost_usd": 0.0,
+        "model": "inherit"
+      }
+    },
+    {
+      "agent_id": "A048",
+      "num": 48,
+      "department": "E",
+      "department_name": "Hidden observations and mechanism discovery",
+      "role": "Boundary-condition and extreme-regime scientist",
+      "execution_mode": "pending_run_workflow",
+      "status": "completed",
+      "findings": [
+        "STATUS: BLOCKED / NOT VERIFIED (Target summary files could not be located with `read_file` alone; no directory-listing, glob, grep, or shell tool is available in this environment.)\n\n1. MISSING TARGET FILES & TOOL GAP:\n- Verified directory exists: `/Users/adityasharma/Downloads/my mtech thesis/omega_absolute/PROJECT_OMEGA_INFINITY` (`read_file` returned `path is a directory, not a file`).\n- Target files `x1_repair_summary.json` and `forensics_e02_x2_summary.json` are NOT listed in `/Users/adityasharma/Downloads/my mtech thesis/omega_absolute/state/deliverable_manifest.json` (264 files, generate"
+      ],
+      "supporting_evidence_ids": [
+        "hidden_scientific_observations.md",
+        "mechanism_analysis.md"
+      ],
+      "contradictions": [],
+      "required_followup": "",
+      "resource_consumption": {
+        "wall_s": 0.0,
+        "api_cost_usd": 0.0,
+        "model": "flash"
+      }
+    },
+    {
+      "agent_id": "A049",
+      "num": 49,
+      "department": "E",
+      "department_name": "Hidden observations and mechanism discovery",
+      "role": "Unexpected scientific observation investigator",
+      "execution_mode": "pending_run_workflow",
+      "status": "completed",
+      "findings": [
+        "# Agent A049 (Department E \u2014 Unexpected Scientific Observation Investigator) Audit Synthesis\n\n**Scope & Tooling Disclosure:** Read-only audit across all directly accessible files in `omega_absolute/`. Note: `omega_absolute/PROJECT_OMEGA_INFINITY/` exists as a directory, but without a directory-listing or search tool (`read_file` only), arbitrary agent filenames inside `PROJECT_OMEGA_INFINITY/` could not be enumerated; every finding below is strictly verified against the directly inspected `omega_absolute/` artifacts, and prompt-cited items not found in those files are explicitly tagged `NOT VE"
+      ],
+      "supporting_evidence_ids": [
+        "hidden_scientific_observations.md",
+        "mechanism_analysis.md"
+      ],
+      "contradictions": [],
+      "required_followup": "",
+      "resource_consumption": {
+        "wall_s": 0.0,
+        "api_cost_usd": 0.0,
+        "model": "inherit"
+      }
+    },
+    {
+      "agent_id": "A050",
+      "num": 50,
+      "department": "E",
+      "department_name": "Hidden observations and mechanism discovery",
+      "role": "Scientific mechanism integration architect",
+      "execution_mode": "pending_run_workflow",
+      "status": "completed",
+      "findings": [
+        "Synthesized Agents A041-A049 strictly inside PROJECT_OMEGA_INFINITY/04_SCIENTIFIC_DISCOVERY/ into:\n1. /Users/adityasharma/Downloads/my mtech thesis/omega_absolute/PROJECT_OMEGA_INFINITY/04_SCIENTIFIC_DISCOVERY/hidden_scientific_observations.md (HSO-01..HSO-11 + A041-A049 reconciliation)\n2. /Users/adityasharma/Downloads/my mtech thesis/omega_absolute/PROJECT_OMEGA_INFINITY/04_SCIENTIFIC_DISCOVERY/mechanism_analysis.md (MECH-01..MECH-07 linking Eq. 1-5 to empirical behavior)\n3. /Users/adityasharma/Downloads/my mtech thesis/omega_absolute/PROJECT_OMEGA_INFINITY/04_SCIENTIFIC_DISCOVERY/competing_e"
+      ],
+      "supporting_evidence_ids": [
+        "hidden_scientific_observations.md",
+        "mechanism_analysis.md",
+        "competing_explanations.md"
+      ],
+      "contradictions": [],
+      "required_followup": "",
+      "resource_consumption": {
+        "wall_s": 0.0,
+        "api_cost_usd": 0.0,
+        "model": "inherit"
+      }
+    },
+    {
+      "agent_id": "A051",
+      "num": 51,
+      "department": "F",
+      "department_name": "Genuine novelty and scientific invention",
+      "role": "Independent research gap discovery scientist",
+      "execution_mode": "pending_run_workflow",
+      "status": "completed",
+      "findings": [
+        "# Agent A051 \u2014 Non-Colliding Empirical & Diagnostic Hypotheses (N01\u2013N16)\n\n**Agent Role:** Agent A051 (Independent Research Gap Discovery Scientist, `PROJECT OMEGA INFINITY` Department F)  \n**Official Thesis Title (Unchanged):** *\"Online Cost Calibration for Budget-Constrained Multi-LLM Routing: A Theoretical and Empirical Study of Price Drift, Domain Shift, and Predictor Strength\"* ([mtech_thesis.md#L1](file:///Users/adityasharma/Downloads/my%20mtech%20thesis/omega_absolute/thesis/mtech_thesis.md#L1))  \n**Primary Grounding Artifacts:** [research_gap_analysis.md](file:///Users/adityasharma/Down"
+      ],
+      "supporting_evidence_ids": [
+        "exploratory_hypotheses.md",
+        "novelty_candidate_registry.md"
+      ],
+      "contradictions": [],
+      "required_followup": "",
+      "resource_consumption": {
+        "wall_s": 0.0,
+        "api_cost_usd": 0.0,
+        "model": "inherit"
+      }
+    },
+    {
+      "agent_id": "A052",
+      "num": 52,
+      "department": "F",
+      "department_name": "Genuine novelty and scientific invention",
+      "role": "Empirical novelty scientist",
+      "execution_mode": "pending_run_workflow",
+      "status": "completed",
+      "findings": [
+        "# Empirical Novelty Hypothesis & Phase-Diagram Specification (Department F \u2014 Agent A052)\n\n**Workspace Grounding:** `/Users/adityasharma/Downloads/my mtech thesis/omega_absolute/` (Note: `/Users/adityasharma/Downloads/my mtech thesis/omega_absolute/PROJECT_OMEGA_INFINITY/` contains no pre-existing charter/ledger files; N01/N05/N06/N10 are newly specified here against verified `omega_absolute` theory, code, and diagnostic outputs.)\n\n---\n\n## 0. Epistemic Grounding & Verified Empirical Gap\n\n### VERIFIED Baseline Facts (Directly Observed in `omega_absolute`)\n1. **Cost-Accuracy Decoupling (`Diag 3`,"
+      ],
+      "supporting_evidence_ids": [
+        "exploratory_hypotheses.md",
+        "novelty_candidate_registry.md"
+      ],
+      "contradictions": [],
+      "required_followup": "",
+      "resource_consumption": {
+        "wall_s": 0.0,
+        "api_cost_usd": 0.0,
+        "model": "inherit"
+      }
+    },
+    {
+      "agent_id": "A053",
+      "num": 53,
+      "department": "F",
+      "department_name": "Genuine novelty and scientific invention",
+      "role": "Methodological innovation scientist",
+      "execution_mode": "pending_run_workflow",
+      "status": "completed",
+      "findings": [
+        "# Department F \u2014 Methodological Innovation Evaluation (Agent A053)\n\n**Scope Audited:** `/Users/adityasharma/Downloads/my mtech thesis/omega_absolute/` (strictly read-only inspection of `src/`, `experiments/`, `rescue/`, `rescue_v3/`, `results/tables/`, `validation/`, `paper/`).\n\n---\n\n## 1. Evaluation of the Four Protocol-Level & Evaluation Innovations\n\n| Innovation | Status | Observed Implementation & Quantitative Evidence | Exact Defects / Gaps |\n|---|---|---|---|\n| **1. Matched Common Realized-Spend Support** | **VERIFIED** *(with reporting omission)* | **Three complementary mechanisms imple"
+      ],
+      "supporting_evidence_ids": [
+        "exploratory_hypotheses.md",
+        "novelty_candidate_registry.md"
+      ],
+      "contradictions": [],
+      "required_followup": "",
+      "resource_consumption": {
+        "wall_s": 0.0,
+        "api_cost_usd": 0.0,
+        "model": "flash"
+      }
+    },
+    {
+      "agent_id": "A054",
+      "num": 54,
+      "department": "F",
+      "department_name": "Genuine novelty and scientific invention",
+      "role": "Minimal algorithmic invention scientist",
+      "execution_mode": "pending_run_workflow",
+      "status": "completed",
+      "findings": [
+        "# N13 Investigation Verdict (Agent A054 \u2014 Minimal Algorithmic Invention & Occam's Razor Screening)\n\n**Executive Conclusion (`VERIFIED`):** **NO \u2014 no additional algorithmic modification, switching heuristic, or abstaining/gating rule is worth adding as a general algorithmic layer beyond `q_hat - lam * c_tilde` + tuned fixed `eta` (`0.02`) + optional `EWMA-PM` (2 scalars/arm).**\n\nEvery candidate modification either:\n1. **Actively degrades accuracy** (`OSPR` OOD shrinkage/abstention, `Hull-Pruned-PD`, `Naive-Greedy-Label-PD`, `EMA-Pacer`, `Pathwise-Pacer`, `BiCaR-Hier` on tariff shocks),\n2. **Fai"
+      ],
+      "supporting_evidence_ids": [
+        "exploratory_hypotheses.md",
+        "novelty_candidate_registry.md"
+      ],
+      "contradictions": [],
+      "required_followup": "",
+      "resource_consumption": {
+        "wall_s": 0.0,
+        "api_cost_usd": 0.0,
+        "model": "inherit"
+      }
+    },
+    {
+      "agent_id": "A055",
+      "num": 55,
+      "department": "F",
+      "department_name": "Genuine novelty and scientific invention",
+      "role": "Decision-margin innovation specialist",
+      "execution_mode": "pending_run_workflow",
+      "status": "completed",
+      "findings": [
+        "# Department F \u2014 N02 / N07 Formalization & E06 Falsification Protocol (Agent A055)\n\n## 0. Verification & Grounding Scope\n- **VERIFIED (Code & Empirical Baseline in `omega_absolute/`):**\n  - Routing decision rule, `EWMA-PM` ($\\gamma_{\\mathrm{pm}}=0.95$, $\\mu_{\\mathrm{pm}}=2.0$, $\\hat{\\delta}_{t,m}\\in[-2.2, 2.5]$, `clip_y=3.0`), `PD-Base` (`eta=0.02`), and soft ex-ante reserve guard (`enforce_hard_cap`): [`src/routing/baselines.py`](file:///Users/adityasharma/Downloads/my%20mtech%20thesis/omega_absolute/src/routing/baselines.py#L61-L265), [`src/routing/policies.py`](file:///Users/adityasharma/Do"
+      ],
+      "supporting_evidence_ids": [
+        "exploratory_hypotheses.md",
+        "novelty_candidate_registry.md"
+      ],
+      "contradictions": [],
+      "required_followup": "",
+      "resource_consumption": {
+        "wall_s": 0.0,
+        "api_cost_usd": 0.0,
+        "model": "inherit"
+      }
+    },
+    {
+      "agent_id": "A056",
+      "num": 56,
+      "department": "F",
+      "department_name": "Genuine novelty and scientific invention",
+      "role": "Relative cost-error innovation scientist",
+      "execution_mode": "pending_run_workflow",
+      "status": "completed",
+      "findings": [
+        "# Formalized Hypotheses N03 & N04 (`E05/X5` Predictions) \u2014 Department F (Agent A056)\n\n**Scope & Epistemic Policy:** Mathematical structure, baseline implementations, and historical Suite 4A/S2B/S3B anchors below are **VERIFIED** directly in `omega_absolute/`. The `E05/X5` perturbation sweeps ($\\kappa \\in \\{0.5, 2, 4\\}$ and cross-arm spread $\\sigma \\in \\{0.25, 0.5, 1.0\\}$) are **PROSPECTIVE PREDICTIONS (NOT YET EXECUTED)**; no files were modified and no new `E05/X5` simulations were run.\n\n---\n\n## 1. Exact Multiplicative Cost-Error Decomposition\n\nFor query $x_t \\in \\mathcal{X}$ and model $m \\in "
+      ],
+      "supporting_evidence_ids": [
+        "exploratory_hypotheses.md",
+        "novelty_candidate_registry.md"
+      ],
+      "contradictions": [],
+      "required_followup": "",
+      "resource_consumption": {
+        "wall_s": 0.0,
+        "api_cost_usd": 0.0,
+        "model": "inherit"
+      }
+    },
+    {
+      "agent_id": "A057",
+      "num": 57,
+      "department": "F",
+      "department_name": "Genuine novelty and scientific invention",
+      "role": "Feedback-information innovation scientist",
+      "execution_mode": "pending_run_workflow",
+      "status": "completed",
+      "findings": [
+        "# Agent A057 (Department F \u2014 Feedback-Information Innovation Scientist)\n## Formalized Hypotheses Around N08 / N09: Information-Class Hierarchy, `public_tariff_informed`, Residual Output-Token Uncertainty, and Passive Cut Blindness (`U50`)\n\n> **Epistemic Tagging Policy:** Every claim below explicitly distinguishes **VERIFIED** (code/data directly observed in `omega_absolute/`), **EXPLORATORY** (post-hoc diagnostic in `rescue_v3/`), and **NOT VERIFIED / PROPOSED** (new N08/N09 hypotheses and unimplemented information classes). No unexecuted tests, unverified numbers, or external citations are fa"
+      ],
+      "supporting_evidence_ids": [
+        "exploratory_hypotheses.md",
+        "novelty_candidate_registry.md"
+      ],
+      "contradictions": [],
+      "required_followup": "",
+      "resource_consumption": {
+        "wall_s": 0.0,
+        "api_cost_usd": 0.0,
+        "model": "flash"
+      }
+    },
+    {
+      "agent_id": "A058",
+      "num": 58,
+      "department": "F",
+      "department_name": "Genuine novelty and scientific invention",
+      "role": "Practical scientific innovation specialist",
+      "execution_mode": "pending_run_workflow",
+      "status": "completed",
+      "findings": [
+        "# Formalized Practical Deployment Hypotheses (N11 / N12 / N14) \u2014 PROJECT OMEGA INFINITY (Department F)\n\n> **Scope & Epistemic Hygiene:** Strictly read-only synthesis & adversarial verification grounded exclusively in verified artifacts of `/Users/adityasharma/Downloads/my mtech thesis/omega_absolute/`. Status tags distinguish **VERIFIED** (confirmed by code, theorem, or confirmatory test), **PARTIALLY VERIFIED**, **EXPLORATORY** (post-hoc / non-pre-specified diagnostics), and **NOT VERIFIED** (analytical bounds or unexecuted empirical regimes). Notice that no charter files exist under `PROJECT"
+      ],
+      "supporting_evidence_ids": [
+        "exploratory_hypotheses.md",
+        "novelty_candidate_registry.md"
+      ],
+      "contradictions": [],
+      "required_followup": "",
+      "resource_consumption": {
+        "wall_s": 0.0,
+        "api_cost_usd": 0.0,
+        "model": "flash"
+      }
+    },
+    {
+      "agent_id": "A059",
+      "num": 59,
+      "department": "F",
+      "department_name": "Genuine novelty and scientific invention",
+      "role": "Unconventional alternative research direction explorer",
+      "execution_mode": "pending_run_workflow",
+      "status": "completed",
+      "findings": [
+        "# Department F (A059) \u2014 Unconventional Alternative Research Directions (N14 / N15 / N16): Null & Negative-Result Compendium + Calibration-Blindness Mechanism\n\n**Agent:** `A059` (Unconventional alternative research direction explorer, Dept. F)  \n**Trigger Condition Addressed:** Fresh `P1` finds `EWMA-PM - identity < +0.25 pp` even under shift (where `identity` is uncalibrated `PD-Base` pass-through `mode=\"none\"`, `c_eff = C_hat`, in `src/routing/bicar.py:173-174` and `src/routing/baselines.py:195-196`).  \n**Epistemic Labeling Policy:** Every claim below separates **VERIFIED** (directly observed"
+      ],
+      "supporting_evidence_ids": [
+        "exploratory_hypotheses.md",
+        "novelty_candidate_registry.md"
+      ],
+      "contradictions": [],
+      "required_followup": "",
+      "resource_consumption": {
+        "wall_s": 0.0,
+        "api_cost_usd": 0.0,
+        "model": "inherit"
+      }
+    },
+    {
+      "agent_id": "A060",
+      "num": 60,
+      "department": "F",
+      "department_name": "Genuine novelty and scientific invention",
+      "role": "Novelty tournament director",
+      "execution_mode": "pending_run_workflow",
+      "status": "completed",
+      "findings": [
+        "Phase VI Weighted Novelty Tournament and Phase VII Pre-Experimental Falsification completed by Agent A060.\n\nFILES WRITTEN (strictly inside PROJECT_OMEGA_INFINITY/):\n1. 04_SCIENTIFIC_DISCOVERY/exploratory_hypotheses.md (279 lines; 36 structured hypotheses H01\u2013H36 with assumptions, predictions, competing explanations, falsification criteria, and epistemic status).\n2. 03_LITERATURE_AND_NOVELTY/novelty_candidate_registry.md (69 lines; 12-candidate Phase VI weighted tournament table + top 3 advancing candidates C01, C02, C03 + Phase VII falsification gates).\n3. 03_LITERATURE_AND_NOVELTY/rejected_no"
+      ],
+      "supporting_evidence_ids": [
+        "novelty_candidate_registry.md",
+        "rejected_novelty_candidates.md",
+        "final_novelty_justification.md"
+      ],
+      "contradictions": [],
+      "required_followup": "",
+      "resource_consumption": {
+        "wall_s": 0.0,
+        "api_cost_usd": 0.0,
+        "model": "inherit"
+      }
+    },
+    {
+      "agent_id": "A061",
+      "num": 61,
+      "department": "G",
+      "department_name": "Actual experimentation and computational execution",
+      "role": "Experimental architecture designer",
+      "execution_mode": "pending_run_workflow",
+      "status": "completed",
+      "findings": [
+        "Audited fresh_exposure_audit.json, prereg.yaml, and on-disk fresh parquet files. Verified exact file sizes (2,224,931 bytes for xroutebench_generic_fresh.parquet; 3,094,084 bytes for llmrouterbench_untouched20_fresh.parquet), exact SHA-256 digests via shasum -a 256 (03a19331efcfd770a5fc71bef4a9c377e96a7f33cc79d12d426c46c450456374 and a505b00d762d2c270b3f3d0c70e3f27d08b398c95a1c7ce5925d359b5b2711d9), MIT licenses, filtered row counts (8,216->4,323 and 6,190->5,725), min domain sizes >=250 (arc_challenge=293, emorynlp=696), and zero overlap (hash_ov=0, core_stem100_ov=0, shingle10_ov=0). Noted missing splits key for LLMRouterBench-Untouched20 in fresh_exposure_audit.json."
+      ],
+      "supporting_evidence_ids": [
+        "experiment_report_omega_infinity.md"
+      ],
+      "contradictions": [],
+      "required_followup": "",
+      "resource_consumption": {
+        "wall_s": 0.0,
+        "api_cost_usd": 0.0,
+        "model": "flash"
+      }
+    },
+    {
+      "agent_id": "A062",
+      "num": 62,
+      "department": "G",
+      "department_name": "Actual experimentation and computational execution",
+      "role": "Scientific preregistration specialist",
+      "execution_mode": "pending_run_workflow",
+      "status": "completed",
+      "findings": [
+        "Audited fresh_exp_common.py and run_e04_fresh_confirmation.py. Verified strictly disjoint StratifiedShuffleSplit partitions using fresh seeds [404, 505, 606], train-only fitting of TfidfVectorizer(max_features=800, ngram_range=(1,2)), TruncatedSVD(n_components<=16), StandardScaler, all Q/C/out_tok predictors, zero online Q_true leakage, and train-only shock arm selection (select_train_only_shock: 2 up at 4.0x, 2 down at 0.25x; F-P0-03 fix)."
+      ],
+      "supporting_evidence_ids": [
+        "experiment_report_omega_infinity.md"
+      ],
+      "contradictions": [],
+      "required_followup": "",
+      "resource_consumption": {
+        "wall_s": 0.0,
+        "api_cost_usd": 0.0,
+        "model": "flash"
+      }
+    },
+    {
+      "agent_id": "A063",
+      "num": 63,
+      "department": "G",
+      "department_name": "Actual experimentation and computational execution",
+      "role": "Fresh dataset acquisition investigator",
+      "execution_mode": "pending_run_workflow",
+      "status": "completed",
+      "findings": [
+        "Audited prereg.yaml, e04_fresh_summary.json, table1_fresh_lever_hierarchy.csv, and run_e04_fresh_confirmation.py. Verified exact numerical parity across all 8 rows of table1_fresh_lever_hierarchy.csv and e04_fresh_summary.json, equal 6-point id_val eta grid [0.001..0.05], and ValTuned eta vs PD-Base(0.02) LODO+Shift (-0.8074 pp, 12 clusters, Wilcoxon p=0.4769). Identified defects: tune_eta_on_val hardcodes identity calibrator (frozen ValTunedFixed), and LODO omits GlobalMean/DomainMean/kNN/Ridge/HistGBR/Random2ModelMix/StaticLambda reporting."
+      ],
+      "supporting_evidence_ids": [
+        "experiment_report_omega_infinity.md"
+      ],
+      "contradictions": [],
+      "required_followup": "",
+      "resource_consumption": {
+        "wall_s": 0.0,
+        "api_cost_usd": 0.0,
+        "model": "flash"
+      }
+    },
+    {
+      "agent_id": "A064",
+      "num": 64,
+      "department": "G",
+      "department_name": "Actual experimentation and computational execution",
+      "role": "Reproducible data preparation engineer",
+      "execution_mode": "pending_run_workflow",
+      "status": "completed",
+      "findings": [
+        "Audited prereg.yaml, e04_fresh_summary.json, and e04b_e05b_summary.json. Verified EP1..EP4 exact cluster counts (11/12/2/2/13; xRouteBench-Generic|gsm8k dropped from EWMA vs None LODO due to zero common-spend support), TOST p-values (all equivalent_at_005=false, including ID+Stationary tost_p=0.3060), EP2 ID DiD (+0.5205 pp EWMA-PM; +0.5578 pp BiCaR-Shared), QxEWMA 4-way interaction (+0.0414 pp, n=10, Wilcoxon p=0.9219), E04b T=1000 results (ID Stat -0.2306 pp tost_p=0.4070; ID Shift +0.7655 pp; LLMRouterBench-only 3-domain LODO +3.0381 pp), P1 decision verdict REGIME_LIMITED_OR_NULL, and C01 vs C02 gate triggering pivot to C02_Verified_Null_and_Negative_Result_Compendium."
+      ],
+      "supporting_evidence_ids": [
+        "experiment_report_omega_infinity.md"
+      ],
+      "contradictions": [],
+      "required_followup": "",
+      "resource_consumption": {
+        "wall_s": 0.0,
+        "api_cost_usd": 0.0,
+        "model": "inherit"
+      }
+    },
+    {
+      "agent_id": "A065",
+      "num": 65,
+      "department": "G",
+      "department_name": "Actual experimentation and computational execution",
+      "role": "Competitive baseline implementation engineer",
+      "execution_mode": "pending_run_workflow",
+      "status": "completed",
+      "findings": [
+        "Audited e05_mechanism_summary.json, e04b_e05b_summary.json, and run_e05_absorption_mechanism.py. Verified exact mean_br invariance across uniform_kappa_{0.5,2.0,4.0} for TariffInformed (0.9243), TrueC [ORACLE] (0.9119), and StaticLambda_Safe (0.9449, noting proportional b_target scaling cancels kappa algebraically in E05), hetero_arm_sigma_{0.25,0.5,1.0} vs unrecoverable iid_noise_sigma_{0.25,0.5,1.0}, 5-knot matched-spend E05b results across 9 scenarios, and unselected_cut_015x (U50) where TariffInformed leads (+0.7222 pp E05; +1.3768 pp E05b) while EWMA-PM captures most of the gain (+0.6746 pp E05; +1.2123 pp E05b) and BiCaR-Shared underperforms (+0.0278 pp / -0.4583 pp)."
+      ],
+      "supporting_evidence_ids": [
+        "experiment_report_omega_infinity.md"
+      ],
+      "contradictions": [],
+      "required_followup": "",
+      "resource_consumption": {
+        "wall_s": 0.0,
+        "api_cost_usd": 0.0,
+        "model": "inherit"
+      }
+    },
+    {
+      "agent_id": "A066",
+      "num": 66,
+      "department": "G",
+      "department_name": "Actual experimentation and computational execution",
+      "role": "Factorial experiment execution scientist",
+      "execution_mode": "pending_run_workflow",
+      "status": "completed",
+      "findings": [
+        "Audited e04_fresh_summary.json and table2_safety_and_switches.csv. Verified all 6 policy rows and 11 fields match identically, E06 frozen-state zero-switch invariant (e06_zero_switch_count=76, e06_zero_switch_max_abs_dq=0.0 <= 1e-12), 3-way switch decomposition (EWMA-PM 0.1753 = 0.1547 score + 0.0027 elig + 0.0179 fb; BiCaR-Shared 0.1075 = 0.1052 + 0.0022 + 0.0001; TariffInformed 0.0), and Diag 3 MAE separation (all_arms_log_mae: TariffInformed 0.4937 < EWMA-PM 0.6303 < None 0.7998 < BiCaR-Shared 1.0139 vs pd_arms_log_mae: EWMA-PM 0.3923 < TariffInformed 0.5538 < BiCaR-Shared 0.6018 < ValTuned|None 1.1807). Noted omission of prereg L68 rank correlation/margin-bin aggregates from summary JSON."
+      ],
+      "supporting_evidence_ids": [
+        "experiment_report_omega_infinity.md"
+      ],
+      "contradictions": [],
+      "required_followup": "",
+      "resource_consumption": {
+        "wall_s": 0.0,
+        "api_cost_usd": 0.0,
+        "model": "flash"
+      }
+    },
+    {
+      "agent_id": "A067",
+      "num": 67,
+      "department": "G",
+      "department_name": "Actual experimentation and computational execution",
+      "role": "Mechanism and causal experiment scientist",
+      "execution_mode": "pending_run_workflow",
+      "status": "completed",
+      "findings": [
+        "Audited e05_mechanism_summary.json, e05_tail_safety.csv, e04_fresh_summary.json, and e04_fp07_sensitivity.csv. Verified RepairedGuard_TrainP99 fails to improve overrun_gt_105_rate over Guard_RunningCheapest (both 0.1111) while worsening max_trace_br (1.1698 vs 1.0561) and lowering mean_quality_pp (69.9251 vs 70.0889), confirming Prop 5 tail risk without hard token caps. Verified F-P0-07 sensitivity: retuning eta recovers +0.1570 pp for Platt (-0.6636 -> -0.5066 pp) and +0.5650 pp for Isotonic (-1.4271 -> -0.8621 pp), but both remain net negative vs Uncal."
+      ],
+      "supporting_evidence_ids": [
+        "experiment_report_omega_infinity.md"
+      ],
+      "contradictions": [],
+      "required_followup": "",
+      "resource_consumption": {
+        "wall_s": 0.0,
+        "api_cost_usd": 0.0,
+        "model": "flash"
+      }
+    },
+    {
+      "agent_id": "A068",
+      "num": 68,
+      "department": "G",
+      "department_name": "Actual experimentation and computational execution",
+      "role": "Novelty-specific experiment execution scientist",
+      "execution_mode": "pending_run_workflow",
+      "status": "completed",
+      "findings": [
+        "Audited e08_e09_timing_summary.json, e08_ablations.csv (48 rows), tables, and figures fig1-fig4. Verified CPU timing (xRouteBench-Generic: 3.6221 feat + 0.2116 step = 3.8337 ms/q, 1.689 s train; LLMRouterBench-Untouched20: 9.5434 feat + 0.2141 step = 9.7575 ms/q, 1.302 s train), peak RSS 262.79 MB, gamma_pm/reg_pm switching tradeoffs, and reserve_guard spend reduction at bf=0.10 on LLMRouterBench (1.0290->1.0009 BR). Noted minor figure defects (fig1 right title clip; fig2 omits iid_noise_sigma_0.5) and aggregate-only RSS."
+      ],
+      "supporting_evidence_ids": [
+        "experiment_report_omega_infinity.md"
+      ],
+      "contradictions": [],
+      "required_followup": "",
+      "resource_consumption": {
+        "wall_s": 0.0,
+        "api_cost_usd": 0.0,
+        "model": "flash"
+      }
+    },
+    {
+      "agent_id": "A069",
+      "num": 69,
+      "department": "G",
+      "department_name": "Actual experimentation and computational execution",
+      "role": "Robustness and ablation engineer",
+      "execution_mode": "pending_run_workflow",
+      "status": "completed",
+      "findings": [
+        "Audited prereg.yaml, e04_fresh_summary.json, e05_mechanism_summary.json, e04b_e05b_summary.json, and final_novelty_justification.md. Verified strict Tier-1 Blind / Tier-2 TariffInformed / Tier-3 [ORACLE] separation. Flagged metadata defect: prereg.yaml L52 explicitly labels shock_rule_train_only counterfactual, whereas summary JSONs and final_novelty_justification.md contain zero occurrences of 'counterfactual'; rectified via explicit counterfactual labeling throughout the final report."
+      ],
+      "supporting_evidence_ids": [
+        "experiment_report_omega_infinity.md"
+      ],
+      "contradictions": [],
+      "required_followup": "",
+      "resource_consumption": {
+        "wall_s": 0.0,
+        "api_cost_usd": 0.0,
+        "model": "inherit"
+      }
+    },
+    {
+      "agent_id": "A070",
+      "num": 70,
+      "department": "G",
+      "department_name": "Actual experimentation and computational execution",
+      "role": "Computational efficiency and resource supervisor",
+      "execution_mode": "pending_run_workflow",
+      "status": "completed",
+      "findings": [
+        "Synthesized A061-A069 audits and directly verified prereg.yaml, fresh_exposure_audit.json, e04_fresh_summary.json, e04b_e05b_summary.json, e05_mechanism_summary.json, e08_e09_timing_summary.json, e08_ablations.csv, e05_tail_safety.csv, e04_fp07_sensitivity.csv, table1/table2, fig1-fig4, and on-disk SHA-256 digests. Recorded elapsed_s=528.08 as exact sum of directly observed runtime summaries (e05_mechanism_summary.json 220.13 s + e04b_e05b_summary.json 307.95 s; e04_fresh_summary.json logged 0.0 s via --summarize-only). Wrote experiment_report_omega_infinity.md and dept_G_checkpoint.json."
+      ],
+      "supporting_evidence_ids": [
+        "experiment_report_omega_infinity.md",
+        "dept_G_checkpoint.json"
+      ],
+      "contradictions": [],
+      "required_followup": "",
+      "resource_consumption": {
+        "wall_s": 0.0,
+        "api_cost_usd": 0.0,
+        "model": "inherit"
+      }
+    },
+    {
+      "agent_id": "A071",
+      "num": 71,
+      "department": "H",
+      "department_name": "Statistics, validation and independent reproduction",
+      "role": "Statistical independence and pseudoreplication investigator",
+      "execution_mode": "pending_run_workflow",
+      "status": "completed",
+      "findings": [
+        "Audited reproduce_omega_infinity.py, reproduce_x3_summary.json, and requirements_pinned.txt. Verified reproduce_x3_summary.json outputs (status=PASS, datasets_verified=14, x1_max_feasible_trace_br=1.0000000000002502, x2_ewma_pd_pp=0.0736, x4_max_abs_diff=6.667843360785852e-17, x5b_max_abs_diff=6.665132855354639e-17, tol=1e-09) and 13 pinned packages. Flagged docstring contradictions: verify_x1_and_x2 performs zero raw-parquet recomputation and checks X2 at 1e-4 (not 1e-9); verify_x5b_slice docstring says bf=0.15 while code runs bf=0.10. Live script re-execution not run in Dept H."
+      ],
+      "supporting_evidence_ids": [
+        "clean_room_reproduction.md",
+        "reproduce_x3_summary.json"
+      ],
+      "contradictions": [],
+      "required_followup": "",
+      "resource_consumption": {
+        "wall_s": 0.0,
+        "api_cost_usd": 0.0,
+        "model": "flash"
+      }
+    },
+    {
+      "agent_id": "A072",
+      "num": 72,
+      "department": "H",
+      "department_name": "Statistics, validation and independent reproduction",
+      "role": "Statistical inference specialist",
+      "execution_mode": "pending_run_workflow",
+      "status": "completed",
+      "findings": [
+        "Audited all_datasets_sha256_lock.json, fresh_exposure_audit.json, and acquire_all_datasets.py. Verified 14/14 manifest alignment across files and verified bit-for-bit on-disk SHA-256 checksums for both fresh confirmatory parquets via shasum -a 256 (03a19331efcfd770a5fc71bef4a9c377e96a7f33cc79d12d426c46c450456374 and a505b00d762d2c270b3f3d0c70e3f27d08b398c95a1c7ce5925d359b5b2711d9). Flagged defects: acquire_all_datasets.py --verify-only recomputes and overwrites the lock for the 12 legacy files without asserting prior hashes; only 2/14 have pinned HF commits; constituent sub-benchmark licenses are unverified."
+      ],
+      "supporting_evidence_ids": [
+        "dataset_provenance.md",
+        "fresh_exposure_audit.json"
+      ],
+      "contradictions": [],
+      "required_followup": "",
+      "resource_consumption": {
+        "wall_s": 0.0,
+        "api_cost_usd": 0.0,
+        "model": "flash"
+      }
+    },
+    {
+      "agent_id": "A073",
+      "num": 73,
+      "department": "H",
+      "department_name": "Statistics, validation and independent reproduction",
+      "role": "Practical equivalence and statistical power specialist",
+      "execution_mode": "pending_run_workflow",
+      "status": "completed",
+      "findings": [
+        "Audited filter_fresh_zero_overlap.py, fresh_exp_common.py, fresh_exposure_audit.json, and forensics_e02_x2_summary.json. Verified fresh_exposure_audit.json internal arithmetic (8216->4323, 6190->5725, min domain >=250, 0 post-filter overlaps), fresh seeds [404, 505, 606], strictly train-only TF-IDF/SVD/StandardScaler/predictors/shock selection, and zero online Q_true leakage. Flagged firewall boundaries: strided 10-word shingling (step 4/3/2) does not guarantee catching unaligned 10-word matches, and prompts <35 normalized chars and <10 words rely solely on exact hash."
+      ],
+      "supporting_evidence_ids": [
+        "exposure_audit.md",
+        "fresh_exposure_audit.json"
+      ],
+      "contradictions": [],
+      "required_followup": "",
+      "resource_consumption": {
+        "wall_s": 0.0,
+        "api_cost_usd": 0.0,
+        "model": "inherit"
+      }
+    },
+    {
+      "agent_id": "A074",
+      "num": 74,
+      "department": "H",
+      "department_name": "Statistics, validation and independent reproduction",
+      "role": "Multiple-comparison and false-discovery specialist",
+      "execution_mode": "pending_run_workflow",
+      "status": "completed",
+      "findings": [
+        "Audited mathematical_derivations.md and math_counterexamples_verified.json. Verified core 5 equations, Obs 1(1-2) affine/pacing invariance, Scoped Scalar Threshold Proposition (replacing legacy Theorem 1), zero-switch polytope algebra, BiCaR-Hier gauge null space, explicit withdrawal table, and c2 (and c1 allocation outcome). Noted c3/c4/c5 raw arrays are absent from JSON and flagged two prose caveats: Consequence 4 forced-fallback match is not automatic from P^o, and router_repaired.py L157 handles fb_cal or fb_uncal while L159 has third-arm eligibility bleed (fixed in fresh_exp_common.py)."
+      ],
+      "supporting_evidence_ids": [
+        "mathematical_verification.md"
+      ],
+      "contradictions": [],
+      "required_followup": "",
+      "resource_consumption": {
+        "wall_s": 0.0,
+        "api_cost_usd": 0.0,
+        "model": "inherit"
+      }
+    },
+    {
+      "agent_id": "A075",
+      "num": 75,
+      "department": "H",
+      "department_name": "Statistics, validation and independent reproduction",
+      "role": "Effect-size and practical-significance investigator",
+      "execution_mode": "pending_run_workflow",
+      "status": "completed",
+      "findings": [
+        "Audited stats_repaired.py, e04_fresh_summary.json, and forensics_e02_x2_summary.json. Verified monotone_frontier, single shared [lo, hi] interval interpolation, cluster/family aggregation, LOFO ranges, exact binomial sign tests, Wilcoxon tests, and TOST (+/-0.30 pp). Flagged defects: common_interval_multi_contrast omits docstring-promised exclusion counts; [lo, hi]/width/span_frac are absent from e04_fresh_summary.json; n=2 ID contrasts have df=1 and minimum two-sided p=0.50; ep3_lever_Q_x_EWMA_interaction_lodo omits clusters dict; wins >1e-9 vs nz >1e-12 mismatch."
+      ],
+      "supporting_evidence_ids": [
+        "statistical_verification.md",
+        "e04_fresh_summary.json"
+      ],
+      "contradictions": [],
+      "required_followup": "",
+      "resource_consumption": {
+        "wall_s": 0.0,
+        "api_cost_usd": 0.0,
+        "model": "inherit"
+      }
+    },
+    {
+      "agent_id": "A076",
+      "num": 76,
+      "department": "H",
+      "department_name": "Statistics, validation and independent reproduction",
+      "role": "Sensitivity and generalization specialist",
+      "execution_mode": "pending_run_workflow",
+      "status": "completed",
+      "findings": [
+        "Audited tariff_repaired.py and e05_mechanism_summary.json. Verified Tier-2 compute_public_tariff_informed_cost formula and input guards and verified TrueC [ORACLE] explicit labeling across all 22 scenario x predictor blocks in e05_mechanism_summary.json. Flagged defects: tariff_repaired.py implements only Tier-2 returning a raw ndarray with no Tier-1/Tier-3 enforcement or tag; e05_mechanism_summary.json omits explicit Tier-1/Tier-2 and counterfactual metadata labels; E05 b_target scaling cancels kappa algebraically in StaticLambda_Safe."
+      ],
+      "supporting_evidence_ids": [
+        "mathematical_verification.md",
+        "e05_mechanism_summary.json"
+      ],
+      "contradictions": [],
+      "required_followup": "",
+      "resource_consumption": {
+        "wall_s": 0.0,
+        "api_cost_usd": 0.0,
+        "model": "flash"
+      }
+    },
+    {
+      "agent_id": "A077",
+      "num": 77,
+      "department": "H",
+      "department_name": "Statistics, validation and independent reproduction",
+      "role": "Dataset provenance and historical exposure auditor",
+      "execution_mode": "pending_run_workflow",
+      "status": "completed",
+      "findings": [
+        "Audited lp_oracle_repaired.py, static_lambda_repaired.py, and x1_repair_summary.json. Verified x1_repair_summary.json LP feasibility (444 feasible, 16 infeasible, max_mean_br=1.0000000000001785, max_trace_br=1.0000000000002502, 0 >1.000001) and breakpoint + log-grid static-lambda design. Flagged code defects: silent Stage 2 LP fallback to res1.x with status=optimal when tol=0.0; missing M==0 check; 25,000-breakpoint subsampling and unscaled 1e-12 tie tolerance. Empirical StaticLambda X1 results not in x1_repair_summary.json."
+      ],
+      "supporting_evidence_ids": [
+        "mathematical_verification.md",
+        "x1_repair_summary.json"
+      ],
+      "contradictions": [],
+      "required_followup": "",
+      "resource_consumption": {
+        "wall_s": 0.0,
+        "api_cost_usd": 0.0,
+        "model": "flash"
+      }
+    },
+    {
+      "agent_id": "A078",
+      "num": 78,
+      "department": "H",
+      "department_name": "Statistics, validation and independent reproduction",
+      "role": "Independent clean-room replication engineer",
+      "execution_mode": "pending_run_workflow",
+      "status": "completed",
+      "findings": [
+        "Audited router_repaired.py, e05_mechanism_summary.json, and e04_fresh_summary.json. Verified explicit argmin(c_guard) fallback, E06 zero-switch invariance (76 cases, max_abs_dq=0.0), EP4 switch decomposition, and RepairedGuard_TrainP99 falsification in E05 (overrun_gt_105_rate=0.1111 vs 0.1111, max_trace_br=1.1698 vs 1.0561, mean_quality_pp=69.9251 vs 70.0889). Flagged router_repaired.py defects: unvalidated guard_mult, eligible vs fallback tie-breaking asymmetry, downward-latching reserve minimum, and L159 third-arm eligibility bleed."
+      ],
+      "supporting_evidence_ids": [
+        "mathematical_verification.md",
+        "e04_fresh_summary.json",
+        "e05_mechanism_summary.json"
+      ],
+      "contradictions": [],
+      "required_followup": "",
+      "resource_consumption": {
+        "wall_s": 0.0,
+        "api_cost_usd": 0.0,
+        "model": "flash"
+      }
+    },
+    {
+      "agent_id": "A079",
+      "num": 79,
+      "department": "H",
+      "department_name": "Statistics, validation and independent reproduction",
+      "role": "Independent result reconstruction scientist",
+      "execution_mode": "pending_run_workflow",
+      "status": "completed",
+      "findings": [
+        "Audited prereg.yaml, experiment_report_omega_infinity.md, and verified_primary_references.md. Verified pre-committed protocol parity, P1 decision execution (REGIME_LIMITED_OR_NULL, p1_passes=false) and C01->C02 fallback, strict arXiv:2604.09613 ban (replaced by arXiv:2604.08075), and Balseiro et al. standardization on arXiv:2011.10124 / DOI:10.1287/opre.2021.2242 (2023 OR) vs ICML 2020 arXiv:2002.10421. Git lock commit bd63f6995431b1d5c32f9a794abc96229938f08e not checked via git log in Dept H."
+      ],
+      "supporting_evidence_ids": [
+        "clean_room_reproduction.md"
+      ],
+      "contradictions": [],
+      "required_followup": "",
+      "resource_consumption": {
+        "wall_s": 0.0,
+        "api_cost_usd": 0.0,
+        "model": "flash"
+      }
+    },
+    {
+      "agent_id": "A080",
+      "num": 80,
+      "department": "H",
+      "department_name": "Statistics, validation and independent reproduction",
+      "role": "Scientific verification adjudicator",
+      "execution_mode": "pending_run_workflow",
+      "status": "completed",
+      "findings": [
+        "Synthesized A071-A079 audits strictly from verified files (reproduce_x3_summary.json, e04_fresh_summary.json, e05_mechanism_summary.json, x1_repair_summary.json, fresh_exposure_audit.json) plus direct inspection of Dept H source scripts, math derivations/counterexamples, preregistration/literature ledgers, and on-disk SHA-256 verification of both fresh confirmatory parquets. Recorded elapsed_s=0.0 without fabrication because A071-A079 workflow wall-clock telemetry was not supplied. Wrote clean_room_reproduction.md, dataset_provenance.md, exposure_audit.md, mathematical_verification.md, statistical_verification.md, and dept_H_checkpoint.json."
+      ],
+      "supporting_evidence_ids": [
+        "clean_room_reproduction.md",
+        "dataset_provenance.md",
+        "exposure_audit.md",
+        "mathematical_verification.md",
+        "statistical_verification.md",
+        "dept_H_checkpoint.json"
+      ],
+      "contradictions": [],
+      "required_followup": "",
+      "resource_consumption": {
+        "wall_s": 0.0,
+        "api_cost_usd": 0.0,
+        "model": "inherit"
+      }
+    },
+    {
+      "agent_id": "A081",
+      "num": 81,
+      "department": "I",
+      "department_name": "Research simplicity, practicality and student mastery",
+      "role": "Complete research complexity reduction architect",
+      "execution_mode": "pending_run_workflow",
+      "status": "completed",
+      "findings": [
+        "Assigned in dept_i_workflow.py to design the <180-line minimal 5-equation budget-paced router from router_repaired.py, tariff_repaired.py, and mathematical_derivations.md. Upstream text report was not passed into A090's context; the implemented 164-line result is directly observed on disk in 07_FINAL_RESEARCH/minimal_final_router.py."
+      ],
+      "supporting_evidence_ids": [
+        "minimal_final_router.py"
+      ],
+      "contradictions": [],
+      "required_followup": "",
+      "resource_consumption": {
+        "wall_s": 0.0,
+        "api_cost_usd": 0.0,
+        "model": "inherit"
+      }
+    },
+    {
+      "agent_id": "A082",
+      "num": 82,
+      "department": "I",
+      "department_name": "Research simplicity, practicality and student mastery",
+      "role": "Algorithm simplification specialist",
+      "execution_mode": "pending_run_workflow",
+      "status": "completed",
+      "findings": [
+        "Synthesized revised thesis & companion paper architecture keeping the official thesis title unchanged while pivoting from failed C01 conjunctive confirmation (P1 = REGIME_LIMITED_OR_NULL, p1_passes = false) to C02_Verified_Null_and_Negative_Result_Compendium (NOV-FINAL-02, Rank #2, 8.485/10, Validity 9.1/10) enriched by retained C01 invariants (E06 zero-switch polytope & E05/E05b three-way cost-absorption split)."
+      ],
+      "supporting_evidence_ids": [
+        "revised_manuscript_and_corrections.md",
+        "final_novelty_justification.md",
+        "experiment_report_omega_infinity.md"
+      ],
+      "contradictions": [],
+      "required_followup": "",
+      "resource_consumption": {
+        "wall_s": 0.0,
+        "api_cost_usd": 0.0,
+        "model": "inherit"
+      }
+    },
+    {
+      "agent_id": "A083",
+      "num": 83,
+      "department": "I",
+      "department_name": "Research simplicity, practicality and student mastery",
+      "role": "Mathematical accessibility specialist",
+      "execution_mode": "pending_run_workflow",
+      "status": "completed",
+      "findings": [
+        "Compiled read-only file-by-file retraction & replacement blueprint for future human-approved edits to README.md, thesis/, paper/, synopsis/, viva/, learning_guide/, literature/, and validation/, enforcing the zero-tolerance ban on withdrawn arXiv:2604.09613 (replaced by canonical arXiv:2604.08075 Liu2026DualPool) and standardizing Balseiro, Lu & Mirrokni on arXiv:2011.10124 / DOI:10.1287/opre.2021.2242 (2023 OR) separate from ICML 2020 arXiv:2002.10421."
+      ],
+      "supporting_evidence_ids": [
+        "revised_manuscript_and_corrections.md",
+        "contradiction_registry.md",
+        "verified_primary_references.md",
+        "clean_room_reproduction.md"
+      ],
+      "contradictions": [],
+      "required_followup": "",
+      "resource_consumption": {
+        "wall_s": 0.0,
+        "api_cost_usd": 0.0,
+        "model": "flash"
+      }
+    },
+    {
+      "agent_id": "A084",
+      "num": 84,
+      "department": "I",
+      "department_name": "Research simplicity, practicality and student mastery",
+      "role": "Experiment reduction and redundancy investigator",
+      "execution_mode": "pending_run_workflow",
+      "status": "completed",
+      "findings": [
+        "Assigned in dept_i_workflow.py to design Level-1 student intuition and analogies from mechanism_analysis.md, mathematical_derivations.md, and experiment_report_omega_infinity.md. Upstream text report was not passed into A090's context and no 08_STUDENT_MASTERY files were on disk at checkpoint time."
+      ],
+      "supporting_evidence_ids": [
+        "dept_i_workflow.py"
+      ],
+      "contradictions": [],
+      "required_followup": "",
+      "resource_consumption": {
+        "wall_s": 0.0,
+        "api_cost_usd": 0.0,
+        "model": "flash"
+      }
+    },
+    {
+      "agent_id": "A085",
+      "num": 85,
+      "department": "I",
+      "department_name": "Research simplicity, practicality and student mastery",
+      "role": "Practical deployment and financial relevance evaluator",
+      "execution_mode": "pending_run_workflow",
+      "status": "completed",
+      "findings": [
+        "Assigned in dept_i_workflow.py to design Level-2 exact math and algorithm derivations of Eqs. (1)-(5), scale invariance, zero-switch polytope, and negative-result mechanisms. Upstream text report was not passed into A090's context and no 08_STUDENT_MASTERY files were on disk at checkpoint time."
+      ],
+      "supporting_evidence_ids": [
+        "dept_i_workflow.py"
+      ],
+      "contradictions": [],
+      "required_followup": "",
+      "resource_consumption": {
+        "wall_s": 0.0,
+        "api_cost_usd": 0.0,
+        "model": "inherit"
+      }
+    },
+    {
+      "agent_id": "A086",
+      "num": 86,
+      "department": "I",
+      "department_name": "Research simplicity, practicality and student mastery",
+      "role": "M.Tech research suitability supervisor",
+      "execution_mode": "pending_run_workflow",
+      "status": "completed",
+      "findings": [
+        "Assigned in dept_i_workflow.py to design Level-3 viva defense Q&A scripts and hand-calculable numerical worked examples. Upstream text report was not passed into A090's context and no 08_STUDENT_MASTERY files were on disk at checkpoint time."
+      ],
+      "supporting_evidence_ids": [
+        "dept_i_workflow.py"
+      ],
+      "contradictions": [],
+      "required_followup": "",
+      "resource_consumption": {
+        "wall_s": 0.0,
+        "api_cost_usd": 0.0,
+        "model": "inherit"
+      }
+    },
+    {
+      "agent_id": "A087",
+      "num": 87,
+      "department": "I",
+      "department_name": "Research simplicity, practicality and student mastery",
+      "role": "Scientific narrative and research coherence architect",
+      "execution_mode": "pending_run_workflow",
+      "status": "completed",
+      "findings": [
+        "Audited U52 sole-authorship contradictions and U53 Option-2 viva staleness against ai_assistance_disclosure_audit.md and contradiction_registry.md; drafted the institutional AI-assistance & multi-agent execution disclosure template (covering main through PROJECT_OMEGA_INFINITY) and 4-point oral defense checklist without modifying any external submission files."
+      ],
+      "supporting_evidence_ids": [
+        "revised_manuscript_and_corrections.md",
+        "ai_assistance_disclosure_audit.md",
+        "contradiction_registry.md"
+      ],
+      "contradictions": [],
+      "required_followup": "",
+      "resource_consumption": {
+        "wall_s": 0.0,
+        "api_cost_usd": 0.0,
+        "model": "flash"
+      }
+    },
+    {
+      "agent_id": "A088",
+      "num": 88,
+      "department": "I",
+      "department_name": "Research simplicity, practicality and student mastery",
+      "role": "First-principles student learning specialist",
+      "execution_mode": "pending_run_workflow",
+      "status": "completed",
+      "findings": [
+        "Directly observed 07_FINAL_RESEARCH/minimal_final_router.py on disk (164 lines, self-contained 5-equation budget-paced router with PerModelEWMA, explicit argmin(c_guard) fallback, frozen-state 3-way switch attribution, and inline __main__ self-test assertions). Script execution was not separately invoked by A090."
+      ],
+      "supporting_evidence_ids": [
+        "minimal_final_router.py"
+      ],
+      "contradictions": [],
+      "required_followup": "",
+      "resource_consumption": {
+        "wall_s": 0.0,
+        "api_cost_usd": 0.0,
+        "model": "inherit"
+      }
+    },
+    {
+      "agent_id": "A089",
+      "num": 89,
+      "department": "I",
+      "department_name": "Research simplicity, practicality and student mastery",
+      "role": "Hostile viva preparation specialist",
+      "execution_mode": "pending_run_workflow",
+      "status": "completed",
+      "findings": [
+        "Completed in parallel within dept_i_workflow.py (task-2017 done, 080f37f3-94ca-4efe-a4c8-75b8a958b6b0); wrote all three mastery guides in 08_STUDENT_MASTERY/ (level1_intuition_guide.md 14K, level2_math_and_algorithms.md 21K, level3_viva_defense_and_worked_examples.md 17K)."
+      ],
+      "supporting_evidence_ids": [
+        "level1_intuition_guide.md",
+        "level2_math_and_algorithms.md",
+        "level3_viva_defense_and_worked_examples.md"
+      ],
+      "contradictions": [],
+      "required_followup": "",
+      "resource_consumption": {
+        "wall_s": 0.0,
+        "api_cost_usd": 0.0,
+        "model": "inherit"
+      }
+    },
+    {
+      "agent_id": "A090",
+      "num": 90,
+      "department": "I",
+      "department_name": "Research simplicity, practicality and student mastery",
+      "role": "Publication readiness evaluator",
+      "execution_mode": "pending_run_workflow",
+      "status": "completed",
+      "findings": [
+        "Directly read experiment_report_omega_infinity.md, e04_fresh_summary.json, e04b_e05b_summary.json, e05_mechanism_summary.json, clean_room_reproduction.md, and supporting Dept A-E/H artifacts (prereg.yaml, mathematical_derivations.md, mechanism_analysis.md, counterexamples.md, final_novelty_justification.md, rejected_novelty_candidates.md, verified_primary_references.md, contradiction_registry.md, ai_assistance_disclosure_audit.md, x1_repair_summary.json). Recorded elapsed_s=0.0 without fabrication because A081-A089 wall-clock telemetry was not supplied. Wrote final_research_synthesis.md, revised_manuscript_and_corrections.md, and dept_I_checkpoint.json strictly inside PROJECT_OMEGA_INFINITY."
+      ],
+      "supporting_evidence_ids": [
+        "final_research_synthesis.md",
+        "revised_manuscript_and_corrections.md",
+        "dept_I_checkpoint.json"
+      ],
+      "contradictions": [],
+      "required_followup": "",
+      "resource_consumption": {
+        "wall_s": 0.0,
+        "api_cost_usd": 0.0,
+        "model": "inherit"
+      }
+    },
+    {
+      "agent_id": "A091",
+      "num": 91,
+      "department": "J",
+      "department_name": "Independent hostile scientific examination",
+      "role": "Hostile novelty reviewer",
+      "execution_mode": "pending_run_workflow",
+      "status": "completed",
+      "findings": [
+        "Hostile NeurIPS/ICML Reviewer #1 (Novelty & Prior Art). Recommended Reject/Strong Weak-Reject for NeurIPS/ICML main track unless residual novelty inflation between final_novelty_justification.md and final_research_synthesis.md is excised and missing 2026 dynamic baselines are run; upheld C02 enriched by scoped C01 mechanics for M.Tech thesis after pruning surviving overclaims (1,500-char workflow payload preserved verbatim in hostile_review_reports.md)."
+      ],
+      "supporting_evidence_ids": [
+        "hostile_review_reports.md",
+        "scientific_disagreement_resolutions.md"
+      ],
+      "contradictions": [],
+      "required_followup": "",
+      "resource_consumption": {
+        "wall_s": 0.0,
+        "api_cost_usd": 0.0,
+        "model": "inherit"
+      }
+    },
+    {
+      "agent_id": "A092",
+      "num": 92,
+      "department": "J",
+      "department_name": "Independent hostile scientific examination",
+      "role": "Hostile methodological reviewer",
+      "execution_mode": "pending_run_workflow",
+      "status": "completed",
+      "findings": [
+        "Hostile NeurIPS/ICML Reviewer #2 (Empirical Soundness & Baselines). Recommended Reject for confirmatory validation of online cost calibration while endorsing pivot to C02; flagged n=2/n=3 vacuous hypothesis tests, silent LODO baseline omissions, E05 proportional b_target scaling artifact, and silently broken DomainMean LODO baseline (1,500-char workflow payload preserved verbatim in hostile_review_reports.md)."
+      ],
+      "supporting_evidence_ids": [
+        "hostile_review_reports.md",
+        "scientific_disagreement_resolutions.md"
+      ],
+      "contradictions": [],
+      "required_followup": "",
+      "resource_consumption": {
+        "wall_s": 0.0,
+        "api_cost_usd": 0.0,
+        "model": "inherit"
+      }
+    },
+    {
+      "agent_id": "A093",
+      "num": 93,
+      "department": "J",
+      "department_name": "Independent hostile scientific examination",
+      "role": "Hostile mathematical reviewer",
+      "execution_mode": "pending_run_workflow",
+      "status": "completed",
+      "findings": [
+        "Hostile Mathematics & Theory Adversary. Audited mathematical_derivations.md, math_counterexamples_verified.json, x1_repair_summary.json, router_repaired.py, lp_oracle_repaired.py, static_lambda_repaired.py, verify_math_counterexamples.py, and counterexamples.md (1,500-char workflow payload preserved verbatim in hostile_review_reports.md)."
+      ],
+      "supporting_evidence_ids": [
+        "hostile_review_reports.md",
+        "scientific_disagreement_resolutions.md"
+      ],
+      "contradictions": [],
+      "required_followup": "",
+      "resource_consumption": {
+        "wall_s": 0.0,
+        "api_cost_usd": 0.0,
+        "model": "inherit"
+      }
+    },
+    {
+      "agent_id": "A094",
+      "num": 94,
+      "department": "J",
+      "department_name": "Independent hostile scientific examination",
+      "role": "Hostile statistical reviewer",
+      "execution_mode": "pending_run_workflow",
+      "status": "completed",
+      "findings": [
+        "Hostile Statistical & Reproducibility Reviewer. Rated PARTIALLY VERIFIED / METHODOLOGICALLY COMPROMISED; attacked LODO training-set and shock-vector correlation violating i.i.d. cluster assumptions in stats_repaired.py, n=2/n=3 power, common-spend interval omissions, and clean-room reproduction scope limits (1,500-char workflow payload preserved verbatim in hostile_review_reports.md)."
+      ],
+      "supporting_evidence_ids": [
+        "hostile_review_reports.md",
+        "scientific_disagreement_resolutions.md"
+      ],
+      "contradictions": [],
+      "required_followup": "",
+      "resource_consumption": {
+        "wall_s": 0.0,
+        "api_cost_usd": 0.0,
+        "model": "inherit"
+      }
+    },
+    {
+      "agent_id": "A095",
+      "num": 95,
+      "department": "J",
+      "department_name": "Independent hostile scientific examination",
+      "role": "Hostile dataset and leakage reviewer",
+      "execution_mode": "pending_run_workflow",
+      "status": "completed",
+      "findings": [
+        "Critical M.Tech External Thesis Examiner. Delivered NOT READY \u2014 CONDITIONAL REJECTION PENDING MANDATORY REPAIRS & INDEPENDENT EXECUTION: zero modifications applied to README.md, thesis/, paper/, synopsis/, viva/, learning_guide/, literature/, validation/, or author_omega/; U52 AI-disclosure violated on submission disk; independent candidate execution pending (1,500-char workflow payload preserved verbatim in hostile_review_reports.md)."
+      ],
+      "supporting_evidence_ids": [
+        "hostile_review_reports.md",
+        "scientific_disagreement_resolutions.md",
+        "final_recommendations.md"
+      ],
+      "contradictions": [],
+      "required_followup": "",
+      "resource_consumption": {
+        "wall_s": 0.0,
+        "api_cost_usd": 0.0,
+        "model": "inherit"
+      }
+    },
+    {
+      "agent_id": "A096",
+      "num": 96,
+      "department": "J",
+      "department_name": "Independent hostile scientific examination",
+      "role": "Hostile practicality reviewer",
+      "execution_mode": "pending_run_workflow",
+      "status": "completed",
+      "findings": [
+        "Quantitative Rating & Before/After Scorecard Auditor. Compared baseline main/9514d571 vs repaired PROJECT_OMEGA_INFINITY (bd63f6995431b1d5c32f9a794abc96229938f08e), explicitly penalizing unapplied external submission edits (1,500-char workflow payload preserved verbatim in hostile_review_reports.md; full 30-dimension 3-column table adjudicated in before_and_after_ratings.md)."
+      ],
+      "supporting_evidence_ids": [
+        "hostile_review_reports.md",
+        "before_and_after_ratings.md"
+      ],
+      "contradictions": [],
+      "required_followup": "",
+      "resource_consumption": {
+        "wall_s": 0.0,
+        "api_cost_usd": 0.0,
+        "model": "inherit"
+      }
+    },
+    {
+      "agent_id": "A097",
+      "num": 97,
+      "department": "J",
+      "department_name": "Independent hostile scientific examination",
+      "role": "Independent M.Tech examiner",
+      "execution_mode": "pending_run_workflow",
+      "status": "completed",
+      "findings": [
+        "Contradiction & Claim-Discipline Inspector. Confirmed 0 affirmative citations of withdrawn arXiv:2604.09613 inside final_research_synthesis.md, experiment_report_omega_infinity.md, and revised_manuscript_and_corrections.md (noting 9 active legacy violations remain outside PROJECT_OMEGA_INFINITY awaiting human approval), and flagged counterfactual metadata omission in summary JSONs (1,500-char workflow payload preserved verbatim in hostile_review_reports.md)."
+      ],
+      "supporting_evidence_ids": [
+        "hostile_review_reports.md",
+        "scientific_disagreement_resolutions.md"
+      ],
+      "contradictions": [],
+      "required_followup": "",
+      "resource_consumption": {
+        "wall_s": 0.0,
+        "api_cost_usd": 0.0,
+        "model": "inherit"
+      }
+    },
+    {
+      "agent_id": "A098",
+      "num": 98,
+      "department": "J",
+      "department_name": "Independent hostile scientific examination",
+      "role": "Independent reproducibility examiner",
+      "execution_mode": "pending_run_workflow",
+      "status": "completed",
+      "findings": [
+        "Industry Systems & Cost-Efficiency Reviewer. Issued NO-GO FOR PRODUCTION EWMA-PM / RESERVE GUARD: EWMA-PM fails P1 (-0.1443 pp median, xRouteBench -1.1378 pp, T=1000 stationary -0.2306 pp) while injecting 17.53% request churn; TrainP99 fails tail caps (max_trace_br 1.1698); minimal_final_router.py is an offline batch simulator (1,500-char workflow payload preserved verbatim in hostile_review_reports.md)."
+      ],
+      "supporting_evidence_ids": [
+        "hostile_review_reports.md",
+        "scientific_disagreement_resolutions.md",
+        "executive_scientific_verdict.md"
+      ],
+      "contradictions": [],
+      "required_followup": "",
+      "resource_consumption": {
+        "wall_s": 0.0,
+        "api_cost_usd": 0.0,
+        "model": "inherit"
+      }
+    },
+    {
+      "agent_id": "A099",
+      "num": 99,
+      "department": "J",
+      "department_name": "Independent hostile scientific examination",
+      "role": "Evidence-based scientific disagreement resolver",
+      "execution_mode": "pending_run_workflow",
+      "status": "completed",
+      "findings": [
+        "Negative-Results & Non-Negotiable 30 Q&A Auditor. Verified P1 null & C01->C02 pivot (e04_fresh_summary.json:570-576) and cross-checked N01-N11 negative findings and defense Q&A evidence traces across Dept A-I files (1,500-char workflow payload preserved verbatim in hostile_review_reports.md)."
+      ],
+      "supporting_evidence_ids": [
+        "hostile_review_reports.md",
+        "non_negotiable_qa_30.md"
+      ],
+      "contradictions": [],
+      "required_followup": "",
+      "resource_consumption": {
+        "wall_s": 0.0,
+        "api_cost_usd": 0.0,
+        "model": "inherit"
+      }
+    },
+    {
+      "agent_id": "A100",
+      "num": 100,
+      "department": "J",
+      "department_name": "Independent hostile scientific examination",
+      "role": "Supreme scientific adjudicator",
+      "execution_mode": "pending_run_workflow",
+      "status": "completed",
+      "findings": [
+        "Directly verified e04_fresh_summary.json, e04b_e05b_summary.json, e05_mechanism_summary.json, x1_repair_summary.json, fresh_exposure_audit.json, clean_room_reproduction.md, e04_fresh_curves.csv, run_e04_fresh_confirmation.py, run_e05_absorption_mechanism.py, fresh_exp_common.py, e08_e09_timing_summary.json, reproduce_x3_summary.json, and supporting Dept A-I artifacts. Executed live self-test of minimal_final_router.py (PASSED) and verified prereg lock commit bd63f6995431b1d5c32f9a794abc96229938f08e via git log -1. Recorded elapsed_s=0.0 without fabrication because A091-A099 wall-clock telemetry was not supplied. Wrote all 7 required Department J files strictly inside PROJECT_OMEGA_INFINITY."
+      ],
+      "supporting_evidence_ids": [
+        "hostile_review_reports.md",
+        "scientific_disagreement_resolutions.md",
+        "executive_scientific_verdict.md",
+        "before_and_after_ratings.md",
+        "non_negotiable_qa_30.md",
+        "final_recommendations.md",
+        "dept_J_checkpoint.json"
+      ],
+      "contradictions": [],
+      "required_followup": "",
+      "resource_consumption": {
+        "wall_s": 0.0,
+        "api_cost_usd": 0.0,
+        "model": "inherit"
+      }
+    }
+  ],
+  "updated_at": "2026-11-27T20:08:59.661954",
+  "completed_agents": 100
+}

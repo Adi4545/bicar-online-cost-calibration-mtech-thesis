@@ -1,0 +1,68 @@
+# Contradiction Registry (Verified Numerical, Code, Provenance & Manuscript Contradictions)
+
+**Audit Authority:** `PROJECT OMEGA INFINITY` / Department A (`A003`, `A005`, `A006`, `A007`, `A008`, `A009`, `A010`)
+**Primary Sources:** `forensics_e02_x2_summary.json`, `BiCaR_scientific_audit.md` (§C, §F, §H, §L), `Project_Omega_Final_Review.pdf` (`U01–U53`), `omega_inf_v4/reports/`, and direct source-code inspection.
+
+---
+
+## 1. Manuscript & Headline Contradictions (`README.md`, `thesis/`, `paper/`, `synopsis/`)
+
+| ID | Contradicted Claim & Location | Verified Code / CSV / Forensics Reality | Status | Exact Trace |
+|---|---|---|---|---|
+| **C01** | Central premise: `"online receipt-based cost calibration (BiCaR) improves budget-constrained routing"` (`README.md:1,14-28`; `thesis/mtech_thesis.md:1,249-268`; `paper/research_paper.md:12,228`). | Under tuned pacing (`horizon_sqrt` / `pd_damped`), `EWMA-PM` vs `None` is `+0.0872 pp` (`[-0.0689, +0.2764]`, $p_{\text{TOST}}=0.0139$) and `+0.0736 pp` (`[-0.0703, +0.2123]`, $p_{\text{TOST}}=0.0032$)—statistically equivalent to zero within $\pm 0.30\text{ pp}$. `BiCaR-Shared` is `+0.2158 pp` (`[-0.0105, +0.5494]`, $p=0.3118$ NS). Quality prediction (`+1.68 pp` vs `OldQ`) and step-size damping (`+0.46 pp`) drive routing gains. | **CONTRADICTED** (`U01`) | `forensics_e02_x2_summary.json:169-323`; `Project_Omega_Final_Review.pdf` `U01`, §A |
+| **C02** | `"+1.64 pp over EWMA-PM"` (`RB_MBPP_mixed`) & `"6/7 virgin (+0.414 pp)"` (`README.md:25`; `thesis/mtech_thesis.md:65,1184,1226`; `paper/research_paper.md:293,309,349`). | `"+1.64 pp"` was measured against mistuned `PD-Base` ($\eta=0.02$) in `9` places; `RB:MBPP` (`ridge_dense`) is a single-dataset outlier (`hgb` v3 `BiCaR-Shared - EWMA-PM = -0.0524 pp`; v4 `factorial_2x3_eval.csv` LODO `29/58`, $p_{\text{Holm}}=1.0$). The 7 "virgin" holdouts fail global Holm (`p_Holm=0.5156` in `paper/research_paper.md:293,309`; 42-test global `p_Holm=0.328`). | **CONTRADICTED** (`U40`) | `omega_inf_v4/reports/scientific_claim_verification_ledger.md:20`; `factorial_2x3_and_trainp99_report.md:107`; `Project_Omega_Final_Review.pdf` `U40` |
+| **C03** | Zero `v2`–`v4` results in thesis/paper/synopsis/README (`thesis/`, `paper/`, `synopsis/`, `README.md`). | `grep` counts for `v2`–`v4` results (`ExtraTrees`, `horizon_sqrt`, `EWMA` TOST null, `E_Q_Proxy` retraction, `Probe20` failure) equal `0` across all four primary submission documents. | **CONTRADICTED** (`U42`) | `Project_Omega_Final_Review.pdf` §A, `U42` |
+| **C04** | `"Virgin"`, `"sealed"`, `"strictly unseen"` holdouts (`README.md:25`; `thesis/mtech_thesis.md:1184`; `omega_inf_v4/reports/*.md`; `reproduce_v4.py:410`). | `SPROUT` & `RouterBench` `{202,303}` ran in `path_b`/`v2`/`v3`; `AutoBench Sealed25` ran in `v2/v3 EV4A`; `R2/xRoute seed=202` ran in `v3 EV1A/EV1B` (`100%` seed-202 prior exposure); `Frontier Held25` overlaps prior exposed sets (`853/1075` reported in Wave 1; `79.35%`); `FusionBench PartialTest` shares `122/126` stems with `ThinkTest`. | **CONTRADICTED** (`U23`, `F-P0-02`) | `omega_inf_v4/reports/dataset_provenance_audit_v4.md:63-87`; `forensics_e02_x2_summary.json:109-135`; `BiCaR_scientific_audit.md:87` |
+| **C05** | `E_Q_Proxy` (`v3 D1`) is a zero-shot predictable quality ceiling (`+2.05 pp` overall, `+8.08 pp` FB LODO, `+4.03 pp` RB LODO) and `87.5%` (`+16.47 pp`) of `TrueQ - E_Q_Proxy` is irreducible Bernoulli noise. | `fit_oof_eq_proxy` pools `[tr, va, te, ood]` via `KFold(shuffle=True)` with domain/subdataset OHE and empirical `dom_means`, leaking **`68.5%`** overall (`95.0%` FB LODO, `112.8%` RB LODO, `60.8%` SPROUT LODO). Furthermore, `fit_oof_eq_proxy` uses weak lexical/SVD features (`0.28%–5.53%` ID MSE gain over Ridge), conflating missing semantic capacity with irreducible Bayes noise. | **CONTRADICTED / RETRACTED** (`U22`, `F-P0-01`) | `omega_inf_v3/experiments/exp_d1_oracle_headroom.py:135-241,495-496`; `omega_inf_v4/reports/eq_proxy_oracle_audit.md:5-6,56-93`; `BiCaR_scientific_audit.md:86` |
+| **C06** | `Theorem 1` proves every scalar pacer incurs positive regret whenever $\rho_m(x)$ varies heterogeneously; `Obs 1(3)` claims zero asymptotic regret (`README.md:17`; `thesis/mtech_thesis.md:63,475-488,517-542`; `validation/mathematical_foundations.md:180-221`). | Direct counterexample (`BiCaR_scientific_audit.md:94,204`; `math_counterexamples_verified.json:c1`): heterogeneous ratios (`[1,2]` pred vs `[2,3],[5,6]` actual, gains `0.8, 0.2`, $B=8$) achieve zero regret at $\lambda=0.5$. Proof requires $\hat{q}_m=q_m$, binding expected budget, crossed perceived thresholds, and $\lambda_t \perp x_t$. Constant-step PD has $\mathrm{Var}(\lambda_t)>0$ (`c5` verified `2.5e-5`), proving stationarity rather than zero regret. | **CONTRADICTED** (`U07`, `U08`, `F-P0-09`) | `validation/mathematical_foundations.md:180-221`; `math_counterexamples_verified.json:2-59,98-101`; `BiCaR_scientific_audit.md:94,204` |
+| **C07** | `"Budget-constrained"` routing & `TrainP99` hard-budget safety (`README.md:1`; `paper/research_paper.md:22`; `factorial_2x3_and_trainp99_report.md:147-157`). | Guard uses `1.15x` slack on predicted costs (`horizon_pacing.py:389`), static `prior_c_mean[cheapest_idx]` fallback (`L285`), and falls back to unconstrained `scores` when no arm passes (`L391-396`). Tight-budget max spend ratio still hits **`1.5792x`** (`R2Bench_Tight`), **`1.1217x`–`2.1352x`** (`Frontier_Tight`), and **`3.32x`** across v4 logs (`U06`, `U14`, `U41`). | **CONTRADICTED** (`U14`, `U41`, `F-P0-10`) | `omega_inf_v4/src/controllers/horizon_pacing.py:285,366-399`; `src/routing/policies.py:341-345,375-380`; `BiCaR_scientific_audit.md:50,95` |
+
+---
+
+## 2. Curve-Level vs. Cluster-Level & Outlier Sensitivity Contradictions
+
+| Contrast | Curve-Level Claim (`v4` Reports) | Cluster / Family / Outlier-Adjusted Reality | Exact Source |
+|---|---|---|---|
+| **`EWMA_vs_None \| horizon_sqrt`** | `n=150`: `+0.2131 pp` (main effect `+0.1825 pp`, $p_{\text{Holm}}=3.54\times 10^{-5}$) | **`n=20` clusters:** **`+0.0872 pp`**, CI `[-0.0689, +0.2764]`, `wilcoxon_p=0.2774` NS, **`tost_p=0.0139` (equivalent within $\pm 0.30$ pp)** | `forensics_e02_x2_summary.json:231-261` |
+| **`EWMA_vs_None \| pd_damped`** | `n=150`: `+0.1814 pp` | **`n=20` clusters:** **`+0.0736 pp`**, CI `[-0.0703, +0.2123]`, `wilcoxon_p=0.1893` NS, **`tost_p=0.0032` (equivalent within $\pm 0.30$ pp)** | `forensics_e02_x2_summary.json:293-323` |
+| **`EWMA_vs_None \| pd_base`** | `n=150`: `+0.1491 pp` | **`n=20` clusters:** **`+0.1105 pp`**, CI `[-0.0251, +0.2552]`, `wilcoxon_p=0.1054` NS, **`tost_p=0.0095` (equivalent within $\pm 0.30$ pp)** | `forensics_e02_x2_summary.json:262-292` |
+| **`BiCaR_vs_None \| horizon_sqrt`** | `n=150`: `+0.2582 pp` (main effect $p=1.04\times 10^{-3}$) | **`n=20` clusters:** **`+0.2158 pp`**, CI `[-0.0105, +0.5494]`, `wilcoxon_p=0.3118` NS (`RouterBench +1.5450 pp` outlier) | `forensics_e02_x2_summary.json:169-199` |
+| **`BiCaR_vs_None \| pd_damped`** | `n=150`: `+0.2647 pp` | **`n=20` clusters:** **`+0.2171 pp`**, CI `[+0.0071, +0.5177]`, `wilcoxon_p=0.0532` NS, `ttest_p=0.1294` NS | `forensics_e02_x2_summary.json:200-230` |
+| **`BestTrainQ_vs_OldQ \| EWMA+horizon_sqrt`** | `n=82/92`: `+1.6806 pp`, $p_{\text{Holm}}=2.26\times 10^{-11}$ | **`n=11` clusters:** `+2.7424 pp`, `wilcoxon_p=0.0068`, `ttest_p=0.1372` NS; **`5` benchmark families:** exact two-sided sign test **`p=0.0625`** | `forensics_e02_x2_summary.json:419-444`; `BiCaR_scientific_audit.md:45` |
+| **`horizon_sqrt` vs `pd_fixed_tuned(0.002)`** | Motivated as $O(1/\sqrt{T})$ pacing schedule (`+0.0103 pp, p=0.990`) | **`n=20` clusters:** **`-0.0188 pp`**, CI `[-0.0467, +0.0090]`, **`tost_p=2.41e-14` (equivalent within $\pm 0.30$ pp)**; `WinoGrande T=600` loses `-0.0994 pp` | `forensics_e02_x2_summary.json:355-385`; `factorial_2x3_and_trainp99_report.md:70,96` |
+| **`ExtraTrees` vs `Domain-Mean` & `Ridge-Dense`** | `+1.2991 pp` (`13/22`) vs `Domain-Mean`; `+1.3998 pp` (`16/20`, $p=0.0053$) vs `Ridge-Dense` | Excl. top-2 (`RB:MBPP +19.2407`, `SPROUT:GPQA +7.3997`), `ExtraTrees` vs `Domain-Mean` drops **`+1.3062 -> +0.1048 pp`** (`-0.69%` matched-quality savings). On `Frontier:arc-agi`, `Global-Mean` beats `Ridge-Dense` by **`+12.8638 pp`** (vs ET `+12.6995 pp`). | `forensics_e02_x2_summary.json:694-772`; `BiCaR_scientific_audit.md:46,58` |
+| **`BiCaR` grows with $\eta$** | `thesis/mtech_thesis.md:1037` claims BiCaR compensates for large $\eta$ | Reverses on `MBPP` (`-1.27/-2.43 pp` at $\eta=0.08/0.25$); v4 factorial (`21` clusters) gives `+0.11 pp` under `pd_base` vs `+0.19 pp` under tuned $\eta$ (interaction `T05 +0.07 pp` NS) | `Project_Omega_Final_Review.pdf` p. 2 ruling (v) |
+
+---
+
+## 3. Unaligned vs. Common-Spend 4-Way Interaction Contradiction
+
+- **Claimed in `omega_inf_v4/reports/causal_bottleneck_decomposition_v4.md:27,97-106`:** Strong positive `Q × EWMA` synergy under shift (`inter_tc_bestq = +0.7039 pp`, `inter_ctrl_cal = +0.5693 pp`, `EWMA-PM` on `BestTrainQ` `LODO+5x = +0.3432 pp`).
+- **Code Defect (`omega_inf_v4/experiments/exp_causal_bottleneck_v4.py:698-712`):** Subtracts three `_dp(...)` pairwise matched-spend deltas integrated over **different spend intervals**, while `L410` changes stream RNG seeds across `bf`.
+- **Common-Spend Recomputation (`forensics_e02_x2_summary.json:654-693`):**
+  - `all` (`n=82` finite curves): **`+0.0145 pp`** (median `-0.0316`, CI `[-0.1702, +0.2015]`, `37/82` wins, `wilcoxon_p=0.8030` NS, **`tost_p=0.0024` equivalent within $\pm 0.30$ pp**; negative in `R2 -0.3480`, `SPROUT -0.2780`, `xRoute -0.0268 pp`).
+  - `lodo_5x_only` (`n=16` curves): Flips **negative** to **`-0.2506 pp`** (CI `[-0.9902, +0.4647]`, `7/16` wins, `wilcoxon_p=0.6685`).
+
+---
+
+## 4. Optimization, Initialization & Scenario-Selection Contradictions
+
+1. **`OfflineLP_TrueCQ` Upper Bound (`U13`, `F-P0-05`):** Claimed as a budget-feasible clairvoyant upper bound (`budget_ratio <= 1.0`). In `causal_bottleneck_v4.csv`, **`168/460`** aggregated rows exceed `1.00005` (`146 > 1.05`, max mean **`6.36x`**, max trace **`11.51x`**), while `115/168` stayed feasible under a deployable policy on identical traces. Root cause: `src/routing/policies.py:135-175` & `exp_d1_oracle_headroom.py:82-132` (`lam_star==0` picks `argmax(Q)` ignoring cost ties; `target_b < min_cost` returns finite cost instead of infeasibility flag). LP *quality* at feasible budgets remains valid; LP *cost*, *ratio*, and `dp_lptcq_tot`/`dp_lp_ctrl_gap` are invalid (`Project_Omega_Final_Review.pdf` p. 1 ruling (i)).
+2. **`calibrate_static_lambda` Monotonicity (`F-P0-06`):** `src/routing/policies.py:178-215` assumes `C_true_val` is monotonically non-increasing in $\lambda$ while selecting via `Q_hat_val - lam * C_hat_val`. Fails on 3-model non-monotone fixture (`lam=2.684e9`, spend `9` vs target `5` where `lam=0.5` spends `1`; Wave 1 reports non-monotonicity on `6/7` real folds).
+3. **Factorial Shock-Arm Selection Leak (`F-P0-03`):** `omega_inf_v4/experiments/exp_controller_and_factorial.py:497-504,552` calls `_pick_arms(fold["Q_id"], fold["C_id"])` on **realized ID test split** instead of `id_train`.
+4. **`id_val` Calibration Harm Confounding (`F-P0-07`):** `quality_tournament_eval.csv` freezes controller gain (`pd_damped 0.005`) without retuning for score-scale shifts caused by `Platt`/`Isotonic`/`Intercept` (`cal_delta_vs_none`: `-0.0883`, `-1.1970`, `-0.1253 pp`).
+
+---
+
+## 5. Reproduction, Manifest, Provenance & Integrity Contradictions
+
+1. **`reproduce_v4.py` 5-Slice Mismatch (`F-P0-11`):** `clean_room_reproduction_v4.md:19-23` misreports **5 of 6** stages executed by `omega_inf_v4/experiments/reproduce_v4.py`:
+   - `[2/6]` checks `1` trajectory + `budget_ratio` (not `4` trajectories + `fallback_rate`).
+   - `[3/6]` runs `SPROUT` only on `(300, ID)` & `(1000, LODO)` + `1` cal $\times$ `6` ctrls (not `SPROUT` + `RouterBench` full grid).
+   - `[4/6]` runs `R2_ID`/`A1_R2_Hist_GPT4o_Cut`, `WG_ID`, `AutoBench_Sealed25` (`0/3` match claimed `RouterBench:ID`, `SPROUT:LODO_RAGBench`, `Frontier:A1_Historical_S1`, or `T=300`).
+   - `[5/6]` runs `FusionBench:math_LODO`, `xRouteBench:LODO_timeseries`, `FusionBench:PartialTest_ID` (`0/4` match claimed `SPROUT`/`R2-Bench`/`RouterBench`; no `ECE`/`LogLoss`).
+   - `[6a/6]` runs `FusionBench:math` + `Frontier:simpleqa` (`SPROUT` & `R2-Bench` absent; no `k*`/`q_mse`/`trig_rate`).
+2. **`artifact_manifest_v4.json` Omission (`46` vs `55` files):** Manifest omits **`9`** `v4` files including `reproduce_v4.py`, `artifact_manifest_v4.json`, and 7 verification/decision reports.
+3. **Git Lock Drift:** `research_state_registry_v4.json:7` records stale `272be66` (`v2`) whereas actual `v4` code + CSVs co-committed post-hoc in `fecbd18` (`= 9514d571`); `v3` had no pre-eval Git lock (`aca4d80` post-hoc).
+4. **Missing Acquisition Scripts & Unpinned Dependencies (`U37`, `U44`):** `data/acquisition/download_verify.py` fetches only `5/8` `data/raw/` files; `path_b/`, `omega_inf_v2/`, and `omega_inf_v3/` have **zero** dataset acquisition scripts; `requirements.txt` has lower bounds (`>=`) only and omits `datasets`.
+5. **Authorship (`U52`), Viva (`U53`) & Banned Citation (`arXiv:2604.09613`, `arXiv:2011.10124`):** Sole-authorship declarations contradict 100% multi-agent swarm execution (`final_decision_report_v4.md:129`); `viva/` is frozen at `Option 2`; banned duplicate `arXiv:2604.09613` remains active in `9` locations across `paper/`, `thesis/`, `synopsis/`, `literature/`, `learning_guide/`, `viva/`; and `Best of Many Worlds` omits `arXiv:2011.10124` or misattributes `arXiv:2002.10421` (`scientific_novelty_matrix_v4.md:31`).

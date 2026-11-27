@@ -1,0 +1,76 @@
+{
+  "waves": [
+    {
+      "wave": 1,
+      "departments": [
+        "A"
+      ],
+      "depends_on": []
+    },
+    {
+      "wave": 2,
+      "departments": [
+        "B",
+        "C",
+        "D"
+      ],
+      "depends_on": [
+        "A"
+      ]
+    },
+    {
+      "wave": 3,
+      "departments": [
+        "E",
+        "F"
+      ],
+      "depends_on": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ]
+    },
+    {
+      "wave": 4,
+      "departments": [
+        "G"
+      ],
+      "depends_on": [
+        "B",
+        "E",
+        "F"
+      ]
+    },
+    {
+      "wave": 5,
+      "departments": [
+        "H",
+        "I"
+      ],
+      "depends_on": [
+        "B",
+        "C",
+        "D",
+        "G"
+      ]
+    },
+    {
+      "wave": 6,
+      "departments": [
+        "J"
+      ],
+      "depends_on": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "I"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,195 @@
+{
+  "elapsed_s": 307.95,
+  "e04b_t1000": {
+    "id_stat_ewma_vs_none": {
+      "n_clusters": 2,
+      "n_families": 2,
+      "mean_pp": -0.2306,
+      "median_pp": -0.2306,
+      "sd_pp": 0.3264,
+      "ci95": [
+        -0.4614,
+        0.0002
+      ],
+      "wins": 1,
+      "sign_p": 1.0,
+      "wilcoxon_p": 1.0,
+      "tost_margin_pp": 0.3,
+      "tost_p": 0.4069791447680494,
+      "equivalent_at_005": false,
+      "family_means_pp": {
+        "LLMRouterBench-Untouched20": -0.4614,
+        "xRouteBench-Generic": 0.0002
+      },
+      "lofo_range": [
+        -0.4614,
+        0.0002
+      ]
+    },
+    "id_shift_ewma_vs_none": {
+      "n_clusters": 2,
+      "n_families": 2,
+      "mean_pp": 0.7655,
+      "median_pp": 0.7655,
+      "sd_pp": 0.2082,
+      "ci95": [
+        0.6183,
+        0.9127
+      ],
+      "wins": 2,
+      "sign_p": 0.5,
+      "wilcoxon_p": 0.5,
+      "tost_margin_pp": 0.3,
+      "tost_p": 0.9024866160395205,
+      "equivalent_at_005": false,
+      "family_means_pp": {
+        "LLMRouterBench-Untouched20": 0.9127,
+        "xRouteBench-Generic": 0.6183
+      },
+      "lofo_range": [
+        0.6183,
+        0.9127
+      ]
+    },
+    "lodo_shift_ewma_vs_none": {
+      "n_clusters": 3,
+      "n_families": 1,
+      "mean_pp": 3.0381,
+      "median_pp": 2.6918,
+      "sd_pp": 3.044,
+      "ci95": [
+        0.1821,
+        6.2405
+      ],
+      "wins": 3,
+      "sign_p": 0.25,
+      "wilcoxon_p": 0.25,
+      "tost_margin_pp": 0.3,
+      "tost_p": 0.8702252962397432,
+      "equivalent_at_005": false,
+      "family_means_pp": {
+        "LLMRouterBench-Untouched20": 3.0381
+      },
+      "lofo_range": []
+    },
+    "lodo_shift_tariff_vs_ewma": {
+      "n_clusters": 3,
+      "n_families": 1,
+      "mean_pp": 1.8877,
+      "median_pp": 1.4454,
+      "sd_pp": 2.1434,
+      "ci95": [
+        0.0,
+        4.2177
+      ],
+      "wins": 2,
+      "sign_p": 0.5,
+      "wilcoxon_p": 0.25,
+      "tost_margin_pp": 0.3,
+      "tost_p": 0.8359585441825165,
+      "equivalent_at_005": false,
+      "family_means_pp": {
+        "LLMRouterBench-Untouched20": 1.8877
+      },
+      "lofo_range": []
+    },
+    "lodo_shift_val_vs_pdbase": {
+      "n_clusters": 3,
+      "n_families": 1,
+      "mean_pp": -0.1735,
+      "median_pp": -0.2821,
+      "sd_pp": 0.1999,
+      "ci95": [
+        -0.2957,
+        0.0572
+      ],
+      "wins": 1,
+      "sign_p": 1.0,
+      "wilcoxon_p": 0.5,
+      "tost_margin_pp": 0.3,
+      "tost_p": 0.19378082576341016,
+      "equivalent_at_005": false,
+      "family_means_pp": {
+        "LLMRouterBench-Untouched20": -0.1735
+      },
+      "lofo_range": []
+    },
+    "lodo_shift_hsqrt_vs_val": {
+      "n_clusters": 3,
+      "n_families": 1,
+      "mean_pp": 0.6129,
+      "median_pp": 0.5615,
+      "sd_pp": 0.873,
+      "ci95": [
+        -0.2333,
+        1.5105
+      ],
+      "wins": 2,
+      "sign_p": 1.0,
+      "wilcoxon_p": 0.5,
+      "tost_margin_pp": 0.3,
+      "tost_p": 0.7009548160775079,
+      "equivalent_at_005": false,
+      "family_means_pp": {
+        "LLMRouterBench-Untouched20": 0.6129
+      },
+      "lofo_range": []
+    }
+  },
+  "e05b_matched_spend_pp": {
+    "active_hike_5x": {
+      "EWMA-PM": 0.1275,
+      "BiCaR-Shared": 0.2076,
+      "TariffInformed": 0.0982,
+      "TrueC_ORACLE": 2.2109
+    },
+    "hetero_arm_sigma_0.25": {
+      "EWMA-PM": 0.6173,
+      "BiCaR-Shared": 0.2518,
+      "TariffInformed": 0.7688,
+      "TrueC_ORACLE": 2.6728
+    },
+    "hetero_arm_sigma_0.5": {
+      "EWMA-PM": -0.2527,
+      "BiCaR-Shared": -0.3948,
+      "TariffInformed": -0.0978,
+      "TrueC_ORACLE": 1.1886
+    },
+    "hetero_arm_sigma_1.0": {
+      "EWMA-PM": 0.9741,
+      "BiCaR-Shared": -0.1959,
+      "TariffInformed": 1.1229,
+      "TrueC_ORACLE": 1.4342
+    },
+    "iid_noise_sigma_0.5": {
+      "EWMA-PM": -0.4058,
+      "BiCaR-Shared": 0.0113,
+      "TariffInformed": 0.0566,
+      "TrueC_ORACLE": 2.311
+    },
+    "uniform_kappa_0.5": {
+      "EWMA-PM": -0.4441,
+      "BiCaR-Shared": -0.0342,
+      "TariffInformed": -0.6637,
+      "TrueC_ORACLE": 1.1868
+    },
+    "uniform_kappa_2.0": {
+      "EWMA-PM": 0.3124,
+      "BiCaR-Shared": 0.1175,
+      "TariffInformed": 0.3659,
+      "TrueC_ORACLE": 2.226
+    },
+    "uniform_kappa_4.0": {
+      "EWMA-PM": 1.038,
+      "BiCaR-Shared": 0.596,
+      "TariffInformed": 1.0209,
+      "TrueC_ORACLE": 2.8086
+    },
+    "unselected_cut_015x": {
+      "EWMA-PM": 1.2123,
+      "BiCaR-Shared": -0.4583,
+      "TariffInformed": 1.3768,
+      "TrueC_ORACLE": 1.6409
+    }
+  }
+}

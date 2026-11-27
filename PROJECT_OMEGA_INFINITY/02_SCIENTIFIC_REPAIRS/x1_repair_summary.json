@@ -1,0 +1,25 @@
+{
+  "runtime_sec": 968.63,
+  "lp_exact_total_rows": 460,
+  "lp_exact_feasible_rows": 444,
+  "lp_exact_infeasible_rows": 16,
+  "lp_exact_feasible_max_mean_br": 1.0000000000001785,
+  "lp_exact_feasible_max_trace_br": 1.0000000000002502,
+  "lp_exact_gt_1000001_among_feasible": 0,
+  "guard_summary": {
+    "RepairedGuard_NoP99": {
+      "mean_br": 0.9539,
+      "max_br": 2.7779,
+      "pct_gt_105": 8.04,
+      "mean_fb_rate": 0.03261,
+      "mean_quality": 0.60182
+    },
+    "RepairedGuard_TrainP99": {
+      "mean_br": 0.9472,
+      "max_br": 2.7779,
+      "pct_gt_105": 6.3,
+      "mean_fb_rate": 0.0283,
+      "mean_quality": 0.60192
+    }
+  }
+}

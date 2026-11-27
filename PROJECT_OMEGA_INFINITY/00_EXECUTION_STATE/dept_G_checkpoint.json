@@ -1,0 +1,87 @@
+{
+  "department": "G",
+  "elapsed_s": 528.08,
+  "agents": {
+    "A061": {
+      "status": "completed",
+      "model": "flash",
+      "summary": "Audited fresh_exposure_audit.json, prereg.yaml, and on-disk fresh parquet files. Verified exact file sizes (2,224,931 bytes for xroutebench_generic_fresh.parquet; 3,094,084 bytes for llmrouterbench_untouched20_fresh.parquet), exact SHA-256 digests via shasum -a 256 (03a19331efcfd770a5fc71bef4a9c377e96a7f33cc79d12d426c46c450456374 and a505b00d762d2c270b3f3d0c70e3f27d08b398c95a1c7ce5925d359b5b2711d9), MIT licenses, filtered row counts (8,216->4,323 and 6,190->5,725), min domain sizes >=250 (arc_challenge=293, emorynlp=696), and zero overlap (hash_ov=0, core_stem100_ov=0, shingle10_ov=0). Noted missing splits key for LLMRouterBench-Untouched20 in fresh_exposure_audit.json.",
+      "evidence": [
+        "experiment_report_omega_infinity.md"
+      ]
+    },
+    "A062": {
+      "status": "completed",
+      "model": "flash",
+      "summary": "Audited fresh_exp_common.py and run_e04_fresh_confirmation.py. Verified strictly disjoint StratifiedShuffleSplit partitions using fresh seeds [404, 505, 606], train-only fitting of TfidfVectorizer(max_features=800, ngram_range=(1,2)), TruncatedSVD(n_components<=16), StandardScaler, all Q/C/out_tok predictors, zero online Q_true leakage, and train-only shock arm selection (select_train_only_shock: 2 up at 4.0x, 2 down at 0.25x; F-P0-03 fix).",
+      "evidence": [
+        "experiment_report_omega_infinity.md"
+      ]
+    },
+    "A063": {
+      "status": "completed",
+      "model": "flash",
+      "summary": "Audited prereg.yaml, e04_fresh_summary.json, table1_fresh_lever_hierarchy.csv, and run_e04_fresh_confirmation.py. Verified exact numerical parity across all 8 rows of table1_fresh_lever_hierarchy.csv and e04_fresh_summary.json, equal 6-point id_val eta grid [0.001..0.05], and ValTuned eta vs PD-Base(0.02) LODO+Shift (-0.8074 pp, 12 clusters, Wilcoxon p=0.4769). Identified defects: tune_eta_on_val hardcodes identity calibrator (frozen ValTunedFixed), and LODO omits GlobalMean/DomainMean/kNN/Ridge/HistGBR/Random2ModelMix/StaticLambda reporting.",
+      "evidence": [
+        "experiment_report_omega_infinity.md"
+      ]
+    },
+    "A064": {
+      "status": "completed",
+      "model": "inherit",
+      "summary": "Audited prereg.yaml, e04_fresh_summary.json, and e04b_e05b_summary.json. Verified EP1..EP4 exact cluster counts (11/12/2/2/13; xRouteBench-Generic|gsm8k dropped from EWMA vs None LODO due to zero common-spend support), TOST p-values (all equivalent_at_005=false, including ID+Stationary tost_p=0.3060), EP2 ID DiD (+0.5205 pp EWMA-PM; +0.5578 pp BiCaR-Shared), QxEWMA 4-way interaction (+0.0414 pp, n=10, Wilcoxon p=0.9219), E04b T=1000 results (ID Stat -0.2306 pp tost_p=0.4070; ID Shift +0.7655 pp; LLMRouterBench-only 3-domain LODO +3.0381 pp), P1 decision verdict REGIME_LIMITED_OR_NULL, and C01 vs C02 gate triggering pivot to C02_Verified_Null_and_Negative_Result_Compendium.",
+      "evidence": [
+        "experiment_report_omega_infinity.md"
+      ]
+    },
+    "A065": {
+      "status": "completed",
+      "model": "inherit",
+      "summary": "Audited e05_mechanism_summary.json, e04b_e05b_summary.json, and run_e05_absorption_mechanism.py. Verified exact mean_br invariance across uniform_kappa_{0.5,2.0,4.0} for TariffInformed (0.9243), TrueC [ORACLE] (0.9119), and StaticLambda_Safe (0.9449, noting proportional b_target scaling cancels kappa algebraically in E05), hetero_arm_sigma_{0.25,0.5,1.0} vs unrecoverable iid_noise_sigma_{0.25,0.5,1.0}, 5-knot matched-spend E05b results across 9 scenarios, and unselected_cut_015x (U50) where TariffInformed leads (+0.7222 pp E05; +1.3768 pp E05b) while EWMA-PM captures most of the gain (+0.6746 pp E05; +1.2123 pp E05b) and BiCaR-Shared underperforms (+0.0278 pp / -0.4583 pp).",
+      "evidence": [
+        "experiment_report_omega_infinity.md"
+      ]
+    },
+    "A066": {
+      "status": "completed",
+      "model": "flash",
+      "summary": "Audited e04_fresh_summary.json and table2_safety_and_switches.csv. Verified all 6 policy rows and 11 fields match identically, E06 frozen-state zero-switch invariant (e06_zero_switch_count=76, e06_zero_switch_max_abs_dq=0.0 <= 1e-12), 3-way switch decomposition (EWMA-PM 0.1753 = 0.1547 score + 0.0027 elig + 0.0179 fb; BiCaR-Shared 0.1075 = 0.1052 + 0.0022 + 0.0001; TariffInformed 0.0), and Diag 3 MAE separation (all_arms_log_mae: TariffInformed 0.4937 < EWMA-PM 0.6303 < None 0.7998 < BiCaR-Shared 1.0139 vs pd_arms_log_mae: EWMA-PM 0.3923 < TariffInformed 0.5538 < BiCaR-Shared 0.6018 < ValTuned|None 1.1807). Noted omission of prereg L68 rank correlation/margin-bin aggregates from summary JSON.",
+      "evidence": [
+        "experiment_report_omega_infinity.md"
+      ]
+    },
+    "A067": {
+      "status": "completed",
+      "model": "flash",
+      "summary": "Audited e05_mechanism_summary.json, e05_tail_safety.csv, e04_fresh_summary.json, and e04_fp07_sensitivity.csv. Verified RepairedGuard_TrainP99 fails to improve overrun_gt_105_rate over Guard_RunningCheapest (both 0.1111) while worsening max_trace_br (1.1698 vs 1.0561) and lowering mean_quality_pp (69.9251 vs 70.0889), confirming Prop 5 tail risk without hard token caps. Verified F-P0-07 sensitivity: retuning eta recovers +0.1570 pp for Platt (-0.6636 -> -0.5066 pp) and +0.5650 pp for Isotonic (-1.4271 -> -0.8621 pp), but both remain net negative vs Uncal.",
+      "evidence": [
+        "experiment_report_omega_infinity.md"
+      ]
+    },
+    "A068": {
+      "status": "completed",
+      "model": "flash",
+      "summary": "Audited e08_e09_timing_summary.json, e08_ablations.csv (48 rows), tables, and figures fig1-fig4. Verified CPU timing (xRouteBench-Generic: 3.6221 feat + 0.2116 step = 3.8337 ms/q, 1.689 s train; LLMRouterBench-Untouched20: 9.5434 feat + 0.2141 step = 9.7575 ms/q, 1.302 s train), peak RSS 262.79 MB, gamma_pm/reg_pm switching tradeoffs, and reserve_guard spend reduction at bf=0.10 on LLMRouterBench (1.0290->1.0009 BR). Noted minor figure defects (fig1 right title clip; fig2 omits iid_noise_sigma_0.5) and aggregate-only RSS.",
+      "evidence": [
+        "experiment_report_omega_infinity.md"
+      ]
+    },
+    "A069": {
+      "status": "completed",
+      "model": "inherit",
+      "summary": "Audited prereg.yaml, e04_fresh_summary.json, e05_mechanism_summary.json, e04b_e05b_summary.json, and final_novelty_justification.md. Verified strict Tier-1 Blind / Tier-2 TariffInformed / Tier-3 [ORACLE] separation. Flagged metadata defect: prereg.yaml L52 explicitly labels shock_rule_train_only counterfactual, whereas summary JSONs and final_novelty_justification.md contain zero occurrences of 'counterfactual'; rectified via explicit counterfactual labeling throughout the final report.",
+      "evidence": [
+        "experiment_report_omega_infinity.md"
+      ]
+    },
+    "A070": {
+      "status": "completed",
+      "model": "inherit",
+      "summary": "Synthesized A061-A069 audits and directly verified prereg.yaml, fresh_exposure_audit.json, e04_fresh_summary.json, e04b_e05b_summary.json, e05_mechanism_summary.json, e08_e09_timing_summary.json, e08_ablations.csv, e05_tail_safety.csv, e04_fp07_sensitivity.csv, table1/table2, fig1-fig4, and on-disk SHA-256 digests. Recorded elapsed_s=528.08 as exact sum of directly observed runtime summaries (e05_mechanism_summary.json 220.13 s + e04b_e05b_summary.json 307.95 s; e04_fresh_summary.json logged 0.0 s via --summarize-only). Wrote experiment_report_omega_infinity.md and dept_G_checkpoint.json.",
+      "evidence": [
+        "experiment_report_omega_infinity.md",
+        "dept_G_checkpoint.json"
+      ]
+    }
+  }
+}

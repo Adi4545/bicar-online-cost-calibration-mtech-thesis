@@ -1,0 +1,106 @@
+{
+  "department": "B",
+  "elapsed_s": 473.48,
+  "agents": {
+    "A011": {
+      "status": "completed",
+      "model": "flash",
+      "summary": "STATUS: READY_FOR_VERIFIER\n\n### 1. Code Audit: lp_oracle_repaired.py (02_SCIENTIFIC_REPAIRS/src/lp_oracle_repaired.py)\n- `solve_fractional_lp_exact` (L19-L119): VERIFIED by static inspection.\n  - Explicit infeasibility check (L33-L52): when `sum(min(c, axis=1)) > B_total + 1e-12`, returns `feasible=False`, `status=\"infeasible_below_min_cost\"`, `NaN` for `mean_quality`/`mean_cost`/`budget_ratio`, plus `min_feasible_mean_cost` and `min_cost_max_q` (breaking equal-min-cost ties via `np.argmax(q[t, tied])` at L40-L41).\n  - 2-stage lexicographic HiGHS LP (L54-L119): Stage 1 maximizes total quality subject to `c @ x <= B_total` and row-simplex constraints; Stage 2 minimizes total cost subject to `",
+      "evidence": [
+        "verified_repairs.md",
+        "independent_repair_validation.md",
+        "x1_repair_summary.json"
+      ]
+    },
+    "A012": {
+      "status": "completed",
+      "model": "flash",
+      "summary": "### Verification Summary (Static Code Inspection & Exact Analytical Trace; no shell execution tool available in environment)\n\nFiles inspected:\n- `router_repaired.py`: `/Users/adityasharma/Downloads/my mtech thesis/omega_absolute/PROJECT_OMEGA_INFINITY/02_SCIENTIFIC_REPAIRS/src/router_repaired.py` (L1\u2013L193)\n- `static_lambda_repaired.py`: `/Users/adityasharma/Downloads/my mtech thesis/omega_absolute/PROJECT_OMEGA_INFINITY/02_SCIENTIFIC_REPAIRS/src/static_lambda_repaired.py` (L1\u2013L96)\n\n---\n\n#### 1. Tuned Fixed-Gain Pacer (`run_repaired_router` in `router_repaired.py`) \u2014 **PARTIALLY VERIFIED**\n- **Exact implementation observed**:\n  - Default step size `eta: float = 0.002` (L77), `lam_max = 100.0 ",
+      "evidence": [
+        "verified_repairs.md",
+        "independent_repair_validation.md",
+        "x1_repair_summary.json"
+      ]
+    },
+    "A013": {
+      "status": "completed",
+      "model": "flash",
+      "summary": "{\n  \"agent\": \"A013\",\n  \"scope\": \"Independent read-only verification of reserve guard, cheapest-arm fallback, budget_feasible flag, and x1_repair_summary.json\",\n  \"overall_status\": \"VERIFIED (code & summary JSON inspected; runtime re-execution and external U14/Prop. 5 source docs NOT VERIFIED in this 2-file read)\",\n  \"findings\": {\n    \"1_running_cheapest_reserve_guard\": {\n      \"status\": \"VERIFIED\",\n      \"evidence\": [\n        \"router_repaired.py:L82-86 (use_reserve_guard=True, reserve_mode='running_cheapest', guard_mult, guard_slack=0.0, prior_c_min)\",\n        \"router_repaired.py:L113-114 (causal init: prior_c_min or min(C_h[0]); seen_min_realized=inf; no C_t leakage)\",\n        \"router_repai",
+      "evidence": [
+        "verified_repairs.md",
+        "independent_repair_validation.md",
+        "x1_repair_summary.json"
+      ]
+    },
+    "A014": {
+      "status": "completed",
+      "model": "flash",
+      "summary": "### Department B \u2014 Agent A014 Data Leakage & Isolation Audit Report\n\nOverall Verdict: **VERIFIED** (zero online `Q_true` / unselected `C_true` leakage, strict `E_Q_Proxy` isolation, and zero eval-outcome shock arm selection across all audited files).\n\n---\n\n#### 1. `02_SCIENTIFIC_REPAIRS/src/router_repaired.py` \u2014 **VERIFIED**\n- **Zero online `Q_true` leakage**:\n  - Decisions in `_pick_on_state` (`L52-68`, called at `L143, L145`) use strictly ex-ante `Q_h[t]`, `c_tilde` / `c_hat_row`, `c_guard_*`, and causal scalar state (`lam`, `aff_t`).\n  - `Q_t` is accessed only post-decision at `L160` (`qual_t = float(Q_t[t, arm_cal])`) and written solely to `q_real[t]` (`L161`) for the returned offline `m",
+      "evidence": [
+        "verified_repairs.md",
+        "independent_repair_validation.md",
+        "x1_repair_summary.json"
+      ]
+    },
+    "A015": {
+      "status": "completed",
+      "model": "flash",
+      "summary": "# Agent A015 Verification Report: Baseline Parity & Equal-Grid Tuning Readiness for P1\n\n**Overall P1 Readiness Verdict:** **NOT VERIFIED / NOT READY FOR P1** (router core is parity-capable, but predictor baselines, `HistGBR`, equal-grid dev selection, and equal-grid `eta` tuning are missing or unverified in the inspected artifacts).\n\n---\n\n## 1. Inspected Artifacts & Status Breakdown\n\n1. **`router_repaired.py`** ([router_repaired.py](file:///Users/adityasharma/Downloads/my%20mtech%20thesis/omega_absolute/PROJECT_OMEGA_INFINITY/02_SCIENTIFIC_REPAIRS/src/router_repaired.py))\n   - **VERIFIED (Downstream Router Parity Mechanics):**\n     - `run_repaired_router` (L71\u2013193) is a pure downstream causa",
+      "evidence": [
+        "verified_repairs.md",
+        "independent_repair_validation.md",
+        "x1_repair_summary.json"
+      ]
+    },
+    "A016": {
+      "status": "completed",
+      "model": "flash",
+      "summary": "Verification of /Users/adityasharma/Downloads/my mtech thesis/omega_absolute/PROJECT_OMEGA_INFINITY/02_SCIENTIFIC_REPAIRS/src/stats_repaired.py (lines 1-104) for Gate F / U30-U34:\n\n1. Single shared realized-spend interval (`common_interval_multi_contrast`, lines 34-54): PARTIALLY VERIFIED\n- Confirmed: Builds monotone frontiers (`monotone_frontier`, lines 17-31) for every policy in `policy_curves` (line 42), takes the single shared intersection `[lo, hi] = [max(min_c), min(max_c)]` across ALL policies (lines 45-46), evaluates all policies on the identical grid `np.linspace(lo, hi, n_grid)` (lines 51-52), and returns `width` and `span_frac` (lines 53-54).\n- Defects:\n  - Missing explicit exclus",
+      "evidence": [
+        "verified_repairs.md",
+        "independent_repair_validation.md",
+        "x1_repair_summary.json"
+      ]
+    },
+    "A017": {
+      "status": "completed",
+      "model": "flash",
+      "summary": "# Numerical Stability Audit \u2014 Agent A017 (Department B)\n\nTarget files inspected (read-only):\n- `/Users/adityasharma/Downloads/my mtech thesis/omega_absolute/PROJECT_OMEGA_INFINITY/02_SCIENTIFIC_REPAIRS/src/router_repaired.py`\n- `/Users/adityasharma/Downloads/my mtech thesis/omega_absolute/PROJECT_OMEGA_INFINITY/02_SCIENTIFIC_REPAIRS/src/lp_oracle_repaired.py`\n- `/Users/adityasharma/Downloads/my mtech thesis/omega_absolute/PROJECT_OMEGA_INFINITY/02_SCIENTIFIC_REPAIRS/src/static_lambda_repaired.py`\n\n---\n\n## 1. `router_repaired.py`\n\n### 1.1 `C > 0` assertion (`lines 97-98`) & cost floors (`line 47`)\n- **Status**: **PARTIALLY VERIFIED** (rejects finite `<= 0.0` inputs in `run_repaired_router`); ",
+      "evidence": [
+        "verified_repairs.md",
+        "independent_repair_validation.md",
+        "x1_repair_summary.json"
+      ]
+    },
+    "A018": {
+      "status": "completed",
+      "model": "flash",
+      "summary": "{\n  \"agent\": \"A018 (Cost prediction and tariff consistency specialist)\",\n  \"target_file\": \"/Users/adityasharma/Downloads/my mtech thesis/omega_absolute/PROJECT_OMEGA_INFINITY/02_SCIENTIFIC_REPAIRS/src/tariff_repaired.py\",\n  \"overall_status\": \"PARTIALLY VERIFIED (incomplete implementation; critical gaps in tier enforcement and snapshot-mix retirement)\",\n  \"checks\": {\n    \"public_tariff_informed_ex_ante_formula\": {\n      \"status\": \"VERIFIED (formulaic core) / PARTIALLY VERIFIED (safety guards)\",\n      \"evidence\": \"Lines 15-31 define `compute_public_tariff_informed_cost(exact_prompt_tokens, expected_out_tokens_train, public_p_in_per_1m, public_p_out_per_1m, eps=1e-8)`. Converts inputs to float6",
+      "evidence": [
+        "verified_repairs.md",
+        "independent_repair_validation.md",
+        "x1_repair_summary.json"
+      ]
+    },
+    "A019": {
+      "status": "completed",
+      "model": "flash",
+      "summary": "BLOCKED / NOT VERIFIED: Cannot run `pytest -q` because the `run_command` tool (and any shell execution tool) is not available in this agent's tool declarations (available tools: `read_file`, `search_web`, `generate_image`, `schedule`, `manage_task`, `send_message`, `list_resources`, `read_resource`, `finish`).\n\nExact suite status (all NOT VERIFIED \u2014 unexecuted):\n- `tests`: NOT VERIFIED (no shell execution tool available)\n- `path_b/tests`: NOT VERIFIED (no shell execution tool available)\n- `omega_inf_v2/tests`: NOT VERIFIED (no shell execution tool available)\n- `omega_inf_v3/tests`: NOT VERIFIED (no shell execution tool available)\n- `omega_inf_v4/tests`: NOT VERIFIED (no shell execution tool ",
+      "evidence": [
+        "verified_repairs.md",
+        "independent_repair_validation.md",
+        "x1_repair_summary.json"
+      ]
+    },
+    "A020": {
+      "status": "completed",
+      "model": "inherit",
+      "summary": "FINDING ID: A020-REP-01\nCLAIM: All 6 pytest suites pass (117 passed total), resolving A019's tool block, with a standalone PYTHONPATH=. collection requirement for v2/v3/v4 suites.\nEVIDENCE: Executed `cd omega_absolute && pytest -q tests path_b/tests omega_inf_v2/tests omega_inf_v3/tests omega_inf_v4/tests PROJECT_OMEGA_INFINITY/02_SCIENTIFIC_REPAIRS/tests` -> `117 passed in 67.14s`. Per-suite with `PYTHONPATH=.`: `tests` (`13`, `5.48s`), `path_b/tests` (`6`, `23.74s`), `omega_inf_v2/tests` (`26`, `23.33s`), `omega_inf_v3/tests` (`20`, `2.25s`), `omega_inf_v4/tests` (`45`, `5.98s`), `PROJECT_OMEGA_INFINITY/02_SCIENTIFIC_REPAIRS/tests` (`7`, `3.14s`). Standalone `omega_inf_v2..v4` without `PYT",
+      "evidence": [
+        "verified_repairs.md",
+        "independent_repair_validation.md",
+        "remaining_defects.md"
+      ]
+    }
+  }
+}

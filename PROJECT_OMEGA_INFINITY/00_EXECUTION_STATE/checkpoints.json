@@ -1,0 +1,23 @@
+{
+  "updated_at": "2026-11-27T20:08:59.661954",
+  "completed_agents": 100,
+  "total_agents": 100,
+  "departments_elapsed_s": {
+    "B": 473.48,
+    "C": 470.05,
+    "D": 558.68,
+    "E_and_F": 1280.55,
+    "G": 528.08,
+    "H": 505.52,
+    "I": 765.71,
+    "J": 843.2
+  },
+  "phases_completed": [
+    "Phase0",
+    "Phase1",
+    "Phase2",
+    "Phase3",
+    "Phase4",
+    "Phase5"
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "department": "I",
+  "elapsed_s": 765.71,
+  "agents": {
+    "A081": {
+      "status": "completed",
+      "model": "inherit",
+      "summary": "Assigned in dept_i_workflow.py to design the <180-line minimal 5-equation budget-paced router from router_repaired.py, tariff_repaired.py, and mathematical_derivations.md. Upstream text report was not passed into A090's context; the implemented 164-line result is directly observed on disk in 07_FINAL_RESEARCH/minimal_final_router.py.",
+      "evidence": [
+        "minimal_final_router.py"
+      ]
+    },
+    "A082": {
+      "status": "completed",
+      "model": "inherit",
+      "summary": "Synthesized revised thesis & companion paper architecture keeping the official thesis title unchanged while pivoting from failed C01 conjunctive confirmation (P1 = REGIME_LIMITED_OR_NULL, p1_passes = false) to C02_Verified_Null_and_Negative_Result_Compendium (NOV-FINAL-02, Rank #2, 8.485/10, Validity 9.1/10) enriched by retained C01 invariants (E06 zero-switch polytope & E05/E05b three-way cost-absorption split).",
+      "evidence": [
+        "revised_manuscript_and_corrections.md",
+        "final_novelty_justification.md",
+        "experiment_report_omega_infinity.md"
+      ]
+    },
+    "A083": {
+      "status": "completed",
+      "model": "flash",
+      "summary": "Compiled read-only file-by-file retraction & replacement blueprint for future human-approved edits to README.md, thesis/, paper/, synopsis/, viva/, learning_guide/, literature/, and validation/, enforcing the zero-tolerance ban on withdrawn arXiv:2604.09613 (replaced by canonical arXiv:2604.08075 Liu2026DualPool) and standardizing Balseiro, Lu & Mirrokni on arXiv:2011.10124 / DOI:10.1287/opre.2021.2242 (2023 OR) separate from ICML 2020 arXiv:2002.10421.",
+      "evidence": [
+        "revised_manuscript_and_corrections.md",
+        "contradiction_registry.md",
+        "verified_primary_references.md",
+        "clean_room_reproduction.md"
+      ]
+    },
+    "A084": {
+      "status": "completed",
+      "model": "flash",
+      "summary": "Assigned in dept_i_workflow.py to design Level-1 student intuition and analogies from mechanism_analysis.md, mathematical_derivations.md, and experiment_report_omega_infinity.md. Upstream text report was not passed into A090's context and no 08_STUDENT_MASTERY files were on disk at checkpoint time.",
+      "evidence": [
+        "dept_i_workflow.py"
+      ]
+    },
+    "A085": {
+      "status": "completed",
+      "model": "inherit",
+      "summary": "Assigned in dept_i_workflow.py to design Level-2 exact math and algorithm derivations of Eqs. (1)-(5), scale invariance, zero-switch polytope, and negative-result mechanisms. Upstream text report was not passed into A090's context and no 08_STUDENT_MASTERY files were on disk at checkpoint time.",
+      "evidence": [
+        "dept_i_workflow.py"
+      ]
+    },
+    "A086": {
+      "status": "completed",
+      "model": "inherit",
+      "summary": "Assigned in dept_i_workflow.py to design Level-3 viva defense Q&A scripts and hand-calculable numerical worked examples. Upstream text report was not passed into A090's context and no 08_STUDENT_MASTERY files were on disk at checkpoint time.",
+      "evidence": [
+        "dept_i_workflow.py"
+      ]
+    },
+    "A087": {
+      "status": "completed",
+      "model": "flash",
+      "summary": "Audited U52 sole-authorship contradictions and U53 Option-2 viva staleness against ai_assistance_disclosure_audit.md and contradiction_registry.md; drafted the institutional AI-assistance & multi-agent execution disclosure template (covering main through PROJECT_OMEGA_INFINITY) and 4-point oral defense checklist without modifying any external submission files.",
+      "evidence": [
+        "revised_manuscript_and_corrections.md",
+        "ai_assistance_disclosure_audit.md",
+        "contradiction_registry.md"
+      ]
+    },
+    "A088": {
+      "status": "completed",
+      "model": "inherit",
+      "summary": "Directly observed 07_FINAL_RESEARCH/minimal_final_router.py on disk (164 lines, self-contained 5-equation budget-paced router with PerModelEWMA, explicit argmin(c_guard) fallback, frozen-state 3-way switch attribution, and inline __main__ self-test assertions). Script execution was not separately invoked by A090.",
+      "evidence": [
+        "minimal_final_router.py"
+      ]
+    },
+    "A089": {
+      "status": "completed",
+      "model": "inherit",
+      "summary": "Completed in parallel within dept_i_workflow.py (task-2017 done, 080f37f3-94ca-4efe-a4c8-75b8a958b6b0); wrote all three mastery guides in 08_STUDENT_MASTERY/ (level1_intuition_guide.md 14K, level2_math_and_algorithms.md 21K, level3_viva_defense_and_worked_examples.md 17K).",
+      "evidence": [
+        "level1_intuition_guide.md",
+        "level2_math_and_algorithms.md",
+        "level3_viva_defense_and_worked_examples.md"
+      ]
+    },
+    "A090": {
+      "status": "completed",
+      "model": "inherit",
+      "summary": "Directly read experiment_report_omega_infinity.md, e04_fresh_summary.json, e04b_e05b_summary.json, e05_mechanism_summary.json, clean_room_reproduction.md, and supporting Dept A-E/H artifacts (prereg.yaml, mathematical_derivations.md, mechanism_analysis.md, counterexamples.md, final_novelty_justification.md, rejected_novelty_candidates.md, verified_primary_references.md, contradiction_registry.md, ai_assistance_disclosure_audit.md, x1_repair_summary.json). Recorded elapsed_s=0.0 without fabrication because A081-A089 wall-clock telemetry was not supplied. Wrote final_research_synthesis.md, revised_manuscript_and_corrections.md, and dept_I_checkpoint.json strictly inside PROJECT_OMEGA_INFINITY.",
+      "evidence": [
+        "final_research_synthesis.md",
+        "revised_manuscript_and_corrections.md",
+        "dept_I_checkpoint.json"
+      ]
+    }
+  }
+}

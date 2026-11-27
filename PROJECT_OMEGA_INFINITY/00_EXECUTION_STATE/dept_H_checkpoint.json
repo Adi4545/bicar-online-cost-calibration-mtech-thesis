@@ -1,0 +1,99 @@
+{
+  "department": "H",
+  "elapsed_s": 505.52,
+  "agents": {
+    "A071": {
+      "status": "completed",
+      "model": "flash",
+      "summary": "Audited reproduce_omega_infinity.py, reproduce_x3_summary.json, and requirements_pinned.txt. Verified reproduce_x3_summary.json outputs (status=PASS, datasets_verified=14, x1_max_feasible_trace_br=1.0000000000002502, x2_ewma_pd_pp=0.0736, x4_max_abs_diff=6.667843360785852e-17, x5b_max_abs_diff=6.665132855354639e-17, tol=1e-09) and 13 pinned packages. Flagged docstring contradictions: verify_x1_and_x2 performs zero raw-parquet recomputation and checks X2 at 1e-4 (not 1e-9); verify_x5b_slice docstring says bf=0.15 while code runs bf=0.10. Live script re-execution not run in Dept H.",
+      "evidence": [
+        "clean_room_reproduction.md",
+        "reproduce_x3_summary.json"
+      ]
+    },
+    "A072": {
+      "status": "completed",
+      "model": "flash",
+      "summary": "Audited all_datasets_sha256_lock.json, fresh_exposure_audit.json, and acquire_all_datasets.py. Verified 14/14 manifest alignment across files and verified bit-for-bit on-disk SHA-256 checksums for both fresh confirmatory parquets via shasum -a 256 (03a19331efcfd770a5fc71bef4a9c377e96a7f33cc79d12d426c46c450456374 and a505b00d762d2c270b3f3d0c70e3f27d08b398c95a1c7ce5925d359b5b2711d9). Flagged defects: acquire_all_datasets.py --verify-only recomputes and overwrites the lock for the 12 legacy files without asserting prior hashes; only 2/14 have pinned HF commits; constituent sub-benchmark licenses are unverified.",
+      "evidence": [
+        "dataset_provenance.md",
+        "fresh_exposure_audit.json"
+      ]
+    },
+    "A073": {
+      "status": "completed",
+      "model": "inherit",
+      "summary": "Audited filter_fresh_zero_overlap.py, fresh_exp_common.py, fresh_exposure_audit.json, and forensics_e02_x2_summary.json. Verified fresh_exposure_audit.json internal arithmetic (8216->4323, 6190->5725, min domain >=250, 0 post-filter overlaps), fresh seeds [404, 505, 606], strictly train-only TF-IDF/SVD/StandardScaler/predictors/shock selection, and zero online Q_true leakage. Flagged firewall boundaries: strided 10-word shingling (step 4/3/2) does not guarantee catching unaligned 10-word matches, and prompts <35 normalized chars and <10 words rely solely on exact hash.",
+      "evidence": [
+        "exposure_audit.md",
+        "fresh_exposure_audit.json"
+      ]
+    },
+    "A074": {
+      "status": "completed",
+      "model": "inherit",
+      "summary": "Audited mathematical_derivations.md and math_counterexamples_verified.json. Verified core 5 equations, Obs 1(1-2) affine/pacing invariance, Scoped Scalar Threshold Proposition (replacing legacy Theorem 1), zero-switch polytope algebra, BiCaR-Hier gauge null space, explicit withdrawal table, and c2 (and c1 allocation outcome). Noted c3/c4/c5 raw arrays are absent from JSON and flagged two prose caveats: Consequence 4 forced-fallback match is not automatic from P^o, and router_repaired.py L157 handles fb_cal or fb_uncal while L159 has third-arm eligibility bleed (fixed in fresh_exp_common.py).",
+      "evidence": [
+        "mathematical_verification.md"
+      ]
+    },
+    "A075": {
+      "status": "completed",
+      "model": "inherit",
+      "summary": "Audited stats_repaired.py, e04_fresh_summary.json, and forensics_e02_x2_summary.json. Verified monotone_frontier, single shared [lo, hi] interval interpolation, cluster/family aggregation, LOFO ranges, exact binomial sign tests, Wilcoxon tests, and TOST (+/-0.30 pp). Flagged defects: common_interval_multi_contrast omits docstring-promised exclusion counts; [lo, hi]/width/span_frac are absent from e04_fresh_summary.json; n=2 ID contrasts have df=1 and minimum two-sided p=0.50; ep3_lever_Q_x_EWMA_interaction_lodo omits clusters dict; wins >1e-9 vs nz >1e-12 mismatch.",
+      "evidence": [
+        "statistical_verification.md",
+        "e04_fresh_summary.json"
+      ]
+    },
+    "A076": {
+      "status": "completed",
+      "model": "flash",
+      "summary": "Audited tariff_repaired.py and e05_mechanism_summary.json. Verified Tier-2 compute_public_tariff_informed_cost formula and input guards and verified TrueC [ORACLE] explicit labeling across all 22 scenario x predictor blocks in e05_mechanism_summary.json. Flagged defects: tariff_repaired.py implements only Tier-2 returning a raw ndarray with no Tier-1/Tier-3 enforcement or tag; e05_mechanism_summary.json omits explicit Tier-1/Tier-2 and counterfactual metadata labels; E05 b_target scaling cancels kappa algebraically in StaticLambda_Safe.",
+      "evidence": [
+        "mathematical_verification.md",
+        "e05_mechanism_summary.json"
+      ]
+    },
+    "A077": {
+      "status": "completed",
+      "model": "flash",
+      "summary": "Audited lp_oracle_repaired.py, static_lambda_repaired.py, and x1_repair_summary.json. Verified x1_repair_summary.json LP feasibility (444 feasible, 16 infeasible, max_mean_br=1.0000000000001785, max_trace_br=1.0000000000002502, 0 >1.000001) and breakpoint + log-grid static-lambda design. Flagged code defects: silent Stage 2 LP fallback to res1.x with status=optimal when tol=0.0; missing M==0 check; 25,000-breakpoint subsampling and unscaled 1e-12 tie tolerance. Empirical StaticLambda X1 results not in x1_repair_summary.json.",
+      "evidence": [
+        "mathematical_verification.md",
+        "x1_repair_summary.json"
+      ]
+    },
+    "A078": {
+      "status": "completed",
+      "model": "flash",
+      "summary": "Audited router_repaired.py, e05_mechanism_summary.json, and e04_fresh_summary.json. Verified explicit argmin(c_guard) fallback, E06 zero-switch invariance (76 cases, max_abs_dq=0.0), EP4 switch decomposition, and RepairedGuard_TrainP99 falsification in E05 (overrun_gt_105_rate=0.1111 vs 0.1111, max_trace_br=1.1698 vs 1.0561, mean_quality_pp=69.9251 vs 70.0889). Flagged router_repaired.py defects: unvalidated guard_mult, eligible vs fallback tie-breaking asymmetry, downward-latching reserve minimum, and L159 third-arm eligibility bleed.",
+      "evidence": [
+        "mathematical_verification.md",
+        "e04_fresh_summary.json",
+        "e05_mechanism_summary.json"
+      ]
+    },
+    "A079": {
+      "status": "completed",
+      "model": "flash",
+      "summary": "Audited prereg.yaml, experiment_report_omega_infinity.md, and verified_primary_references.md. Verified pre-committed protocol parity, P1 decision execution (REGIME_LIMITED_OR_NULL, p1_passes=false) and C01->C02 fallback, strict arXiv:2604.09613 ban (replaced by arXiv:2604.08075), and Balseiro et al. standardization on arXiv:2011.10124 / DOI:10.1287/opre.2021.2242 (2023 OR) vs ICML 2020 arXiv:2002.10421. Git lock commit bd63f6995431b1d5c32f9a794abc96229938f08e not checked via git log in Dept H.",
+      "evidence": [
+        "clean_room_reproduction.md"
+      ]
+    },
+    "A080": {
+      "status": "completed",
+      "model": "inherit",
+      "summary": "Synthesized A071-A079 audits strictly from verified files (reproduce_x3_summary.json, e04_fresh_summary.json, e05_mechanism_summary.json, x1_repair_summary.json, fresh_exposure_audit.json) plus direct inspection of Dept H source scripts, math derivations/counterexamples, preregistration/literature ledgers, and on-disk SHA-256 verification of both fresh confirmatory parquets. Recorded elapsed_s=0.0 without fabrication because A071-A079 workflow wall-clock telemetry was not supplied. Wrote clean_room_reproduction.md, dataset_provenance.md, exposure_audit.md, mathematical_verification.md, statistical_verification.md, and dept_H_checkpoint.json.",
+      "evidence": [
+        "clean_room_reproduction.md",
+        "dataset_provenance.md",
+        "exposure_audit.md",
+        "mathematical_verification.md",
+        "statistical_verification.md",
+        "dept_H_checkpoint.json"
+      ]
+    }
+  }
+}

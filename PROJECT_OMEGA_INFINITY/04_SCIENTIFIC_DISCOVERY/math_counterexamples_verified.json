@@ -1,0 +1,106 @@
+{
+  "c1_heterogeneous_ratios_zero_regret": {
+    "all_allocations": [
+      {
+        "arms": [
+          0,
+          0
+        ],
+        "total_cost": 7.0,
+        "mean_quality": 0.0,
+        "feasible_B8": true
+      },
+      {
+        "arms": [
+          0,
+          1
+        ],
+        "total_cost": 8.0,
+        "mean_quality": 0.1,
+        "feasible_B8": true
+      },
+      {
+        "arms": [
+          1,
+          0
+        ],
+        "total_cost": 8.0,
+        "mean_quality": 0.4,
+        "feasible_B8": true
+      },
+      {
+        "arms": [
+          1,
+          1
+        ],
+        "total_cost": 9.0,
+        "mean_quality": 0.5,
+        "feasible_B8": false
+      }
+    ],
+    "opt_feasible_B8": {
+      "arms": [
+        1,
+        0
+      ],
+      "total_cost": 8.0,
+      "mean_quality": 0.4,
+      "feasible_B8": true
+    },
+    "scalar_lam_05": {
+      "picks": [
+        1,
+        0
+      ],
+      "cost": 8.0,
+      "quality": 0.4
+    },
+    "verified": true
+  },
+  "c2_monotone_quality_transform_flip": {
+    "q_raw": [
+      0.4,
+      0.8
+    ],
+    "q_sq": [
+      0.16000000000000003,
+      0.6400000000000001
+    ],
+    "c": [
+      1.0,
+      2.0
+    ],
+    "lam": 0.44,
+    "pick_raw": 0,
+    "pick_sq": 1,
+    "scores_raw": [
+      -0.04,
+      -0.08
+    ],
+    "scores_sq": [
+      -0.28,
+      -0.24
+    ],
+    "verified": true
+  },
+  "c3_exact_scale_and_additive_invariance": {
+    "n_queries": 200,
+    "kappa": 3.7,
+    "exact_match": true
+  },
+  "c4_error_cancellation_truec_loses": {
+    "pick_truec": 1,
+    "q_truec": 0.6,
+    "pick_predc": 0,
+    "q_predc": 0.9,
+    "verified": true
+  },
+  "c5_oscillating_dual_var_gt_zero": {
+    "var_lam_last50": 2.5000000000000045e-05,
+    "verified": true
+  },
+  "c6_bicar_hier_intercept_nonidentifiability": {
+    "exact_gauge_shift_difference": 0.0,
+    "note": "Shifting mu -> mu + delta and mu_m -> mu_m - delta preserves predicted log-cost identically; only asymmetric prior ridge penalty breaks gauge."
+  }
+}
