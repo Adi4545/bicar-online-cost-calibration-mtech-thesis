@@ -1,0 +1,112 @@
+{
+  "protocol_version": "omega_inf_v3_frozen_stage5_v1",
+  "frozen_after_wave1_wave2_dev": true,
+  "dev_quarantine_scope": "All Wave 1 (D1..D4) and Wave 2 (C1/B1/B3/B4/B5/A1/A4) used strictly dev splits: SPROUT/RouterBench/FusionBench split_seed=101, AutoBench Dev25 (seed=101), and Frontier/WinoGrande Dev25 (seed=101). Zero exposure of R2-Bench-RouterArena, xRouteBench-MemoryTS, held-out 75% Frontier/WinoGrande, non-dev {202,303}, or AutoBench Sealed25.",
+  "frozen_finalists": {
+    "zero_label_track": [
+      "PD-Base|pd_base",
+      "EWMA-PM|pd_base",
+      "BiCaR-Shared|pd_base",
+      "PD-Base|pd_damped",
+      "EWMA-PM|pd_damped",
+      "SignRun-EWMA|pd_damped",
+      "BiCaR-Shared|pd_damped"
+    ],
+    "hyperparameters": {
+      "pd_base": {"eta": 0.02},
+      "pd_damped": {"eta": 0.005},
+      "SignRun-EWMA": {"k_run": 4, "delta0": 0.25, "rho_reset": 0.25, "gamma_pm": 0.95, "reg_pm": 2.0},
+      "EWMA-PM": {"gamma_pm": 0.95, "reg_pm": 2.0},
+      "BiCaR-Shared": {"gamma_sh": 0.992, "reg_sh": 30.0, "resolve_every": 5}
+    },
+    "heavy_tail_guards_ev4": [
+      "EWMA-PM|pd_base+NoGuard",
+      "EWMA-PM|pd_base+TrainP99",
+      "EWMA-PM|pd_damped+NoGuard",
+      "EWMA-PM|pd_damped+TrainP99",
+      "SignRun-EWMA|pd_damped+NoGuard",
+      "SignRun-EWMA|pd_damped+TrainP99"
+    ],
+    "a4_sensitivity_ev3": [
+      "SignRun-EWMA-k2|pd_damped",
+      "SignRun-EWMA-k3|pd_damped",
+      "SignRun-EWMA-k5|pd_damped",
+      "SignRun-EWMA-k6|pd_damped"
+    ],
+    "segregated_c1_sparse_track_ev5": [
+      "EWMA-PM|pd_damped",
+      "SignRun-EWMA|pd_damped",
+      "B1-LengthResid-TwoSided",
+      "B3-SparseQ-1%-d0",
+      "B3-AlertTriggered-SparseQ(<=1%,d=0)",
+      "B3-AlertTriggered-SparseQ(<=1%,d=25)"
+    ],
+    "diagnostic_oracles": ["TrueC-PD"]
+  },
+  "eliminated_dev_candidates": {
+    "B1-LengthResid (ID/LODO & unguarded C1)": "Falsified: loses -0.21 pp (-16.65% $ saved) on stationary/LODO dev streams vs ShuffledControl (+0.01 pp) and -0.24 pp across C1 geometries (DeepSeek-V3->R1 FP trap -0.33 pp; Qual_Down_Len_Flat blind spot -1.72 pp).",
+    "B3-SparseQ unconditional (1%-10%)": "Falsified on stationary/LODO dev streams: asymmetric bandit censoring ('cold death' on binary {0,1} outcomes) degrades matched-spend Pareto monotonically (-0.84 -> -1.54 -> -1.73 pp).",
+    "mirror_exp (v3 clipped asymmetric formulation)": "Eliminated: asymmetric diff_norm clipping in [-5,5] collapses mean lambda (29.8% forced fallbacks), losing -1.62 to -1.78 pp Pareto (0/50 wins vs pd_damped).",
+    "B2-Convex(0.15)": "Eliminated under Rule D: orthogonal gain on pd_damped(0.005) shrinks to +0.0229 pp (p=0.1436 NS).",
+    "B5-TrainP99-PerModel": "Eliminated under Rule D: no safety/quality advantage over TrainP99-Global (worse max_br on Frontier_Dev25 p=6.07e-4, identical on AutoBench_Dev25 p=0.383).",
+    "B4-Pathwise / StaticLam / HorizonAwarePD / Warmup": "Eliminated in D4: all lose -0.07 to -2.01 pp vs default pd_base.",
+    "D3-UnifMult / ExpStep / CloseCall / VarInflate / BudgetPress": "Eliminated in D3: UnifMult proven bit-identical to lambda/eta rescaling; others neutral or significantly negative."
+  },
+  "preregistered_holm_families": {
+    "F1_Sealed_Fresh_B4_Damped": {
+      "suite": "V3-EV1",
+      "metric": "pareto_dq_pp",
+      "cluster_unit": ["dataset", "regime", "backbone"],
+      "comparisons": [
+        ["EWMA-PM|pd_damped", "EWMA-PM|pd_base"],
+        ["SignRun-EWMA|pd_damped", "EWMA-PM|pd_base"],
+        ["SignRun-EWMA|pd_damped", "EWMA-PM|pd_damped"],
+        ["EWMA-PM|pd_damped", "PD-Base|pd_base"],
+        ["BiCaR-Shared|pd_damped", "BiCaR-Shared|pd_base"]
+      ]
+    },
+    "F2_Historical_Tariffs_A1": {
+      "suite": "V3-EV1_EV2_EV3_A1",
+      "metric": "pareto_dq_pp",
+      "cluster_unit": ["dataset", "regime", "backbone"],
+      "comparisons": [
+        ["EWMA-PM|pd_damped", "EWMA-PM|pd_base"],
+        ["SignRun-EWMA|pd_damped", "EWMA-PM|pd_base"],
+        ["SignRun-EWMA|pd_damped", "EWMA-PM|pd_damped"],
+        ["SignRun-EWMA|pd_damped", "PD-Base|pd_base"]
+      ]
+    },
+    "F3_Unpooled_LODO_A2_and_NonDev": {
+      "suite": "V3-EV2_EV3_nonA1",
+      "metric": "pareto_dq_pp",
+      "cluster_unit": ["dataset", "regime", "backbone"],
+      "comparisons": [
+        ["EWMA-PM|pd_damped", "EWMA-PM|pd_base"],
+        ["BiCaR-Shared|pd_damped", "EWMA-PM|pd_damped"],
+        ["SignRun-EWMA|pd_damped", "EWMA-PM|pd_damped"]
+      ]
+    },
+    "F4_HeavyTail_Safety_B5": {
+      "suite": "V3-EV4",
+      "metric": "max_br",
+      "lower_is_better": true,
+      "cluster_unit": ["sub_suite", "dataset", "regime", "backbone", "budget_frac"],
+      "comparisons": [
+        ["EWMA-PM|pd_damped+TrainP99", "EWMA-PM|pd_damped+NoGuard"],
+        ["SignRun-EWMA|pd_damped+TrainP99", "EWMA-PM|pd_base+NoGuard"],
+        ["EWMA-PM|pd_damped+TrainP99", "EWMA-PM|pd_base+TrainP99"]
+      ]
+    },
+    "F5_Segregated_C1_SilentSwap": {
+      "suite": "V3-EV5",
+      "metric": "post_quality_pp",
+      "cluster_unit": ["dataset", "geometry", "backbone", "budget_frac"],
+      "comparisons": [
+        ["B3-AlertTriggered-SparseQ(<=1%,d=0)", "EWMA-PM|pd_damped"],
+        ["B3-AlertTriggered-SparseQ(<=1%,d=0)", "B3-SparseQ-1%-d0"],
+        ["B1-LengthResid-TwoSided", "EWMA-PM|pd_damped"]
+      ]
+    }
+  },
+  "global_holm_n_tests": 18
+}

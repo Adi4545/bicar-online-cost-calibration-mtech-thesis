@@ -1,0 +1,137 @@
+{
+  "branch": "omega-bottleneck-v3",
+  "base_commit": "272be66",
+  "wave1_genuine_subagents": [
+    {
+      "id": "W1-1",
+      "conversation_id": "9afe20c7-c9a8-40bd-9627-5c991e2962e1",
+      "role": "Review Claim Verifier & State Auditor",
+      "mapped_division_roles": ["Role 02 (Research Preservation/State)", "Role 10 (Prev Algorithm Auditor)", "Role 35 (Stat/Claim Auditor)"],
+      "outputs": [
+        "omega_inf_v3/reports/verified_review_claim_ledger.md",
+        "omega_inf_v3/config/research_state_registry_v3.json"
+      ]
+    },
+    {
+      "id": "W1-2",
+      "conversation_id": "5a222749-184d-4526-8c61-169db7fdd7fb",
+      "role": "D1 Oracle Headroom & Bottleneck Scientist",
+      "mapped_division_roles": ["Role 05 (Bottleneck)", "Role 06 (Oracle Headroom)", "Role 07 (Quality Predictor)", "Role 08 (Close-Call Routing)"],
+      "outputs": [
+        "omega_inf_v3/experiments/exp_d1_oracle_headroom.py",
+        "omega_inf_v3/results/d1_oracle_headroom.csv",
+        "omega_inf_v3/results/tables/d1_pareto_decomposition.csv",
+        "omega_inf_v3/results/tables/d1_margin_diagnostics.csv",
+        "omega_inf_v3/results/tables/d1_predictor_diagnostics.json",
+        "omega_inf_v3/reports/d1_oracle_headroom_report.md"
+      ]
+    },
+    {
+      "id": "W1-3",
+      "conversation_id": "d527b32b-8f41-4be5-b02f-35911b8fd5c0",
+      "role": "D2 Length-Quality & Temporal Signal Scientist",
+      "mapped_division_roles": ["Role 11 (Output-Length Stats)", "Role 12 (Prompt Difficulty)", "Role 13 (Expected Length)", "Role 14 (Residual Quality)", "Role 15 (Temporal Drift)", "Role 16 (Proxy Reliability)"],
+      "outputs": [
+        "omega_inf_v3/experiments/exp_d2_length_quality_signal.py",
+        "omega_inf_v3/results/d2_length_quality_controls.csv",
+        "omega_inf_v3/results/d2_temporal_signal.csv",
+        "omega_inf_v3/reports/d2_length_quality_diagnostic_report.md",
+        "omega_inf_v3/reports/d2_temporal_predictive_value_report.md"
+      ]
+    },
+    {
+      "id": "W1-4",
+      "conversation_id": "c4ebee8d-1e44-40e5-bc09-96cf5583da5f",
+      "role": "D3 Cost-Bias & D4 Budget-Controller Scientist",
+      "mapped_division_roles": ["Role 09 (Budget Controller)", "Role 25 (Routing-Aware Cost)", "Role 27 (Budget Pacing)"],
+      "outputs": [
+        "omega_inf_v3/experiments/exp_d3_d4_cost_bias_and_controller.py",
+        "omega_inf_v3/results/d3_cost_bias_dev.csv",
+        "omega_inf_v3/results/d4_controller_dev.csv",
+        "omega_inf_v3/reports/d3_routing_aware_cost_report.md",
+        "omega_inf_v3/reports/d4_budget_controller_report.md"
+      ]
+    },
+    {
+      "id": "W1-5",
+      "conversation_id": "1c21e65e-8086-4ef2-9c97-172276877f0f",
+      "role": "Literature, Novelty & Verified Pricing Scientist",
+      "mapped_division_roles": ["Roles 17-22 (Literature & Novelty Destruction)", "Role 31 (Historical Provider Pricing)"],
+      "outputs": [
+        "omega_inf_v3/reports/novelty_investigation_matrix_v3.md",
+        "omega_inf_v3/config/verified_historical_tariffs.json",
+        "omega_inf_v3/reports/historical_pricing_verification_report.md"
+      ]
+    },
+    {
+      "id": "W1-6",
+      "conversation_id": "4396aa5b-08aa-4ce1-85f8-a023ed135283",
+      "role": "Fresh Untouched Dataset Discovery Scientist",
+      "mapped_division_roles": ["Role 29 (Benchmark/Dataset)", "Role 30 (Fresh Independent Evaluation Data)"],
+      "outputs": [
+        "omega_inf_v3/data/r2bench_routerarena_compact.parquet",
+        "omega_inf_v3/data/xroutebench_memory_ts_compact.parquet",
+        "omega_inf_v3/data/fresh_benchmark_provenance_v3.json",
+        "omega_inf_v3/reports/fresh_dataset_discovery_v3.md"
+      ]
+    }
+  ],
+  "wave2_genuine_subagents": [
+    {
+      "id": "W2-1",
+      "conversation_id": "4ebd03b3-95dc-40b8-806d-9a5705c3eac8",
+      "role": "C1 Silent Update & B1/B3 Quality-Adaptation Scientist",
+      "mapped_division_roles": ["Role 23 (Length-Aware Quality)", "Role 24 (Adaptive Reliability)", "Role 26 (Sparse Delayed-Label)", "Role 32 (Silent Model Update)"],
+      "outputs": [
+        "omega_inf_v3/experiments/exp_dev_c1_b1_b3.py",
+        "omega_inf_v3/results/dev_c1_b1_b3.csv",
+        "omega_inf_v3/reports/dev_c1_b1_b3_report.md"
+      ]
+    },
+    {
+      "id": "W2-2",
+      "conversation_id": "f266b350-d93e-4209-ab46-49b035c3b961",
+      "role": "B4 Controller, B5 TrainP99 & A1/A4 Dev Scientist",
+      "mapped_division_roles": ["Role 27 (Budget Pacing & TrainP99)", "Role 28 (First-Principles Discovery)", "Role 31 (Historical Provider Pricing)", "Role 34 (Matched-Spend/Ablation/Sensitivity)"],
+      "outputs": [
+        "omega_inf_v3/experiments/exp_dev_b4_b5_a4.py",
+        "omega_inf_v3/results/dev_b4_b5_a4.csv",
+        "omega_inf_v3/reports/dev_b4_b5_a4_report.md"
+      ]
+    },
+    {
+      "id": "W2-3",
+      "conversation_id": "191c74c1-11bc-4f8b-896d-97293353ba29",
+      "role": "A7 Negative-Results & Mathematical Audit Scientist",
+      "mapped_division_roles": ["Role 35 (Statistical Auditor)", "Role 36 (Leakage/Temporal Auditor)", "Role 37 (Mathematical Validity)"],
+      "outputs": [
+        "omega_inf_v3/reports/negative_results_consolidated_v3.md",
+        "omega_inf_v3/reports/math_and_firewall_audit_v3.md"
+      ]
+    }
+  ],
+  "wave3_genuine_subagents": [
+    {
+      "id": "W3-1",
+      "conversation_id": "e1c16022-8fdd-45fd-b96f-225cfc1ea269",
+      "role": "Independent Clean-Room Reproduction & Statistical Auditor",
+      "mapped_division_roles": ["Role 35 (Statistical Auditor)", "Role 36 (Data/Temporal Leakage)", "Role 38 (Risk/Efficiency)", "Role 39a (Independent Reproduction)"],
+      "outputs": [
+        "omega_inf_v3/experiments/reproduce_v3.py",
+        "omega_inf_v3/reports/independent_reproduction_v3.md",
+        "omega_inf_v3/reports/statistical_and_risk_audit_v3.md"
+      ]
+    },
+    {
+      "id": "W3-2",
+      "conversation_id": "4bc9bc42-20c1-4892-817b-e603003660af",
+      "role": "Hostile Peer Reviewer & Supreme Decision Auditor",
+      "mapped_division_roles": ["Role 39b (Hostile Peer Reviewer)", "Role 40 (Supreme Scientific Evidence & Decision Auditor)"],
+      "outputs": [
+        "omega_inf_v3/reports/hostile_scientific_review_v3.md",
+        "omega_inf_v3/reports/final_decision_report_v3.md"
+      ]
+    }
+  ],
+  "total_genuine_subagents_launched": 11
+}

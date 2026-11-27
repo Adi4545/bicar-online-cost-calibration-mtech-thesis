@@ -1,0 +1,37 @@
+{
+  "PD-Base|pd_base": {
+    "ms_per_q_median": 0.04297329200198874,
+    "ms_per_q_mean": 0.057839066605083644,
+    "peak_kb": 336.8515625
+  },
+  "EWMA-PM|pd_base": {
+    "ms_per_q_median": 0.05268675001570955,
+    "ms_per_q_mean": 0.05271889180294238,
+    "peak_kb": 337.4609375
+  },
+  "EWMA-PM|pd_damped": {
+    "ms_per_q_median": 0.052124790992820635,
+    "ms_per_q_mean": 0.052153866807930174,
+    "peak_kb": 337.462890625
+  },
+  "SignRun-EWMA|pd_damped": {
+    "ms_per_q_median": 0.05291850000503473,
+    "ms_per_q_mean": 0.052957324997987595,
+    "peak_kb": 337.8974609375
+  },
+  "BiCaR-Shared|pd_damped": {
+    "ms_per_q_median": 0.06908366701100022,
+    "ms_per_q_mean": 0.06907578340033069,
+    "peak_kb": 343.2412109375
+  },
+  "EWMA-PM|pd_damped+TrainP99": {
+    "ms_per_q_median": 0.050328082987107337,
+    "ms_per_q_mean": 0.050478624796960504,
+    "peak_kb": 337.73046875
+  },
+  "B3-AlertTriggered-SparseQ(<=1%,d=0)": {
+    "ms_per_q_median": 0.06580870901234448,
+    "ms_per_q_mean": 0.0657666416023858,
+    "peak_kb": 340.984375
+  }
+}

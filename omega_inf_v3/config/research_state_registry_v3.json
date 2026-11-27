@@ -1,0 +1,476 @@
+{
+  "schema_version": "omega_inf_v3.research_state_registry.1.0",
+  "generated_at_utc": "2026-11-26T21:25:00Z",
+  "auditor": "Subagent W1-1: Review Claim Verifier & State Auditor (Mapped Division A/B/G Roles 02, 10, 35)",
+  "workspace_root": "/Users/adityasharma/Downloads/my mtech thesis/omega_absolute",
+  "git_branches_and_commits": {
+    "main": {
+      "commit_sha": "54867194a0804b5d9940256178c88eecc61fd15f",
+      "short_sha": "5486719",
+      "subject": "Finalize Project Omega Absolute Inf (Option 2): verified Diag 1-7, Wave 2 remediations, 0-leak PDFs, and final audit",
+      "canonical_option": "Option 2 (Two-Regime + Predictor-Capacity Reframing; BiCaR-Hier-Clip retired as universal winner)",
+      "status": "OMEGA_INF_OPTION2_FINALIZED",
+      "scale_summary": {
+        "prospective_method_runs": 24025,
+        "prospective_unique_streams": 3395,
+        "retrospective_method_runs": 16760,
+        "retrospective_unique_streams": 1360,
+        "total_method_runs": 40785,
+        "total_unique_streams": 4755,
+        "dataset_artifacts_sha256_verified": "8/8",
+        "pytest_tests_passed": "13/13"
+      },
+      "preserved_artifacts": [
+        "src/",
+        "experiments/",
+        "tests/",
+        "data/raw/ (8 files)",
+        "results/metrics/main_summary.json",
+        "results/metrics/statistical_tests.json",
+        "results/tables/table1..12",
+        "rescue/omega_inf_diagnostics/diagnostics_summary.json",
+        "rescue_v3/v3_diagnostics_summary.json",
+        "rescue_v3/table11_master_holm_multilevel.md",
+        "rescue_v3/table12_budget_overrun_tails.md",
+        "paper/BiCaR_Research_Paper.pdf",
+        "thesis/BiCaR_MTech_Thesis.pdf",
+        "synopsis/research_synopsis.md",
+        "viva/viva_question_bank.md",
+        "state/research_state.json",
+        "state/dataset_registry.json",
+        "state/quality_gates.json"
+      ]
+    },
+    "path-b-research": {
+      "commit_sha": "7991bbe7ad7fe3cc85ab8775ae85360c1648f632",
+      "short_sha": "7991bbe",
+      "pre_eval_commit_sha": "3b263a2f5c1d85a4be4972d34e38d90f96c445e4",
+      "subject": "Path B: record pre-evaluation git lock SHA",
+      "directory": "path_b/",
+      "protocol_lock": "path_b/config/frozen_protocol_lock.json (9/9 SHA-256 verified)",
+      "dev_runs": 1560,
+      "final_eval_runs": 16145,
+      "untracked_post_lock_artifacts": [
+        "path_b/experiments/analyze_path_b.py",
+        "path_b/experiments/reproduce_path_b.py",
+        "path_b/results/pb1_lodo_controls_horizon.csv",
+        "path_b/results/pb2_price_and_combined.csv",
+        "path_b/results/pb3_retrospective_fb_autobench.csv",
+        "path_b/results/pb4_fresh_external.csv",
+        "path_b/results/pb5_pareto.csv",
+        "path_b/results/pb5_latency_clean.json",
+        "path_b/results/pb5_latency_memory.json",
+        "path_b/results/path_b_summary.json",
+        "path_b/results/tables/table_pb1..5",
+        "path_b/results/figures/fig_pb1..5",
+        "path_b/reports/acceptance_gates_G01_G22.md",
+        "path_b/reports/failure_modes_verification.md",
+        "path_b/reports/hostile_peer_review.md",
+        "path_b/reports/independent_verification_and_repro.md",
+        "path_b/deliverables/"
+      ],
+      "final_verdict": "Options B & C REJECTED; Option A (Agg-FS-PerModel) DEMOTED; Option E (Retain Option 2 + PB-4 validation) RECOMMENDED"
+    },
+    "omega-adaptive-discovery": {
+      "commit_sha": "272be66efc13eb4df1795f9555eb5141794ff95e",
+      "short_sha": "272be66",
+      "subject": "Omega v2: freeze Stage 4 finalists, protocol, and SHA-256 lock prior to blind EV-1..EV-5 evaluation",
+      "directory": "omega_inf_v2/",
+      "protocol_lock": "omega_inf_v2/config/frozen_protocol_lock_v2.json (13/13 SHA-256 verified)",
+      "dev_runs": 5946,
+      "eval_runs_ev1_to_ev5": {
+        "ev1": 1032,
+        "ev2": 3354,
+        "ev3": 5088,
+        "ev4": 2280,
+        "ev5": 1890,
+        "total": 13644
+      },
+      "untracked_post_lock_artifacts": [
+        "omega_inf_v2/experiments/analyze_v2.py",
+        "omega_inf_v2/experiments/reproduce_v2.py",
+        "omega_inf_v2/experiments/run_independent_eval_v2.py",
+        "omega_inf_v2/results/ev1..5",
+        "omega_inf_v2/results/omega_v2_summary.json",
+        "omega_inf_v2/results/tables/table_v2_1..5",
+        "omega_inf_v2/results/figures/fig_v2_1..5",
+        "omega_inf_v2/reports/acceptance_gates_G01_G22_v2.md",
+        "omega_inf_v2/reports/hostile_peer_review_v2.md",
+        "omega_inf_v2/reports/independent_reproduction_and_audit.md",
+        "omega_inf_v2/reports/negative_findings_report.md"
+      ],
+      "final_verdict": "Option D (FTTC) & Option E (ACI-Q90) REJECTED; Option G (SignRun-EWMA) + Option H (Empirical Regime/Observability/Capacity/Heavy-Tail Study with TrainP99) + BiCaR-Shared LODO"
+    },
+    "omega-bottleneck-v3": {
+      "commit_sha": "272be66efc13eb4df1795f9555eb5141794ff95e",
+      "note": "Current checked-out branch at HEAD=272be66; omega_inf_v3/ is the active isolated workspace."
+    }
+  },
+  "datasets_inventory_all_14": [
+    {
+      "id": "sprout_o3mini",
+      "path": "data/raw/sprout_o3mini_compact.parquet",
+      "origin_stage": "main",
+      "format": "parquet",
+      "shape": [43288, 64],
+      "bytes": 25268225,
+      "sha256": "feae58fba399427e49b565250f9cf3800ad36b6e80580d6bafcfb9657a19e8c2",
+      "n_models": 14,
+      "n_domains": 6,
+      "domain_column": "domain",
+      "domains": ["OpenHermes", "MMLU-Pro", "MATH", "RAGBench", "MuSR", "GPQA"],
+      "token_columns_count": 32,
+      "tariff_columns_count": 0,
+      "tariff_metadata": "data/metadata/sprout_pricing.json",
+      "official_splits": {"train": 30301, "test": 6494, "validation": 6493},
+      "split_hygiene": {
+        "dev_exposed": "split_seed=101 ONLY (RAGBench/MMLU-Pro/MuSR in Stage F, Path B dev, and Omega v2 dev Stages 1-3)",
+        "non_dev": "split_seed in {202, 303} (EV-1, EV-2, EV-5, PB-1, PB-2)",
+        "sealed": false
+      }
+    },
+    {
+      "id": "routerbench_0shot",
+      "path": "data/raw/routerbench_0shot_compact.parquet",
+      "origin_stage": "main",
+      "format": "parquet",
+      "shape": [36497, 27],
+      "bytes": 12400811,
+      "sha256": "7e9a4557ac552715be4b0855edcd1ddfddadd212430b78d0c93d627721723396",
+      "n_models": 11,
+      "n_domains": 28,
+      "domain_column": "domain",
+      "domains_note": "28 raw domain tags (mapped to MMLU, HellaSwag, GSM8K, ARC-Challenge, Winogrande, MBPP, Chinese-Eval, Enterprise-NLP, MT-Bench)",
+      "token_columns_count": 0,
+      "tariff_columns_count": 0,
+      "official_splits": null,
+      "split_hygiene": {
+        "dev_exposed": "split_seed=101 ONLY (MBPP/ARC-Challenge/Chinese-Eval in Main, Path B dev, Omega v2 dev)",
+        "non_dev": "split_seed in {202, 303} (EV-1, EV-5, PB-1)",
+        "sealed": false
+      }
+    },
+    {
+      "id": "routerbench_5shot",
+      "path": "data/raw/routerbench_5shot_compact.parquet",
+      "origin_stage": "main",
+      "format": "parquet",
+      "shape": [36511, 27],
+      "bytes": 19680595,
+      "sha256": "1af3b5c8d890d9d69827c0582be517255dddfc6370760843a5ea9a0a02794ced",
+      "n_models": 11,
+      "n_domains": 28,
+      "domain_column": "domain",
+      "token_columns_count": 0,
+      "tariff_columns_count": 0,
+      "official_splits": null,
+      "split_hygiene": {
+        "dev_exposed": "Main Suite 2 & PB1_Uniform5shot (0->5-shot wrapper shift)",
+        "non_dev": "split_seed in {202, 303} in PB-1",
+        "sealed": false
+      }
+    },
+    {
+      "id": "fusionbench_train",
+      "path": "data/raw/fusionbench_compact.parquet",
+      "origin_stage": "main",
+      "format": "parquet",
+      "shape": [6286, 123],
+      "bytes": 2849221,
+      "sha256": "268d666fdf796b0d43ec17b8594a26d4ff96efb2a8e4a23d020d1e43e58cb51f",
+      "n_models": 20,
+      "n_domains": 14,
+      "domain_column": "domain",
+      "domains": ["math", "trivia_qa", "squad", "hellaswag", "openbook_qa", "commonsense_qa", "arc_challenge", "boolq", "mmlu", "gsm8k", "natural_qa", "gpqa", "mbpp", "human_eval"],
+      "token_columns_count": 40,
+      "tariff_columns_count": 40,
+      "official_splits": null,
+      "split_hygiene": {
+        "dev_exposed": "Second-stage retrospective exposed (Main S3A/S3B, PB-3); used strictly as train/val source for EV-2C and EV-3C",
+        "non_dev": "LODO domains in Rescue/PB-3",
+        "sealed": false
+      }
+    },
+    {
+      "id": "autobench_2026_answers",
+      "path": "data/raw/autobench_2026_answers.parquet",
+      "origin_stage": "main",
+      "format": "parquet",
+      "shape": [5040, 8],
+      "bytes": 756122,
+      "sha256": "4a588e9f7d78847a8c83d759bdca5f60b4aced1c6192fcb7270895736b1dae14",
+      "n_models": 20,
+      "n_domains": null,
+      "domain_column": null,
+      "token_columns_count": 0,
+      "tariff_columns_count": 0,
+      "official_splits": null,
+      "split_hygiene": {
+        "dev_exposed": "50% train / 25% dev of seed=101 ONLY (50/25/25 split)",
+        "non_dev": "50/15/35 splits {202, 303} (EV4A_AutoBench_NonDev35, PB-3)",
+        "sealed": "Final 25% fold of seed=101 (EV4A_AutoBench_Sealed25)"
+      }
+    },
+    {
+      "id": "autobench_2026_decisions",
+      "path": "data/raw/autobench_2026_decisions.parquet",
+      "origin_stage": "main",
+      "format": "parquet",
+      "shape": [7046, 11],
+      "bytes": 82072,
+      "sha256": "fa930effbc2bf868bc4cf3169af8bd4cbd56e9fbae9c418e5f96c1e64ba74285",
+      "n_models": null,
+      "n_domains": null,
+      "domain_column": null,
+      "token_columns_count": 0,
+      "tariff_columns_count": 0,
+      "official_splits": null,
+      "split_hygiene": {
+        "dev_exposed": "Upstream AutoBench router decisions reference log (not used as routing features)",
+        "non_dev": "N/A",
+        "sealed": false
+      }
+    },
+    {
+      "id": "autobench_2026_matrix",
+      "path": "data/raw/autobench_2026_matrix.parquet",
+      "origin_stage": "main",
+      "format": "parquet",
+      "shape": [5428, 12],
+      "bytes": 446326,
+      "sha256": "a3e6b4891c67c322f199adaf5848e3aeb767ee12cbeb12ab209823e3bb3481d7",
+      "n_models": 32,
+      "n_domains": null,
+      "domain_column": null,
+      "token_columns_count": 3,
+      "token_columns": ["input_tokens", "output_tokens", "reasoning_tokens"],
+      "tariff_columns_count": 0,
+      "official_splits": null,
+      "split_hygiene": {
+        "dev_exposed": "Token-correlation & error-decomposition audit on dev seed=101 50/25 fold; 20-model dense subset overlaps answers.parquet",
+        "non_dev": "Full 5,428-row matrix audited for token-vs-score correlations",
+        "sealed": false
+      }
+    },
+    {
+      "id": "autobench_2026_questions",
+      "path": "data/raw/autobench_2026_questions.csv",
+      "origin_stage": "main",
+      "format": "csv",
+      "shape": [252, 11],
+      "bytes": 298329,
+      "sha256": "c09fff8818218333bb5773e5f96754b41a312c8aa733972cb68f6be024afccb2",
+      "n_models": null,
+      "n_domains": 10,
+      "domain_column": "topic",
+      "token_columns_count": 0,
+      "tariff_columns_count": 0,
+      "official_splits": null,
+      "split_hygiene": {
+        "dev_exposed": "First 50% train + 25% dev of seed=101 (AutoBench-Dev25)",
+        "non_dev": "50/15/35 splits {202, 303} (EV4A_AutoBench_NonDev35)",
+        "sealed": "Final 25% fold of seed=101 (EV4A_AutoBench_Sealed25)"
+      }
+    },
+    {
+      "id": "fusionbench_partial_test",
+      "path": "path_b/data/fusionbench_partial_test_compact.parquet",
+      "origin_stage": "path-b-research",
+      "format": "parquet",
+      "shape": [661, 123],
+      "bytes": 383629,
+      "sha256": "1571eb595d975a24df1371391b31d7058f7be1f280f0e35847d51e7b180e2371",
+      "n_models": 20,
+      "n_domains": 14,
+      "domain_column": "domain",
+      "domains": ["math", "natural_qa", "trivia_qa", "gsm8k", "commonsense_qa", "hellaswag", "openbook_qa", "mmlu", "arc_challenge", "boolq", "human_eval", "gpqa", "mbpp", "squad"],
+      "token_columns_count": 40,
+      "tariff_columns_count": 40,
+      "official_splits": null,
+      "split_hygiene": {
+        "dev_exposed": false,
+        "non_dev": "UNTOUCHED_OFFICIAL_TEST_SPLIT in PB-4D and EV-2C (0/0 prompt_hash & prefix200 overlap vs data/raw/*)",
+        "sealed": false
+      }
+    },
+    {
+      "id": "llmrouter_qa",
+      "path": "path_b/data/llmrouter_qa_compact.parquet",
+      "origin_stage": "path-b-research",
+      "format": "parquet",
+      "shape": [6313, 36],
+      "bytes": 483135,
+      "sha256": "208fb64ac05070bd411ce481719ba932a6a177ff3faf606f03e1f11048482f0d",
+      "n_models": 5,
+      "n_domains": 3,
+      "domain_column": "domain",
+      "domains": ["popqa", "nq", "hotpotqa"],
+      "token_columns_count": 10,
+      "tariff_columns_count": 10,
+      "official_splits": {"test": 3335, "train": 2978},
+      "split_hygiene": {
+        "dev_exposed": false,
+        "non_dev": "FRESH_EXTERNAL_BENCHMARK in PB-4A/4B/5 and EV-2B ({202, 303})",
+        "sealed": false
+      }
+    },
+    {
+      "id": "llmrouter_qa_multihop",
+      "path": "path_b/data/llmrouter_qa_multihop_compact.parquet",
+      "origin_stage": "path-b-research",
+      "format": "parquet",
+      "shape": [4036, 36],
+      "bytes": 379651,
+      "sha256": "2912df1ab24ab865bb7d95508780d356d86e8fe6038b2af4af37071bd5b80808",
+      "n_models": 5,
+      "n_domains": 2,
+      "domain_column": "domain",
+      "domains": ["musique", "bamboogle"],
+      "token_columns_count": 10,
+      "tariff_columns_count": 10,
+      "official_splits": {"test": 2437, "train": 1599},
+      "split_hygiene": {
+        "dev_exposed": false,
+        "non_dev": "FRESH_EXTERNAL_BENCHMARK in PB-4C and EV-2B ({202, 303})",
+        "sealed": false
+      }
+    },
+    {
+      "id": "fusionbench_think_test",
+      "path": "omega_inf_v2/data/fusionbench_think_test_compact.parquet",
+      "origin_stage": "omega-adaptive-discovery",
+      "format": "parquet",
+      "shape": [126, 123],
+      "bytes": 150902,
+      "sha256": "39724718091ec107090dcc6ddc29c9b6bad7e367a45105eb1f24142be122c595",
+      "n_models": 20,
+      "n_domains": 6,
+      "domain_column": "domain",
+      "domains": ["trivia_qa", "natural_qa", "gsm8k", "math", "arc_challenge", "openbook_qa"],
+      "token_columns_count": 40,
+      "tariff_columns_count": 40,
+      "official_splits": null,
+      "split_hygiene": {
+        "dev_exposed": false,
+        "non_dev": false,
+        "sealed": "SEALED_OFFICIAL_TEST_REASONING_SPLIT (EV-3C only; 0/0 prompt_hash & prefix200 overlap vs all prior files, though stems match <200-char partial_test prompts)"
+      }
+    },
+    {
+      "id": "llmrouterbench_frontier",
+      "path": "omega_inf_v2/data/llmrouterbench_frontier_compact.parquet",
+      "origin_stage": "omega-adaptive-discovery",
+      "format": "parquet",
+      "shape": [4303, 45],
+      "bytes": 2509202,
+      "sha256": "7ddbdd0b3801121994a35139f4e28a25b1c4578088b9f49ef8759082d370892c",
+      "n_models": 10,
+      "n_domains": 5,
+      "domain_column": "domain",
+      "domains": ["mmlupro", "simpleqa", "hle", "arc-agi", "aime"],
+      "token_columns_count": 20,
+      "tariff_columns_count": 0,
+      "tariff_inference": "Train-only OLS via infer_tariffs_train_only (R^2 >= 0.99988)",
+      "official_splits": {"test": 4303},
+      "split_hygiene": {
+        "dev_exposed": false,
+        "non_dev": false,
+        "sealed": "SEALED_FRESH_EXTERNAL_BENCHMARK (EV-3A, EV-4B, EV-5 only; 0/0 overlap after purging 28 origin_query matches)"
+      }
+    },
+    {
+      "id": "llmrouterbench_winogrande",
+      "path": "omega_inf_v2/data/llmrouterbench_winogrande_compact.parquet",
+      "origin_stage": "omega-adaptive-discovery",
+      "format": "parquet",
+      "shape": [1267, 49],
+      "bytes": 347000,
+      "sha256": "8f25af2fc97cd9aec468e41098ca4e0a4e4b64c34a2bb9dba7ff8cdedaab2d53",
+      "n_models": 11,
+      "n_domains": 1,
+      "domain_column": "domain",
+      "domains": ["winogrande"],
+      "token_columns_count": 22,
+      "tariff_columns_count": 0,
+      "tariff_inference": "Train-only OLS via infer_tariffs_train_only (R^2 = 1.0)",
+      "official_splits": {"validation": 1267},
+      "split_hygiene": {
+        "dev_exposed": false,
+        "non_dev": false,
+        "sealed": "SEALED_FRESH_EXTERNAL_BENCHMARK (EV-3B only; 0/0 overlap)"
+      }
+    }
+  ],
+  "preserved_negative_results": {
+    "main_and_rescue_v3": [
+      {
+        "item": "Static-Lambda",
+        "finding": "Collapses under OOD budget hijacking (S1 Ridge 0.6764 vs PD-Base 0.7288, -5.24 pp, 23.68% fallback; KKT Proposition 1 / Theorem 1)."
+      },
+      {
+        "item": "OSPR-PriorShrink & Hull-Pruned-PD",
+        "finding": "Destroys domain-specialist routing quality (RB:MBPP OSPR -5.28 pp; Hull-Pruned -7.59 pp)."
+      },
+      {
+        "item": "BiCaR-UnboundedRLS & Joseph-Unreg-RLS",
+        "finding": "Unregularized exponential forgetting winds up under dormant features (T=5000-6000: ||w_sh|| up to 1.30e7 / 76,655, indefinite P, -2.45 to -13.78 pp)."
+      },
+      {
+        "item": "BiCaR-Hier & BiCaR-Hier-Clip",
+        "finding": "BiCaR-Hier is 90%-100% tied with BiCaR-Hier-Clip across 3,255 runs without Proposition 4 clip bound; BiCaR-Hier-Clip suffers 75/173 shared-intercept leakage + 3.40x forgetting lag, losing 8/9 pooled shock models to EWMA-PM (-0.123 pp, p=0.0117)."
+      },
+      {
+        "item": "HistGBR Predictor-Capacity Attenuation on FusionBench",
+        "finding": "Upgrading Ridge -> HistGBR absorbs prompt curvature and collapses all online calibrators and TrueC-PD on FusionBench LODO to statistical null (p_Holm=1.0000)."
+      },
+      {
+        "item": "Proposition 5 Heavy-Tail Hard-Cap Impossibility",
+        "finding": "Post-call reasoning spikes break ex-ante affordability caps (AutoBench Hier-Clip 1.6860x; static train_p99_guard still hits 1.1323x HGB in Diag 5)."
+      }
+    ],
+    "path_b": [
+      {
+        "item": "StaleArmExplorer (EWMA-BA-Explore & Agg-FS-PM+Explore)",
+        "finding": "Falsified out-of-sample due to 1.1%-2.6% non-cut probe tax: Agg-FS-PM+Explore loses to passive Agg-FS-PerModel on PB-1 Ridge Mixed (-0.130 pp, p=0.0273), PB-2 (-0.116 pp), PB-4 (-0.082 pp), and 4/4 PB-5 Pareto curves; EWMA-BA-Explore has slower PB-4 cut discovery (323.0 vs 306.9 steps)."
+      },
+      {
+        "item": "Agg-FS-PerModel",
+        "finding": "Fails dual-regime dominance: loses to BiCaR-Shared on non-dev PB-1 Ridge Mixed (-0.109 pp, p=0.0488), NS vs EWMA-PM on PB-4 (19/46 wins, p=0.9674, p_holm_global=1.0), indistinguishable from Agg-FS-Global (p=0.232-0.695) at 9.33x step latency (0.66435 ms/q), and hits 1.3729x (1.2879x p99Guard) on PB-3 AutoBench."
+      },
+      {
+        "item": "QA-LODO Generalization Null (PB4A & PB4C)",
+        "finding": "Despite TrueC-PD +4.69 to +5.65 pp headroom on PB4A and +1.21 to +2.46 pp on PB4C, all Path B calibrators score ~0.00 pp."
+      }
+    ],
+    "omega_inf_v2": [
+      {
+        "item": "Dev Tournament Eliminations (30 candidates, 5,946 dev runs)",
+        "finding": "14 Stage-1 offline predictors (ElasticNet/Lasso-Sparse 464-581s, MLP-Log AutoBench -0.808 pp, Huber/Tweedie/Quantile/RF/ET/HistGBR-LogMAE/Q80, Factorized-Token-HGB) + 12 Stage-2 online calibrators (Online-PA, NLMS, SlidingWindow-Ridge/Median, Online-SGD-Sq/Huber, CUSUM/PageHinkley/Huber/Robust-CUSUM, MarginWeighted-BiCaR/EWMA) + 2 Stage-3A FTTC variants (CUSUM, SignRun) + 2 Stage-3B UCB guards (K05, K10)."
+      },
+      {
+        "item": "FTTC-Receipt-PM & FTTC-Receipt-Shared (Option D Rejected)",
+        "finding": "FTTC-Receipt-PM beats Receipt-IO on EV-3 (+0.3157 pp, p_holm_global=0.02078) but fails vs EWMA-PM on EV-3 (-0.1084 pp, p=0.8035), EV-2 (-0.1222 pp, p=0.2576), and EV-5 (0/6 wins, -0.2073 pp) due to weaker Factorized-Token-Ridge offline base (+23% LogMAE); FTTC-Receipt-Shared loses -0.5722 pp on EV-3 and collapses on EV3C ThinkTest (0.3883 vs EWMA-PM 0.4121)."
+      },
+      {
+        "item": "EV-1A Offline Cost-Predictor Capacity Null (Family F4 Rejected)",
+        "finding": "Lowering Log-MAE by 19%-24% fails to improve fixed-Q_hat routing (Spline-Ridge -0.0268 pp p=0.4274, HistGBR-Gamma -0.2569 pp p=0.9664, GammaGLM +0.0585 pp p=0.3902)."
+      },
+      {
+        "item": "ACI-Q90 Conformal Guard (Option E Rejected)",
+        "finding": "Loses decisively to static TrainP99 on F5 max_br (0.9960 vs 0.9840, 2/36 wins, p_holm_global=0.00123); q_0=0 shrinks by 0.008/step, leaving it identical to NoGuard on AutoBench Sealed25 (1.2132x) and EV4B (1.1080x)."
+      },
+      {
+        "item": "Adaptive-EWMA-PM Non-Significance (Family F3)",
+        "finding": "+0.0909 pp vs EWMA-PM across n=72 clusters (39/72 wins, p_holm_family=0.1645, p_holm_global=1.0)."
+      },
+      {
+        "item": "SignRun-EWMA Multiplicity & Linear-LODO Boundaries",
+        "finding": "Fails 24-test global Holm vs EWMA-PM (p_holm_global=0.3316 vs p_holm_family=0.0349), NS on EV-2 (p=0.6463) and EV-1B (p=0.2334), and trails BiCaR-Shared by 2.22 pp on EV-5 RB_202_MBPP_mixed ridge_dense (+0.0188 vs +2.2392 pp)."
+      },
+      {
+        "item": "Frontier HLE CoT Anomaly",
+        "finding": "On Frontier_202_HLE_LODO and Combined_HLE+asym, PD-Base outperforms EWMA-PM and clairvoyant TrueC-PD (-0.5711 to -0.7531 pp) because HLE within-model CoT token cost has zero/negative correlation with correctness while gpt-5/gemini-2.5-pro dominate accuracy."
+      }
+    ]
+  }
+}

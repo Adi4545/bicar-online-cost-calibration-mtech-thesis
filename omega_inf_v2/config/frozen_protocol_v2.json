@@ -1,0 +1,197 @@
+{
+  "protocol_version": "omega_inf_v2_frozen_stage4_v1",
+  "frozen_after_dev_runs": 5946,
+  "dev_quarantine_scope": "split_seed=101 of SPROUT-o3mini & RouterBench-0shot + deterministic 50/25/25 AutoBench Dev25 ONLY",
+  "frozen_finalists": {
+    "mod_d_token_tariff_tier2_primary": {
+      "FTTC-Receipt-PM": {
+        "mode": "fttc_receipt",
+        "shared_out_ctx": false,
+        "out_reset_mode": "none",
+        "gamma_io": 0.70,
+        "gamma_tok": 0.92,
+        "reg_tok": 2.0,
+        "reg_io": 1e-4,
+        "dev_mean_post_q": 0.8481,
+        "dev_dq_vs_receipt_io_pp": 0.3744,
+        "dev_recovery_steps": 17.75
+      },
+      "FTTC-Receipt-Shared": {
+        "mode": "fttc_receipt",
+        "shared_out_ctx": true,
+        "out_reset_mode": "none",
+        "gamma_io": 0.70,
+        "gamma_sh_tok": 0.992,
+        "reg_sh_tok": 30.0,
+        "reg_io": 1e-4,
+        "dev_mean_post_q": 0.8484,
+        "dev_dq_vs_receipt_io_pp": 0.3997,
+        "dev_recovery_steps": 27.29
+      },
+      "FTTC-KnownTariff+OutTok": {
+        "mode": "fttc_known_tariff",
+        "tier": "Tier3_AnnouncedTariff_Control",
+        "gamma_tok": 0.92,
+        "reg_tok": 2.0
+      },
+      "Factorized-Offline+PD": {
+        "mode": "pd_base_on_factorized_offline_ridge",
+        "out_backbone": "ridge"
+      }
+    },
+    "tier1_opaque_dollar_calibrators": {
+      "Adaptive-EWMA-PM": {
+        "gamma_min": 0.70,
+        "gamma_max": 0.96,
+        "beta": 0.20,
+        "reg_pm": 2.0,
+        "dev_dq_vs_pd_pp": 0.240,
+        "dev_dq_vs_ewma_pp": 0.027,
+        "dev_hgb_dq_vs_ewma_pp": 0.105
+      },
+      "SignRun-EWMA": {
+        "k_run": 4,
+        "delta0": 0.25,
+        "rho_reset": 0.25,
+        "gamma_pm": 0.95,
+        "reg_pm": 2.0,
+        "dev_dq_vs_pd_pp": 0.229,
+        "dev_recovery_steps": 111.43
+      }
+    },
+    "mod_e_risk_guard": {
+      "ACI-Q90": {
+        "tau": 0.90,
+        "eta_q": 0.08,
+        "q_max": 2.30,
+        "disclaimer": "Risk-controlled ex-ante affordability guard; not an almost-sure hard cap under Prop. 5 heavy tails."
+      }
+    },
+    "controlled_offline_cost_predictors": {
+      "Spline-Ridge": {"n_knots": 5, "degree": 3, "knots": "quantile", "extrapolation": "constant", "alpha": 10.0},
+      "GammaGLM-Dense": {"power": 2.0, "link": "log", "alpha": 0.05},
+      "HistGBR-Gamma": {"loss": "gamma", "max_iter": 80, "max_depth": 5, "learning_rate": 0.08, "l2_regularization": 1.0}
+    }
+  },
+  "eliminated_dev_candidates": {
+    "ElasticNet-Sparse": "Fit 464s/run, negative overall (-0.137 pp vs Ridge-Dense)",
+    "Lasso-Sparse": "Fit 581s/run, negative overall (-0.150 pp vs Ridge-Dense)",
+    "Huber-Dense": "Degrades quality (-0.097 pp overall, -0.614 pp RB:MBPP PD-Base) and LogMAE (0.524 vs 0.474)",
+    "ElasticNet-Dense": "Redundant/slightly negative (-0.004 pp overall vs Ridge-Dense) at 130x slower fit",
+    "Lasso-Dense": "Negative overall (-0.021 pp) and worse LogMAE (0.484 vs 0.474)",
+    "TweedieGLM-Dense": "Degrades quality (-0.155 pp) and LogMAE (0.552)",
+    "Quantile-Dense-50": "Degrades quality overall (-0.089 pp; -0.647 pp RB:MBPP) despite lower SPROUT LogMAE",
+    "Quantile-Dense-80": "Degrades quality (-0.177 pp overall) and hurts AutoBench_Dev25 (-0.164 pp)",
+    "MLP-Log": "Unstable catastrophic failure on small AutoBench-Dev25 (-0.808 pp, LogMAE 2.596)",
+    "ExtraTrees-Log": "Dominated by HistGBR-Gamma/LogSq (+0.113 pp vs +0.259-0.276 pp)",
+    "RandomForest-Log": "Dominated by HistGBR-Gamma/LogSq (+0.212 pp vs +0.259-0.276 pp, 9.5s fit)",
+    "HistGBR-LogMAE": "Lowest LogMAE on SPROUT (0.378) yet weaker routing quality (+0.124 vs +0.276 pp)",
+    "HistGBR-LogQ80": "Degrades AutoBench tight-budget Pareto (-0.053 pp) and increases max_br (1.0243 vs 0.9678)",
+    "Factorized-Token-HGB": "Marginally negative overall (-0.040 pp); Token-Ridge is fast (0.06s) frontend for FTTC",
+    "Online-PA": "Deadzone eps=0.10 leaves bias uncalibrated (-0.347 pp overall, LogMAE 0.558)",
+    "NLMS": "Trails BiCaR-Shared on LODO/Combined (-0.055 pp vs BiCaR-Shared overall)",
+    "SlidingWindow-Ridge": "Trails BiCaR-Shared (-0.117 pp overall) and hurts price shocks (-0.760 pp Ridge)",
+    "SlidingWindow-Median-PM": "Fails on HGB (-0.127 pp vs EWMA-PM) and raises max_br to 1.120",
+    "Online-SGD-Sq": "Trails Adaptive-EWMA-PM and hurts stationary/cut stability (-0.015 pp vs EWMA-PM)",
+    "Online-SGD-Huber": "Hurts both LODO and Price_Cut (-0.055 pp vs EWMA-PM)",
+    "CUSUM-EWMA-PM": "Slightly worse than EWMA-PM overall (-0.021 pp) and noisier LogMAE (0.429 vs 0.408)",
+    "PageHinkley-EWMA-PM": "Slightly worse than EWMA-PM overall (-0.021 pp) despite fast Ridge recovery",
+    "Huber-EWMA-PM": "Slows shock recovery (134.8 steps), raises max_br (1.118), trails EWMA-PM (-0.020 pp)",
+    "Robust-CUSUM-EWMA": "Hurts Ridge price hikes (-0.546 pp vs PD-Base) and trails EWMA-PM (-0.123 pp)",
+    "MarginWeighted-BiCaR": "Falsified: strictly loses to unweighted BiCaR-Shared (-0.051 pp overall, -0.358 vs -0.154 pp cuts)",
+    "MarginWeighted-EWMA": "Severe LODO regression (-0.199 pp vs PD-Base) under bandit selection bias",
+    "FTTC-Receipt-CUSUM": "Trails FTTC-Receipt-PM (-0.430 pp vs -0.056 vs Receipt-IO)",
+    "FTTC-Receipt-SignRun": "Strictly dominated by FTTC-Receipt-PM (0.8473 vs 0.8481) and Shared (0.8484)",
+    "Static-UCB-K05": "Worse tight AutoBench Pareto (-0.012 pp Ridge) and higher max_br (1.0087 vs 0.9995)",
+    "Static-UCB-K10": "Harms tight AutoBench Pareto (-0.130 pp Ridge)"
+  },
+  "baselines_retained": [
+    "PD-Base",
+    "EWMA-PM",
+    "BiCaR-Shared",
+    "BiCaR-Hier-Clip",
+    "Agg-Equal-Log",
+    "Agg-FS-PerModel",
+    "Receipt-Scalar",
+    "Receipt-IO",
+    "TrainP99Guard",
+    "TrueC-PD"
+  ],
+  "evaluation_suites": [
+    "EV1A_OfflinePredictors (non-dev {202,303} SPROUT & RouterBench)",
+    "EV1B_Tier1_Calibrators (non-dev {202,303} SPROUT & RouterBench)",
+    "EV2A_SPROUT_NonDev ({202,303} token-tariff & combined LODO)",
+    "EV2B_LLMRouterQA_NonDev ({202,303} QA & MultiHop)",
+    "EV2C_FusionBench_PartialTest (661x20 untouched official test)",
+    "EV3A_LLMRouterBench_Frontier (4303x10 sealed frontier benchmark, train-only OLS tariffs)",
+    "EV3B_LLMRouterBench_WinoGrande (1267x11 sealed open-weight reasoning benchmark, train-only OLS tariffs)",
+    "EV3C_FusionBench_ThinkTest (126x20 sealed *_think test split)",
+    "EV4A_AutoBench_Sealed25_and_NonDev (sealed 25% fold + {202,303})",
+    "EV4B_Frontier_HeavyTails (tight binding budgets bf in {0.05,0.10,0.15})",
+    "EV5_Pareto_7Budget_and_LatencyClean"
+  ],
+  "preregistered_holm_families": {
+    "F1_Sealed_Prospective_FTTC": {
+      "suite": "EV3",
+      "cluster_unit": ["sub_suite", "scenario", "backbone"],
+      "comparisons": [
+        ["FTTC-Receipt-PM", "Receipt-IO"],
+        ["FTTC-Receipt-PM", "EWMA-PM"],
+        ["FTTC-Receipt-PM", "PD-Base"],
+        ["FTTC-Receipt-Shared", "Receipt-IO"],
+        ["FTTC-Receipt-Shared", "EWMA-PM"],
+        ["FTTC-Receipt-Shared", "PD-Base"]
+      ]
+    },
+    "F2_NonDev_Retrospective_FTTC": {
+      "suite": "EV2",
+      "cluster_unit": ["sub_suite", "scenario", "backbone"],
+      "comparisons": [
+        ["FTTC-Receipt-PM", "Receipt-IO"],
+        ["FTTC-Receipt-PM", "EWMA-PM"],
+        ["FTTC-Receipt-PM", "PD-Base"],
+        ["FTTC-Receipt-Shared", "Receipt-IO"],
+        ["FTTC-Receipt-Shared", "EWMA-PM"],
+        ["FTTC-Receipt-Shared", "PD-Base"]
+      ]
+    },
+    "F3_Tier1_Opaque_Calibrators": {
+      "suite": "EV1B_and_EV3",
+      "cluster_unit": ["sub_suite", "scenario", "backbone"],
+      "comparisons": [
+        ["Adaptive-EWMA-PM", "EWMA-PM"],
+        ["Adaptive-EWMA-PM", "PD-Base"],
+        ["SignRun-EWMA", "EWMA-PM"],
+        ["SignRun-EWMA", "PD-Base"]
+      ]
+    },
+    "F4_Offline_Predictors": {
+      "suite": "EV1A",
+      "cluster_unit": ["dataset", "scenario", "online_calibrator"],
+      "comparisons": [
+        ["Spline-Ridge", "Ridge-Dense"],
+        ["GammaGLM-Dense", "Ridge-Dense"],
+        ["HistGBR-Gamma", "Ridge-Dense"],
+        ["HistGBR-Gamma", "HistGBR-LogSq"]
+      ]
+    },
+    "F5_Risk_Guards": {
+      "suite": "EV4",
+      "cluster_unit": ["sub_suite", "scenario", "backbone", "budget_frac"],
+      "comparisons": [
+        ["EWMA-PM+ACI-Q90", "EWMA-PM+NoGuard"],
+        ["EWMA-PM+ACI-Q90", "EWMA-PM+TrainP99"],
+        ["FTTC-Receipt-PM+ACI-Q90", "FTTC-Receipt-PM+NoGuard"],
+        ["FTTC-Receipt-PM+ACI-Q90", "FTTC-Receipt-PM+TrainP99"]
+      ]
+    },
+    "Global_Holm_N_Tests": 24
+  },
+  "selection_rules_section23": {
+    "Rule_D_Indistinguishability": "If a more complex variant does not outperform its simpler counterpart by >= 0.05 pp OR Holm-Bonferroni p < 0.05 without harming matched-spend Pareto quality, prefer the simpler variant.",
+    "Option_D_TokenLevel": "Adopt FTTC-Receipt-PM / FTTC-Receipt-Shared as primary contribution IF F1 & F2 show statistically significant improvement over BOTH EWMA-PM and Receipt-IO on sealed EV-3 & non-dev EV-2 without matched-spend Pareto regression.",
+    "Option_A_AdaptiveEWMA": "Adopt Tier 1 opaque-dollar Adaptive-EWMA-PM / SignRun-EWMA alongside/above EWMA-PM ONLY IF F3 beats EWMA-PM cleanly.",
+    "Option_E_RiskGuard": "Include ACI-Q90 ONLY IF F5 improves tail overrun metrics (max_br/p99_br) over NoGuard/TrainP99 without Pareto quality harm.",
+    "Option_H_or_I_Fallback": "If no finalist passes sealed F1/F2/F3/F5 gates honestly, report Option H (empirical regime-boundary + negative falsifications) or Option I (retain original BiCaR Two-Regime thesis)."
+  }
+}
