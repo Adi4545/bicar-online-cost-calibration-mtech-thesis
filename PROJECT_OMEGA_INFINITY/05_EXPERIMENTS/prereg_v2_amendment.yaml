@@ -1,0 +1,54 @@
+# Pre-Registered Amendment v2 (`X4_v2` & `X5_v2`) — PROJECT OMEGA INFINITY
+# Committed & locked on `omega-infinity-final` BEFORE executing `run_x4_v2_clean.py` or `run_x5_v2_clean.py`.
+# Supersedes buggy PR #2 `E04`/`E05` (training-quantile LODO budget defect, n=2 ID cluster collapse, shifted X5 b_target).
+
+project: "PROJECT_OMEGA_INFINITY"
+amendment_of: "PROJECT_OMEGA_INFINITY/05_EXPERIMENTS/prereg.yaml (commit bd63f69)"
+amendment_date: "2026-11-27"
+branch: "omega-infinity-final"
+
+documented_deviations_and_fixes:
+  - "DEV-01 (LODO Ex-Ante Target Budget Fix): Target-domain budget grid is computed strictly from ex-ante predicted costs C_hat_target on the target-domain prompts (zero C_true/Q_true leakage), eliminating the kandk (+32.9 pp collapse) and squad (-4.8 pp saturation) training-quantile mismatch."
+  - "DEV-02 (Statistical Power Across All 15 Domains): Evaluate ALL 15 zero-detected-overlap domains (9 xRouteBench-Generic + 6 LLMRouterBench-Untouched20) as independent domain clusters (LODO T=290 across all 15; ID per-domain test slices across all 15), across fresh seeds [404, 505, 606]."
+  - "DEV-03 (Pre-Fixed & Justified TOST Margin N4): Primary equivalence margin fixed at ±0.25 pp (~1/3 of the retrospective 0.88 pp Ridge predictor gain), replacing post-hoc ±0.30 pp (= 0.29 pp MDE). Sensitivity at ±0.20 pp and ±0.30 pp reported alongside."
+  - "DEV-04 (Explicit E4 Contrast N1): Pre-register paired E4 = (E1 predictor gain - E2 controller gain) on the identical n=15 clusters."
+  - "DEV-05 (Fair Tuning & Complete LODO Parity): Tune eta per (predictor, calibrator) pair on feasible id_val (mean_br <= 1.05 filter); evaluate GlobalMean, Ridge, HistGBR, ExtraTrees, kNN, StaticLambda_Safe, budget-paced Random2ModelMix, and OfflineLP_TrueCQ_Exact [ORACLE] across LODO + ID."
+  - "DEV-06 (Equal-Quality Savings Coverage N6): Report exact % of candidate points covered on the baseline quality support for every cost-savings figure."
+  - "DEV-07 (Unconfounded X5_v2 + Hard-Stop Arm N3/N9): Evaluate across n=15 LODO clusters using fixed nominal C_true and b_nom with perturbations injected into C_hat_in, leak-free TariffInformed (base mult=1.0 on i.i.d. noise), plus a strict Hard-Stop budget arm (service halts with q=0 when cumulative spend hits B_total)."
+
+datasets:
+  - name: "xRouteBench-Generic"
+    path: "PROJECT_OMEGA_INFINITY/05_EXPERIMENTS/data/xroutebench_generic_fresh.parquet"
+    sha256: "03a19331efcfd770a5fc71bef4a9c377e96a7f33cc79d12d426c46c450456374"
+    domains_all_9: ["openbook_qa", "mmlu", "gsm8k", "squad", "hellaswag", "boolq", "commonsense_qa", "mbpp", "arc_challenge"]
+  - name: "LLMRouterBench-Untouched20"
+    path: "PROJECT_OMEGA_INFINITY/05_EXPERIMENTS/data/llmrouterbench_untouched20_fresh.parquet"
+    sha256: "a505b00d762d2c270b3f3d0c70e3f27d08b398c95a1c7ce5925d359b5b2711d9"
+    domains_all_6: ["meld", "korbench", "bbh", "medqa", "kandk", "emorynlp"]
+
+protocol:
+  split_seeds: [404, 505, 606]
+  lodo_horizon_T: 290
+  budget_fracs: [0.10, 0.20, 0.35, 0.50, 0.70]
+  eta_grid_id_val: [0.001, 0.002, 0.005, 0.01, 0.02, 0.05]
+  tost_margin_primary_pp: 0.25
+  tost_margins_sensitivity_pp: [0.20, 0.30]
+  shock_rule_train_only:
+    up_arms_count: 2
+    up_mult: 4.0
+    down_arms_count: 2
+    down_mult: 0.25
+    counterfactual: true
+
+endpoints_v2:
+  E1_predictor_gain: "ExtraTrees vs BestSimpleQ (val-selected among GlobalMean/DomainMean/Ridge) under ValTuned eta + EWMA-PM / None"
+  E2_controller_gain: "ValTuned eta vs PD_Base002 (0.02) on ExtraTrees"
+  E3_calibration_effect: "EWMA-PM & BiCaR-Shared vs None (each separately val-tuned eta) on LODO_Stationary, ID_Stationary, LODO_TariffShift, ID_TariffShift"
+  E4_predictor_minus_controller: "Paired (E1 - E2) on identical n=15 clusters"
+  safety_co_primary: ["mean_br", "overrun_gt_105_rate", "max_trace_br", "fallback_rate", "hard_stop_quality_pp", "hard_stop_completion_rate"]
+
+decision_rule_second_examiner:
+  # Per Second-Examiner Re-Review §5:
+  path_D_if: "E3 stationary calibration effect is TOST-equivalent within ±0.25 pp AND X5_v2 confirms uniform-kappa absorption vs hetero dispersion."
+  path_B_if: "E3 stationary TOST is inconclusive OR X5_v2 contradicts absorption."
+  wording_rule: "E1, E2, E4 determine only the lever wording ('predictor > controller' vs 'both > calibration'), never Path D vs Path B."
