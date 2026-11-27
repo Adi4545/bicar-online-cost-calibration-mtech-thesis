@@ -1,0 +1,47 @@
+{
+  "companion_ids_equal_non_all_zero_ids": true,
+  "companion_raw_prompt_equals_official_complete_prompt": 347,
+  "distinct_upstream_ids": 732,
+  "dollar_price_absolute_error_max": 3.469446951953614e-18,
+  "input_sha256": {
+    "bigcodebench_014.parquet": "d9a4965821c9507ebdfb551c288656b2d5fe553234f5183044333ca8a4018267",
+    "codebench_probe_ids.jsonl": "9bb46d1da2520766a4e7dbaf2e027f17febbf7977370b50bbdacdadb7219f515",
+    "codebench_probe_results.csv": "7ddf95e4b00aea852ad3a5c2039091725407a64a59d5af5f498dccdc37ea8771",
+    "codebench_test_ids.jsonl": "2cf0c5fa4adcd769131f3f7135c780da7d263f2414031694411daf62303331cd",
+    "codebench_test_results.csv": "88b4f7a66937d7a5ded743961a9219978414881d8cc3d66785d15ee277f9c417",
+    "models.json": "2a3d6091addd2fce02715cf2fe2b57a48f4acf45f5c3b1bab4012282158a1e61",
+    "route_anything_tasks.jsonl": "e4ea8c86665744a16df0fbccf513dc514138c99a78fc9e8131c6f40136170454"
+  },
+  "invalid_or_missing_cost_tasks": 0,
+  "portfolio": [
+    "MiniMax-M2.7",
+    "Qwen3-Max",
+    "claude-opus-4-6",
+    "claude-sonnet-4-6",
+    "glm-5",
+    "gpt-5.4",
+    "kimi-k2.5",
+    "qwen3.5-plus"
+  ],
+  "source_split_counts": {
+    "test": {
+      "all_zero": 226,
+      "companion": 115,
+      "total": 341
+    },
+    "train": {
+      "all_zero": 441,
+      "companion": 200,
+      "total": 641
+    },
+    "val": {
+      "all_zero": 83,
+      "companion": 32,
+      "total": 115
+    }
+  },
+  "task_model_cells": 8776,
+  "task_rows": 1097,
+  "upstream_ids_crossing_source_splits": 110,
+  "upstream_ids_missing_in_v0_1_4": 0
+}

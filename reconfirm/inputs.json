@@ -1,0 +1,22 @@
+[
+  {
+    "path": "reconfirm/candidates/dars_drop_train.jsonl",
+    "sha256": "e6277308376e877c069af8f6737fed302f096769e262379e5681a430f5f678c4",
+    "url": "https://huggingface.co/datasets/AIGNLAI/DARS/resolve/d7bdd3638d263986f32ee928a19e0e2868e69bab/drop-800/train_scored_generations.jsonl"
+  },
+  {
+    "path": "reconfirm/candidates/dars_drop_test.jsonl",
+    "sha256": "8c06cc332a04982e582a26a6a98f646bc7269567ed641ce6b0a14131e4fd2e06",
+    "url": "https://huggingface.co/datasets/AIGNLAI/DARS/resolve/d7bdd3638d263986f32ee928a19e0e2868e69bab/drop-800/test_scored_generations.jsonl"
+  },
+  {
+    "path": "reconfirm/candidates/dars_drop_metadata.json",
+    "sha256": "f69cc58c28c2e396bcdeb0b035293f2dec0a9e08e2604b4fa76b0b63bee78827",
+    "url": "https://huggingface.co/datasets/AIGNLAI/DARS/resolve/d7bdd3638d263986f32ee928a19e0e2868e69bab/drop-800/metadata.json"
+  },
+  {
+    "path": "reconfirm/source/fusionbench_train_official.parquet",
+    "sha256": "947168399dd431022e5604a795f70808efc61bf7b7f8c794718139c588efb0f0",
+    "url": "https://huggingface.co/datasets/ulab-ai/FusionBench/resolve/3ccab4823df6c633891fec42aad74e75495f2f8b/train/data-00000-of-00001.parquet"
+  }
+]

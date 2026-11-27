@@ -1,0 +1,34 @@
+{
+  "dataset": "DARS-DROP",
+  "input_sha256": "65ac46f6757a3735c1386be4c249f7b1ca14335778a7802b6cb341c0a640b2ca",
+  "input_rows": 766,
+  "mode": "separate public benchmark; historical exposure audited separately",
+  "models": [
+    "deepseek/deepseek-chat-v3.1",
+    "google/gemini-2.5-flash-lite",
+    "google/gemma-3-12b-it",
+    "meta-llama/llama-3.3-70b-instruct",
+    "mistralai/mistral-small-3.2-24b-instruct",
+    "qwen/qwen3-32b"
+  ],
+  "role_rows_before_local_group_filter": [
+    158,
+    42,
+    566
+  ],
+  "split_rows": [
+    158,
+    42,
+    566
+  ],
+  "split_groups": [
+    156,
+    39,
+    519
+  ],
+  "fixed_quality_sha256": "33466a136bfaaf4b7444196023c088101116a92796031a653bae109802a692b4",
+  "order_hashes": {
+    "1701": "e1d38b30e8b808149c6a22f3e08d15755ca248046e03db18e9c1452bfa22388d",
+    "1702": "24865f8a414f0a970ff57cd47e6eb5b3dea964c9ad13fdf7ecbd9c6dd7078cba"
+  }
+}

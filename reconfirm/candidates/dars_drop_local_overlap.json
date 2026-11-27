@@ -1,0 +1,44 @@
+{
+  "omega_repair/omega_inf_v2/data/fusionbench_think_test_compact.parquet": {
+    "column": "prompt",
+    "distinct_normalized_texts": 126,
+    "exact_normalized_prompt_matches": 0,
+    "candidate_passage_first_120_containment_rows": 0
+  },
+  "omega_repair/omega_inf_v2/data/llmrouterbench_winogrande_compact.parquet": {
+    "column": "prompt",
+    "distinct_normalized_texts": 1267,
+    "exact_normalized_prompt_matches": 0,
+    "candidate_passage_first_120_containment_rows": 0
+  },
+  "omega_repair/path_b/data/fusionbench_partial_test_compact.parquet": {
+    "column": "prompt",
+    "distinct_normalized_texts": 661,
+    "exact_normalized_prompt_matches": 0,
+    "candidate_passage_first_120_containment_rows": 0
+  },
+  "omega_repair/path_b/data/llmrouter_qa_compact.parquet": {
+    "column": "prompt",
+    "distinct_normalized_texts": 6313,
+    "exact_normalized_prompt_matches": 0,
+    "candidate_passage_first_120_containment_rows": 0
+  },
+  "omega_repair/path_b/data/llmrouter_qa_multihop_compact.parquet": {
+    "column": "prompt",
+    "distinct_normalized_texts": 4035,
+    "exact_normalized_prompt_matches": 0,
+    "candidate_passage_first_120_containment_rows": 0
+  },
+  "reconfirm/source/fusionbench_compact.parquet": {
+    "column": "prompt",
+    "distinct_normalized_texts": 6286,
+    "exact_normalized_prompt_matches": 0,
+    "candidate_passage_first_120_containment_rows": 0
+  },
+  "reconfirm/source/fusionbench_train_official.parquet": {
+    "column": "query",
+    "distinct_normalized_texts": 12718,
+    "exact_normalized_prompt_matches": 0,
+    "candidate_passage_first_120_containment_rows": 0
+  }
+}

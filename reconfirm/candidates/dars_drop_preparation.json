@@ -1,0 +1,54 @@
+{
+  "source_revision": "d7bdd3638d263986f32ee928a19e0e2868e69bab",
+  "sources": {
+    "train": [
+      "dars_drop_train.jsonl",
+      "e6277308376e877c069af8f6737fed302f096769e262379e5681a430f5f678c4"
+    ],
+    "test": [
+      "dars_drop_test.jsonl",
+      "8c06cc332a04982e582a26a6a98f646bc7269567ed641ce6b0a14131e4fd2e06"
+    ],
+    "metadata": [
+      "dars_drop_metadata.json",
+      "f69cc58c28c2e396bcdeb0b035293f2dec0a9e08e2604b4fa76b0b63bee78827"
+    ]
+  },
+  "source_models": [
+    "deepseek/deepseek-chat-v3.1",
+    "google/gemini-2.5-flash-lite",
+    "google/gemma-3-12b-it",
+    "meta-llama/llama-3.3-70b-instruct",
+    "mistralai/mistral-small-3.2-24b-instruct",
+    "qwen/qwen3-32b"
+  ],
+  "model_count": 6,
+  "train": {
+    "archived_records": 30000,
+    "selected_cells": 1200,
+    "released_prompt_ids": 200,
+    "released_passage_groups": 195
+  },
+  "test": {
+    "archived_records": 21600,
+    "selected_cells": 3600,
+    "released_prompt_ids": 600,
+    "released_passage_groups": 549
+  },
+  "train_selection": "first rewrite (variant 0) and first recorded decode (decode 0), temperature 0.7",
+  "test_selection": "original wording (variant -1), decoding_variation, low_temp (temperature 0.2)",
+  "test_train_passage_groups_shared_before_exclusion": 30,
+  "test_rows_excluded_for_train_passage_overlap": 33,
+  "test_rows_excluded_for_repeated_normalized_original_prompt": 1,
+  "prepared_rows": {
+    "train": 200,
+    "test": 566
+  },
+  "prepared_passage_groups": {
+    "train": 195,
+    "test": 519
+  },
+  "prepared_sha256": "65ac46f6757a3735c1386be4c249f7b1ca14335778a7802b6cb341c0a640b2ca",
+  "score": "Archived continuous DROP F1, bounded 0 to 1",
+  "cost": "Archived OpenRouter USD usage.cost. No raw token repricing, normalization, or cache discount assumption."
+}

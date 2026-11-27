@@ -1,0 +1,51 @@
+{
+  "dataset": "FusionBench",
+  "input_rows": 661,
+  "input_sha256": "1571eb595d975a24df1371391b31d7058f7be1f280f0e35847d51e7b180e2371",
+  "excluded_think_stem_rows": 273,
+  "train_compact_sha256": "69d4e7e6a4e699f15f4e3b2d6c2335ed43038fdf75fefc642f661795588be433",
+  "excluded_incomplete_or_nonpositive": 0,
+  "mode": "pinned official train to partial_test",
+  "removed_cross_role_rows": [
+    0,
+    0,
+    91
+  ],
+  "split_rows": [
+    5489,
+    797,
+    297
+  ],
+  "split_stems": [
+    2843,
+    711,
+    293
+  ],
+  "models": [
+    "codegemma-7b",
+    "deepseek-r1",
+    "gemma-2-9b-it",
+    "gemma-7b",
+    "granite-3.0-8b-instruct",
+    "granite-34b-code-instruct",
+    "llama-3.1-70b-instruct",
+    "llama-3.1-8b-instruct",
+    "llama-3.1-nemotron-51b-instruct",
+    "llama-3.3-nemotron-super-49b-v1",
+    "llama3-70b-instruct",
+    "llama3-chatqa-1.5-70b",
+    "llama3-chatqa-1.5-8b",
+    "mistral-7b-instruct-v0.3",
+    "mistral-nemo-12b-instruct",
+    "mixtral-8x22b-instruct-v0.1",
+    "mixtral-8x7b-instruct-v0.1",
+    "palmyra-creative-122b",
+    "qwen2-7b-instruct",
+    "qwen2.5-7b-instruct"
+  ],
+  "fixed_quality_sha256": "35088491788cf71bfb1ec28df6cfa39d5eb7df1f2c3ee41530bfeae68fb9c398",
+  "order_hashes": {
+    "1701": "4abf529d4fa4f4c12e32cf7ef32e978b0f30c6a23bf61f10eaabcb493605aaaf",
+    "1702": "333cf08c4a62566ff21eb1109d3b62d37152225b63b15269883114f6211aca5a"
+  }
+}

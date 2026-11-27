@@ -1,0 +1,10 @@
+{
+  "observed_D": 0.34947315271763557,
+  "draws": 399,
+  "supported": 399,
+  "interval95_percentile": [
+    -0.9049415321394775,
+    0.8719370608363175
+  ],
+  "resampling": "passage clusters; fixed source fits, validation penalties and paired order seeds; sequential controller rerun"
+}

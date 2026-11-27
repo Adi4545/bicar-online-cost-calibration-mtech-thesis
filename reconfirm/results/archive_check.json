@@ -1,0 +1,313 @@
+{
+  "horizon_sqrt": {
+    "by_benchmark": {
+      "LLMRouterBench-Frontier": {
+        "configurations": 9,
+        "hgb_interaction_pp": -0.39344433649383853,
+        "interaction_pp": -0.3624352089827655,
+        "receipt_at_base_pp": 0.27567187265612314,
+        "receipt_at_slow_pp": -0.08676333632664235,
+        "ridge_dense_interaction_pp": -0.33142608147169245
+      },
+      "LLMRouterBench-WinoGrande": {
+        "configurations": 2,
+        "hgb_interaction_pp": -0.2063999648234227,
+        "interaction_pp": 0.37734844863562267,
+        "receipt_at_base_pp": 0.3263973082281324,
+        "receipt_at_slow_pp": 0.7037457568637551,
+        "ridge_dense_interaction_pp": 0.961096862094668
+      },
+      "R2-Bench-RouterArena": {
+        "configurations": 11,
+        "hgb_interaction_pp": 0.048829614496971215,
+        "interaction_pp": -0.0056364238660195805,
+        "receipt_at_base_pp": 0.02264084089601119,
+        "receipt_at_slow_pp": 0.01700441702999161,
+        "ridge_dense_interaction_pp": -0.06010246222901038
+      },
+      "RouterBench-0shot": {
+        "configurations": 10,
+        "hgb_interaction_pp": -0.07603654569908525,
+        "interaction_pp": 0.5189192651268248,
+        "receipt_at_base_pp": 0.09967615834206467,
+        "receipt_at_slow_pp": 0.6185954234688895,
+        "ridge_dense_interaction_pp": 1.113875075952735
+      },
+      "SPROUT-o3mini": {
+        "configurations": 10,
+        "hgb_interaction_pp": -0.04397469171235402,
+        "interaction_pp": -0.1319623253035962,
+        "receipt_at_base_pp": 0.1597947474849326,
+        "receipt_at_slow_pp": 0.027832422181336414,
+        "ridge_dense_interaction_pp": -0.21994995889483837
+      },
+      "xRouteBench-MemoryTS": {
+        "configurations": 7,
+        "hgb_interaction_pp": -0.013359915433611544,
+        "interaction_pp": -0.04951980073367327,
+        "receipt_at_base_pp": 0.024356674231978164,
+        "receipt_at_slow_pp": -0.025163126501695103,
+        "ridge_dense_interaction_pp": -0.08567968603373499
+      }
+    },
+    "complete_configurations": 49,
+    "equal_benchmark_interaction_pp": 0.057785659146065496,
+    "equal_configuration_interaction_pp": 0.019463472387688044,
+    "incomplete_configurations": 0,
+    "median_common_fraction": 0.9133719462032495,
+    "minimum_common_fraction": 0.4404255655252833,
+    "missing_policy_cells": []
+  },
+  "middle_half_pd_damped": {
+    "by_benchmark": {
+      "LLMRouterBench-Frontier": {
+        "configurations": 9,
+        "hgb_interaction_pp": -0.33189906095169897,
+        "interaction_pp": -0.2834819166944419,
+        "receipt_at_base_pp": 0.26687541922150665,
+        "receipt_at_slow_pp": -0.01660649747293525,
+        "ridge_dense_interaction_pp": -0.23506477243718485
+      },
+      "LLMRouterBench-WinoGrande": {
+        "configurations": 2,
+        "hgb_interaction_pp": -0.5926513625756025,
+        "interaction_pp": 0.09195145097000701,
+        "receipt_at_base_pp": 0.4417397535167039,
+        "receipt_at_slow_pp": 0.5336912044867109,
+        "ridge_dense_interaction_pp": 0.7765542645156165
+      },
+      "R2-Bench-RouterArena": {
+        "configurations": 11,
+        "hgb_interaction_pp": -0.004334187426605326,
+        "interaction_pp": -0.027156035565456035,
+        "receipt_at_base_pp": 0.03326805245772901,
+        "receipt_at_slow_pp": 0.00611201689227297,
+        "ridge_dense_interaction_pp": -0.04997788370430674
+      },
+      "RouterBench-0shot": {
+        "configurations": 10,
+        "hgb_interaction_pp": -0.003650508265867769,
+        "interaction_pp": 0.3020936667522883,
+        "receipt_at_base_pp": 0.19669029017495676,
+        "receipt_at_slow_pp": 0.4987839569272451,
+        "ridge_dense_interaction_pp": 0.6078378417704444
+      },
+      "SPROUT-o3mini": {
+        "configurations": 10,
+        "hgb_interaction_pp": -0.08501182654179651,
+        "interaction_pp": -0.18904923415287767,
+        "receipt_at_base_pp": 0.17397600723421391,
+        "receipt_at_slow_pp": -0.015073226918663751,
+        "ridge_dense_interaction_pp": -0.2930866417639588
+      },
+      "xRouteBench-MemoryTS": {
+        "configurations": 7,
+        "hgb_interaction_pp": 0.030445949151718704,
+        "interaction_pp": -0.038251976814052124,
+        "receipt_at_base_pp": 0.03076883783635393,
+        "receipt_at_slow_pp": -0.007483138977698193,
+        "ridge_dense_interaction_pp": -0.10694990277982296
+      }
+    },
+    "complete_configurations": 49,
+    "equal_benchmark_interaction_pp": -0.023982340917422063,
+    "equal_configuration_interaction_pp": -0.036805515331310976,
+    "incomplete_configurations": 0,
+    "median_common_fraction": 0.9171632327033181,
+    "minimum_common_fraction": 0.48377398279609723,
+    "missing_policy_cells": []
+  },
+  "pd_damped": {
+    "by_benchmark": {
+      "LLMRouterBench-Frontier": {
+        "configurations": 9,
+        "hgb_interaction_pp": -0.32663506653137037,
+        "interaction_pp": -0.2935737503494373,
+        "receipt_at_base_pp": 0.2757705053706202,
+        "receipt_at_slow_pp": -0.017803244978817048,
+        "ridge_dense_interaction_pp": -0.2605124341675042
+      },
+      "LLMRouterBench-WinoGrande": {
+        "configurations": 2,
+        "hgb_interaction_pp": -0.3124736123934102,
+        "interaction_pp": 0.2071927311011773,
+        "receipt_at_base_pp": 0.32731765389162615,
+        "receipt_at_slow_pp": 0.5345103849928035,
+        "ridge_dense_interaction_pp": 0.7268590745957648
+      },
+      "R2-Bench-RouterArena": {
+        "configurations": 11,
+        "hgb_interaction_pp": 0.043676100747075904,
+        "interaction_pp": -0.008366839312592966,
+        "receipt_at_base_pp": 0.022489203500145303,
+        "receipt_at_slow_pp": 0.014122364187552335,
+        "ridge_dense_interaction_pp": -0.060409779372261836
+      },
+      "RouterBench-0shot": {
+        "configurations": 10,
+        "hgb_interaction_pp": -0.0457362511320103,
+        "interaction_pp": 0.34826536632457994,
+        "receipt_at_base_pp": 0.09959628712182478,
+        "receipt_at_slow_pp": 0.4478616534464047,
+        "ridge_dense_interaction_pp": 0.7422669837811702
+      },
+      "SPROUT-o3mini": {
+        "configurations": 10,
+        "hgb_interaction_pp": -0.07862868952264845,
+        "interaction_pp": -0.12384602487510055,
+        "receipt_at_base_pp": 0.1598161968966072,
+        "receipt_at_slow_pp": 0.03597017202150665,
+        "ridge_dense_interaction_pp": -0.16906336022755264
+      },
+      "xRouteBench-MemoryTS": {
+        "configurations": 7,
+        "hgb_interaction_pp": 0.009936776627665424,
+        "interaction_pp": -0.029114557226578693,
+        "receipt_at_base_pp": 0.024465290609534555,
+        "receipt_at_slow_pp": -0.004649266617044139,
+        "ridge_dense_interaction_pp": -0.06816589108082281
+      }
+    },
+    "complete_configurations": 49,
+    "equal_benchmark_interaction_pp": 0.016759487610341295,
+    "equal_configuration_interaction_pp": -0.005702489989231845,
+    "incomplete_configurations": 0,
+    "median_common_fraction": 0.9171632327033181,
+    "minimum_common_fraction": 0.48377398279609723,
+    "missing_policy_cells": []
+  },
+  "pd_fixed_tuned": {
+    "by_benchmark": {},
+    "complete_configurations": 0,
+    "equal_benchmark_interaction_pp": null,
+    "equal_configuration_interaction_pp": null,
+    "incomplete_configurations": 49,
+    "median_common_fraction": null,
+    "minimum_common_fraction": null,
+    "missing_policy_cells": [
+      "hgb/pd_fixed_tuned/PD-Base",
+      "ridge_dense/pd_fixed_tuned/PD-Base"
+    ]
+  },
+  "sha256": "e56c0a9e3a8fa94389317d43f1187fd68fed761bb83ec02653e2bad06b60a760",
+  "shared_fixed_and_horizon_support": {
+    "horizon_sqrt": {
+      "by_benchmark": {
+        "LLMRouterBench-Frontier": {
+          "configurations": 9,
+          "hgb_interaction_pp": -0.39346281411937434,
+          "interaction_pp": -0.36242975916425174,
+          "receipt_at_base_pp": 0.2756807357746678,
+          "receipt_at_slow_pp": -0.08674902338958396,
+          "ridge_dense_interaction_pp": -0.33139670420912914
+        },
+        "LLMRouterBench-WinoGrande": {
+          "configurations": 2,
+          "hgb_interaction_pp": -0.20700282829476668,
+          "interaction_pp": 0.37991072008206617,
+          "receipt_at_base_pp": 0.32874715883659533,
+          "receipt_at_slow_pp": 0.7086578789186615,
+          "ridge_dense_interaction_pp": 0.966824268458899
+        },
+        "R2-Bench-RouterArena": {
+          "configurations": 11,
+          "hgb_interaction_pp": 0.04883919795266993,
+          "interaction_pp": -0.0056082062614095955,
+          "receipt_at_base_pp": 0.02264510839765517,
+          "receipt_at_slow_pp": 0.017036902136245577,
+          "ridge_dense_interaction_pp": -0.06005561047548912
+        },
+        "RouterBench-0shot": {
+          "configurations": 10,
+          "hgb_interaction_pp": -0.07551858658371602,
+          "interaction_pp": 0.5192620949081117,
+          "receipt_at_base_pp": 0.09959628712182478,
+          "receipt_at_slow_pp": 0.6188583820299365,
+          "ridge_dense_interaction_pp": 1.1140427763999394
+        },
+        "SPROUT-o3mini": {
+          "configurations": 10,
+          "hgb_interaction_pp": -0.043926109805301206,
+          "interaction_pp": -0.13196505409914794,
+          "receipt_at_base_pp": 0.15976649834918588,
+          "receipt_at_slow_pp": 0.027801444250037943,
+          "ridge_dense_interaction_pp": -0.22000399839299467
+        },
+        "xRouteBench-MemoryTS": {
+          "configurations": 7,
+          "hgb_interaction_pp": -0.013455113775869196,
+          "interaction_pp": -0.049549565560067746,
+          "receipt_at_base_pp": 0.024383669535805015,
+          "receipt_at_slow_pp": -0.02516589602426273,
+          "ridge_dense_interaction_pp": -0.0856440173442663
+        }
+      },
+      "complete_configurations": 49,
+      "equal_benchmark_interaction_pp": 0.05827003831755014,
+      "equal_configuration_interaction_pp": 0.019640546693459684,
+      "incomplete_configurations": 0,
+      "median_common_fraction": 0.912396340452754,
+      "minimum_common_fraction": 0.4404255655252833,
+      "missing_policy_cells": []
+    },
+    "pd_damped": {
+      "by_benchmark": {
+        "LLMRouterBench-Frontier": {
+          "configurations": 9,
+          "hgb_interaction_pp": -0.32669601884706256,
+          "interaction_pp": -0.2933130487135372,
+          "receipt_at_base_pp": 0.2756807357746678,
+          "receipt_at_slow_pp": -0.017632312938869403,
+          "ridge_dense_interaction_pp": -0.2599300785800118
+        },
+        "LLMRouterBench-WinoGrande": {
+          "configurations": 2,
+          "hgb_interaction_pp": -0.3197538208906503,
+          "interaction_pp": 0.20454101063242247,
+          "receipt_at_base_pp": 0.32874715883659533,
+          "receipt_at_slow_pp": 0.5332881694690178,
+          "ridge_dense_interaction_pp": 0.7288358421554952
+        },
+        "R2-Bench-RouterArena": {
+          "configurations": 11,
+          "hgb_interaction_pp": 0.043390268481211726,
+          "interaction_pp": -0.008464594600926774,
+          "receipt_at_base_pp": 0.02264510839765517,
+          "receipt_at_slow_pp": 0.014180513796728396,
+          "ridge_dense_interaction_pp": -0.06031945768306528
+        },
+        "RouterBench-0shot": {
+          "configurations": 10,
+          "hgb_interaction_pp": -0.0457362511320103,
+          "interaction_pp": 0.34826536632457994,
+          "receipt_at_base_pp": 0.09959628712182478,
+          "receipt_at_slow_pp": 0.4478616534464047,
+          "ridge_dense_interaction_pp": 0.7422669837811702
+        },
+        "SPROUT-o3mini": {
+          "configurations": 10,
+          "hgb_interaction_pp": -0.07860878117229242,
+          "interaction_pp": -0.12384490466883169,
+          "receipt_at_base_pp": 0.15976649834918588,
+          "receipt_at_slow_pp": 0.03592159368035419,
+          "ridge_dense_interaction_pp": -0.16908102816537096
+        },
+        "xRouteBench-MemoryTS": {
+          "configurations": 7,
+          "hgb_interaction_pp": 0.010399072606285096,
+          "interaction_pp": -0.02904583686517375,
+          "receipt_at_base_pp": 0.024383669535805015,
+          "receipt_at_slow_pp": -0.004662167329368734,
+          "ridge_dense_interaction_pp": -0.06849074633663259
+        }
+      },
+      "complete_configurations": 49,
+      "equal_benchmark_interaction_pp": 0.016356332018088834,
+      "equal_configuration_interaction_pp": -0.005774738760528942,
+      "incomplete_configurations": 0,
+      "median_common_fraction": 0.912396340452754,
+      "minimum_common_fraction": 0.4404255655252833,
+      "missing_policy_cells": []
+    }
+  }
+}

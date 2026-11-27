@@ -1,0 +1,132 @@
+{
+  "fusionbench_semantic_verification": {
+    "official_revision": "3ccab4823df6c633891fec42aad74e75495f2f8b",
+    "official_blob": "https://huggingface.co/datasets/ulab-ai/FusionBench/blob/3ccab4823df6c633891fec42aad74e75495f2f8b/train/data-00000-of-00001.parquet",
+    "raw_bytes": 62731033,
+    "raw_sha256": "947168399dd431022e5604a795f70808efc61bf7b7f8c794718139c588efb0f0",
+    "compact_sha256": "69d4e7e6a4e699f15f4e3b2d6c2335ed43038fdf75fefc642f661795588be433",
+    "archive_compact_sha256": "268d666fdf796b0d43ec17b8594a26d4ff96efb2a8e4a23d020d1e43e58cb51f",
+    "compact_path": "reconfirm/source/fusionbench_compact.parquet",
+    "raw_long_rows": 255920,
+    "compact_shape": [
+      6286,
+      123
+    ],
+    "n_models": 20,
+    "exact_quality_cells": 125720,
+    "exact_cost_cells": 125720,
+    "identical_prompt_hash_and_domain_keys": 6286,
+    "domain_sizes": {
+      "arc_challenge": 500,
+      "boolq": 500,
+      "commonsense_qa": 500,
+      "gpqa": 400,
+      "gsm8k": 500,
+      "hellaswag": 500,
+      "human_eval": 120,
+      "math": 504,
+      "mbpp": 335,
+      "mmlu": 500,
+      "natural_qa": 427,
+      "openbook_qa": 500,
+      "squad": 500,
+      "trivia_qa": 500
+    }
+  },
+  "candidate_overlap": {
+    "candidate_fields": "DARS ID/context/question/rendered prompt and BigCodeBench task ID/prompt fields only",
+    "dars_train_test_query_counts": [
+      200,
+      600
+    ],
+    "dars_train_test_query_id_intersection": 0,
+    "dars_train_test_context_counts": [
+      195,
+      549
+    ],
+    "dars_train_test_exact_context_intersection": 30,
+    "dars_test_queries_with_context_in_train": 33,
+    "dars_test_queries_after_passing_context_purge": 567,
+    "dars_test_contexts_after_passing_context_purge": 519,
+    "dars_test_rendered_prompt_keys": 2334,
+    "code_probe_test_id_counts": [
+      460,
+      215
+    ],
+    "code_probe_test_id_intersection": 0,
+    "code_test_ids_exactly_in_upstream": 215,
+    "code_probe_ids_exactly_in_upstream": 460,
+    "code_exact_text_key_intersection_across_probe_test": 2,
+    "checked_historical_prompt_overlap": {
+      "FusionBench train": {
+        "unique_prompt_keys_scanned": 6286,
+        "drop_exact_input_prompt_keys": 0,
+        "drop_full_contexts_found_as_substrings": 0,
+        "code_exact_prompt_keys": 0,
+        "code_prefix160_found_as_substrings": 0
+      },
+      "FusionBench PartialTest": {
+        "unique_prompt_keys_scanned": 661,
+        "drop_exact_input_prompt_keys": 0,
+        "drop_full_contexts_found_as_substrings": 0,
+        "code_exact_prompt_keys": 0,
+        "code_prefix160_found_as_substrings": 0
+      },
+      "FusionBench ThinkTest": {
+        "unique_prompt_keys_scanned": 126,
+        "drop_exact_input_prompt_keys": 0,
+        "drop_full_contexts_found_as_substrings": 0,
+        "code_exact_prompt_keys": 0,
+        "code_prefix160_found_as_substrings": 0
+      },
+      "LLMRouter-QA": {
+        "unique_prompt_keys_scanned": 6313,
+        "drop_exact_input_prompt_keys": 0,
+        "drop_full_contexts_found_as_substrings": 0,
+        "code_exact_prompt_keys": 0,
+        "code_prefix160_found_as_substrings": 0
+      },
+      "LLMRouter-QA MultiHop": {
+        "unique_prompt_keys_scanned": 4035,
+        "drop_exact_input_prompt_keys": 0,
+        "drop_full_contexts_found_as_substrings": 0,
+        "code_exact_prompt_keys": 0,
+        "code_prefix160_found_as_substrings": 0
+      },
+      "WinoGrande": {
+        "unique_prompt_keys_scanned": 1267,
+        "drop_exact_input_prompt_keys": 0,
+        "drop_full_contexts_found_as_substrings": 0,
+        "code_exact_prompt_keys": 0,
+        "code_prefix160_found_as_substrings": 0
+      },
+      "AutoBench questions": {
+        "unique_prompt_keys_scanned": 252,
+        "drop_exact_input_prompt_keys": 0,
+        "drop_full_contexts_found_as_substrings": 0,
+        "code_exact_prompt_keys": 0,
+        "code_prefix160_found_as_substrings": 0
+      }
+    },
+    "unavailable_historical_files": [
+      "LLMRouterBench-Frontier",
+      "R2-Bench",
+      "RouterBench-0shot",
+      "RouterBench-5shot",
+      "SPROUT",
+      "xRouteBench"
+    ],
+    "historical_inventory_metadata": {
+      "source_paths": [
+        "state/dataset_registry.json",
+        "omega_inf_v4/reports/dataset_provenance_audit_v4.md",
+        "omega_inf_v3/data/fresh_benchmark_provenance_v3.json",
+        "omega_inf_v2/data/sealed_benchmark_provenance.json",
+        "path_b/data/fresh_benchmark_provenance.json"
+      ],
+      "project_git_head": "9514d5718ee8f2183dbeaf638c6b96a957873d8b",
+      "declared_source_families": "No named DROP or BigCodeBench. R2 lists LiveCodeBench, which is a different source.",
+      "limit": "Declaring different source families and checking available exact keys is weaker than checking every historical prompt, especially wrappers and shared source passages."
+    }
+  }
+}
