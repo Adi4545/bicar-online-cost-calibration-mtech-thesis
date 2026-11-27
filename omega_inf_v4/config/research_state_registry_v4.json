@@ -1,0 +1,588 @@
+{
+  "schema_version": "omega_inf_v4.research_state_registry.1.0",
+  "generated_at_utc": "2026-11-27T04:40:00Z",
+  "auditor": "claim-auditor (Div A/B Roles 02, 05, 08, 14)",
+  "workspace_root": "/Users/adityasharma/Downloads/my mtech thesis/omega_absolute",
+  "active_branch": "omega-absolute-v4",
+  "head_commit_sha": "272be66efc13eb4df1795f9555eb5141794ff95e",
+  "git_branches_and_commits": {
+    "main": {
+      "commit_sha": "54867194a0804b5d9940256178c88eecc61fd15f",
+      "short_sha": "5486719",
+      "subject": "Finalize Project Omega Absolute Inf (Option 2): verified Diag 1-7, Wave 2 remediations, 0-leak PDFs, and final audit",
+      "canonical_option": "Option 2 (Two-Regime + Predictor-Capacity Reframing; BiCaR-Hier-Clip retired as universal winner)",
+      "status": "PRESERVED_BASELINE",
+      "scale_summary": {
+        "prospective_method_runs": 24025,
+        "prospective_unique_streams": 3395,
+        "retrospective_method_runs": 16760,
+        "retrospective_unique_streams": 1360,
+        "total_method_runs": 40785,
+        "total_unique_streams": 4755,
+        "dataset_artifacts_sha256_verified": "8/8",
+        "pytest_tests_passed": "13/13"
+      },
+      "preserved_paths": [
+        "src/",
+        "experiments/",
+        "tests/",
+        "data/raw/ (8 files)",
+        "results/metrics/main_summary.json",
+        "results/metrics/statistical_tests.json",
+        "rescue/",
+        "rescue_v3/",
+        "paper/BiCaR_Research_Paper.pdf",
+        "thesis/BiCaR_MTech_Thesis.pdf",
+        "synopsis/research_synopsis.md",
+        "viva/viva_question_bank.md",
+        "state/"
+      ]
+    },
+    "path-b-research": {
+      "commit_sha": "7991bbe7ad7fe3cc85ab8775ae85360c1648f632",
+      "short_sha": "7991bbe",
+      "pre_eval_commit_sha": "3b263a2f5c1d85a4be4972d34e38d90f96c445e4",
+      "subject": "Path B: record pre-evaluation git lock SHA",
+      "directory": "path_b/",
+      "protocol_lock": "path_b/config/frozen_protocol_lock.json (9/9 SHA-256 verified)",
+      "dev_runs": 1560,
+      "final_eval_runs": 16145,
+      "status": "PRESERVED_BRANCH",
+      "final_verdict": "Options B & C (StaleArmExplorer) REJECTED; Option A (Agg-FS-PerModel) DEMOTED; Option E (Retain Option 2 + PB-4 validation) RECOMMENDED"
+    },
+    "omega-adaptive-discovery": {
+      "commit_sha": "272be66efc13eb4df1795f9555eb5141794ff95e",
+      "short_sha": "272be66",
+      "subject": "Omega v2: freeze Stage 4 finalists, protocol, and SHA-256 lock prior to blind EV-1..EV-5 evaluation",
+      "directory": "omega_inf_v2/",
+      "protocol_lock": "omega_inf_v2/config/frozen_protocol_lock_v2.json (13/13 SHA-256 verified)",
+      "dev_runs": 5946,
+      "eval_runs_ev1_to_ev5": {
+        "ev1": 1032,
+        "ev2": 3354,
+        "ev3": 5088,
+        "ev4": 2280,
+        "ev5": 1890,
+        "total": 13644
+      },
+      "status": "PRESERVED_BRANCH",
+      "final_verdict": "Option D (FTTC) & Option E (ACI-Q90) REJECTED; Option G (SignRun-EWMA) + Option H (Empirical Regime/Observability/Capacity/Heavy-Tail Study with TrainP99) + BiCaR-Shared LODO"
+    },
+    "omega-bottleneck-v3": {
+      "commit_sha": "272be66efc13eb4df1795f9555eb5141794ff95e",
+      "short_sha": "272be66",
+      "directory": "omega_inf_v3/",
+      "protocol_lock": "omega_inf_v3/config/frozen_protocol_lock_v3.json (11/11 SHA-256 verified)",
+      "dev_diagnostic_runs": {
+        "d1_oracle_headroom": 7520,
+        "d2_length_temporal": 672,
+        "d3_cost_bias": 17748,
+        "d4_controller": 20184,
+        "dev_c1_b1_b3": 3084,
+        "dev_b4_b5_a4": 15712,
+        "note": "Total v3 dev rows across d1, d3, d4, dev_c1_b1_b3, dev_b4_b5_a4 = 64,248 (54,284 reported in W3-2 excluding d2/or partial count); eval v3_ev1..5 = 22,404"
+      },
+      "eval_runs_v3_ev1_to_ev5": {
+        "ev1": 6000,
+        "ev2": 5200,
+        "ev3": 8000,
+        "ev4": 1800,
+        "ev5": 1404,
+        "total": 22404
+      },
+      "reproduction_verified": {
+        "script": "omega_inf_v3/experiments/reproduce_v3.py",
+        "stratified_rows": 283,
+        "max_abs_diff": 4.547e-13,
+        "pytest_all_suites": "65/65 passed"
+      },
+      "status": "PRESERVED_BRANCH_AUDITED_IN_V4",
+      "key_v4_audit_corrections": [
+        "E_Q_Proxy in exp_d1_oracle_headroom.py (L135-241, L495-496) leaks target-domain queries, labels Q, and dom_means via 3-fold CV over pool_idx=[tr,va,te,ood]; formally reclassified as [ORACLE: Target-Domain Pooled] and retracted as a deployable or train-only quality estimate.",
+        "V3_EV2C_WinoGrande_HeldOut (T=600, 1,200 rows) omitted from F3_Unpooled_LODO_A2_and_NonDev; shows pd_damped=-0.2482 pp (-9.69% saved) vs EWMA-PM|pd_base.",
+        "EV1 gain (+0.238/+0.239/+0.245 pp) is almost entirely controller damping (PD-Base|pd_damped = +0.2380 pp), whereas A1 historical tariffs add +0.1124 to +0.1170 pp (~+0.11 pp) from online cost calibration."
+      ]
+    },
+    "omega-absolute-v4": {
+      "commit_sha": "272be66efc13eb4df1795f9555eb5141794ff95e",
+      "short_sha": "272be66",
+      "directory": "omega_inf_v4/",
+      "status": "ACTIVE_V4_RESEARCH_WORKSPACE",
+      "strict_isolation_policy": "All v4 source, experiments, configs, results, and reports written exclusively under omega_inf_v4/; zero edits to main, path_b, omega_inf_v2, omega_inf_v3, or thesis/paper/synopsis/viva deliverables prior to human approval."
+    }
+  },
+  "datasets_inventory_all_16": [
+    {
+      "index": 1,
+      "id": "sprout_o3mini",
+      "path": "data/raw/sprout_o3mini_compact.parquet",
+      "origin_stage": "main",
+      "format": "parquet",
+      "shape": [43288, 64],
+      "bytes": 25268225,
+      "sha256": "feae58fba399427e49b565250f9cf3800ad36b6e80580d6bafcfb9657a19e8c2",
+      "n_models": 14,
+      "n_domains": 6,
+      "domains": ["OpenHermes", "MMLU-Pro", "MATH", "RAGBench", "MuSR", "GPQA"],
+      "token_caps_observed": "out_tok max=8197; 11,119 cells at exact 8196, 138 at exact 8192",
+      "split_hygiene": {
+        "dev_exposed": "split_seed=101 (RAGBench/MMLU-Pro/MuSR in main, path_b, v2, v3 D1..D4)",
+        "non_dev_exposed": "split_seed in {202, 303} (path_b PB1/PB2, v2 EV1/EV2/EV5, v3 EV3A)",
+        "untouched_for_v4": "None at dataset/seed level; {202,303} must be labeled Previously Evaluated Non-Dev, never sealed"
+      }
+    },
+    {
+      "index": 2,
+      "id": "routerbench_0shot",
+      "path": "data/raw/routerbench_0shot_compact.parquet",
+      "origin_stage": "main",
+      "format": "parquet",
+      "shape": [36497, 27],
+      "bytes": 12400811,
+      "sha256": "7e9a4557ac552715be4b0855edcd1ddfddadd212430b78d0c93d627721723396",
+      "n_models": 11,
+      "n_domains": 28,
+      "token_caps_observed": "No token columns (cost only)",
+      "split_hygiene": {
+        "dev_exposed": "split_seed=101 (MBPP/ARC-Challenge/Chinese-Eval in main, path_b, v2, v3 D1..D4)",
+        "non_dev_exposed": "split_seed in {202, 303} MBPP LODO & ID (PB1, v2 EV1/EV5, v3 EV3B)",
+        "untouched_for_v4": "Untouched LODO domains: HellaSwag (10,042), MMLU (14,042), grade-school-math (7,450), Winogrande (1,267), Enterprise-NLP (931)"
+      }
+    },
+    {
+      "index": 3,
+      "id": "routerbench_5shot",
+      "path": "data/raw/routerbench_5shot_compact.parquet",
+      "origin_stage": "main",
+      "format": "parquet",
+      "shape": [36511, 27],
+      "bytes": 19680595,
+      "sha256": "1af3b5c8d890d9d69827c0582be517255dddfc6370760843a5ea9a0a02794ced",
+      "n_models": 11,
+      "n_domains": 28,
+      "token_caps_observed": "No token columns; shares 9,665 exact prompt_hash rows with routerbench_0shot",
+      "split_hygiene": {
+        "dev_exposed": "Main Suite 2 & PB1_Uniform5shot (0->5-shot wrapper shift)",
+        "non_dev_exposed": "split_seed in {202, 303} in PB1",
+        "untouched_for_v4": "Unused as target in v2/v3; overlaps 9,665 prompts with 0-shot"
+      }
+    },
+    {
+      "index": 4,
+      "id": "fusionbench_train",
+      "path": "data/raw/fusionbench_compact.parquet",
+      "origin_stage": "main",
+      "format": "parquet",
+      "shape": [6286, 123],
+      "bytes": 2849221,
+      "sha256": "268d666fdf796b0d43ec17b8594a26d4ff96efb2a8e4a23d020d1e43e58cb51f",
+      "n_models": 20,
+      "n_domains": 14,
+      "domains": ["math", "trivia_qa", "squad", "hellaswag", "openbook_qa", "commonsense_qa", "arc_challenge", "boolq", "mmlu", "gsm8k", "natural_qa", "gpqa", "mbpp", "human_eval"],
+      "token_caps_observed": "out_tok max=2275; 30 exact 1024 hits",
+      "split_hygiene": {
+        "dev_exposed": "math LODO split_seed=101 (v3 D1/D2); 5 LODO domains in main/rescue/PB3",
+        "non_dev_exposed": "Train source for v2 EV2C/EV3C",
+        "untouched_for_v4": "Unused LODO domains (commonsense_qa, boolq, openbook_qa, arc_challenge) or strictly id_train source"
+      }
+    },
+    {
+      "index": 5,
+      "id": "autobench_2026_answers",
+      "path": "data/raw/autobench_2026_answers.parquet",
+      "origin_stage": "main",
+      "format": "parquet",
+      "shape": [5040, 8],
+      "bytes": 756122,
+      "sha256": "4a588e9f7d78847a8c83d759bdca5f60b4aced1c6192fcb7270895736b1dae14",
+      "n_models": 20,
+      "n_domains": 10,
+      "token_caps_observed": "See autobench_2026_matrix",
+      "split_hygiene": {
+        "dev_exposed": "Dev25 (seed=101 50/25/25) in main, v2, v3 D1..D4",
+        "non_dev_exposed": "Sealed25 (seed=101 final 25%) & NonDev35 {202,303} already evaluated in v2 EV4A and v3 EV4A",
+        "untouched_for_v4": "None (disclose Sealed25 prior EV4A evaluation)"
+      }
+    },
+    {
+      "index": 6,
+      "id": "autobench_2026_decisions",
+      "path": "data/raw/autobench_2026_decisions.parquet",
+      "origin_stage": "main",
+      "format": "parquet",
+      "shape": [7046, 11],
+      "bytes": 82072,
+      "sha256": "fa930effbc2bf868bc4cf3169af8bd4cbd56e9fbae9c418e5f96c1e64ba74285",
+      "n_models": null,
+      "n_domains": null,
+      "token_caps_observed": "Upstream router decisions log",
+      "split_hygiene": {
+        "dev_exposed": "Reference log only (not routing features)",
+        "non_dev_exposed": "N/A",
+        "untouched_for_v4": "Reference only"
+      }
+    },
+    {
+      "index": 7,
+      "id": "autobench_2026_matrix",
+      "path": "data/raw/autobench_2026_matrix.parquet",
+      "origin_stage": "main",
+      "format": "parquet",
+      "shape": [5428, 12],
+      "bytes": 446326,
+      "sha256": "a3e6b4891c67c322f199adaf5848e3aeb767ee12cbeb12ab209823e3bb3481d7",
+      "n_models": 33,
+      "n_domains": null,
+      "token_caps_observed": "in [0,3102], out [0,63798] + reasoning_tokens; 32 near 1024, 12 near 2048",
+      "split_hygiene": {
+        "dev_exposed": "Dev token-correlation audit (v2, v3 D2)",
+        "non_dev_exposed": "Full 5,428-row matrix audited for token-score correlations",
+        "untouched_for_v4": "N/A"
+      }
+    },
+    {
+      "index": 8,
+      "id": "autobench_2026_questions",
+      "path": "data/raw/autobench_2026_questions.csv",
+      "origin_stage": "main",
+      "format": "csv",
+      "shape": [252, 11],
+      "bytes": 298329,
+      "sha256": "c09fff8818218333bb5773e5f96754b41a312c8aa733972cb68f6be024afccb2",
+      "n_models": null,
+      "n_domains": 10,
+      "token_caps_observed": "Prompts & DDC topics for AutoBench",
+      "split_hygiene": {
+        "dev_exposed": "Dev25 (seed=101)",
+        "non_dev_exposed": "Sealed25 & NonDev35 {202,303} in v2/v3 EV4A",
+        "untouched_for_v4": "None (disclose prior EV4A exposure)"
+      }
+    },
+    {
+      "index": 9,
+      "id": "fusionbench_partial_test",
+      "path": "path_b/data/fusionbench_partial_test_compact.parquet",
+      "origin_stage": "path-b-research",
+      "format": "parquet",
+      "shape": [661, 123],
+      "bytes": 383629,
+      "sha256": "1571eb595d975a24df1371391b31d7058f7be1f280f0e35847d51e7b180e2371",
+      "n_models": 20,
+      "n_domains": 14,
+      "token_caps_observed": "out_tok max=1677; 3 exact 1024 hits",
+      "split_hygiene": {
+        "dev_exposed": "0% dev exposed",
+        "non_dev_exposed": "Evaluated in PB4D & v2 EV2C; untouched in v3",
+        "untouched_for_v4": "Untouched in v3 (shares 122 stem120 matches with fusionbench_think_test)"
+      }
+    },
+    {
+      "index": 10,
+      "id": "llmrouter_qa",
+      "path": "path_b/data/llmrouter_qa_compact.parquet",
+      "origin_stage": "path-b-research",
+      "format": "parquet",
+      "shape": [6313, 36],
+      "bytes": 483135,
+      "sha256": "208fb64ac05070bd411ce481719ba932a6a177ff3faf606f03e1f11048482f0d",
+      "n_models": 5,
+      "n_domains": 3,
+      "domains": ["popqa", "nq", "hotpotqa"],
+      "token_caps_observed": "out_tok max=512 (upstream 512 cap)",
+      "split_hygiene": {
+        "dev_exposed": "0% dev exposed",
+        "non_dev_exposed": "PB4A/B, PB5, v2 EV2B {202,303}; untouched in v3",
+        "untouched_for_v4": "Untouched in v3; official_split test=3,335"
+      }
+    },
+    {
+      "index": 11,
+      "id": "llmrouter_qa_multihop",
+      "path": "path_b/data/llmrouter_qa_multihop_compact.parquet",
+      "origin_stage": "path-b-research",
+      "format": "parquet",
+      "shape": [4036, 36],
+      "bytes": 379651,
+      "sha256": "2912df1ab24ab865bb7d95508780d356d86e8fe6038b2af4af37071bd5b80808",
+      "n_models": 5,
+      "n_domains": 2,
+      "domains": ["musique", "bamboogle"],
+      "token_caps_observed": "out_tok max=512 (upstream 512 cap)",
+      "split_hygiene": {
+        "dev_exposed": "0% dev exposed",
+        "non_dev_exposed": "PB4C, v2 EV2B {202,303}; untouched in v3",
+        "untouched_for_v4": "Untouched in v3; official_split test=2,437"
+      }
+    },
+    {
+      "index": 12,
+      "id": "fusionbench_think_test",
+      "path": "omega_inf_v2/data/fusionbench_think_test_compact.parquet",
+      "origin_stage": "omega-adaptive-discovery",
+      "format": "parquet",
+      "shape": [126, 123],
+      "bytes": 150902,
+      "sha256": "39724718091ec107090dcc6ddc29c9b6bad7e367a45105eb1f24142be122c595",
+      "n_models": 20,
+      "n_domains": 6,
+      "token_caps_observed": "out_tok max=1551",
+      "split_hygiene": {
+        "dev_exposed": "0% dev exposed",
+        "non_dev_exposed": "Evaluated in v2 EV3C only; untouched in v3",
+        "untouched_for_v4": "Untouched in v3 (tiny 126 rows; shares 122 stem120 with partial_test)"
+      }
+    },
+    {
+      "index": 13,
+      "id": "llmrouterbench_frontier",
+      "path": "omega_inf_v2/data/llmrouterbench_frontier_compact.parquet",
+      "origin_stage": "omega-adaptive-discovery",
+      "format": "parquet",
+      "shape": [4303, 45],
+      "bytes": 2509202,
+      "sha256": "7ddbdd0b3801121994a35139f4e28a25b1c4578088b9f49ef8759082d370892c",
+      "n_models": 10,
+      "n_domains": 5,
+      "domains": ["mmlupro", "simpleqa", "hle", "arc-agi", "aime"],
+      "token_caps_observed": "out_tok max=66189; 201 exact 65536 hits",
+      "split_hygiene": {
+        "dev_exposed": "Dev25 (seed=101) & hle LODO (101) in v3 D1..D4",
+        "non_dev_exposed": "v2 EV3A/4B/5, v3 EV2A/2B (5 domains seed=202), EV4B (hle), EV5 (heldout25)",
+        "untouched_for_v4": "split_seed=303 LODO on {mmlupro, simpleqa, arc-agi, aime} (disclose seed=202 exposure)"
+      }
+    },
+    {
+      "index": 14,
+      "id": "llmrouterbench_winogrande",
+      "path": "omega_inf_v2/data/llmrouterbench_winogrande_compact.parquet",
+      "origin_stage": "omega-adaptive-discovery",
+      "format": "parquet",
+      "shape": [1267, 49],
+      "bytes": 347000,
+      "sha256": "8f25af2fc97cd9aec468e41098ca4e0a4e4b64c34a2bb9dba7ff8cdedaab2d53",
+      "n_models": 11,
+      "n_domains": 1,
+      "domains": ["winogrande"],
+      "token_caps_observed": "Context caps (in+out +-8): 32768 (205), 16384 (137), 8192 (106)",
+      "split_hygiene": {
+        "dev_exposed": "Dev25 (seed=101) in v3 D2",
+        "non_dev_exposed": "v2 EV3B {202,303}, v3 EV2C (heldout25, T=600)",
+        "untouched_for_v4": "None (heldout25 & {202,303} previously evaluated)"
+      }
+    },
+    {
+      "index": 15,
+      "id": "r2bench_routerarena",
+      "path": "omega_inf_v3/data/r2bench_routerarena_compact.parquet",
+      "origin_stage": "omega-bottleneck-v3",
+      "format": "parquet",
+      "shape": [8392, 52],
+      "bytes": 2529617,
+      "sha256": "2a83b63849ccc9a3728b22174486c36e48c4b9f4f564287dfb2cb904f910cff0",
+      "n_models": 12,
+      "n_domains": 18,
+      "token_caps_observed": "out_tok hard-capped at 2048.0 (477 exact 2048 cells across 364/8392 rows; 0.0%-3.7% accuracy at cap vs 47.5%-75.9% uncapped)",
+      "split_hygiene": {
+        "dev_exposed": "0% dev exposed",
+        "non_dev_exposed": "v3 EV1A (seed=202 ID + 4 LODO domains: MMLUPro, OpenTDB, MedicalQA, QANTA), v3 EV4C & EV5 (seed=202 ID)",
+        "untouched_for_v4": "14 COMPLETELY UNTOUCHED LODO domains (SuperGLUE, ArcMMLU, LiveCodeBench, NarrativeQA, Math, GeoBench, Ethics, WMT19, MusicTheoryBench, MMLU, ChessInstruct, FinQA, SocialiQA, GeoGraphyData) + split_seed=303 ID"
+      }
+    },
+    {
+      "index": 16,
+      "id": "xroutebench_memory_ts",
+      "path": "omega_inf_v3/data/xroutebench_memory_ts_compact.parquet",
+      "origin_stage": "omega-bottleneck-v3",
+      "format": "parquet",
+      "shape": [2680, 77],
+      "bytes": 2372634,
+      "sha256": "9c61ab8e60d6a13a79f2db4a2786fd6ca361ca8672985080fc802e5b086ce9b1",
+      "n_models": 18,
+      "n_domains": 3,
+      "domains": ["locomo", "timeseries", "longmemeval"],
+      "token_caps_observed": "in [229,4690], out [0,1112]; 5 cells near 1024",
+      "split_hygiene": {
+        "dev_exposed": "0% dev exposed",
+        "non_dev_exposed": "v3 EV1B (seed=202 ID + locomo, longmemeval, timeseries random LODO)",
+        "untouched_for_v4": "Official test split (542 rows) & split_seed=303 LODO"
+      }
+    }
+  ],
+  "swarm_v4_10_workers_and_40_role_mapping": {
+    "coordinator": {
+      "agent_name": "coordinator",
+      "swarm_role": "coordinator",
+      "division_roles": ["Role 01 (Program Direction & Scope)", "Role 03 (Swarm Orchestration & Quarantine Gatekeeper)"],
+      "note": "Control-plane coordinator managing the 10 swarm workers listed below."
+    },
+    "workers_count": 10,
+    "workers": [
+      {
+        "worker_index": 1,
+        "agent_name": "claim-auditor",
+        "title": "Research State, Claim & E_Q_Proxy Oracle Auditor",
+        "mapped_division_roles": ["Div A Role 02 (Research Preservation & State Registry)", "Div B Role 05 (Bottleneck Claim Verification)", "Div B Role 08 (Close-Call & Oracle Audit)", "Div B Role 14 (E_Q_Proxy Residual/Leakage Audit)"],
+        "owned_files": [
+          "omega_inf_v4/config/research_state_registry_v4.json",
+          "omega_inf_v4/reports/scientific_claim_verification_ledger.md",
+          "omega_inf_v4/reports/previous_failure_mechanisms_v4.md",
+          "omega_inf_v4/reports/eq_proxy_oracle_audit.md"
+        ]
+      },
+      {
+        "worker_index": 2,
+        "agent_name": "lit-critic",
+        "title": "Literature, Novelty Destruction, Historical Pricing & Dataset Provenance Critic",
+        "mapped_division_roles": ["Div G Role 31 (Historical Pricing & Literature Audit)", "Div G Role 32 (Novelty Destruction Matrix)", "Div G Role 35 (Dataset Provenance & Claim Audit)"],
+        "owned_files": [
+          "omega_inf_v4/reports/scientific_novelty_matrix_v4.md",
+          "omega_inf_v4/reports/historical_pricing_audit_v4.md",
+          "omega_inf_v4/reports/dataset_provenance_audit_v4.md",
+          "omega_inf_v4/reports/alternative_hypothesis_registry_v4.md"
+        ]
+      },
+      {
+        "worker_index": 3,
+        "agent_name": "ctrl-scientist",
+        "title": "Controller Intelligence & 2x3 Factorial Scientist",
+        "mapped_division_roles": ["Div C Role 09 (Budget Controller Mechanics)", "Div C Role 10 (Dual Oscillation Diagnostics)", "Div C Role 11 (Origin of eta=0.02)", "Div C Role 12 (Horizon Pacing Theory)", "Div C Role 13 (Anytime Decay & Pathwise)", "Div C Role 14 (Tariff-Informed Control)", "Div F Role 27 (2x3 / 3x3 Factorial Design)", "Div F Role 28 (TrainP99 Tail Safety)", "Div F Role 29 (Matched-Spend/Dollar Evaluation)", "Div F Role 30 (Regime Stratification)", "Div F Role 33 (WinoGrande & Short-Stream Analysis)"],
+        "owned_files": [
+          "omega_inf_v4/src/controllers/horizon_pacing.py",
+          "omega_inf_v4/experiments/exp_controller_and_factorial.py",
+          "omega_inf_v4/results/controller_horizon_dev.csv",
+          "omega_inf_v4/results/factorial_2x3_eval.csv",
+          "omega_inf_v4/reports/controller_horizon_report.md",
+          "omega_inf_v4/reports/factorial_2x3_and_trainp99_report.md"
+        ]
+      },
+      {
+        "worker_index": 4,
+        "agent_name": "qual-scientist",
+        "title": "Training-Only Quality Prediction, Ranking & Calibration Scientist",
+        "mapped_division_roles": ["Div D Role 15 (Train-Only Quality Predictors)", "Div D Role 16 (Pairwise Ranking & Inversion Analysis)", "Div D Role 17 (Platt & Isotonic Calibration)", "Div D Role 18 (Train-Val Intercept Correction)", "Div D Role 19 (Zero-Shot LODO Quality Generalization)", "Div D Role 20 (Quality Firewall Compliance)"],
+        "owned_files": [
+          "omega_inf_v4/src/predictors/quality_tournament.py",
+          "omega_inf_v4/experiments/exp_quality_tournament.py",
+          "omega_inf_v4/results/quality_tournament_dev.csv",
+          "omega_inf_v4/results/quality_tournament_eval.csv",
+          "omega_inf_v4/reports/quality_predictor_tournament_report.md",
+          "omega_inf_v4/reports/quality_ranking_and_calibration_report.md"
+        ]
+      },
+      {
+        "worker_index": 5,
+        "agent_name": "probe-scientist",
+        "title": "Small Labelled Probe Set Domain Adaptation & Economics Scientist",
+        "mapped_division_roles": ["Div E Role 21 (Residual Probe Adaptation)", "Div E Role 22 (Empirical-Bayes n/(n+k) Shrinkage)", "Div E Role 23 (Balanced vs Uncertainty Sampling)", "Div E Role 24 (OOD Shift Triggering)", "Div E Role 25 (Probe Inference + Annotation Economics & Break-Even T*)", "Div E Role 26 (Probe-Eval Disjointness)"],
+        "owned_files": [
+          "omega_inf_v4/src/adaptation/probe_adapter.py",
+          "omega_inf_v4/experiments/exp_probe_adaptation.py",
+          "omega_inf_v4/results/probe_adaptation_dev.csv",
+          "omega_inf_v4/results/probe_adaptation_eval.csv",
+          "omega_inf_v4/reports/probe_adaptation_and_economics_report.md"
+        ]
+      },
+      {
+        "worker_index": 6,
+        "agent_name": "bottleneck-synth",
+        "title": "Causal Bottleneck Decomposition & Hypothesis Tournament Scientist",
+        "mapped_division_roles": ["Div B Role 06 (Oracle vs Legitimate Bottleneck Synthesis)", "Div B Role 07 (Quality-Cost Interaction Decomposition)", "Div B Role 10 (Cross-Factor Jitter Synthesis)", "Div B Role 26 (Probe vs Train-Only Causal Value)", "Div B Role 27 (Hypotheses A-E Resolution)"],
+        "owned_files": [
+          "omega_inf_v4/experiments/exp_causal_bottleneck_v4.py",
+          "omega_inf_v4/results/causal_bottleneck_v4.csv",
+          "omega_inf_v4/reports/causal_bottleneck_decomposition_v4.md"
+        ]
+      },
+      {
+        "worker_index": 7,
+        "agent_name": "consolidator",
+        "title": "Code Consolidation, Minimal Educational Reference & Artifact Engineer",
+        "mapped_division_roles": ["Div A Role 04 (Codebase Consolidation)", "Div F Role 34 (Visualizations & Artifact Manifest)", "Div XII Role 41 (Minimal Educational Reference)", "Div XII Role 42 (Comprehensive Unit & Firewall Tests)", "Div XII Role 48 (Code Understanding Checklist)"],
+        "owned_files": [
+          "omega_inf_v4/src/consolidated_router.py",
+          "omega_inf_v4/src/minimal_reference_v4.py",
+          "omega_inf_v4/tests/test_omega_v4.py",
+          "omega_inf_v4/reports/code_understanding_checklist_v4.md",
+          "omega_inf_v4/experiments/build_summary_figures_v4.py",
+          "omega_inf_v4/results/figures/*.png",
+          "omega_inf_v4/config/artifact_manifest_v4.json"
+        ]
+      },
+      {
+        "worker_index": 8,
+        "agent_name": "verifier-leak",
+        "title": "Independent Information-Leakage, Math, Stats & Clean-Room Reproduction Auditor",
+        "mapped_division_roles": ["Div G Role 20 (Quality Firewall Audit)", "Div G Role 36 (Data/Temporal/Probe Leakage Audit)", "Div G Role 37 (Mathematical Validity Audit)", "Div G Role 38 (Statistical & Risk Recomputation)", "Div G Role 39a (Clean-Room Reproduction)"],
+        "owned_files": [
+          "omega_inf_v4/experiments/reproduce_v4.py",
+          "omega_inf_v4/reports/information_leakage_and_math_audit_v4.md",
+          "omega_inf_v4/reports/statistical_verification_v4.md",
+          "omega_inf_v4/reports/clean_room_reproduction_v4.md"
+        ]
+      },
+      {
+        "worker_index": 9,
+        "agent_name": "hostile-judge",
+        "title": "Hostile Scientific Peer Reviewer, G01-G30 Gate Auditor & Supreme Decision Auditor",
+        "mapped_division_roles": ["Div G Role 39b (16-Vector Hostile Scientific Review)", "Div G Role 40 (G01-G30 Acceptance Gates, Negative Ledger & Final Decision Report)"],
+        "owned_files": [
+          "omega_inf_v4/reports/hostile_scientific_review_v4.md",
+          "omega_inf_v4/reports/acceptance_gates_G01_G30_v4.md",
+          "omega_inf_v4/reports/negative_results_ledger_v4.md",
+          "omega_inf_v4/reports/final_decision_report_v4.md"
+        ]
+      },
+      {
+        "worker_index": 10,
+        "agent_name": "monitor",
+        "title": "Swarm Stall Monitor",
+        "mapped_division_roles": ["Swarm Operations (Stall Detection & Unsticking across Roles 01-40)"],
+        "owned_files": []
+      }
+    ],
+    "division_roles_01_to_40_index": {
+      "Role_01": "coordinator",
+      "Role_02": "claim-auditor",
+      "Role_03": "coordinator",
+      "Role_04": "consolidator",
+      "Role_05": "claim-auditor",
+      "Role_06": "bottleneck-synth",
+      "Role_07": "bottleneck-synth",
+      "Role_08": "claim-auditor",
+      "Role_09": "ctrl-scientist",
+      "Role_10": "ctrl-scientist, bottleneck-synth",
+      "Role_11": "ctrl-scientist",
+      "Role_12": "ctrl-scientist",
+      "Role_13": "ctrl-scientist",
+      "Role_14": "claim-auditor, ctrl-scientist",
+      "Role_15": "qual-scientist",
+      "Role_16": "qual-scientist",
+      "Role_17": "qual-scientist",
+      "Role_18": "qual-scientist",
+      "Role_19": "qual-scientist",
+      "Role_20": "qual-scientist, verifier-leak",
+      "Role_21": "probe-scientist",
+      "Role_22": "probe-scientist",
+      "Role_23": "probe-scientist",
+      "Role_24": "probe-scientist",
+      "Role_25": "probe-scientist",
+      "Role_26": "probe-scientist, bottleneck-synth",
+      "Role_27": "ctrl-scientist, bottleneck-synth",
+      "Role_28": "ctrl-scientist",
+      "Role_29": "ctrl-scientist",
+      "Role_30": "ctrl-scientist",
+      "Role_31": "lit-critic",
+      "Role_32": "lit-critic",
+      "Role_33": "ctrl-scientist",
+      "Role_34": "consolidator",
+      "Role_35": "lit-critic",
+      "Role_36": "verifier-leak",
+      "Role_37": "verifier-leak",
+      "Role_38": "verifier-leak",
+      "Role_39a": "verifier-leak",
+      "Role_39b": "hostile-judge",
+      "Role_40": "hostile-judge",
+      "Extended_Div_XII_41_42_48": "consolidator"
+    }
+  }
+}

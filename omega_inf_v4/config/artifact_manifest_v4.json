@@ -1,0 +1,191 @@
+{
+  "version": "omega_inf_v4",
+  "root": "omega_inf_v4",
+  "files": {
+    "omega_inf_v4/__init__.py": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "omega_inf_v4/config/research_state_registry_v4.json": {
+      "bytes": 27201,
+      "sha256": "b0c1ce88726bdc27e6639ac019ff6943b58ff60ac58c16b2c1bf74f5e04bc963"
+    },
+    "omega_inf_v4/experiments/build_summary_figures_v4.py": {
+      "bytes": 14709,
+      "sha256": "49dfb6f46f8c661d75d67fb9e012823253582f40e70627a7cce4377f4b5c2ef2"
+    },
+    "omega_inf_v4/experiments/exp_causal_bottleneck_v4.py": {
+      "bytes": 54654,
+      "sha256": "5218b2a15da04a7e23fc38f484a387e4c62785730e464ad8765f5e8168921ec6"
+    },
+    "omega_inf_v4/experiments/exp_controller_and_factorial.py": {
+      "bytes": 55198,
+      "sha256": "306f9364ae0fe478245135600db81ca21f43684db006da4a525f60147f9706ae"
+    },
+    "omega_inf_v4/experiments/exp_probe_adaptation.py": {
+      "bytes": 46418,
+      "sha256": "16455a5bf6b67bc4ea0ba900418b44686ae53ff169449f49345636b6dc295518"
+    },
+    "omega_inf_v4/experiments/exp_quality_tournament.py": {
+      "bytes": 30065,
+      "sha256": "51501a2537f7cc5f2e1b85dfa9a84c9233d77f0c65afb5015d209c97dad38684"
+    },
+    "omega_inf_v4/reports/alternative_hypothesis_registry_v4.md": {
+      "bytes": 9417,
+      "sha256": "b09fdf39cf80dc9130a1134748eb562f58a3b60936666b92ac4dae3105e98ea3"
+    },
+    "omega_inf_v4/reports/causal_bottleneck_decomposition_v4.md": {
+      "bytes": 19921,
+      "sha256": "95e6c724c5ff81df989a7aa0884d866ecb8a4f1fede74b7302fa50b52618935a"
+    },
+    "omega_inf_v4/reports/code_understanding_checklist_v4.md": {
+      "bytes": 6935,
+      "sha256": "bf6052a087a3e18c4206dc1b0705d00914b6758b18a2eae984df53263aa45b3b"
+    },
+    "omega_inf_v4/reports/controller_horizon_report.md": {
+      "bytes": 12041,
+      "sha256": "be5bcd3cc6833c63b22c53db28982f2a94de7653968eb239c91cf47d017b2f1e"
+    },
+    "omega_inf_v4/reports/dataset_provenance_audit_v4.md": {
+      "bytes": 17175,
+      "sha256": "6f27eb00e6db86b046365ad6a7916e160dd1f75de2c2f551dce3847701291515"
+    },
+    "omega_inf_v4/reports/eq_proxy_oracle_audit.md": {
+      "bytes": 13314,
+      "sha256": "a3b50b51f3508f7fc25a4d1f0fab71dfb33f0df63b31359ef0fa345fe15e2489"
+    },
+    "omega_inf_v4/reports/factorial_2x3_and_trainp99_report.md": {
+      "bytes": 16389,
+      "sha256": "61cb3d5e42abca03e4b4f54f47966287311758410f6e9c033a6fa29b1f610d81"
+    },
+    "omega_inf_v4/reports/historical_pricing_audit_v4.md": {
+      "bytes": 9664,
+      "sha256": "fe833589d1a4959cc4c6b22c05c04dd979acff12855f1d76ce0167958c9d4a83"
+    },
+    "omega_inf_v4/reports/previous_failure_mechanisms_v4.md": {
+      "bytes": 13481,
+      "sha256": "eed8367a116c651b1c96f0275fc6cb21681c1c0aab4932510809a793c3f194e1"
+    },
+    "omega_inf_v4/reports/probe_adaptation_and_economics_report.md": {
+      "bytes": 21340,
+      "sha256": "1fce14efd2d5e5d1878883eef0ecf20747479eccd4602a158d3b5ef1ce1c94f5"
+    },
+    "omega_inf_v4/reports/quality_predictor_tournament_report.md": {
+      "bytes": 17726,
+      "sha256": "9dfc5504d7d90fb8bc6d5e8db754a7475c1da9f3e2dcbb179173a069d050e401"
+    },
+    "omega_inf_v4/reports/quality_ranking_and_calibration_report.md": {
+      "bytes": 13626,
+      "sha256": "cc688e9be925a5c63f552ac2440a9d02ed48a91ee2311e8a8661c13645649200"
+    },
+    "omega_inf_v4/reports/scientific_claim_verification_ledger.md": {
+      "bytes": 20370,
+      "sha256": "ce5b98d9c49db6c2d938a7dda170a41b71c22bff2295655938ec2d204dbc6a69"
+    },
+    "omega_inf_v4/reports/scientific_novelty_matrix_v4.md": {
+      "bytes": 26819,
+      "sha256": "ec156fbdec55bde38a28ad2a3dc21477c1ef16ca5ba6837e8724165cb0a95435"
+    },
+    "omega_inf_v4/results/causal_bottleneck_v4.csv": {
+      "bytes": 2319954,
+      "sha256": "355dabbe580f89f612193ac1951ccdd38951b99a2bdf6fdac0732a3c6a87392a"
+    },
+    "omega_inf_v4/results/controller_horizon_dev.csv": {
+      "bytes": 1908849,
+      "sha256": "6039e9e8468eea60cb653f613dd4db5040aa7e27681d72016a4345a30101d465"
+    },
+    "omega_inf_v4/results/factorial_2x3_eval.csv": {
+      "bytes": 2429613,
+      "sha256": "e56c0a9e3a8fa94389317d43f1187fd68fed761bb83ec02653e2bad06b60a760"
+    },
+    "omega_inf_v4/results/figures/fig_v4_1_factorial_controller_vs_cal.png": {
+      "bytes": 82926,
+      "sha256": "e70ab675b09f1bdcc4d9ea53140a41cb91ecc8931f137a73658ab797daede606"
+    },
+    "omega_inf_v4/results/figures/fig_v4_2_quality_tournament_and_cal.png": {
+      "bytes": 94914,
+      "sha256": "540960ebaff9b50e2bd7ebc2b72c27075223056c2a4eae588977dc49861c37a2"
+    },
+    "omega_inf_v4/results/figures/fig_v4_3_probe_economics_and_sampling.png": {
+      "bytes": 108531,
+      "sha256": "859bab584cb18e80dfb17c3d223e441420d803df443f8a0ea08015b45f9fd903"
+    },
+    "omega_inf_v4/results/figures/fig_v4_4_causal_bottleneck_decomp.png": {
+      "bytes": 69719,
+      "sha256": "f4bd4fd2ab8dc26f18b8c1f21bf30ebc98e045deb27342acae3ba7844a9b73c4"
+    },
+    "omega_inf_v4/results/figures/fig_v4_5_trainp99_heavy_tails.png": {
+      "bytes": 75000,
+      "sha256": "d6a1b9850eb1858fd8fc5e6f064271e6b57490d6a7736d44946f5c33299aef05"
+    },
+    "omega_inf_v4/results/probe_adaptation_dev.csv": {
+      "bytes": 934476,
+      "sha256": "ce2e2b2d1cc51ec256827485cdcce74e003662c9bbf34535c5c877cad4b15552"
+    },
+    "omega_inf_v4/results/probe_adaptation_eval.csv": {
+      "bytes": 2339758,
+      "sha256": "4b13ea2838888ceb4278d2695c15233222f9370ba1eb50ef37f34f9074ff72c1"
+    },
+    "omega_inf_v4/results/quality_tournament_dev.csv": {
+      "bytes": 1158674,
+      "sha256": "577d6f2fe473ae85cdc3e1caeb7284a72ddf4a15699a598298131bea29a6ed40"
+    },
+    "omega_inf_v4/results/quality_tournament_eval.csv": {
+      "bytes": 1860904,
+      "sha256": "b80f863e73f5fd4d42b9c9f59bb4fa5c6ba1102fe6a2f21d9bdd8778f0583c75"
+    },
+    "omega_inf_v4/src/__init__.py": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "omega_inf_v4/src/adaptation/__init__.py": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "omega_inf_v4/src/adaptation/probe_adapter.py": {
+      "bytes": 20892,
+      "sha256": "5e4032be746a0277a00a3c4f28480c2d3617221a61ec910c6afb7c818eebaf0e"
+    },
+    "omega_inf_v4/src/calibration/__init__.py": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "omega_inf_v4/src/consolidated_router.py": {
+      "bytes": 21448,
+      "sha256": "9706e0c08db538c0e100cbf19df5f60a93ae3fd6249fa781be8f39dc4e50f762"
+    },
+    "omega_inf_v4/src/controllers/__init__.py": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "omega_inf_v4/src/controllers/horizon_pacing.py": {
+      "bytes": 21613,
+      "sha256": "209379b75bb8f3eb0667306f74ddbc3d6f440907fd1f3532ac71410e3ef33952"
+    },
+    "omega_inf_v4/src/data/__init__.py": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "omega_inf_v4/src/minimal_reference_v4.py": {
+      "bytes": 11263,
+      "sha256": "00634e93088c9f53182260c08f65a6f282d7d7aa541c7eac16d0dd3ebdcb435b"
+    },
+    "omega_inf_v4/src/predictors/__init__.py": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "omega_inf_v4/src/predictors/quality_tournament.py": {
+      "bytes": 30861,
+      "sha256": "3404b1821b3f2caf3fda9cd146790c372cde780913bc19d8779350c80fc48823"
+    },
+    "omega_inf_v4/src/routing/__init__.py": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "omega_inf_v4/tests/test_omega_v4.py": {
+      "bytes": 14983,
+      "sha256": "d0f171586a1e3710c8df7408fe02daa76fe87370a1826741759af604936bded9"
+    }
+  },
+  "total_files": 46
+}
