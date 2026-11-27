@@ -1,0 +1,543 @@
+{
+  "prereg_lock_commit": "bd63f6995431b1d5c32f9a794abc96229938f08e",
+  "elapsed_s": 220.13,
+  "by_scenario_type": {
+    "active_hike_5x": {
+      "ExtraTrees": {
+        "BiCaR-Shared": {
+          "dq_pp": 0.137,
+          "mean_br": 0.932,
+          "mean_total_sw": 0.0303
+        },
+        "EWMA-PM": {
+          "dq_pp": -0.1111,
+          "mean_br": 0.9372,
+          "mean_total_sw": 0.0967
+        },
+        "TariffInformed": {
+          "dq_pp": -0.0278,
+          "mean_br": 0.9385,
+          "mean_total_sw": 0.0
+        },
+        "TrueC [ORACLE]": {
+          "dq_pp": 1.1111,
+          "mean_br": 0.9143,
+          "mean_total_sw": 0.0
+        }
+      },
+      "GlobalMean": {
+        "BiCaR-Shared": {
+          "dq_pp": 0.5492,
+          "mean_br": 0.9587,
+          "mean_total_sw": 0.0736
+        },
+        "EWMA-PM": {
+          "dq_pp": 0.6663,
+          "mean_br": 0.9632,
+          "mean_total_sw": 0.1539
+        },
+        "TariffInformed": {
+          "dq_pp": 0.4993,
+          "mean_br": 0.9668,
+          "mean_total_sw": 0.0
+        },
+        "TrueC [ORACLE]": {
+          "dq_pp": 4.1588,
+          "mean_br": 0.9436,
+          "mean_total_sw": 0.0
+        }
+      }
+    },
+    "hetero_arm_sigma_0.25": {
+      "ExtraTrees": {
+        "BiCaR-Shared": {
+          "dq_pp": 0.1389,
+          "mean_br": 0.8996,
+          "mean_total_sw": 0.0264
+        },
+        "EWMA-PM": {
+          "dq_pp": 0.1825,
+          "mean_br": 0.8976,
+          "mean_total_sw": 0.0836
+        },
+        "TariffInformed": {
+          "dq_pp": 0.2659,
+          "mean_br": 0.8977,
+          "mean_total_sw": 0.0
+        },
+        "TrueC [ORACLE]": {
+          "dq_pp": 1.2024,
+          "mean_br": 0.8767,
+          "mean_total_sw": 0.0
+        }
+      },
+      "GlobalMean": {
+        "BiCaR-Shared": {
+          "dq_pp": 0.034,
+          "mean_br": 0.9472,
+          "mean_total_sw": 0.0714
+        },
+        "EWMA-PM": {
+          "dq_pp": 0.0985,
+          "mean_br": 0.9493,
+          "mean_total_sw": 0.2486
+        },
+        "TariffInformed": {
+          "dq_pp": 0.5718,
+          "mean_br": 0.9394,
+          "mean_total_sw": 0.0
+        },
+        "TrueC [ORACLE]": {
+          "dq_pp": 3.9209,
+          "mean_br": 0.9284,
+          "mean_total_sw": 0.0
+        }
+      }
+    },
+    "hetero_arm_sigma_0.5": {
+      "ExtraTrees": {
+        "BiCaR-Shared": {
+          "dq_pp": -0.2759,
+          "mean_br": 0.8837,
+          "mean_total_sw": 0.0286
+        },
+        "EWMA-PM": {
+          "dq_pp": 0.3889,
+          "mean_br": 0.8685,
+          "mean_total_sw": 0.1
+        },
+        "TariffInformed": {
+          "dq_pp": 0.7519,
+          "mean_br": 0.8677,
+          "mean_total_sw": 0.0
+        },
+        "TrueC [ORACLE]": {
+          "dq_pp": 1.5852,
+          "mean_br": 0.8536,
+          "mean_total_sw": 0.0
+        }
+      },
+      "GlobalMean": {
+        "BiCaR-Shared": {
+          "dq_pp": 0.2343,
+          "mean_br": 0.7928,
+          "mean_total_sw": 0.0508
+        },
+        "EWMA-PM": {
+          "dq_pp": 0.4701,
+          "mean_br": 0.7929,
+          "mean_total_sw": 0.1622
+        },
+        "TariffInformed": {
+          "dq_pp": 0.6086,
+          "mean_br": 0.7911,
+          "mean_total_sw": 0.0
+        },
+        "TrueC [ORACLE]": {
+          "dq_pp": 2.2819,
+          "mean_br": 0.7855,
+          "mean_total_sw": 0.0
+        }
+      }
+    },
+    "hetero_arm_sigma_1.0": {
+      "ExtraTrees": {
+        "BiCaR-Shared": {
+          "dq_pp": -0.1944,
+          "mean_br": 0.7431,
+          "mean_total_sw": 0.0333
+        },
+        "EWMA-PM": {
+          "dq_pp": 0.4722,
+          "mean_br": 0.7162,
+          "mean_total_sw": 0.0817
+        },
+        "TariffInformed": {
+          "dq_pp": 0.4444,
+          "mean_br": 0.7102,
+          "mean_total_sw": 0.0
+        },
+        "TrueC [ORACLE]": {
+          "dq_pp": 0.5833,
+          "mean_br": 0.6978,
+          "mean_total_sw": 0.0
+        }
+      },
+      "GlobalMean": {
+        "BiCaR-Shared": {
+          "dq_pp": 0.1417,
+          "mean_br": 0.6925,
+          "mean_total_sw": 0.0717
+        },
+        "EWMA-PM": {
+          "dq_pp": 0.6671,
+          "mean_br": 0.6797,
+          "mean_total_sw": 0.1236
+        },
+        "TariffInformed": {
+          "dq_pp": 0.8636,
+          "mean_br": 0.6758,
+          "mean_total_sw": 0.0
+        },
+        "TrueC [ORACLE]": {
+          "dq_pp": 1.8976,
+          "mean_br": 0.6637,
+          "mean_total_sw": 0.0
+        }
+      }
+    },
+    "iid_noise_sigma_0.25": {
+      "ExtraTrees": {
+        "BiCaR-Shared": {
+          "dq_pp": 0.0278,
+          "mean_br": 0.9195,
+          "mean_total_sw": 0.0178
+        },
+        "EWMA-PM": {
+          "dq_pp": -0.7161,
+          "mean_br": 0.9241,
+          "mean_total_sw": 0.0528
+        },
+        "TariffInformed": {
+          "dq_pp": -0.0852,
+          "mean_br": 0.924,
+          "mean_total_sw": 0.0
+        },
+        "TrueC [ORACLE]": {
+          "dq_pp": 0.9167,
+          "mean_br": 0.8966,
+          "mean_total_sw": 0.0
+        }
+      },
+      "GlobalMean": {
+        "BiCaR-Shared": {
+          "dq_pp": 0.4129,
+          "mean_br": 0.9633,
+          "mean_total_sw": 0.0506
+        },
+        "EWMA-PM": {
+          "dq_pp": 0.4141,
+          "mean_br": 0.9614,
+          "mean_total_sw": 0.1214
+        },
+        "TariffInformed": {
+          "dq_pp": 0.1604,
+          "mean_br": 0.9686,
+          "mean_total_sw": 0.0
+        },
+        "TrueC [ORACLE]": {
+          "dq_pp": 4.2635,
+          "mean_br": 0.9428,
+          "mean_total_sw": 0.0
+        }
+      }
+    },
+    "iid_noise_sigma_0.5": {
+      "ExtraTrees": {
+        "BiCaR-Shared": {
+          "dq_pp": -0.0556,
+          "mean_br": 0.8904,
+          "mean_total_sw": 0.0261
+        },
+        "EWMA-PM": {
+          "dq_pp": 0.1111,
+          "mean_br": 0.8843,
+          "mean_total_sw": 0.0614
+        },
+        "TariffInformed": {
+          "dq_pp": -0.0833,
+          "mean_br": 0.8888,
+          "mean_total_sw": 0.0
+        },
+        "TrueC [ORACLE]": {
+          "dq_pp": 1.1389,
+          "mean_br": 0.8674,
+          "mean_total_sw": 0.0
+        }
+      },
+      "GlobalMean": {
+        "BiCaR-Shared": {
+          "dq_pp": 0.0142,
+          "mean_br": 0.9561,
+          "mean_total_sw": 0.0558
+        },
+        "EWMA-PM": {
+          "dq_pp": 0.3606,
+          "mean_br": 0.9606,
+          "mean_total_sw": 0.1517
+        },
+        "TariffInformed": {
+          "dq_pp": 0.1407,
+          "mean_br": 0.9539,
+          "mean_total_sw": 0.0
+        },
+        "TrueC [ORACLE]": {
+          "dq_pp": 3.8255,
+          "mean_br": 0.9202,
+          "mean_total_sw": 0.0
+        }
+      }
+    },
+    "iid_noise_sigma_1.0": {
+      "ExtraTrees": {
+        "BiCaR-Shared": {
+          "dq_pp": -0.0278,
+          "mean_br": 0.8033,
+          "mean_total_sw": 0.0272
+        },
+        "EWMA-PM": {
+          "dq_pp": -0.1093,
+          "mean_br": 0.8053,
+          "mean_total_sw": 0.0603
+        },
+        "TariffInformed": {
+          "dq_pp": -0.0537,
+          "mean_br": 0.7885,
+          "mean_total_sw": 0.0
+        },
+        "TrueC [ORACLE]": {
+          "dq_pp": 0.6288,
+          "mean_br": 0.7251,
+          "mean_total_sw": 0.0
+        }
+      },
+      "GlobalMean": {
+        "BiCaR-Shared": {
+          "dq_pp": -0.17,
+          "mean_br": 0.8868,
+          "mean_total_sw": 0.0625
+        },
+        "EWMA-PM": {
+          "dq_pp": 0.7833,
+          "mean_br": 0.8956,
+          "mean_total_sw": 0.1619
+        },
+        "TariffInformed": {
+          "dq_pp": 0.4281,
+          "mean_br": 0.8724,
+          "mean_total_sw": 0.0
+        },
+        "TrueC [ORACLE]": {
+          "dq_pp": 2.8538,
+          "mean_br": 0.8001,
+          "mean_total_sw": 0.0
+        }
+      }
+    },
+    "uniform_kappa_0.5": {
+      "ExtraTrees": {
+        "BiCaR-Shared": {
+          "dq_pp": -0.0833,
+          "mean_br": 0.9164,
+          "mean_total_sw": 0.0819
+        },
+        "EWMA-PM": {
+          "dq_pp": -0.1111,
+          "mean_br": 0.9188,
+          "mean_total_sw": 0.1219
+        },
+        "StaticLambda_Safe": {
+          "dq_pp": 0.9722,
+          "mean_br": 0.9449,
+          "mean_total_sw": 0.0
+        },
+        "TariffInformed": {
+          "dq_pp": -0.0833,
+          "mean_br": 0.9243,
+          "mean_total_sw": 0.0
+        },
+        "TrueC [ORACLE]": {
+          "dq_pp": 1.0556,
+          "mean_br": 0.9119,
+          "mean_total_sw": 0.0
+        }
+      },
+      "GlobalMean": {
+        "BiCaR-Shared": {
+          "dq_pp": 0.4773,
+          "mean_br": 0.957,
+          "mean_total_sw": 0.1567
+        },
+        "EWMA-PM": {
+          "dq_pp": 0.181,
+          "mean_br": 0.9664,
+          "mean_total_sw": 0.2786
+        },
+        "TariffInformed": {
+          "dq_pp": 0.0266,
+          "mean_br": 0.9654,
+          "mean_total_sw": 0.0
+        },
+        "TrueC [ORACLE]": {
+          "dq_pp": 3.8674,
+          "mean_br": 0.9435,
+          "mean_total_sw": 0.0
+        }
+      }
+    },
+    "uniform_kappa_2.0": {
+      "ExtraTrees": {
+        "BiCaR-Shared": {
+          "dq_pp": 0.4722,
+          "mean_br": 0.9294,
+          "mean_total_sw": 0.0822
+        },
+        "EWMA-PM": {
+          "dq_pp": 0.0833,
+          "mean_br": 0.9291,
+          "mean_total_sw": 0.1178
+        },
+        "StaticLambda_Safe": {
+          "dq_pp": 1.363,
+          "mean_br": 0.9449,
+          "mean_total_sw": 0.0
+        },
+        "TariffInformed": {
+          "dq_pp": 0.3074,
+          "mean_br": 0.9243,
+          "mean_total_sw": 0.0
+        },
+        "TrueC [ORACLE]": {
+          "dq_pp": 1.4463,
+          "mean_br": 0.9119,
+          "mean_total_sw": 0.0
+        }
+      },
+      "GlobalMean": {
+        "BiCaR-Shared": {
+          "dq_pp": -0.4145,
+          "mean_br": 0.969,
+          "mean_total_sw": 0.1833
+        },
+        "EWMA-PM": {
+          "dq_pp": -0.0755,
+          "mean_br": 0.9694,
+          "mean_total_sw": 0.3194
+        },
+        "TariffInformed": {
+          "dq_pp": 0.3157,
+          "mean_br": 0.9654,
+          "mean_total_sw": 0.0
+        },
+        "TrueC [ORACLE]": {
+          "dq_pp": 4.1566,
+          "mean_br": 0.9435,
+          "mean_total_sw": 0.0
+        }
+      }
+    },
+    "uniform_kappa_4.0": {
+      "ExtraTrees": {
+        "BiCaR-Shared": {
+          "dq_pp": 0.6963,
+          "mean_br": 0.9363,
+          "mean_total_sw": 0.1453
+        },
+        "EWMA-PM": {
+          "dq_pp": 0.2299,
+          "mean_br": 0.9323,
+          "mean_total_sw": 0.1781
+        },
+        "StaticLambda_Safe": {
+          "dq_pp": 1.7796,
+          "mean_br": 0.9449,
+          "mean_total_sw": 0.0
+        },
+        "TariffInformed": {
+          "dq_pp": 0.7241,
+          "mean_br": 0.9243,
+          "mean_total_sw": 0.0
+        },
+        "TrueC [ORACLE]": {
+          "dq_pp": 1.863,
+          "mean_br": 0.9119,
+          "mean_total_sw": 0.0
+        }
+      },
+      "GlobalMean": {
+        "BiCaR-Shared": {
+          "dq_pp": 0.336,
+          "mean_br": 0.9748,
+          "mean_total_sw": 0.3131
+        },
+        "EWMA-PM": {
+          "dq_pp": 0.6089,
+          "mean_br": 0.9701,
+          "mean_total_sw": 0.4533
+        },
+        "TariffInformed": {
+          "dq_pp": 0.6763,
+          "mean_br": 0.9654,
+          "mean_total_sw": 0.0
+        },
+        "TrueC [ORACLE]": {
+          "dq_pp": 4.5172,
+          "mean_br": 0.9435,
+          "mean_total_sw": 0.0
+        }
+      }
+    },
+    "unselected_cut_015x": {
+      "ExtraTrees": {
+        "BiCaR-Shared": {
+          "dq_pp": 0.0278,
+          "mean_br": 0.8378,
+          "mean_total_sw": 0.0342
+        },
+        "EWMA-PM": {
+          "dq_pp": 0.6746,
+          "mean_br": 0.826,
+          "mean_total_sw": 0.1439
+        },
+        "TariffInformed": {
+          "dq_pp": 0.7222,
+          "mean_br": 0.8262,
+          "mean_total_sw": 0.0
+        },
+        "TrueC [ORACLE]": {
+          "dq_pp": 0.8889,
+          "mean_br": 0.811,
+          "mean_total_sw": 0.0
+        }
+      },
+      "GlobalMean": {
+        "BiCaR-Shared": {
+          "dq_pp": 0.2942,
+          "mean_br": 0.3764,
+          "mean_total_sw": 0.0164
+        },
+        "EWMA-PM": {
+          "dq_pp": 0.4747,
+          "mean_br": 0.367,
+          "mean_total_sw": 0.0183
+        },
+        "TariffInformed": {
+          "dq_pp": 0.4747,
+          "mean_br": 0.367,
+          "mean_total_sw": 0.0
+        },
+        "TrueC [ORACLE]": {
+          "dq_pp": 0.4747,
+          "mean_br": 0.367,
+          "mean_total_sw": 0.0
+        }
+      }
+    }
+  },
+  "tail_safety_summary": {
+    "Guard_RunningCheapest": {
+      "mean_br": 1.0146,
+      "overrun_gt_105_rate": 0.1111,
+      "max_trace_br": 1.0561,
+      "fallback_rate": 0.068,
+      "mean_quality_pp": 70.0889
+    },
+    "RepairedGuard_TrainP99": {
+      "mean_br": 1.0109,
+      "overrun_gt_105_rate": 0.1111,
+      "max_trace_br": 1.1698,
+      "fallback_rate": 0.0537,
+      "mean_quality_pp": 69.9251
+    }
+  }
+}

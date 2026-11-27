@@ -1,0 +1,9 @@
+{
+  "status": "PASS",
+  "datasets_verified": 14,
+  "x1_max_feasible_trace_br": 1.0000000000002502,
+  "x2_ewma_pd_pp": 0.0736,
+  "x4_max_abs_diff": 6.667843360785852e-17,
+  "x5b_max_abs_diff": 6.665132855354639e-17,
+  "tolerance": 1e-09
+}

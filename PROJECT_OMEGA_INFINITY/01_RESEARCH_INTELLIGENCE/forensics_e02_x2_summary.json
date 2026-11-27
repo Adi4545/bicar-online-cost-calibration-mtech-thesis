@@ -1,0 +1,782 @@
+{
+  "overlap_matrix": {
+    "files": [
+      {
+        "name": "sprout_o3mini",
+        "path": "data/raw/sprout_o3mini_compact.parquet",
+        "rows": 43288,
+        "unique_hashes": 42998,
+        "dup_hashes_in_file": 290,
+        "unique_stems120": 30334
+      },
+      {
+        "name": "rb_0shot",
+        "path": "data/raw/routerbench_0shot_compact.parquet",
+        "rows": 36497,
+        "unique_hashes": 36481,
+        "dup_hashes_in_file": 16,
+        "unique_stems120": 26214
+      },
+      {
+        "name": "rb_5shot",
+        "path": "data/raw/routerbench_5shot_compact.parquet",
+        "rows": 36511,
+        "unique_hashes": 36497,
+        "dup_hashes_in_file": 14,
+        "unique_stems120": 1147
+      },
+      {
+        "name": "fb_compact",
+        "path": "data/raw/fusionbench_compact.parquet",
+        "rows": 6286,
+        "unique_hashes": 6286,
+        "dup_hashes_in_file": 0,
+        "unique_stems120": 3554
+      },
+      {
+        "name": "fb_partial",
+        "path": "path_b/data/fusionbench_partial_test_compact.parquet",
+        "rows": 661,
+        "unique_hashes": 661,
+        "dup_hashes_in_file": 0,
+        "unique_stems120": 418
+      },
+      {
+        "name": "fb_think",
+        "path": "omega_inf_v2/data/fusionbench_think_test_compact.parquet",
+        "rows": 126,
+        "unique_hashes": 126,
+        "dup_hashes_in_file": 0,
+        "unique_stems120": 122
+      },
+      {
+        "name": "llm_qa",
+        "path": "path_b/data/llmrouter_qa_compact.parquet",
+        "rows": 6313,
+        "unique_hashes": 6313,
+        "dup_hashes_in_file": 0,
+        "unique_stems120": 6313
+      },
+      {
+        "name": "llm_multihop",
+        "path": "path_b/data/llmrouter_qa_multihop_compact.parquet",
+        "rows": 4036,
+        "unique_hashes": 4036,
+        "dup_hashes_in_file": 0,
+        "unique_stems120": 3987
+      },
+      {
+        "name": "frontier",
+        "path": "omega_inf_v2/data/llmrouterbench_frontier_compact.parquet",
+        "rows": 4303,
+        "unique_hashes": 4303,
+        "dup_hashes_in_file": 0,
+        "unique_stems120": 516
+      },
+      {
+        "name": "winogrande",
+        "path": "omega_inf_v2/data/llmrouterbench_winogrande_compact.parquet",
+        "rows": 1267,
+        "unique_hashes": 1267,
+        "dup_hashes_in_file": 0,
+        "unique_stems120": 1
+      },
+      {
+        "name": "r2bench",
+        "path": "omega_inf_v3/data/r2bench_routerarena_compact.parquet",
+        "rows": 8392,
+        "unique_hashes": 8392,
+        "dup_hashes_in_file": 0,
+        "unique_stems120": 1542
+      },
+      {
+        "name": "xroutebench",
+        "path": "omega_inf_v3/data/xroutebench_memory_ts_compact.parquet",
+        "rows": 2680,
+        "unique_hashes": 2680,
+        "dup_hashes_in_file": 0,
+        "unique_stems120": 345
+      },
+      {
+        "name": "autobench_q",
+        "path": "data/raw/autobench_2026_questions.csv",
+        "rows": 252,
+        "unique_hashes": 252,
+        "dup_hashes_in_file": 0,
+        "unique_stems120": 247
+      }
+    ],
+    "nonzero_overlaps": [
+      {
+        "a": "rb_0shot",
+        "b": "rb_5shot",
+        "exact_hash_overlap": 9665,
+        "stem120_overlap": 1092
+      },
+      {
+        "a": "fb_compact",
+        "b": "fb_partial",
+        "exact_hash_overlap": 0,
+        "stem120_overlap": 4
+      },
+      {
+        "a": "fb_compact",
+        "b": "fb_think",
+        "exact_hash_overlap": 0,
+        "stem120_overlap": 1
+      },
+      {
+        "a": "fb_partial",
+        "b": "fb_think",
+        "exact_hash_overlap": 0,
+        "stem120_overlap": 27
+      }
+    ]
+  },
+  "e02_x2": {
+    "factorial_e02_x2": {
+      "BiCaR_vs_EWMA|horizon_sqrt": {
+        "n_curves_total": 150,
+        "n_curves_finite": 150,
+        "curve_mean_pp": 0.0448,
+        "cluster_stats": {
+          "n": 20,
+          "mean_pp": 0.1278,
+          "median_pp": 0.0138,
+          "sd_pp": 0.5852,
+          "ci95_lo": -0.0838,
+          "ci95_hi": 0.4002,
+          "wins": 11,
+          "wilcoxon_p": 0.6742229461669922,
+          "ttest_p": 0.3409946736924857,
+          "tost_bound_pp": 0.3,
+          "tost_p": 0.10190432606765641,
+          "equivalent_at_005": false
+        },
+        "family_means_pp": {
+          "LLMRouterBench-Frontier": 0.0249,
+          "LLMRouterBench-WinoGrande": -0.6664,
+          "R2-Bench-RouterArena": -0.0259,
+          "RouterBench-0shot": 0.7507,
+          "SPROUT-o3mini": -0.0957,
+          "xRouteBench-MemoryTS": -0.0002
+        },
+        "lofo_cluster_mean_range": [
+          0.0386,
+          0.1696
+        ]
+      },
+      "BiCaR_vs_None|horizon_sqrt": {
+        "n_curves_total": 150,
+        "n_curves_finite": 150,
+        "curve_mean_pp": 0.2582,
+        "cluster_stats": {
+          "n": 20,
+          "mean_pp": 0.2158,
+          "median_pp": 0.0149,
+          "sd_pp": 0.6713,
+          "ci95_lo": -0.0105,
+          "ci95_hi": 0.5494,
+          "wins": 11,
+          "wilcoxon_p": 0.3117942810058594,
+          "ttest_p": 0.16676401871647764,
+          "tost_bound_pp": 0.3,
+          "tost_p": 0.2907776050088141,
+          "equivalent_at_005": false
+        },
+        "family_means_pp": {
+          "LLMRouterBench-Frontier": 0.0011,
+          "LLMRouterBench-WinoGrande": 0.1146,
+          "R2-Bench-RouterArena": 0.0078,
+          "RouterBench-0shot": 1.545,
+          "SPROUT-o3mini": -0.0022,
+          "xRouteBench-MemoryTS": 0.0019
+        },
+        "lofo_cluster_mean_range": [
+          0.0927,
+          0.273
+        ]
+      },
+      "BiCaR_vs_None|pd_damped": {
+        "n_curves_total": 150,
+        "n_curves_finite": 150,
+        "curve_mean_pp": 0.2647,
+        "cluster_stats": {
+          "n": 20,
+          "mean_pp": 0.2171,
+          "median_pp": 0.0294,
+          "sd_pp": 0.6124,
+          "ci95_lo": 0.0071,
+          "ci95_hi": 0.5177,
+          "wins": 14,
+          "wilcoxon_p": 0.05316925048828125,
+          "ttest_p": 0.129410524438699,
+          "tost_bound_pp": 0.3,
+          "tost_p": 0.2759654623910792,
+          "equivalent_at_005": false
+        },
+        "family_means_pp": {
+          "LLMRouterBench-Frontier": 0.0565,
+          "LLMRouterBench-WinoGrande": 0.2016,
+          "R2-Bench-RouterArena": 0.0784,
+          "RouterBench-0shot": 1.3326,
+          "SPROUT-o3mini": 0.0194,
+          "xRouteBench-MemoryTS": 0.0159
+        },
+        "lofo_cluster_mean_range": [
+          0.114,
+          0.2667
+        ]
+      },
+      "EWMA_vs_None|horizon_sqrt": {
+        "n_curves_total": 150,
+        "n_curves_finite": 150,
+        "curve_mean_pp": 0.2131,
+        "cluster_stats": {
+          "n": 20,
+          "mean_pp": 0.0872,
+          "median_pp": 0.0187,
+          "sd_pp": 0.3996,
+          "ci95_lo": -0.0689,
+          "ci95_hi": 0.2764,
+          "wins": 12,
+          "wilcoxon_p": 0.2773551940917969,
+          "ttest_p": 0.34123973025692045,
+          "tost_bound_pp": 0.3,
+          "tost_p": 0.013944363543131201,
+          "equivalent_at_005": true
+        },
+        "family_means_pp": {
+          "LLMRouterBench-Frontier": -0.0258,
+          "LLMRouterBench-WinoGrande": 0.7796,
+          "R2-Bench-RouterArena": 0.0336,
+          "RouterBench-0shot": 0.7951,
+          "SPROUT-o3mini": 0.0937,
+          "xRouteBench-MemoryTS": 0.0021
+        },
+        "lofo_cluster_mean_range": [
+          0.0209,
+          0.1781
+        ]
+      },
+      "EWMA_vs_None|pd_base": {
+        "n_curves_total": 150,
+        "n_curves_finite": 150,
+        "curve_mean_pp": 0.1491,
+        "cluster_stats": {
+          "n": 20,
+          "mean_pp": 0.1105,
+          "median_pp": 0.0252,
+          "sd_pp": 0.3305,
+          "ci95_lo": -0.0251,
+          "ci95_hi": 0.2552,
+          "wins": 13,
+          "wilcoxon_p": 0.10539817810058594,
+          "ttest_p": 0.15145604962477283,
+          "tost_bound_pp": 0.3,
+          "tost_p": 0.0094804711485979,
+          "equivalent_at_005": true
+        },
+        "family_means_pp": {
+          "LLMRouterBench-Frontier": 0.2521,
+          "LLMRouterBench-WinoGrande": 0.3716,
+          "R2-Bench-RouterArena": 0.0026,
+          "RouterBench-0shot": 0.0417,
+          "SPROUT-o3mini": 0.3177,
+          "xRouteBench-MemoryTS": -0.0231
+        },
+        "lofo_cluster_mean_range": [
+          0.0849,
+          0.1422
+        ]
+      },
+      "EWMA_vs_None|pd_damped": {
+        "n_curves_total": 150,
+        "n_curves_finite": 150,
+        "curve_mean_pp": 0.1814,
+        "cluster_stats": {
+          "n": 20,
+          "mean_pp": 0.0736,
+          "median_pp": 0.0134,
+          "sd_pp": 0.3302,
+          "ci95_lo": -0.0703,
+          "ci95_hi": 0.2123,
+          "wins": 13,
+          "wilcoxon_p": 0.1893482208251953,
+          "ttest_p": 0.33116660588309144,
+          "tost_bound_pp": 0.3,
+          "tost_p": 0.0031782221470602295,
+          "equivalent_at_005": true
+        },
+        "family_means_pp": {
+          "LLMRouterBench-Frontier": 0.0364,
+          "LLMRouterBench-WinoGrande": 0.8053,
+          "R2-Bench-RouterArena": 0.054,
+          "RouterBench-0shot": 0.448,
+          "SPROUT-o3mini": 0.1175,
+          "xRouteBench-MemoryTS": 0.0036
+        },
+        "lofo_cluster_mean_range": [
+          0.0351,
+          0.1442
+        ]
+      },
+      "horizon_sqrt_vs_pd_base|EWMA-PM": {
+        "n_curves_total": 150,
+        "n_curves_finite": 150,
+        "curve_mean_pp": 0.5268,
+        "cluster_stats": {
+          "n": 20,
+          "mean_pp": 0.4599,
+          "median_pp": 0.3971,
+          "sd_pp": 0.3957,
+          "ci95_lo": 0.3033,
+          "ci95_hi": 0.6359,
+          "wins": 19,
+          "wilcoxon_p": 1.9073486328125e-05,
+          "ttest_p": 5.1251119551901996e-05,
+          "tost_bound_pp": 0.3,
+          "tost_p": 0.9566803194522591,
+          "equivalent_at_005": false
+        },
+        "family_means_pp": {
+          "LLMRouterBench-Frontier": 0.3711,
+          "LLMRouterBench-WinoGrande": -0.1517,
+          "R2-Bench-RouterArena": 0.4195,
+          "RouterBench-0shot": 1.0463,
+          "SPROUT-o3mini": 0.8701,
+          "xRouteBench-MemoryTS": 0.1326
+        },
+        "lofo_cluster_mean_range": [
+          0.4035,
+          0.5461
+        ]
+      },
+      "horizon_sqrt_vs_pd_fixed_tuned|EWMA-PM": {
+        "n_curves_total": 150,
+        "n_curves_finite": 150,
+        "curve_mean_pp": 0.0115,
+        "cluster_stats": {
+          "n": 20,
+          "mean_pp": -0.0188,
+          "median_pp": -0.0079,
+          "sd_pp": 0.0643,
+          "ci95_lo": -0.0467,
+          "ci95_hi": 0.009,
+          "wins": 8,
+          "wilcoxon_p": 0.2773551940917969,
+          "ttest_p": 0.20667703869897366,
+          "tost_bound_pp": 0.3,
+          "tost_p": 2.4056027254691423e-14,
+          "equivalent_at_005": true
+        },
+        "family_means_pp": {
+          "LLMRouterBench-Frontier": -0.0266,
+          "LLMRouterBench-WinoGrande": 0.0881,
+          "R2-Bench-RouterArena": -0.0083,
+          "RouterBench-0shot": 0.026,
+          "SPROUT-o3mini": 0.0317,
+          "xRouteBench-MemoryTS": 0.0038
+        },
+        "lofo_cluster_mean_range": [
+          -0.0249,
+          0.0031
+        ]
+      },
+      "pd_damped_vs_pd_base|EWMA-PM": {
+        "n_curves_total": 150,
+        "n_curves_finite": 150,
+        "curve_mean_pp": 0.4373,
+        "cluster_stats": {
+          "n": 20,
+          "mean_pp": 0.3586,
+          "median_pp": 0.2811,
+          "sd_pp": 0.3593,
+          "ci95_lo": 0.2184,
+          "ci95_hi": 0.5136,
+          "wins": 18,
+          "wilcoxon_p": 4.76837158203125e-05,
+          "ttest_p": 0.00026675883884542766,
+          "tost_bound_pp": 0.3,
+          "tost_p": 0.7625924862620374,
+          "equivalent_at_005": false
+        },
+        "family_means_pp": {
+          "LLMRouterBench-Frontier": 0.2757,
+          "LLMRouterBench-WinoGrande": -0.0587,
+          "R2-Bench-RouterArena": 0.2855,
+          "RouterBench-0shot": 0.8779,
+          "SPROUT-o3mini": 0.792,
+          "xRouteBench-MemoryTS": 0.1053
+        },
+        "lofo_cluster_mean_range": [
+          0.3078,
+          0.4288
+        ]
+      }
+    },
+    "causal_e02_x2": {
+      "BestTrainQ_vs_OldQ|EWMA+horizon_sqrt": {
+        "n_curves_total": 92,
+        "n_curves_unscored": 10,
+        "curve_mean_pp": 1.7564,
+        "cluster_stats": {
+          "n": 11,
+          "mean_pp": 2.7424,
+          "median_pp": 0.8808,
+          "sd_pp": 5.6289,
+          "ci95_lo": 0.6051,
+          "ci95_hi": 6.3699,
+          "wins": 10,
+          "wilcoxon_p": 0.0068359375,
+          "ttest_p": 0.1371968553538397,
+          "tost_bound_pp": 0.3,
+          "tost_p": 0.9096602666178711,
+          "equivalent_at_005": false
+        },
+        "family_means_pp": {
+          "LLMRouterBench-Frontier": 3.9022,
+          "R2-Bench-RouterArena": 0.9072,
+          "RouterBench-0shot": 2.1927,
+          "SPROUT-o3mini": 0.8411,
+          "xRouteBench-MemoryTS": 0.5914
+        }
+      },
+      "DampedCtrl_vs_OldCtrl|EWMA+OldQ": {
+        "n_curves_total": 92,
+        "n_curves_unscored": 0,
+        "curve_mean_pp": 0.4287,
+        "cluster_stats": {
+          "n": 12,
+          "mean_pp": 0.2775,
+          "median_pp": 0.1485,
+          "sd_pp": 0.6439,
+          "ci95_lo": -0.0394,
+          "ci95_hi": 0.6934,
+          "wins": 7,
+          "wilcoxon_p": 0.15485982528200376,
+          "ttest_p": 0.16354222253316433,
+          "tost_bound_pp": 0.3,
+          "tost_p": 0.452937269892825,
+          "equivalent_at_005": false
+        },
+        "family_means_pp": {
+          "LLMRouterBench-Frontier": 0.0408,
+          "R2-Bench-RouterArena": 0.6175,
+          "RouterBench-0shot": 1.3367,
+          "SPROUT-o3mini": 0.2978,
+          "xRouteBench-MemoryTS": 0.006
+        }
+      },
+      "EWMA_vs_OldPredC|BestTrainQ+TunedCtrl": {
+        "n_curves_total": 92,
+        "n_curves_unscored": 0,
+        "curve_mean_pp": 0.08,
+        "cluster_stats": {
+          "n": 12,
+          "mean_pp": 0.0695,
+          "median_pp": -0.008,
+          "sd_pp": 0.428,
+          "ci95_lo": -0.1657,
+          "ci95_hi": 0.3008,
+          "wins": 6,
+          "wilcoxon_p": 0.85009765625,
+          "ttest_p": 0.5849444421447413,
+          "tost_bound_pp": 0.3,
+          "tost_p": 0.04451700445688159,
+          "equivalent_at_005": true
+        },
+        "family_means_pp": {
+          "LLMRouterBench-Frontier": -0.1785,
+          "R2-Bench-RouterArena": -0.1045,
+          "RouterBench-0shot": 0.6126,
+          "SPROUT-o3mini": 0.2236,
+          "xRouteBench-MemoryTS": -0.0179
+        }
+      },
+      "EWMA_vs_OldPredC|OldQ+DampedCtrl": {
+        "n_curves_total": 92,
+        "n_curves_unscored": 0,
+        "curve_mean_pp": -0.1041,
+        "cluster_stats": {
+          "n": 12,
+          "mean_pp": -0.1663,
+          "median_pp": -0.0582,
+          "sd_pp": 0.5804,
+          "ci95_lo": -0.5247,
+          "ci95_hi": 0.0835,
+          "wins": 4,
+          "wilcoxon_p": 0.26611328125,
+          "ttest_p": 0.3422845333852027,
+          "tost_bound_pp": 0.3,
+          "tost_p": 0.22086332943903486,
+          "equivalent_at_005": false
+        },
+        "family_means_pp": {
+          "LLMRouterBench-Frontier": -0.8633,
+          "R2-Bench-RouterArena": 0.0659,
+          "RouterBench-0shot": -0.1462,
+          "SPROUT-o3mini": 0.5493,
+          "xRouteBench-MemoryTS": -0.0038
+        }
+      },
+      "EWMA_vs_OldPredC|OldQ+HorizonCtrl": {
+        "n_curves_total": 92,
+        "n_curves_unscored": 0,
+        "curve_mean_pp": 0.0465,
+        "cluster_stats": {
+          "n": 12,
+          "mean_pp": -0.0229,
+          "median_pp": 0.0466,
+          "sd_pp": 0.5681,
+          "ci95_lo": -0.3632,
+          "ci95_hi": 0.2392,
+          "wins": 8,
+          "wilcoxon_p": 0.4697265625,
+          "ttest_p": 0.8912771185313011,
+          "tost_bound_pp": 0.3,
+          "tost_p": 0.05961713247301684,
+          "equivalent_at_005": false
+        },
+        "family_means_pp": {
+          "LLMRouterBench-Frontier": -0.6537,
+          "R2-Bench-RouterArena": 0.1788,
+          "RouterBench-0shot": 0.3564,
+          "SPROUT-o3mini": 0.5008,
+          "xRouteBench-MemoryTS": 0.0029
+        }
+      },
+      "Fixed002_vs_OldCtrl|EWMA+OldQ": {
+        "n_curves_total": 92,
+        "n_curves_unscored": 0,
+        "curve_mean_pp": 0.6611,
+        "cluster_stats": {
+          "n": 12,
+          "mean_pp": 0.4845,
+          "median_pp": 0.1588,
+          "sd_pp": 0.8226,
+          "ci95_lo": 0.1056,
+          "ci95_hi": 1.0251,
+          "wins": 8,
+          "wilcoxon_p": 0.06188375105213765,
+          "ttest_p": 0.06609926715177845,
+          "tost_bound_pp": 0.3,
+          "tost_p": 0.7731545005911764,
+          "equivalent_at_005": false
+        },
+        "family_means_pp": {
+          "LLMRouterBench-Frontier": 0.3982,
+          "R2-Bench-RouterArena": 0.8135,
+          "RouterBench-0shot": 1.9384,
+          "SPROUT-o3mini": 0.3261,
+          "xRouteBench-MemoryTS": 0.0176
+        }
+      },
+      "HorizonCtrl_vs_OldCtrl|EWMA+OldQ": {
+        "n_curves_total": 92,
+        "n_curves_unscored": 0,
+        "curve_mean_pp": 0.5537,
+        "cluster_stats": {
+          "n": 12,
+          "mean_pp": 0.3929,
+          "median_pp": 0.1649,
+          "sd_pp": 0.7456,
+          "ci95_lo": 0.0392,
+          "ci95_hi": 0.8823,
+          "wins": 10,
+          "wilcoxon_p": 0.04248046875,
+          "ttest_p": 0.09521304963379738,
+          "tost_bound_pp": 0.3,
+          "tost_p": 0.6627494913119993,
+          "equivalent_at_005": false
+        },
+        "family_means_pp": {
+          "LLMRouterBench-Frontier": 0.1546,
+          "R2-Bench-RouterArena": 0.7482,
+          "RouterBench-0shot": 1.7175,
+          "SPROUT-o3mini": 0.3122,
+          "xRouteBench-MemoryTS": 0.0206
+        }
+      },
+      "TrueC_vs_OldC|BestTrainQ+TunedCtrl": {
+        "n_curves_total": 92,
+        "n_curves_unscored": 0,
+        "curve_mean_pp": 0.8567,
+        "cluster_stats": {
+          "n": 12,
+          "mean_pp": 0.8696,
+          "median_pp": 0.2785,
+          "sd_pp": 1.5488,
+          "ci95_lo": 0.1295,
+          "ci95_hi": 1.8571,
+          "wins": 9,
+          "wilcoxon_p": 0.05224609375,
+          "ttest_p": 0.0777953777131472,
+          "tost_bound_pp": 0.3,
+          "tost_p": 0.8855171784261975,
+          "equivalent_at_005": false
+        },
+        "family_means_pp": {
+          "LLMRouterBench-Frontier": 2.1856,
+          "R2-Bench-RouterArena": 0.2826,
+          "RouterBench-0shot": 1.3611,
+          "SPROUT-o3mini": 0.4188,
+          "xRouteBench-MemoryTS": 0.0485
+        }
+      },
+      "TrueC_vs_OldC|OldQ+HorizonCtrl": {
+        "n_curves_total": 92,
+        "n_curves_unscored": 0,
+        "curve_mean_pp": 0.7658,
+        "cluster_stats": {
+          "n": 12,
+          "mean_pp": 0.9741,
+          "median_pp": 0.1559,
+          "sd_pp": 2.4781,
+          "ci95_lo": 0.0055,
+          "ci95_hi": 2.5801,
+          "wins": 9,
+          "wilcoxon_p": 0.1513671875,
+          "ttest_p": 0.2005566232565825,
+          "tost_bound_pp": 0.3,
+          "tost_p": 0.8168502067385437,
+          "equivalent_at_005": false
+        },
+        "family_means_pp": {
+          "LLMRouterBench-Frontier": 2.2236,
+          "R2-Bench-RouterArena": 0.3599,
+          "RouterBench-0shot": 0.8594,
+          "SPROUT-o3mini": 0.2204,
+          "xRouteBench-MemoryTS": 0.0755
+        }
+      }
+    },
+    "causal_4way_interaction": {
+      "all": {
+        "n": 82,
+        "mean_pp": 0.0145,
+        "median_pp": -0.0316,
+        "sd_pp": 0.8913,
+        "ci95_lo": -0.1702,
+        "ci95_hi": 0.2015,
+        "wins": 37,
+        "wilcoxon_p": 0.8030443579046338,
+        "ttest_p": 0.8833357147827139,
+        "tost_bound_pp": 0.3,
+        "tost_p": 0.0023958518557277613,
+        "equivalent_at_005": true
+      },
+      "all_curve_wins": 37,
+      "all_n_finite": 82,
+      "all_by_family": {
+        "LLMRouterBench-Frontier": 0.4886,
+        "R2-Bench-RouterArena": -0.348,
+        "RouterBench-0shot": 0.2577,
+        "SPROUT-o3mini": -0.278,
+        "xRouteBench-MemoryTS": -0.0268
+      },
+      "lodo_5x_only": {
+        "n": 16,
+        "mean_pp": -0.2506,
+        "median_pp": -0.2017,
+        "sd_pp": 1.5379,
+        "ci95_lo": -0.9902,
+        "ci95_hi": 0.4647,
+        "wins": 7,
+        "wilcoxon_p": 0.668548583984375,
+        "ttest_p": 0.5243659498764119,
+        "tost_bound_pp": 0.3,
+        "tost_p": 0.4497519162957677,
+        "equivalent_at_005": false
+      },
+      "lodo_5x_wins": 7
+    },
+    "quality_tournament_e02": {
+      "comparisons": {
+        "Domain-Mean": {
+          "n_total": 23,
+          "n_finite": 22,
+          "mean_pp": 1.3062,
+          "wins": 12,
+          "top2": [
+            {
+              "dataset": "RouterBench-0shot",
+              "domain": "MBPP",
+              "dq_et_vs_base_pp": 19.240662623090138
+            },
+            {
+              "dataset": "SPROUT-o3mini",
+              "domain": "GPQA",
+              "dq_et_vs_base_pp": 7.399709288258556
+            }
+          ],
+          "mean_excl_top2_pp": 0.1048
+        },
+        "Global-Mean": {
+          "n_total": 23,
+          "n_finite": 22,
+          "mean_pp": 2.0896,
+          "wins": 13,
+          "top2": [
+            {
+              "dataset": "RouterBench-0shot",
+              "domain": "MBPP",
+              "dq_et_vs_base_pp": 19.47406653512988
+            },
+            {
+              "dataset": "FusionBench",
+              "domain": "none",
+              "dq_et_vs_base_pp": 8.11312702834499
+            }
+          ],
+          "mean_excl_top2_pp": 0.9192
+        },
+        "GlobalMean_vs_Ridge": {
+          "n_total": 23,
+          "n_finite": 21,
+          "mean_pp": -0.9086,
+          "wins": 9,
+          "top2": [
+            {
+              "dataset": "LLMRouterBench-Frontier",
+              "domain": "arc-agi",
+              "dq_et_vs_base_pp": 12.863843936627958
+            },
+            {
+              "dataset": "FusionBench",
+              "domain": "gsm8k",
+              "dq_et_vs_base_pp": 3.649236061087293
+            }
+          ],
+          "mean_excl_top2_pp": -1.8734
+        },
+        "Ridge-Dense": {
+          "n_total": 23,
+          "n_finite": 20,
+          "mean_pp": 1.3986,
+          "wins": 16,
+          "top2": [
+            {
+              "dataset": "LLMRouterBench-Frontier",
+              "domain": "arc-agi",
+              "dq_et_vs_base_pp": 12.699481211360512
+            },
+            {
+              "dataset": "FusionBench",
+              "domain": "gsm8k",
+              "dq_et_vs_base_pp": 4.518353684087666
+            }
+          ],
+          "mean_excl_top2_pp": 0.5974
+        }
+      },
+      "pair_inv_corr_uncal_pooled": -0.5929,
+      "pair_inv_corr_uncal_demeaned": -0.7834,
+      "cal_delta_vs_none": {
+        "intercept": -0.1253,
+        "isotonic": -1.197,
+        "platt": -0.0883
+      }
+    }
+  }
+}

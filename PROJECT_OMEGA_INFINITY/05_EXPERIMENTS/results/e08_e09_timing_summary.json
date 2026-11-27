@@ -1,0 +1,22 @@
+{
+  "platform": "macOS-27.2.1-x86_64-i386-64bit",
+  "processor": "i386",
+  "python": "3.11.5",
+  "max_rss_mb": 262.79,
+  "timing": [
+    {
+      "family": "xRouteBench-Generic",
+      "n_models": 18,
+      "feat_ms_per_query": 3.6221,
+      "train_predictors_s": 1.689,
+      "router_step_ms_per_query": 0.2116
+    },
+    {
+      "family": "LLMRouterBench-Untouched20",
+      "n_models": 11,
+      "feat_ms_per_query": 9.5434,
+      "train_predictors_s": 1.302,
+      "router_step_ms_per_query": 0.2141
+    }
+  ]
+}

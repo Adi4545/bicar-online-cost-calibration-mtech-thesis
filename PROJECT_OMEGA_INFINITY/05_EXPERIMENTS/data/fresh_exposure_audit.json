@@ -1,0 +1,101 @@
+{
+  "hygiene_policy": "Strict post-wrapper/post-boilerplate zero overlap against all 12 existing local parquets (exact hash, 100-char normalized stem, and 10-word content shingle) + zero cross-family overlap + min_domain_rows >= 250. Note: these are untouched task/domain/model subsets sourced from pinned public HF revisions of ulab-ai/xRouteBench and GL3MON/llmrouterbench-modernbert-embeddings.",
+  "fresh_families": [
+    {
+      "name": "xRouteBench-Generic",
+      "hf_repo": "ulab-ai/xRouteBench",
+      "hf_revision": "ea4b6e1b29d9a734f55f0a637baf326bad6aa681",
+      "license": "MIT",
+      "path": "PROJECT_OMEGA_INFINITY/05_EXPERIMENTS/data/xroutebench_generic_fresh.parquet",
+      "sha256": "03a19331efcfd770a5fc71bef4a9c377e96a7f33cc79d12d426c46c450456374",
+      "bytes": 2224931,
+      "n_rows_pre_filter": 8216,
+      "n_rows": 4323,
+      "n_dropped_overlap_or_microdomain": 3893,
+      "n_models": 18,
+      "models": [
+        "cogito-v2-1-671b",
+        "deepseek-v3.1",
+        "gemma-2-9b-it",
+        "gpt-oss-120b",
+        "gpt-oss-20b",
+        "llama-3-8b-instruct-lite",
+        "llama-3.3-70b-instruct-turbo",
+        "llama-4-maverick",
+        "llama3-70b-instruct",
+        "mistral-7b-instruct-v0.3",
+        "mistral-small-3-24b-instruct",
+        "mixtral-8x22b-instruct-v0.1",
+        "mixtral-8x7b-instruct-v0.1",
+        "qwen2.5-7b-instruct",
+        "qwen2.5-7b-instruct-turbo",
+        "qwen3-coder-next",
+        "qwen3-next-80b-a3b-instruct",
+        "rnj-1-instruct"
+      ],
+      "domains": {
+        "openbook_qa": 852,
+        "mmlu": 601,
+        "gsm8k": 496,
+        "squad": 449,
+        "hellaswag": 438,
+        "boolq": 434,
+        "commonsense_qa": 429,
+        "mbpp": 331,
+        "arc_challenge": 293
+      },
+      "q_mean": 0.6736,
+      "cost_model_mean_ratio_max_min": 27.99,
+      "post_filter_overlap_checks": {
+        "hash_ov": 0,
+        "core_stem100_ov": 0,
+        "shingle10_ov": 0
+      },
+      "splits": {
+        "train": 2712,
+        "test": 1611
+      }
+    },
+    {
+      "name": "LLMRouterBench-Untouched20",
+      "hf_repo": "GL3MON/llmrouterbench-modernbert-embeddings",
+      "hf_revision": "634ce7927a1f5d060644ba90f74f16c5caf3510f",
+      "license": "MIT",
+      "path": "PROJECT_OMEGA_INFINITY/05_EXPERIMENTS/data/llmrouterbench_untouched20_fresh.parquet",
+      "sha256": "a505b00d762d2c270b3f3d0c70e3f27d08b398c95a1c7ce5925d359b5b2711d9",
+      "bytes": 3094084,
+      "n_rows_pre_filter": 6190,
+      "n_rows": 5725,
+      "n_dropped_overlap_or_microdomain": 465,
+      "n_models": 11,
+      "models": [
+        "DeepHermes-3-Llama-3-8B-Preview",
+        "DeepSeek-R1-0528-Qwen3-8B",
+        "DeepSeek-R1-Distill-Qwen-7B",
+        "Fin-R1",
+        "Intern-S1-mini",
+        "Llama-3.1-8B-Instruct",
+        "Llama-3.1-8B-UltraMedical",
+        "Llama-3.1-Nemotron-Nano-8B-v1",
+        "NVIDIA-Nemotron-Nano-9B-v2",
+        "Qwen3-8B",
+        "gemma-2-9b-it"
+      ],
+      "domains": {
+        "meld": 1231,
+        "korbench": 1166,
+        "bbh": 1069,
+        "medqa": 863,
+        "kandk": 700,
+        "emorynlp": 696
+      },
+      "q_mean": 0.4911,
+      "cost_model_mean_ratio_max_min": 33.81,
+      "post_filter_overlap_checks": {
+        "hash_ov": 0,
+        "core_stem100_ov": 0,
+        "shingle10_ov": 0
+      }
+    }
+  ]
+}

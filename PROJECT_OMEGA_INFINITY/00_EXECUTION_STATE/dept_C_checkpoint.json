@@ -1,0 +1,105 @@
+{
+  "department": "C",
+  "elapsed_s": 470.05,
+  "agents": {
+    "A021": {
+      "status": "completed",
+      "model": "inherit",
+      "summary": "{\n  \"agent\": \"A021 (First-principles research reconstruction scientist)\",\n  \"scope\": [\n    \"/Users/adityasharma/Downloads/my mtech thesis/omega_absolute/PROJECT_OMEGA_INFINITY/02_SCIENTIFIC_REPAIRS/src/router_repaired.py\",\n    \"/Users/adityasharma/Downloads/BiCaR_scientific_audit.md (\u00a7K, \u00a7L, cross-checked with \u00a7C, \u00a7D, \u00a7F, \u00a7H, \u00a7I)\"\n  ],\n  \"first_principles_reconstruction\": {\n    \"eq1_choice_rule\": \"At step t, given pre-decision multiplier lam_t >= 0, calibrated costs c_tilde_{t,m} = hat_c_{t,m} * f_{t,m}, guarded costs c_guard_{t,m} = c_tilde_{t,m} * g_m, and eligible set E_t = {m : c_guard_{t,m} <= aff_t + 1e-15}: if E_t != empty, m_t = argmin_{m in T_t} c_tilde_{t,m} where T_t = {m in E_t :",
+      "evidence": [
+        "math_counterexamples_verified.json",
+        "mathematical_derivations.md",
+        "counterexamples.md"
+      ]
+    },
+    "A022": {
+      "status": "completed",
+      "model": "inherit",
+      "summary": "# Mathematical Proof Examination \u2014 Agent A022 (Dept. C)\n\n**Audited Files:** [mathematical_foundations.md](file:///Users/adityasharma/Downloads/my%20mtech%20thesis/omega_absolute/validation/mathematical_foundations.md), [mtech_thesis.md](file:///Users/adityasharma/Downloads/my%20mtech%20thesis/omega_absolute/thesis/mtech_thesis.md), [research_paper.tex](file:///Users/adityasharma/Downloads/my%20mtech%20thesis/omega_absolute/paper/research_paper.tex), [bicar.py](file:///Users/adityasharma/Downloads/my%20mtech%20thesis/omega_absolute/src/routing/bicar.py), [baselines.py](file:///Users/adityasharma/Downloads/my%20mtech%20thesis/omega_absolute/src/routing/baselines.py), [policies.py](file:///User",
+      "evidence": [
+        "math_counterexamples_verified.json",
+        "mathematical_derivations.md",
+        "counterexamples.md"
+      ]
+    },
+    "A023": {
+      "status": "completed",
+      "model": "flash",
+      "summary": "# Agent A023 (Online Optimization Specialist) \u2014 Verification & Analysis of Lagrangian Dual Pacer\n\n## 0. File & Implementation Verification Status\n- **`horizon_pacing.py` & `router_repaired.py` (`NOT VERIFIED` on disk):** Neither file exists in `/Users/adityasharma/Downloads/my mtech thesis/omega_absolute/` (incl. `PROJECT_OMEGA_INFINITY/`, `src/`, `rescue/`, `rescue_v3/`, `experiments/`), `omega_research/`, or workspace root.\n- **Equivalent Pacer (`VERIFIED`):** The exact rule `lam_{t+1} = clip(lam_t + (eta / b^2) * (c_t - b), 0, lam_max)` (with `scale_b = max(target_b, 1e-6)` and `lam_max = 100.0 / scale_b`) is implemented identically in:\n  - `omega_absolute/src/routing/policies.py` (`run_o",
+      "evidence": [
+        "math_counterexamples_verified.json",
+        "mathematical_derivations.md",
+        "counterexamples.md"
+      ]
+    },
+    "A024": {
+      "status": "completed",
+      "model": "flash",
+      "summary": "# A024 Findings: Dual-Variable Jitter (`eta=0.02`) vs. Short-Horizon Slew-Rate Starvation (`eta=0.002`, WinoGrande `T=600`)\n\n## 1. Verified Empirical Evidence (`forensics_e02_x2_summary.json` & `src/routing/`)\n\n### A. Overall Factorial & Causal Comparisons (`PROJECT_OMEGA_INFINITY/01_RESEARCH_INTELLIGENCE/forensics_e02_x2_summary.json`)\n- **`horizon_sqrt_vs_pd_base|EWMA-PM` (L324\u2013354, `150` curves, `n=20` clusters):**\n  - Cluster mean: **`+0.4599 pp`** (`+0.46 pp`, median `+0.3971 pp`, SD `0.3957`, 95% CI `[0.3033, 0.6359]`, wins `19/20`, Wilcoxon `p = 1.91e-05`, t-test `p = 5.13e-05`, LOFO range `[0.4035, 0.5461]`, `tost_p = 0.9567`, not equivalent).\n  - Curve mean: `+0.5268 pp`.\n- **`horiz",
+      "evidence": [
+        "math_counterexamples_verified.json",
+        "mathematical_derivations.md",
+        "counterexamples.md"
+      ]
+    },
+    "A025": {
+      "status": "completed",
+      "model": "inherit",
+      "summary": "### Findings (Agent A025 \u2014 Decision Boundary Mathematician)\n\n**Source inspected:** [`math_counterexamples_verified.json`](file:///Users/adityasharma/Downloads/my%20mtech%20thesis/omega_absolute/PROJECT_OMEGA_INFINITY/04_SCIENTIFIC_DISCOVERY/math_counterexamples_verified.json)\n\n---\n\n#### 1. Verified Counterexamples & Invariance Group (`c2`, `c3`)\n- **`c2_monotone_quality_transform_flip` (L60\u201385, `VERIFIED`):** With $q_{\\text{raw}} = (0.4, 0.8)$, $c = (1.0, 2.0)$, $\\lambda = 0.44$, the pairwise threshold dual price is $\\lambda^*_{0,1}(q) = \\frac{q_1 - q_0}{c_1 - c_0}$. Under $q_{\\text{raw}}$, $\\lambda^*_{0,1} = 0.40 < 0.44$, so $\\arg\\max_m (q_m - \\lambda c_m) = 0$ (scores `[-0.04, -0.08]`). Un",
+      "evidence": [
+        "math_counterexamples_verified.json",
+        "mathematical_derivations.md",
+        "counterexamples.md"
+      ]
+    },
+    "A026": {
+      "status": "completed",
+      "model": "flash",
+      "summary": "# Prediction Error Propagation Analysis (Agent A026)\n\n**Grounded references:**\n- `/Users/adityasharma/Downloads/my mtech thesis/omega_absolute/PROJECT_OMEGA_INFINITY/04_SCIENTIFIC_DISCOVERY/verify_math_counterexamples.py` (L19\u201380)\n- `/Users/adityasharma/Downloads/my mtech thesis/omega_absolute/PROJECT_OMEGA_INFINITY/04_SCIENTIFIC_DISCOVERY/math_counterexamples_verified.json` (L2\u2013101)\n\n**Governing equations (verified in `verify_math_counterexamples.py` L33, L43, L47, L69\u201379):**\n- Routing rule: $m_t = \\arg\\max_m s_m(x_t; \\lambda_t)$ with $s_m(x; \\lambda) = \\hat{q}_m(x) - \\lambda \\hat{c}_m(x)$.\n- Pairwise decision boundary: arm $i \\succ j \\iff \\Delta s_{ij}(x; \\lambda) := (\\hat{q}_i(x) - \\hat{q",
+      "evidence": [
+        "math_counterexamples_verified.json",
+        "mathematical_derivations.md",
+        "counterexamples.md"
+      ]
+    },
+    "A027": {
+      "status": "completed",
+      "model": "inherit",
+      "summary": "## Verification Summary (Agent A027)\n\n### 1. Audit of `math_counterexamples_verified.json` (`c1..c6`)\nFile: `/Users/adityasharma/Downloads/my mtech thesis/omega_absolute/PROJECT_OMEGA_INFINITY/04_SCIENTIFIC_DISCOVERY/math_counterexamples_verified.json`\n\n- **`c1_heterogeneous_ratios_zero_regret` (L2\u201359) \u2014 VERIFIED (with completeness note)**\n  - Arithmetic holds: `[0,0]: (c=7, q=0)`, `[0,1]: (c=8, q=0.1)`, `[1,0]: (c=8, q=0.4)`, `[1,1]: (c=9, q=0.5)`. At $B=8$, optimal allocation is `[1,0]` ($q=0.4$). Since $\\Delta q_1/\\Delta c_1 = 0.8 > \\lambda = 0.5 > 0.2 = \\Delta q_2/\\Delta c_2$, scalar $\\lambda=0.5$ picks `[1,0]` with zero regret.\n  - **Assumption broken**: Refutes the over-claim that hete",
+      "evidence": [
+        "math_counterexamples_verified.json",
+        "mathematical_derivations.md",
+        "counterexamples.md"
+      ]
+    },
+    "A028": {
+      "status": "completed",
+      "model": "flash",
+      "summary": "# Agent A028 (Information Availability & Identifiability) \u2014 Formal Findings\n\n**Scope & Epistemic Status:** Read-only formal verification grounded in `omega_absolute/src/routing/{bicar.py,baselines.py,policies.py}`, `src/theory/hijacking_theory.py`, `validation/mathematical_foundations.md`, `rescue_v3/root_cause_and_mechanism_report.md`, and `paper/research_paper.md`.\n- **VERIFIED (code + math):** Passive receipt non-identifiability, `BiCaR-Hier` gauge invariance & ridge/Gauss\u2013Seidel breaking, and classification of implemented tiers (`blind_receipt`, `TrueC`, `TrueQ`, `OfflineLP_Exact`).\n- **VERIFIED MATHEMATICALLY / NOT IMPLEMENTED AS STANDALONE CODE:** `public_tariff` (`TariffInformed` orac",
+      "evidence": [
+        "math_counterexamples_verified.json",
+        "mathematical_derivations.md",
+        "counterexamples.md"
+      ]
+    },
+    "A029": {
+      "status": "completed",
+      "model": "inherit",
+      "summary": "VERDICT: VERIFIED (Exact formalization strengthens the thesis cleanly as `Observation 2` / `Corollary 1.1` to `Observation 1`\u2014not inflated to a flagship theorem).\n\n1. EXACT ZERO-SWITCH INVARIANCE POLYTOPE (DERIVATION IN `(Delta c, margin_q, lam)` AND `r` SPACE)\nSetup consistent with `validation/mathematical_foundations.md` (L100-172) and `src/routing/bicar.py` (L168-270):\nAt query `x_t`, let ex-ante predictions be `q_hat_m in [0,1]` and `c_hat_m > 0` for `m in {1..M}`. Compare:\n- Uncalibrated router at dual price `lam_tilde > 0`: `S_m^{uncal}(x_t; lam_tilde) = q_hat_m - lam_tilde * c_hat_m`, winner `m* in argmax_m S_m^{uncal}`, with pairwise quality gap `margin_q(m*,m) := q_hat_{m*} - q_hat_",
+      "evidence": [
+        "math_counterexamples_verified.json",
+        "mathematical_derivations.md",
+        "counterexamples.md"
+      ]
+    },
+    "A030": {
+      "status": "completed",
+      "model": "inherit",
+      "summary": "{\n  \"agent\": \"A030 (Mathematical simplification specialist)\",\n  \"outputs\": [\n    \"/Users/adityasharma/Downloads/my mtech thesis/omega_absolute/PROJECT_OMEGA_INFINITY/04_SCIENTIFIC_DISCOVERY/mathematical_derivations.md\",\n    \"/Users/adityasharma/Downloads/my mtech thesis/omega_absolute/PROJECT_OMEGA_INFINITY/04_SCIENTIFIC_DISCOVERY/counterexamples.md\"\n  ],\n  \"findings\": [\n    {\n      \"FINDING ID\": \"A030-F01\",\n      \"CLAIM\": \"Synthesized the minimal, hypothesis-explicit theoretical core into mathematical_derivations.md (151 lines), retaining only the 5 operational equations, exact affine/autobidding pacing invariance (Obs 1(1-2)), Scoped Scalar Threshold Proposition, Zero-Switch Polytope & Hu-",
+      "evidence": [
+        "mathematical_derivations.md",
+        "counterexamples.md"
+      ]
+    }
+  }
+}
