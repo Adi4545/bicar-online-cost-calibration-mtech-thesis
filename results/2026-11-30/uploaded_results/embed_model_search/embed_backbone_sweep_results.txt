@@ -1,0 +1,3537 @@
+=== FULL_JSON_START ===
+{
+  "device": "cuda",
+  "best_backbone": "MPNet",
+  "backbone_sweep": [
+    {
+      "family": "DARS",
+      "backbone": "BGE-Large",
+      "model": "BilinearMF-MLP",
+      "q_rmse": 0.3562,
+      "ece": 0.047,
+      "mean_spearman": 0.21,
+      "unconstrained_top1_q": 0.6695
+    },
+    {
+      "family": "DARS",
+      "backbone": "BGE-Large",
+      "model": "Calib-EquiRouterMLP-v2",
+      "q_rmse": 0.3712,
+      "ece": 0.0489,
+      "mean_spearman": 0.0765,
+      "unconstrained_top1_q": 0.6632
+    },
+    {
+      "family": "DARS",
+      "backbone": "BGE-Large",
+      "model": "CatBoost-PCA",
+      "q_rmse": 0.3522,
+      "ece": 0.0369,
+      "mean_spearman": 0.2421,
+      "unconstrained_top1_q": 0.6599
+    },
+    {
+      "family": "DARS",
+      "backbone": "BGE-Large",
+      "model": "CosineKernelRidge",
+      "q_rmse": 0.3474,
+      "ece": 0.0476,
+      "mean_spearman": 0.2677,
+      "unconstrained_top1_q": 0.6622
+    },
+    {
+      "family": "DARS",
+      "backbone": "BGE-Large",
+      "model": "CosineSoftmaxAttn",
+      "q_rmse": 0.3491,
+      "ece": 0.0461,
+      "mean_spearman": 0.264,
+      "unconstrained_top1_q": 0.6639
+    },
+    {
+      "family": "DARS",
+      "backbone": "BGE-Large",
+      "model": "DualBranch-SwiGLU-MLP",
+      "q_rmse": 0.3525,
+      "ece": 0.0396,
+      "mean_spearman": 0.2544,
+      "unconstrained_top1_q": 0.6688
+    },
+    {
+      "family": "DARS",
+      "backbone": "BGE-Large",
+      "model": "Embed+ET",
+      "q_rmse": 0.3491,
+      "ece": 0.0478,
+      "mean_spearman": 0.2769,
+      "unconstrained_top1_q": 0.663
+    },
+    {
+      "family": "DARS",
+      "backbone": "BGE-Large",
+      "model": "GlobalMean",
+      "q_rmse": 0.37,
+      "ece": 0.0449,
+      "mean_spearman": 0.0,
+      "unconstrained_top1_q": 0.6717
+    },
+    {
+      "family": "DARS",
+      "backbone": "BGE-Large",
+      "model": "LightGBM-PCA",
+      "q_rmse": 0.3577,
+      "ece": 0.037,
+      "mean_spearman": 0.1949,
+      "unconstrained_top1_q": 0.6473
+    },
+    {
+      "family": "DARS",
+      "backbone": "BGE-Large",
+      "model": "LinearProbe-L2",
+      "q_rmse": 0.3517,
+      "ece": 0.038,
+      "mean_spearman": 0.2397,
+      "unconstrained_top1_q": 0.6613
+    },
+    {
+      "family": "DARS",
+      "backbone": "BGE-Large",
+      "model": "OldMLP(unreg)",
+      "q_rmse": 0.3993,
+      "ece": 0.1524,
+      "mean_spearman": 0.1912,
+      "unconstrained_top1_q": 0.6368
+    },
+    {
+      "family": "DARS",
+      "backbone": "BGE-Large",
+      "model": "ResPrior-MLP",
+      "q_rmse": 0.3516,
+      "ece": 0.044,
+      "mean_spearman": 0.2561,
+      "unconstrained_top1_q": 0.6685
+    },
+    {
+      "family": "DARS",
+      "backbone": "BGE-Large",
+      "model": "TFIDF+ET",
+      "q_rmse": 0.3499,
+      "ece": 0.0411,
+      "mean_spearman": 0.2532,
+      "unconstrained_top1_q": 0.6647
+    },
+    {
+      "family": "DARS",
+      "backbone": "BGE-Large",
+      "model": "ValStackedEnsemble",
+      "q_rmse": 0.3472,
+      "ece": 0.0445,
+      "mean_spearman": 0.2736,
+      "unconstrained_top1_q": 0.6645
+    },
+    {
+      "family": "DARS",
+      "backbone": "BGE-Small",
+      "model": "BilinearMF-MLP",
+      "q_rmse": 0.3604,
+      "ece": 0.0489,
+      "mean_spearman": 0.2297,
+      "unconstrained_top1_q": 0.6713
+    },
+    {
+      "family": "DARS",
+      "backbone": "BGE-Small",
+      "model": "Calib-EquiRouterMLP-v2",
+      "q_rmse": 0.3713,
+      "ece": 0.0497,
+      "mean_spearman": 0.084,
+      "unconstrained_top1_q": 0.6715
+    },
+    {
+      "family": "DARS",
+      "backbone": "BGE-Small",
+      "model": "CatBoost-PCA",
+      "q_rmse": 0.3533,
+      "ece": 0.0459,
+      "mean_spearman": 0.2333,
+      "unconstrained_top1_q": 0.6621
+    },
+    {
+      "family": "DARS",
+      "backbone": "BGE-Small",
+      "model": "CosineKernelRidge",
+      "q_rmse": 0.3488,
+      "ece": 0.0482,
+      "mean_spearman": 0.2656,
+      "unconstrained_top1_q": 0.6616
+    },
+    {
+      "family": "DARS",
+      "backbone": "BGE-Small",
+      "model": "CosineSoftmaxAttn",
+      "q_rmse": 0.3503,
+      "ece": 0.0454,
+      "mean_spearman": 0.2636,
+      "unconstrained_top1_q": 0.6643
+    },
+    {
+      "family": "DARS",
+      "backbone": "BGE-Small",
+      "model": "DualBranch-SwiGLU-MLP",
+      "q_rmse": 0.3573,
+      "ece": 0.0445,
+      "mean_spearman": 0.223,
+      "unconstrained_top1_q": 0.6772
+    },
+    {
+      "family": "DARS",
+      "backbone": "BGE-Small",
+      "model": "Embed+ET",
+      "q_rmse": 0.3498,
+      "ece": 0.0469,
+      "mean_spearman": 0.2628,
+      "unconstrained_top1_q": 0.6692
+    },
+    {
+      "family": "DARS",
+      "backbone": "BGE-Small",
+      "model": "GlobalMean",
+      "q_rmse": 0.37,
+      "ece": 0.0449,
+      "mean_spearman": 0.0,
+      "unconstrained_top1_q": 0.6717
+    },
+    {
+      "family": "DARS",
+      "backbone": "BGE-Small",
+      "model": "LightGBM-PCA",
+      "q_rmse": 0.3575,
+      "ece": 0.0384,
+      "mean_spearman": 0.199,
+      "unconstrained_top1_q": 0.6559
+    },
+    {
+      "family": "DARS",
+      "backbone": "BGE-Small",
+      "model": "LinearProbe-L2",
+      "q_rmse": 0.3535,
+      "ece": 0.0441,
+      "mean_spearman": 0.2372,
+      "unconstrained_top1_q": 0.6607
+    },
+    {
+      "family": "DARS",
+      "backbone": "BGE-Small",
+      "model": "OldMLP(unreg)",
+      "q_rmse": 0.4035,
+      "ece": 0.1543,
+      "mean_spearman": 0.1745,
+      "unconstrained_top1_q": 0.64
+    },
+    {
+      "family": "DARS",
+      "backbone": "BGE-Small",
+      "model": "ResPrior-MLP",
+      "q_rmse": 0.3515,
+      "ece": 0.0469,
+      "mean_spearman": 0.2608,
+      "unconstrained_top1_q": 0.6684
+    },
+    {
+      "family": "DARS",
+      "backbone": "BGE-Small",
+      "model": "TFIDF+ET",
+      "q_rmse": 0.3499,
+      "ece": 0.0411,
+      "mean_spearman": 0.2532,
+      "unconstrained_top1_q": 0.6647
+    },
+    {
+      "family": "DARS",
+      "backbone": "BGE-Small",
+      "model": "ValStackedEnsemble",
+      "q_rmse": 0.3485,
+      "ece": 0.0495,
+      "mean_spearman": 0.2565,
+      "unconstrained_top1_q": 0.6604
+    },
+    {
+      "family": "DARS",
+      "backbone": "EmbedFusion",
+      "model": "BilinearMF-MLP",
+      "q_rmse": 0.353,
+      "ece": 0.0482,
+      "mean_spearman": 0.2488,
+      "unconstrained_top1_q": 0.6672
+    },
+    {
+      "family": "DARS",
+      "backbone": "EmbedFusion",
+      "model": "Calib-EquiRouterMLP-v2",
+      "q_rmse": 0.3712,
+      "ece": 0.049,
+      "mean_spearman": 0.0929,
+      "unconstrained_top1_q": 0.6639
+    },
+    {
+      "family": "DARS",
+      "backbone": "EmbedFusion",
+      "model": "CatBoost-PCA",
+      "q_rmse": 0.3499,
+      "ece": 0.0428,
+      "mean_spearman": 0.2677,
+      "unconstrained_top1_q": 0.6645
+    },
+    {
+      "family": "DARS",
+      "backbone": "EmbedFusion",
+      "model": "CosineKernelRidge",
+      "q_rmse": 0.3457,
+      "ece": 0.0487,
+      "mean_spearman": 0.2838,
+      "unconstrained_top1_q": 0.6618
+    },
+    {
+      "family": "DARS",
+      "backbone": "EmbedFusion",
+      "model": "CosineSoftmaxAttn",
+      "q_rmse": 0.3495,
+      "ece": 0.0495,
+      "mean_spearman": 0.2828,
+      "unconstrained_top1_q": 0.6626
+    },
+    {
+      "family": "DARS",
+      "backbone": "EmbedFusion",
+      "model": "DualBranch-SwiGLU-MLP",
+      "q_rmse": 0.3472,
+      "ece": 0.041,
+      "mean_spearman": 0.2824,
+      "unconstrained_top1_q": 0.6707
+    },
+    {
+      "family": "DARS",
+      "backbone": "EmbedFusion",
+      "model": "Embed+ET",
+      "q_rmse": 0.3489,
+      "ece": 0.0495,
+      "mean_spearman": 0.2728,
+      "unconstrained_top1_q": 0.6665
+    },
+    {
+      "family": "DARS",
+      "backbone": "EmbedFusion",
+      "model": "GlobalMean",
+      "q_rmse": 0.37,
+      "ece": 0.0449,
+      "mean_spearman": 0.0,
+      "unconstrained_top1_q": 0.6717
+    },
+    {
+      "family": "DARS",
+      "backbone": "EmbedFusion",
+      "model": "LightGBM-PCA",
+      "q_rmse": 0.354,
+      "ece": 0.0403,
+      "mean_spearman": 0.2259,
+      "unconstrained_top1_q": 0.655
+    },
+    {
+      "family": "DARS",
+      "backbone": "EmbedFusion",
+      "model": "LinearProbe-L2",
+      "q_rmse": 0.347,
+      "ece": 0.0417,
+      "mean_spearman": 0.2723,
+      "unconstrained_top1_q": 0.6627
+    },
+    {
+      "family": "DARS",
+      "backbone": "EmbedFusion",
+      "model": "OldMLP(unreg)",
+      "q_rmse": 0.3936,
+      "ece": 0.1491,
+      "mean_spearman": 0.2234,
+      "unconstrained_top1_q": 0.6392
+    },
+    {
+      "family": "DARS",
+      "backbone": "EmbedFusion",
+      "model": "ResPrior-MLP",
+      "q_rmse": 0.347,
+      "ece": 0.0401,
+      "mean_spearman": 0.2567,
+      "unconstrained_top1_q": 0.6725
+    },
+    {
+      "family": "DARS",
+      "backbone": "EmbedFusion",
+      "model": "TFIDF+ET",
+      "q_rmse": 0.3499,
+      "ece": 0.0411,
+      "mean_spearman": 0.2532,
+      "unconstrained_top1_q": 0.6647
+    },
+    {
+      "family": "DARS",
+      "backbone": "EmbedFusion",
+      "model": "ValStackedEnsemble",
+      "q_rmse": 0.3457,
+      "ece": 0.0466,
+      "mean_spearman": 0.28,
+      "unconstrained_top1_q": 0.6629
+    },
+    {
+      "family": "DARS",
+      "backbone": "MPNet",
+      "model": "BilinearMF-MLP",
+      "q_rmse": 0.3551,
+      "ece": 0.0432,
+      "mean_spearman": 0.2449,
+      "unconstrained_top1_q": 0.6666
+    },
+    {
+      "family": "DARS",
+      "backbone": "MPNet",
+      "model": "Calib-EquiRouterMLP-v2",
+      "q_rmse": 0.371,
+      "ece": 0.0481,
+      "mean_spearman": 0.1286,
+      "unconstrained_top1_q": 0.6583
+    },
+    {
+      "family": "DARS",
+      "backbone": "MPNet",
+      "model": "CatBoost-PCA",
+      "q_rmse": 0.3482,
+      "ece": 0.0416,
+      "mean_spearman": 0.272,
+      "unconstrained_top1_q": 0.6587
+    },
+    {
+      "family": "DARS",
+      "backbone": "MPNet",
+      "model": "CosineKernelRidge",
+      "q_rmse": 0.3459,
+      "ece": 0.0473,
+      "mean_spearman": 0.2842,
+      "unconstrained_top1_q": 0.6654
+    },
+    {
+      "family": "DARS",
+      "backbone": "MPNet",
+      "model": "CosineSoftmaxAttn",
+      "q_rmse": 0.3483,
+      "ece": 0.0461,
+      "mean_spearman": 0.2747,
+      "unconstrained_top1_q": 0.6609
+    },
+    {
+      "family": "DARS",
+      "backbone": "MPNet",
+      "model": "DualBranch-SwiGLU-MLP",
+      "q_rmse": 0.3479,
+      "ece": 0.0396,
+      "mean_spearman": 0.2843,
+      "unconstrained_top1_q": 0.669
+    },
+    {
+      "family": "DARS",
+      "backbone": "MPNet",
+      "model": "Embed+ET",
+      "q_rmse": 0.3475,
+      "ece": 0.0511,
+      "mean_spearman": 0.2803,
+      "unconstrained_top1_q": 0.6659
+    },
+    {
+      "family": "DARS",
+      "backbone": "MPNet",
+      "model": "GlobalMean",
+      "q_rmse": 0.37,
+      "ece": 0.0449,
+      "mean_spearman": 0.0,
+      "unconstrained_top1_q": 0.6717
+    },
+    {
+      "family": "DARS",
+      "backbone": "MPNet",
+      "model": "LightGBM-PCA",
+      "q_rmse": 0.354,
+      "ece": 0.0373,
+      "mean_spearman": 0.2113,
+      "unconstrained_top1_q": 0.6509
+    },
+    {
+      "family": "DARS",
+      "backbone": "MPNet",
+      "model": "LinearProbe-L2",
+      "q_rmse": 0.3468,
+      "ece": 0.0462,
+      "mean_spearman": 0.2806,
+      "unconstrained_top1_q": 0.6662
+    },
+    {
+      "family": "DARS",
+      "backbone": "MPNet",
+      "model": "OldMLP(unreg)",
+      "q_rmse": 0.3982,
+      "ece": 0.159,
+      "mean_spearman": 0.224,
+      "unconstrained_top1_q": 0.63
+    },
+    {
+      "family": "DARS",
+      "backbone": "MPNet",
+      "model": "ResPrior-MLP",
+      "q_rmse": 0.3487,
+      "ece": 0.0406,
+      "mean_spearman": 0.2554,
+      "unconstrained_top1_q": 0.6731
+    },
+    {
+      "family": "DARS",
+      "backbone": "MPNet",
+      "model": "TFIDF+ET",
+      "q_rmse": 0.3499,
+      "ece": 0.0411,
+      "mean_spearman": 0.2532,
+      "unconstrained_top1_q": 0.6647
+    },
+    {
+      "family": "DARS",
+      "backbone": "MPNet",
+      "model": "ValStackedEnsemble",
+      "q_rmse": 0.3462,
+      "ece": 0.0507,
+      "mean_spearman": 0.2815,
+      "unconstrained_top1_q": 0.6628
+    },
+    {
+      "family": "xRouteBench_ID",
+      "backbone": "BGE-Large",
+      "model": "BilinearMF-MLP",
+      "q_rmse": 0.3942,
+      "ece": 0.0112,
+      "mean_spearman": 0.461,
+      "unconstrained_top1_q": 0.8037
+    },
+    {
+      "family": "xRouteBench_ID",
+      "backbone": "BGE-Large",
+      "model": "Calib-EquiRouterMLP-v2",
+      "q_rmse": 0.4611,
+      "ece": 0.0082,
+      "mean_spearman": 0.1505,
+      "unconstrained_top1_q": 0.7857
+    },
+    {
+      "family": "xRouteBench_ID",
+      "backbone": "BGE-Large",
+      "model": "CatBoost-PCA",
+      "q_rmse": 0.3864,
+      "ece": 0.0165,
+      "mean_spearman": 0.4885,
+      "unconstrained_top1_q": 0.8148
+    },
+    {
+      "family": "xRouteBench_ID",
+      "backbone": "BGE-Large",
+      "model": "CosineKernelRidge",
+      "q_rmse": 0.39,
+      "ece": 0.0323,
+      "mean_spearman": 0.4829,
+      "unconstrained_top1_q": 0.8115
+    },
+    {
+      "family": "xRouteBench_ID",
+      "backbone": "BGE-Large",
+      "model": "CosineSoftmaxAttn",
+      "q_rmse": 0.4091,
+      "ece": 0.0461,
+      "mean_spearman": 0.4454,
+      "unconstrained_top1_q": 0.8162
+    },
+    {
+      "family": "xRouteBench_ID",
+      "backbone": "BGE-Large",
+      "model": "DualBranch-SwiGLU-MLP",
+      "q_rmse": 0.3881,
+      "ece": 0.0217,
+      "mean_spearman": 0.4852,
+      "unconstrained_top1_q": 0.8166
+    },
+    {
+      "family": "xRouteBench_ID",
+      "backbone": "BGE-Large",
+      "model": "Embed+ET",
+      "q_rmse": 0.3797,
+      "ece": 0.0166,
+      "mean_spearman": 0.5117,
+      "unconstrained_top1_q": 0.8205
+    },
+    {
+      "family": "xRouteBench_ID",
+      "backbone": "BGE-Large",
+      "model": "GlobalMean",
+      "q_rmse": 0.4612,
+      "ece": 0.008,
+      "mean_spearman": 0.0,
+      "unconstrained_top1_q": 0.7857
+    },
+    {
+      "family": "xRouteBench_ID",
+      "backbone": "BGE-Large",
+      "model": "LightGBM-PCA",
+      "q_rmse": 0.3862,
+      "ece": 0.0184,
+      "mean_spearman": 0.4895,
+      "unconstrained_top1_q": 0.7995
+    },
+    {
+      "family": "xRouteBench_ID",
+      "backbone": "BGE-Large",
+      "model": "LinearProbe-L2",
+      "q_rmse": 0.3944,
+      "ece": 0.0199,
+      "mean_spearman": 0.4655,
+      "unconstrained_top1_q": 0.8102
+    },
+    {
+      "family": "xRouteBench_ID",
+      "backbone": "BGE-Large",
+      "model": "OldMLP(unreg)",
+      "q_rmse": 0.4089,
+      "ece": 0.0856,
+      "mean_spearman": 0.4574,
+      "unconstrained_top1_q": 0.8002
+    },
+    {
+      "family": "xRouteBench_ID",
+      "backbone": "BGE-Large",
+      "model": "ResPrior-MLP",
+      "q_rmse": 0.3894,
+      "ece": 0.0171,
+      "mean_spearman": 0.4827,
+      "unconstrained_top1_q": 0.8125
+    },
+    {
+      "family": "xRouteBench_ID",
+      "backbone": "BGE-Large",
+      "model": "TFIDF+ET",
+      "q_rmse": 0.3824,
+      "ece": 0.0117,
+      "mean_spearman": 0.5015,
+      "unconstrained_top1_q": 0.82
+    },
+    {
+      "family": "xRouteBench_ID",
+      "backbone": "BGE-Large",
+      "model": "ValStackedEnsemble",
+      "q_rmse": 0.3794,
+      "ece": 0.0251,
+      "mean_spearman": 0.5128,
+      "unconstrained_top1_q": 0.8209
+    },
+    {
+      "family": "xRouteBench_ID",
+      "backbone": "BGE-Small",
+      "model": "BilinearMF-MLP",
+      "q_rmse": 0.3973,
+      "ece": 0.0145,
+      "mean_spearman": 0.4601,
+      "unconstrained_top1_q": 0.7868
+    },
+    {
+      "family": "xRouteBench_ID",
+      "backbone": "BGE-Small",
+      "model": "Calib-EquiRouterMLP-v2",
+      "q_rmse": 0.4612,
+      "ece": 0.0078,
+      "mean_spearman": 0.1055,
+      "unconstrained_top1_q": 0.7857
+    },
+    {
+      "family": "xRouteBench_ID",
+      "backbone": "BGE-Small",
+      "model": "CatBoost-PCA",
+      "q_rmse": 0.3864,
+      "ece": 0.0198,
+      "mean_spearman": 0.4896,
+      "unconstrained_top1_q": 0.8115
+    },
+    {
+      "family": "xRouteBench_ID",
+      "backbone": "BGE-Small",
+      "model": "CosineKernelRidge",
+      "q_rmse": 0.3931,
+      "ece": 0.033,
+      "mean_spearman": 0.4756,
+      "unconstrained_top1_q": 0.7959
+    },
+    {
+      "family": "xRouteBench_ID",
+      "backbone": "BGE-Small",
+      "model": "CosineSoftmaxAttn",
+      "q_rmse": 0.4101,
+      "ece": 0.0481,
+      "mean_spearman": 0.4505,
+      "unconstrained_top1_q": 0.8169
+    },
+    {
+      "family": "xRouteBench_ID",
+      "backbone": "BGE-Small",
+      "model": "DualBranch-SwiGLU-MLP",
+      "q_rmse": 0.3897,
+      "ece": 0.0127,
+      "mean_spearman": 0.4787,
+      "unconstrained_top1_q": 0.8144
+    },
+    {
+      "family": "xRouteBench_ID",
+      "backbone": "BGE-Small",
+      "model": "Embed+ET",
+      "q_rmse": 0.3805,
+      "ece": 0.0164,
+      "mean_spearman": 0.508,
+      "unconstrained_top1_q": 0.8205
+    },
+    {
+      "family": "xRouteBench_ID",
+      "backbone": "BGE-Small",
+      "model": "GlobalMean",
+      "q_rmse": 0.4612,
+      "ece": 0.008,
+      "mean_spearman": 0.0,
+      "unconstrained_top1_q": 0.7857
+    },
+    {
+      "family": "xRouteBench_ID",
+      "backbone": "BGE-Small",
+      "model": "LightGBM-PCA",
+      "q_rmse": 0.3863,
+      "ece": 0.0194,
+      "mean_spearman": 0.49,
+      "unconstrained_top1_q": 0.7989
+    },
+    {
+      "family": "xRouteBench_ID",
+      "backbone": "BGE-Small",
+      "model": "LinearProbe-L2",
+      "q_rmse": 0.3988,
+      "ece": 0.022,
+      "mean_spearman": 0.4543,
+      "unconstrained_top1_q": 0.8053
+    },
+    {
+      "family": "xRouteBench_ID",
+      "backbone": "BGE-Small",
+      "model": "OldMLP(unreg)",
+      "q_rmse": 0.4094,
+      "ece": 0.0713,
+      "mean_spearman": 0.444,
+      "unconstrained_top1_q": 0.8034
+    },
+    {
+      "family": "xRouteBench_ID",
+      "backbone": "BGE-Small",
+      "model": "ResPrior-MLP",
+      "q_rmse": 0.3914,
+      "ece": 0.0193,
+      "mean_spearman": 0.477,
+      "unconstrained_top1_q": 0.8083
+    },
+    {
+      "family": "xRouteBench_ID",
+      "backbone": "BGE-Small",
+      "model": "TFIDF+ET",
+      "q_rmse": 0.3824,
+      "ece": 0.0117,
+      "mean_spearman": 0.5015,
+      "unconstrained_top1_q": 0.82
+    },
+    {
+      "family": "xRouteBench_ID",
+      "backbone": "BGE-Small",
+      "model": "ValStackedEnsemble",
+      "q_rmse": 0.3799,
+      "ece": 0.0226,
+      "mean_spearman": 0.5107,
+      "unconstrained_top1_q": 0.8193
+    },
+    {
+      "family": "xRouteBench_ID",
+      "backbone": "EmbedFusion",
+      "model": "BilinearMF-MLP",
+      "q_rmse": 0.3915,
+      "ece": 0.0141,
+      "mean_spearman": 0.4678,
+      "unconstrained_top1_q": 0.8023
+    },
+    {
+      "family": "xRouteBench_ID",
+      "backbone": "EmbedFusion",
+      "model": "Calib-EquiRouterMLP-v2",
+      "q_rmse": 0.4611,
+      "ece": 0.0082,
+      "mean_spearman": 0.1471,
+      "unconstrained_top1_q": 0.7857
+    },
+    {
+      "family": "xRouteBench_ID",
+      "backbone": "EmbedFusion",
+      "model": "CatBoost-PCA",
+      "q_rmse": 0.3851,
+      "ece": 0.0197,
+      "mean_spearman": 0.4904,
+      "unconstrained_top1_q": 0.8116
+    },
+    {
+      "family": "xRouteBench_ID",
+      "backbone": "EmbedFusion",
+      "model": "CosineKernelRidge",
+      "q_rmse": 0.3883,
+      "ece": 0.0341,
+      "mean_spearman": 0.4865,
+      "unconstrained_top1_q": 0.8068
+    },
+    {
+      "family": "xRouteBench_ID",
+      "backbone": "EmbedFusion",
+      "model": "CosineSoftmaxAttn",
+      "q_rmse": 0.4064,
+      "ece": 0.0511,
+      "mean_spearman": 0.4596,
+      "unconstrained_top1_q": 0.8143
+    },
+    {
+      "family": "xRouteBench_ID",
+      "backbone": "EmbedFusion",
+      "model": "DualBranch-SwiGLU-MLP",
+      "q_rmse": 0.3848,
+      "ece": 0.0128,
+      "mean_spearman": 0.4935,
+      "unconstrained_top1_q": 0.8158
+    },
+    {
+      "family": "xRouteBench_ID",
+      "backbone": "EmbedFusion",
+      "model": "Embed+ET",
+      "q_rmse": 0.3796,
+      "ece": 0.0163,
+      "mean_spearman": 0.511,
+      "unconstrained_top1_q": 0.8202
+    },
+    {
+      "family": "xRouteBench_ID",
+      "backbone": "EmbedFusion",
+      "model": "GlobalMean",
+      "q_rmse": 0.4612,
+      "ece": 0.008,
+      "mean_spearman": 0.0,
+      "unconstrained_top1_q": 0.7857
+    },
+    {
+      "family": "xRouteBench_ID",
+      "backbone": "EmbedFusion",
+      "model": "LightGBM-PCA",
+      "q_rmse": 0.3855,
+      "ece": 0.0186,
+      "mean_spearman": 0.4924,
+      "unconstrained_top1_q": 0.805
+    },
+    {
+      "family": "xRouteBench_ID",
+      "backbone": "EmbedFusion",
+      "model": "LinearProbe-L2",
+      "q_rmse": 0.3906,
+      "ece": 0.0161,
+      "mean_spearman": 0.4762,
+      "unconstrained_top1_q": 0.8083
+    },
+    {
+      "family": "xRouteBench_ID",
+      "backbone": "EmbedFusion",
+      "model": "OldMLP(unreg)",
+      "q_rmse": 0.4109,
+      "ece": 0.0973,
+      "mean_spearman": 0.4623,
+      "unconstrained_top1_q": 0.7988
+    },
+    {
+      "family": "xRouteBench_ID",
+      "backbone": "EmbedFusion",
+      "model": "ResPrior-MLP",
+      "q_rmse": 0.3858,
+      "ece": 0.0215,
+      "mean_spearman": 0.4901,
+      "unconstrained_top1_q": 0.8188
+    },
+    {
+      "family": "xRouteBench_ID",
+      "backbone": "EmbedFusion",
+      "model": "TFIDF+ET",
+      "q_rmse": 0.3824,
+      "ece": 0.0117,
+      "mean_spearman": 0.5015,
+      "unconstrained_top1_q": 0.82
+    },
+    {
+      "family": "xRouteBench_ID",
+      "backbone": "EmbedFusion",
+      "model": "ValStackedEnsemble",
+      "q_rmse": 0.3783,
+      "ece": 0.0233,
+      "mean_spearman": 0.5141,
+      "unconstrained_top1_q": 0.821
+    },
+    {
+      "family": "xRouteBench_ID",
+      "backbone": "MPNet",
+      "model": "BilinearMF-MLP",
+      "q_rmse": 0.3929,
+      "ece": 0.0195,
+      "mean_spearman": 0.4629,
+      "unconstrained_top1_q": 0.7969
+    },
+    {
+      "family": "xRouteBench_ID",
+      "backbone": "MPNet",
+      "model": "Calib-EquiRouterMLP-v2",
+      "q_rmse": 0.4171,
+      "ece": 0.0499,
+      "mean_spearman": 0.4366,
+      "unconstrained_top1_q": 0.7688
+    },
+    {
+      "family": "xRouteBench_ID",
+      "backbone": "MPNet",
+      "model": "CatBoost-PCA",
+      "q_rmse": 0.3854,
+      "ece": 0.0179,
+      "mean_spearman": 0.4892,
+      "unconstrained_top1_q": 0.8102
+    },
+    {
+      "family": "xRouteBench_ID",
+      "backbone": "MPNet",
+      "model": "CosineKernelRidge",
+      "q_rmse": 0.3903,
+      "ece": 0.0355,
+      "mean_spearman": 0.4832,
+      "unconstrained_top1_q": 0.8057
+    },
+    {
+      "family": "xRouteBench_ID",
+      "backbone": "MPNet",
+      "model": "CosineSoftmaxAttn",
+      "q_rmse": 0.4051,
+      "ece": 0.0471,
+      "mean_spearman": 0.4602,
+      "unconstrained_top1_q": 0.8107
+    },
+    {
+      "family": "xRouteBench_ID",
+      "backbone": "MPNet",
+      "model": "DualBranch-SwiGLU-MLP",
+      "q_rmse": 0.3864,
+      "ece": 0.0137,
+      "mean_spearman": 0.4889,
+      "unconstrained_top1_q": 0.8144
+    },
+    {
+      "family": "xRouteBench_ID",
+      "backbone": "MPNet",
+      "model": "Embed+ET",
+      "q_rmse": 0.3803,
+      "ece": 0.0145,
+      "mean_spearman": 0.5084,
+      "unconstrained_top1_q": 0.8269
+    },
+    {
+      "family": "xRouteBench_ID",
+      "backbone": "MPNet",
+      "model": "GlobalMean",
+      "q_rmse": 0.4612,
+      "ece": 0.008,
+      "mean_spearman": 0.0,
+      "unconstrained_top1_q": 0.7857
+    },
+    {
+      "family": "xRouteBench_ID",
+      "backbone": "MPNet",
+      "model": "LightGBM-PCA",
+      "q_rmse": 0.386,
+      "ece": 0.0223,
+      "mean_spearman": 0.4893,
+      "unconstrained_top1_q": 0.8016
+    },
+    {
+      "family": "xRouteBench_ID",
+      "backbone": "MPNet",
+      "model": "LinearProbe-L2",
+      "q_rmse": 0.395,
+      "ece": 0.0153,
+      "mean_spearman": 0.4651,
+      "unconstrained_top1_q": 0.8054
+    },
+    {
+      "family": "xRouteBench_ID",
+      "backbone": "MPNet",
+      "model": "OldMLP(unreg)",
+      "q_rmse": 0.402,
+      "ece": 0.0669,
+      "mean_spearman": 0.4626,
+      "unconstrained_top1_q": 0.8017
+    },
+    {
+      "family": "xRouteBench_ID",
+      "backbone": "MPNet",
+      "model": "ResPrior-MLP",
+      "q_rmse": 0.3874,
+      "ece": 0.0073,
+      "mean_spearman": 0.4859,
+      "unconstrained_top1_q": 0.8129
+    },
+    {
+      "family": "xRouteBench_ID",
+      "backbone": "MPNet",
+      "model": "TFIDF+ET",
+      "q_rmse": 0.3824,
+      "ece": 0.0117,
+      "mean_spearman": 0.5015,
+      "unconstrained_top1_q": 0.82
+    },
+    {
+      "family": "xRouteBench_ID",
+      "backbone": "MPNet",
+      "model": "ValStackedEnsemble",
+      "q_rmse": 0.379,
+      "ece": 0.0223,
+      "mean_spearman": 0.5123,
+      "unconstrained_top1_q": 0.8222
+    }
+  ],
+  "q_leaderboard": [
+    {
+      "family": "DARS",
+      "model": "BilinearMF-MLP",
+      "q_rmse": 0.3522,
+      "ece": 0.0437,
+      "mean_spearman": 0.257,
+      "unconstrained_top1_q": 0.6699,
+      "train_time_s": 0.5003
+    },
+    {
+      "family": "DARS",
+      "model": "Calib-EquiRouterMLP-v2",
+      "q_rmse": 0.3664,
+      "ece": 0.0414,
+      "mean_spearman": 0.098,
+      "unconstrained_top1_q": 0.6667,
+      "train_time_s": 0.2051
+    },
+    {
+      "family": "DARS",
+      "model": "CatBoost-PCA",
+      "q_rmse": 0.3466,
+      "ece": 0.0372,
+      "mean_spearman": 0.2477,
+      "unconstrained_top1_q": 0.659,
+      "train_time_s": 1.3886
+    },
+    {
+      "family": "DARS",
+      "model": "CosineKernelRidge",
+      "q_rmse": 0.342,
+      "ece": 0.047,
+      "mean_spearman": 0.286,
+      "unconstrained_top1_q": 0.6671,
+      "train_time_s": 0.0783
+    },
+    {
+      "family": "DARS",
+      "model": "CosineSoftmaxAttn",
+      "q_rmse": 0.3439,
+      "ece": 0.0444,
+      "mean_spearman": 0.2773,
+      "unconstrained_top1_q": 0.6686,
+      "train_time_s": 0.0098
+    },
+    {
+      "family": "DARS",
+      "model": "DualBranch-SwiGLU-MLP",
+      "q_rmse": 0.3448,
+      "ece": 0.0422,
+      "mean_spearman": 0.2785,
+      "unconstrained_top1_q": 0.6666,
+      "train_time_s": 0.3403
+    },
+    {
+      "family": "DARS",
+      "model": "Embed+ET",
+      "q_rmse": 0.3435,
+      "ece": 0.0436,
+      "mean_spearman": 0.2826,
+      "unconstrained_top1_q": 0.6666,
+      "train_time_s": 0.2424
+    },
+    {
+      "family": "DARS",
+      "model": "GlobalMean",
+      "q_rmse": 0.3655,
+      "ece": 0.0341,
+      "mean_spearman": 0.0,
+      "unconstrained_top1_q": 0.6719,
+      "train_time_s": 0.0
+    },
+    {
+      "family": "DARS",
+      "model": "LightGBM-PCA",
+      "q_rmse": 0.3509,
+      "ece": 0.0384,
+      "mean_spearman": 0.2171,
+      "unconstrained_top1_q": 0.6499,
+      "train_time_s": 0.2934
+    },
+    {
+      "family": "DARS",
+      "model": "LinearProbe-L2",
+      "q_rmse": 0.3442,
+      "ece": 0.0425,
+      "mean_spearman": 0.2732,
+      "unconstrained_top1_q": 0.6692,
+      "train_time_s": 0.3184
+    },
+    {
+      "family": "DARS",
+      "model": "OldMLP(unreg)",
+      "q_rmse": 0.3879,
+      "ece": 0.1521,
+      "mean_spearman": 0.247,
+      "unconstrained_top1_q": 0.6344,
+      "train_time_s": 0.1516
+    },
+    {
+      "family": "DARS",
+      "model": "ResPrior-MLP",
+      "q_rmse": 0.3447,
+      "ece": 0.044,
+      "mean_spearman": 0.276,
+      "unconstrained_top1_q": 0.6766,
+      "train_time_s": 0.2087
+    },
+    {
+      "family": "DARS",
+      "model": "TFIDF+ET",
+      "q_rmse": 0.3458,
+      "ece": 0.0382,
+      "mean_spearman": 0.2585,
+      "unconstrained_top1_q": 0.6665,
+      "train_time_s": 0.2924
+    },
+    {
+      "family": "DARS",
+      "model": "ValStackedEnsemble",
+      "q_rmse": 0.342,
+      "ece": 0.0458,
+      "mean_spearman": 0.2834,
+      "unconstrained_top1_q": 0.6609,
+      "train_time_s": 0.0
+    },
+    {
+      "family": "xRouteBench_ID",
+      "model": "BilinearMF-MLP",
+      "q_rmse": 0.394,
+      "ece": 0.0198,
+      "mean_spearman": 0.4699,
+      "unconstrained_top1_q": 0.7883,
+      "train_time_s": 14.5653
+    },
+    {
+      "family": "xRouteBench_ID",
+      "model": "Calib-EquiRouterMLP-v2",
+      "q_rmse": 0.4169,
+      "ece": 0.0403,
+      "mean_spearman": 0.4448,
+      "unconstrained_top1_q": 0.7576,
+      "train_time_s": 0.8247
+    },
+    {
+      "family": "xRouteBench_ID",
+      "model": "CatBoost-PCA",
+      "q_rmse": 0.3867,
+      "ece": 0.0202,
+      "mean_spearman": 0.4943,
+      "unconstrained_top1_q": 0.8056,
+      "train_time_s": 26.3607
+    },
+    {
+      "family": "xRouteBench_ID",
+      "model": "CosineKernelRidge",
+      "q_rmse": 0.3916,
+      "ece": 0.0383,
+      "mean_spearman": 0.4869,
+      "unconstrained_top1_q": 0.7969,
+      "train_time_s": 0.9997
+    },
+    {
+      "family": "xRouteBench_ID",
+      "model": "CosineSoftmaxAttn",
+      "q_rmse": 0.406,
+      "ece": 0.0491,
+      "mean_spearman": 0.4684,
+      "unconstrained_top1_q": 0.8062,
+      "train_time_s": 0.9633
+    },
+    {
+      "family": "xRouteBench_ID",
+      "model": "DualBranch-SwiGLU-MLP",
+      "q_rmse": 0.3871,
+      "ece": 0.0163,
+      "mean_spearman": 0.496,
+      "unconstrained_top1_q": 0.8117,
+      "train_time_s": 10.5357
+    },
+    {
+      "family": "xRouteBench_ID",
+      "model": "Embed+ET",
+      "q_rmse": 0.3806,
+      "ece": 0.0151,
+      "mean_spearman": 0.5147,
+      "unconstrained_top1_q": 0.8184,
+      "train_time_s": 3.979
+    },
+    {
+      "family": "xRouteBench_ID",
+      "model": "GlobalMean",
+      "q_rmse": 0.4632,
+      "ece": 0.0055,
+      "mean_spearman": 0.0,
+      "unconstrained_top1_q": 0.7779,
+      "train_time_s": 0.0
+    },
+    {
+      "family": "xRouteBench_ID",
+      "model": "LightGBM-PCA",
+      "q_rmse": 0.3864,
+      "ece": 0.0212,
+      "mean_spearman": 0.4962,
+      "unconstrained_top1_q": 0.7955,
+      "train_time_s": 11.4563
+    },
+    {
+      "family": "xRouteBench_ID",
+      "model": "LinearProbe-L2",
+      "q_rmse": 0.3959,
+      "ece": 0.0171,
+      "mean_spearman": 0.4697,
+      "unconstrained_top1_q": 0.799,
+      "train_time_s": 12.5223
+    },
+    {
+      "family": "xRouteBench_ID",
+      "model": "OldMLP(unreg)",
+      "q_rmse": 0.4022,
+      "ece": 0.0675,
+      "mean_spearman": 0.4707,
+      "unconstrained_top1_q": 0.803,
+      "train_time_s": 0.197
+    },
+    {
+      "family": "xRouteBench_ID",
+      "model": "ResPrior-MLP",
+      "q_rmse": 0.3883,
+      "ece": 0.0111,
+      "mean_spearman": 0.4912,
+      "unconstrained_top1_q": 0.8105,
+      "train_time_s": 5.9063
+    },
+    {
+      "family": "xRouteBench_ID",
+      "model": "TFIDF+ET",
+      "q_rmse": 0.3838,
+      "ece": 0.0132,
+      "mean_spearman": 0.5053,
+      "unconstrained_top1_q": 0.8107,
+      "train_time_s": 2.087
+    },
+    {
+      "family": "xRouteBench_ID",
+      "model": "ValStackedEnsemble",
+      "q_rmse": 0.3794,
+      "ece": 0.0205,
+      "mean_spearman": 0.5184,
+      "unconstrained_top1_q": 0.8153,
+      "train_time_s": 0.004
+    },
+    {
+      "family": "xRouteBench_LODO",
+      "model": "BilinearMF-MLP",
+      "q_rmse": 0.456,
+      "ece": 0.177,
+      "mean_spearman": 0.0449,
+      "unconstrained_top1_q": 0.6235,
+      "train_time_s": 20.4939
+    },
+    {
+      "family": "xRouteBench_LODO",
+      "model": "Calib-EquiRouterMLP-v2",
+      "q_rmse": 0.4744,
+      "ece": 0.2025,
+      "mean_spearman": 0.0463,
+      "unconstrained_top1_q": 0.6017,
+      "train_time_s": 0.9553
+    },
+    {
+      "family": "xRouteBench_LODO",
+      "model": "CatBoost-PCA",
+      "q_rmse": 0.4495,
+      "ece": 0.183,
+      "mean_spearman": 0.0449,
+      "unconstrained_top1_q": 0.6276,
+      "train_time_s": 28.4242
+    },
+    {
+      "family": "xRouteBench_LODO",
+      "model": "CosineKernelRidge",
+      "q_rmse": 0.4541,
+      "ece": 0.1799,
+      "mean_spearman": 0.0499,
+      "unconstrained_top1_q": 0.6327,
+      "train_time_s": 1.3678
+    },
+    {
+      "family": "xRouteBench_LODO",
+      "model": "CosineSoftmaxAttn",
+      "q_rmse": 0.4651,
+      "ece": 0.1931,
+      "mean_spearman": 0.0448,
+      "unconstrained_top1_q": 0.6386,
+      "train_time_s": 1.0395
+    },
+    {
+      "family": "xRouteBench_LODO",
+      "model": "DualBranch-SwiGLU-MLP",
+      "q_rmse": 0.4555,
+      "ece": 0.1762,
+      "mean_spearman": 0.0561,
+      "unconstrained_top1_q": 0.6403,
+      "train_time_s": 15.2661
+    },
+    {
+      "family": "xRouteBench_LODO",
+      "model": "Embed+ET",
+      "q_rmse": 0.4469,
+      "ece": 0.1799,
+      "mean_spearman": 0.065,
+      "unconstrained_top1_q": 0.6303,
+      "train_time_s": 4.4291
+    },
+    {
+      "family": "xRouteBench_LODO",
+      "model": "GlobalMean",
+      "q_rmse": 0.4905,
+      "ece": 0.2548,
+      "mean_spearman": 0.0,
+      "unconstrained_top1_q": 0.6575,
+      "train_time_s": 0.0
+    },
+    {
+      "family": "xRouteBench_LODO",
+      "model": "LightGBM-PCA",
+      "q_rmse": 0.4507,
+      "ece": 0.1831,
+      "mean_spearman": 0.0494,
+      "unconstrained_top1_q": 0.6178,
+      "train_time_s": 13.7315
+    },
+    {
+      "family": "xRouteBench_LODO",
+      "model": "LinearProbe-L2",
+      "q_rmse": 0.4605,
+      "ece": 0.1788,
+      "mean_spearman": 0.0563,
+      "unconstrained_top1_q": 0.6328,
+      "train_time_s": 18.3765
+    },
+    {
+      "family": "xRouteBench_LODO",
+      "model": "OldMLP(unreg)",
+      "q_rmse": 0.4771,
+      "ece": 0.2041,
+      "mean_spearman": 0.0357,
+      "unconstrained_top1_q": 0.6203,
+      "train_time_s": 0.2308
+    },
+    {
+      "family": "xRouteBench_LODO",
+      "model": "ResPrior-MLP",
+      "q_rmse": 0.4609,
+      "ece": 0.1851,
+      "mean_spearman": 0.0571,
+      "unconstrained_top1_q": 0.6329,
+      "train_time_s": 9.3444
+    },
+    {
+      "family": "xRouteBench_LODO",
+      "model": "TFIDF+ET",
+      "q_rmse": 0.4471,
+      "ece": 0.1787,
+      "mean_spearman": 0.0346,
+      "unconstrained_top1_q": 0.6274,
+      "train_time_s": 2.7655
+    },
+    {
+      "family": "xRouteBench_LODO",
+      "model": "ValStackedEnsemble",
+      "q_rmse": 0.4441,
+      "ece": 0.1723,
+      "mean_spearman": 0.0697,
+      "unconstrained_top1_q": 0.6413,
+      "train_time_s": 0.0071
+    }
+  ],
+  "cost_comparison": [
+    {
+      "family": "DARS",
+      "old_logC_rmse": 0.4859,
+      "old_logC_r2": -0.1964,
+      "new_logC_rmse": 0.4342,
+      "new_logC_r2": 0.0496
+    },
+    {
+      "family": "xRouteBench_ID",
+      "old_logC_rmse": 0.3868,
+      "old_logC_r2": 0.6863,
+      "new_logC_rmse": 0.3626,
+      "new_logC_r2": 0.7242
+    },
+    {
+      "family": "xRouteBench_LODO",
+      "old_logC_rmse": 0.5136,
+      "old_logC_r2": -0.7214,
+      "new_logC_rmse": 0.4839,
+      "new_logC_r2": -0.6668
+    }
+  ],
+  "routing": [
+    {
+      "family": "DARS",
+      "scenario": "DARS_Asymmetric_4x_025x",
+      "policy": "BilinearMF-MLP|EWMA-PM",
+      "mean_quality_pp": 62.3166,
+      "budget_ratio": 1.0563,
+      "overrun_gt_105": 0.4
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_Asymmetric_4x_025x",
+      "policy": "Calib-EquiRouterV2-Paced",
+      "mean_quality_pp": 61.2464,
+      "budget_ratio": 1.2856,
+      "overrun_gt_105": 0.5556
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_Asymmetric_4x_025x",
+      "policy": "Calib-EquiRouterV2-Threshold",
+      "mean_quality_pp": 63.5901,
+      "budget_ratio": 1.6687,
+      "overrun_gt_105": 0.6
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_Asymmetric_4x_025x",
+      "policy": "CatBoost-PCA|EWMA-PM",
+      "mean_quality_pp": 62.1382,
+      "budget_ratio": 1.1311,
+      "overrun_gt_105": 0.4667
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_Asymmetric_4x_025x",
+      "policy": "CosineKernelRidge|EWMA-PM",
+      "mean_quality_pp": 62.9432,
+      "budget_ratio": 1.0816,
+      "overrun_gt_105": 0.4444
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_Asymmetric_4x_025x",
+      "policy": "CosineSoftmaxAttn|EWMA-PM",
+      "mean_quality_pp": 62.6188,
+      "budget_ratio": 1.0795,
+      "overrun_gt_105": 0.4222
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_Asymmetric_4x_025x",
+      "policy": "DualBranch-SwiGLU|EWMA-PM",
+      "mean_quality_pp": 62.8027,
+      "budget_ratio": 1.1019,
+      "overrun_gt_105": 0.4889
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_Asymmetric_4x_025x",
+      "policy": "Embed+ET|EWMA-PM",
+      "mean_quality_pp": 62.8037,
+      "budget_ratio": 1.0797,
+      "overrun_gt_105": 0.4444
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_Asymmetric_4x_025x",
+      "policy": "Embed+ET|None",
+      "mean_quality_pp": 60.3039,
+      "budget_ratio": 1.3366,
+      "overrun_gt_105": 0.6
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_Asymmetric_4x_025x",
+      "policy": "GlobalMean|None",
+      "mean_quality_pp": 61.6364,
+      "budget_ratio": 1.22,
+      "overrun_gt_105": 0.5111
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_Asymmetric_4x_025x",
+      "policy": "LightGBM-PCA|EWMA-PM",
+      "mean_quality_pp": 61.4524,
+      "budget_ratio": 1.1265,
+      "overrun_gt_105": 0.4222
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_Asymmetric_4x_025x",
+      "policy": "LinearProbe-L2|EWMA-PM",
+      "mean_quality_pp": 62.0546,
+      "budget_ratio": 1.0925,
+      "overrun_gt_105": 0.4222
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_Asymmetric_4x_025x",
+      "policy": "OldMLP|None",
+      "mean_quality_pp": 59.4149,
+      "budget_ratio": 1.3184,
+      "overrun_gt_105": 0.6222
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_Asymmetric_4x_025x",
+      "policy": "ResPrior-MLP|ADP-HT",
+      "mean_quality_pp": 62.369,
+      "budget_ratio": 1.0079,
+      "overrun_gt_105": 0.3778
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_Asymmetric_4x_025x",
+      "policy": "ResPrior-MLP|EWMA-PM",
+      "mean_quality_pp": 63.0928,
+      "budget_ratio": 1.0613,
+      "overrun_gt_105": 0.4444
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_Asymmetric_4x_025x",
+      "policy": "ResPrior-MLP|None",
+      "mean_quality_pp": 61.3646,
+      "budget_ratio": 1.2545,
+      "overrun_gt_105": 0.5556
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_Asymmetric_4x_025x",
+      "policy": "TFIDF+ET|EWMA-PM",
+      "mean_quality_pp": 62.6116,
+      "budget_ratio": 1.0829,
+      "overrun_gt_105": 0.4889
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_Asymmetric_4x_025x",
+      "policy": "TFIDF+ET|None",
+      "mean_quality_pp": 60.9038,
+      "budget_ratio": 1.3083,
+      "overrun_gt_105": 0.6222
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_Asymmetric_4x_025x",
+      "policy": "ValStacked|ADP-HT",
+      "mean_quality_pp": 61.9572,
+      "budget_ratio": 1.041,
+      "overrun_gt_105": 0.3556
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_Asymmetric_4x_025x",
+      "policy": "ValStacked|EWMA-PM",
+      "mean_quality_pp": 62.3512,
+      "budget_ratio": 1.1088,
+      "overrun_gt_105": 0.4444
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_Asymmetric_4x_025x",
+      "policy": "ValStacked|None",
+      "mean_quality_pp": 60.259,
+      "budget_ratio": 1.3478,
+      "overrun_gt_105": 0.6222
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_Asymmetric_4x_025x",
+      "policy": "ValStacked|TrueC_ORACLE",
+      "mean_quality_pp": 65.3746,
+      "budget_ratio": 0.8859,
+      "overrun_gt_105": 0.1333
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_Authentic_Stationary",
+      "policy": "BilinearMF-MLP|EWMA-PM",
+      "mean_quality_pp": 64.9901,
+      "budget_ratio": 0.8913,
+      "overrun_gt_105": 0.0
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_Authentic_Stationary",
+      "policy": "Calib-EquiRouterV2-Paced",
+      "mean_quality_pp": 64.924,
+      "budget_ratio": 0.7582,
+      "overrun_gt_105": 0.0222
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_Authentic_Stationary",
+      "policy": "Calib-EquiRouterV2-Threshold",
+      "mean_quality_pp": 63.5901,
+      "budget_ratio": 0.5913,
+      "overrun_gt_105": 0.0
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_Authentic_Stationary",
+      "policy": "CatBoost-PCA|EWMA-PM",
+      "mean_quality_pp": 64.6302,
+      "budget_ratio": 0.8602,
+      "overrun_gt_105": 0.1111
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_Authentic_Stationary",
+      "policy": "CosineKernelRidge|EWMA-PM",
+      "mean_quality_pp": 65.2286,
+      "budget_ratio": 0.9231,
+      "overrun_gt_105": 0.0667
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_Authentic_Stationary",
+      "policy": "CosineSoftmaxAttn|EWMA-PM",
+      "mean_quality_pp": 65.183,
+      "budget_ratio": 0.8907,
+      "overrun_gt_105": 0.0
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_Authentic_Stationary",
+      "policy": "DualBranch-SwiGLU|EWMA-PM",
+      "mean_quality_pp": 65.204,
+      "budget_ratio": 0.8556,
+      "overrun_gt_105": 0.0667
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_Authentic_Stationary",
+      "policy": "Embed+ET|EWMA-PM",
+      "mean_quality_pp": 65.3257,
+      "budget_ratio": 0.8897,
+      "overrun_gt_105": 0.0667
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_Authentic_Stationary",
+      "policy": "Embed+ET|None",
+      "mean_quality_pp": 65.0738,
+      "budget_ratio": 0.8788,
+      "overrun_gt_105": 0.0667
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_Authentic_Stationary",
+      "policy": "GlobalMean|None",
+      "mean_quality_pp": 65.1265,
+      "budget_ratio": 0.9327,
+      "overrun_gt_105": 0.0222
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_Authentic_Stationary",
+      "policy": "LightGBM-PCA|EWMA-PM",
+      "mean_quality_pp": 63.725,
+      "budget_ratio": 0.8734,
+      "overrun_gt_105": 0.1333
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_Authentic_Stationary",
+      "policy": "LinearProbe-L2|EWMA-PM",
+      "mean_quality_pp": 65.1258,
+      "budget_ratio": 0.8836,
+      "overrun_gt_105": 0.0667
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_Authentic_Stationary",
+      "policy": "OldMLP|None",
+      "mean_quality_pp": 62.234,
+      "budget_ratio": 0.8434,
+      "overrun_gt_105": 0.0667
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_Authentic_Stationary",
+      "policy": "ResPrior-MLP|ADP-HT",
+      "mean_quality_pp": 64.3064,
+      "budget_ratio": 0.857,
+      "overrun_gt_105": 0.0
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_Authentic_Stationary",
+      "policy": "ResPrior-MLP|EWMA-PM",
+      "mean_quality_pp": 65.5259,
+      "budget_ratio": 0.9116,
+      "overrun_gt_105": 0.0
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_Authentic_Stationary",
+      "policy": "ResPrior-MLP|None",
+      "mean_quality_pp": 65.4958,
+      "budget_ratio": 0.9073,
+      "overrun_gt_105": 0.0
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_Authentic_Stationary",
+      "policy": "TFIDF+ET|EWMA-PM",
+      "mean_quality_pp": 65.0068,
+      "budget_ratio": 0.9043,
+      "overrun_gt_105": 0.0444
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_Authentic_Stationary",
+      "policy": "TFIDF+ET|None",
+      "mean_quality_pp": 65.0057,
+      "budget_ratio": 0.8987,
+      "overrun_gt_105": 0.0444
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_Authentic_Stationary",
+      "policy": "ValStacked|ADP-HT",
+      "mean_quality_pp": 63.6982,
+      "budget_ratio": 0.8204,
+      "overrun_gt_105": 0.0
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_Authentic_Stationary",
+      "policy": "ValStacked|EWMA-PM",
+      "mean_quality_pp": 64.7768,
+      "budget_ratio": 0.8764,
+      "overrun_gt_105": 0.1333
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_Authentic_Stationary",
+      "policy": "ValStacked|None",
+      "mean_quality_pp": 64.7069,
+      "budget_ratio": 0.8792,
+      "overrun_gt_105": 0.1333
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_Authentic_Stationary",
+      "policy": "ValStacked|TrueC_ORACLE",
+      "mean_quality_pp": 64.9547,
+      "budget_ratio": 0.8802,
+      "overrun_gt_105": 0.1333
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_ProdMoh_Nov2026",
+      "policy": "BilinearMF-MLP|EWMA-PM",
+      "mean_quality_pp": 65.1118,
+      "budget_ratio": 0.8954,
+      "overrun_gt_105": 0.0
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_ProdMoh_Nov2026",
+      "policy": "Calib-EquiRouterV2-Paced",
+      "mean_quality_pp": 64.9395,
+      "budget_ratio": 0.7625,
+      "overrun_gt_105": 0.0222
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_ProdMoh_Nov2026",
+      "policy": "Calib-EquiRouterV2-Threshold",
+      "mean_quality_pp": 63.5901,
+      "budget_ratio": 0.5953,
+      "overrun_gt_105": 0.0
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_ProdMoh_Nov2026",
+      "policy": "CatBoost-PCA|EWMA-PM",
+      "mean_quality_pp": 64.5276,
+      "budget_ratio": 0.8506,
+      "overrun_gt_105": 0.0889
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_ProdMoh_Nov2026",
+      "policy": "CosineKernelRidge|EWMA-PM",
+      "mean_quality_pp": 65.316,
+      "budget_ratio": 0.9165,
+      "overrun_gt_105": 0.0444
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_ProdMoh_Nov2026",
+      "policy": "CosineSoftmaxAttn|EWMA-PM",
+      "mean_quality_pp": 65.2618,
+      "budget_ratio": 0.8888,
+      "overrun_gt_105": 0.0
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_ProdMoh_Nov2026",
+      "policy": "DualBranch-SwiGLU|EWMA-PM",
+      "mean_quality_pp": 65.1144,
+      "budget_ratio": 0.8559,
+      "overrun_gt_105": 0.0667
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_ProdMoh_Nov2026",
+      "policy": "Embed+ET|EWMA-PM",
+      "mean_quality_pp": 65.3216,
+      "budget_ratio": 0.8868,
+      "overrun_gt_105": 0.0667
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_ProdMoh_Nov2026",
+      "policy": "Embed+ET|None",
+      "mean_quality_pp": 65.0609,
+      "budget_ratio": 0.8753,
+      "overrun_gt_105": 0.0667
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_ProdMoh_Nov2026",
+      "policy": "GlobalMean|None",
+      "mean_quality_pp": 65.1961,
+      "budget_ratio": 0.9375,
+      "overrun_gt_105": 0.0222
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_ProdMoh_Nov2026",
+      "policy": "LightGBM-PCA|EWMA-PM",
+      "mean_quality_pp": 63.6955,
+      "budget_ratio": 0.8627,
+      "overrun_gt_105": 0.1333
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_ProdMoh_Nov2026",
+      "policy": "LinearProbe-L2|EWMA-PM",
+      "mean_quality_pp": 65.1444,
+      "budget_ratio": 0.8746,
+      "overrun_gt_105": 0.0444
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_ProdMoh_Nov2026",
+      "policy": "OldMLP|None",
+      "mean_quality_pp": 62.2208,
+      "budget_ratio": 0.8344,
+      "overrun_gt_105": 0.0889
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_ProdMoh_Nov2026",
+      "policy": "ResPrior-MLP|ADP-HT",
+      "mean_quality_pp": 64.3377,
+      "budget_ratio": 0.8571,
+      "overrun_gt_105": 0.0
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_ProdMoh_Nov2026",
+      "policy": "ResPrior-MLP|EWMA-PM",
+      "mean_quality_pp": 65.6005,
+      "budget_ratio": 0.9112,
+      "overrun_gt_105": 0.0
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_ProdMoh_Nov2026",
+      "policy": "ResPrior-MLP|None",
+      "mean_quality_pp": 65.5979,
+      "budget_ratio": 0.9064,
+      "overrun_gt_105": 0.0
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_ProdMoh_Nov2026",
+      "policy": "TFIDF+ET|EWMA-PM",
+      "mean_quality_pp": 65.0879,
+      "budget_ratio": 0.8992,
+      "overrun_gt_105": 0.0444
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_ProdMoh_Nov2026",
+      "policy": "TFIDF+ET|None",
+      "mean_quality_pp": 65.0509,
+      "budget_ratio": 0.8927,
+      "overrun_gt_105": 0.0444
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_ProdMoh_Nov2026",
+      "policy": "ValStacked|ADP-HT",
+      "mean_quality_pp": 63.966,
+      "budget_ratio": 0.8174,
+      "overrun_gt_105": 0.0
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_ProdMoh_Nov2026",
+      "policy": "ValStacked|EWMA-PM",
+      "mean_quality_pp": 64.8488,
+      "budget_ratio": 0.8687,
+      "overrun_gt_105": 0.1333
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_ProdMoh_Nov2026",
+      "policy": "ValStacked|None",
+      "mean_quality_pp": 64.7894,
+      "budget_ratio": 0.8707,
+      "overrun_gt_105": 0.1111
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_ProdMoh_Nov2026",
+      "policy": "ValStacked|TrueC_ORACLE",
+      "mean_quality_pp": 64.9537,
+      "budget_ratio": 0.8734,
+      "overrun_gt_105": 0.1333
+    },
+    {
+      "family": "xRouteBench_ID",
+      "scenario": "XRB_ID_Shift_4x_025x",
+      "policy": "BilinearMF-MLP|EWMA-PM",
+      "mean_quality_pp": 77.9386,
+      "budget_ratio": 0.7101,
+      "overrun_gt_105": 0.0
+    },
+    {
+      "family": "xRouteBench_ID",
+      "scenario": "XRB_ID_Shift_4x_025x",
+      "policy": "Calib-EquiRouterV2-Paced",
+      "mean_quality_pp": 75.193,
+      "budget_ratio": 0.6564,
+      "overrun_gt_105": 0.0
+    },
+    {
+      "family": "xRouteBench_ID",
+      "scenario": "XRB_ID_Shift_4x_025x",
+      "policy": "Calib-EquiRouterV2-Threshold",
+      "mean_quality_pp": 75.7147,
+      "budget_ratio": 0.8133,
+      "overrun_gt_105": 0.2
+    },
+    {
+      "family": "xRouteBench_ID",
+      "scenario": "XRB_ID_Shift_4x_025x",
+      "policy": "CatBoost-PCA|EWMA-PM",
+      "mean_quality_pp": 79.5564,
+      "budget_ratio": 0.773,
+      "overrun_gt_105": 0.0
+    },
+    {
+      "family": "xRouteBench_ID",
+      "scenario": "XRB_ID_Shift_4x_025x",
+      "policy": "CosineKernelRidge|EWMA-PM",
+      "mean_quality_pp": 78.6501,
+      "budget_ratio": 0.7547,
+      "overrun_gt_105": 0.0
+    },
+    {
+      "family": "xRouteBench_ID",
+      "scenario": "XRB_ID_Shift_4x_025x",
+      "policy": "CosineSoftmaxAttn|EWMA-PM",
+      "mean_quality_pp": 79.5593,
+      "budget_ratio": 0.7643,
+      "overrun_gt_105": 0.0
+    },
+    {
+      "family": "xRouteBench_ID",
+      "scenario": "XRB_ID_Shift_4x_025x",
+      "policy": "DualBranch-SwiGLU|EWMA-PM",
+      "mean_quality_pp": 79.9115,
+      "budget_ratio": 0.7825,
+      "overrun_gt_105": 0.0
+    },
+    {
+      "family": "xRouteBench_ID",
+      "scenario": "XRB_ID_Shift_4x_025x",
+      "policy": "Embed+ET|EWMA-PM",
+      "mean_quality_pp": 80.7856,
+      "budget_ratio": 0.7443,
+      "overrun_gt_105": 0.0
+    },
+    {
+      "family": "xRouteBench_ID",
+      "scenario": "XRB_ID_Shift_4x_025x",
+      "policy": "Embed+ET|None",
+      "mean_quality_pp": 79.8206,
+      "budget_ratio": 0.7611,
+      "overrun_gt_105": 0.2
+    },
+    {
+      "family": "xRouteBench_ID",
+      "scenario": "XRB_ID_Shift_4x_025x",
+      "policy": "GlobalMean|None",
+      "mean_quality_pp": 75.0928,
+      "budget_ratio": 0.7051,
+      "overrun_gt_105": 0.0667
+    },
+    {
+      "family": "xRouteBench_ID",
+      "scenario": "XRB_ID_Shift_4x_025x",
+      "policy": "LightGBM-PCA|EWMA-PM",
+      "mean_quality_pp": 78.727,
+      "budget_ratio": 0.7645,
+      "overrun_gt_105": 0.0
+    },
+    {
+      "family": "xRouteBench_ID",
+      "scenario": "XRB_ID_Shift_4x_025x",
+      "policy": "LinearProbe-L2|EWMA-PM",
+      "mean_quality_pp": 78.8179,
+      "budget_ratio": 0.7646,
+      "overrun_gt_105": 0.0
+    },
+    {
+      "family": "xRouteBench_ID",
+      "scenario": "XRB_ID_Shift_4x_025x",
+      "policy": "OldMLP|None",
+      "mean_quality_pp": 78.3222,
+      "budget_ratio": 0.7684,
+      "overrun_gt_105": 0.1333
+    },
+    {
+      "family": "xRouteBench_ID",
+      "scenario": "XRB_ID_Shift_4x_025x",
+      "policy": "ResPrior-MLP|ADP-HT",
+      "mean_quality_pp": 79.4005,
+      "budget_ratio": 0.7184,
+      "overrun_gt_105": 0.0
+    },
+    {
+      "family": "xRouteBench_ID",
+      "scenario": "XRB_ID_Shift_4x_025x",
+      "policy": "ResPrior-MLP|EWMA-PM",
+      "mean_quality_pp": 79.8304,
+      "budget_ratio": 0.7546,
+      "overrun_gt_105": 0.0
+    },
+    {
+      "family": "xRouteBench_ID",
+      "scenario": "XRB_ID_Shift_4x_025x",
+      "policy": "ResPrior-MLP|None",
+      "mean_quality_pp": 78.7362,
+      "budget_ratio": 0.7704,
+      "overrun_gt_105": 0.1333
+    },
+    {
+      "family": "xRouteBench_ID",
+      "scenario": "XRB_ID_Shift_4x_025x",
+      "policy": "TFIDF+ET|EWMA-PM",
+      "mean_quality_pp": 80.1305,
+      "budget_ratio": 0.7519,
+      "overrun_gt_105": 0.0
+    },
+    {
+      "family": "xRouteBench_ID",
+      "scenario": "XRB_ID_Shift_4x_025x",
+      "policy": "TFIDF+ET|None",
+      "mean_quality_pp": 79.2125,
+      "budget_ratio": 0.7636,
+      "overrun_gt_105": 0.1333
+    },
+    {
+      "family": "xRouteBench_ID",
+      "scenario": "XRB_ID_Shift_4x_025x",
+      "policy": "ValStacked|ADP-HT",
+      "mean_quality_pp": 80.1151,
+      "budget_ratio": 0.7207,
+      "overrun_gt_105": 0.0
+    },
+    {
+      "family": "xRouteBench_ID",
+      "scenario": "XRB_ID_Shift_4x_025x",
+      "policy": "ValStacked|EWMA-PM",
+      "mean_quality_pp": 80.5421,
+      "budget_ratio": 0.7502,
+      "overrun_gt_105": 0.0
+    },
+    {
+      "family": "xRouteBench_ID",
+      "scenario": "XRB_ID_Shift_4x_025x",
+      "policy": "ValStacked|None",
+      "mean_quality_pp": 79.4597,
+      "budget_ratio": 0.765,
+      "overrun_gt_105": 0.1333
+    },
+    {
+      "family": "xRouteBench_ID",
+      "scenario": "XRB_ID_Shift_4x_025x",
+      "policy": "ValStacked|TrueC_ORACLE",
+      "mean_quality_pp": 80.9584,
+      "budget_ratio": 0.7489,
+      "overrun_gt_105": 0.0
+    },
+    {
+      "family": "xRouteBench_ID",
+      "scenario": "XRB_ID_Stationary",
+      "policy": "BilinearMF-MLP|EWMA-PM",
+      "mean_quality_pp": 76.9391,
+      "budget_ratio": 1.0039,
+      "overrun_gt_105": 0.0
+    },
+    {
+      "family": "xRouteBench_ID",
+      "scenario": "XRB_ID_Stationary",
+      "policy": "Calib-EquiRouterV2-Paced",
+      "mean_quality_pp": 75.6049,
+      "budget_ratio": 0.4666,
+      "overrun_gt_105": 0.0
+    },
+    {
+      "family": "xRouteBench_ID",
+      "scenario": "XRB_ID_Stationary",
+      "policy": "Calib-EquiRouterV2-Threshold",
+      "mean_quality_pp": 75.7147,
+      "budget_ratio": 0.4763,
+      "overrun_gt_105": 0.0
+    },
+    {
+      "family": "xRouteBench_ID",
+      "scenario": "XRB_ID_Stationary",
+      "policy": "CatBoost-PCA|EWMA-PM",
+      "mean_quality_pp": 79.0985,
+      "budget_ratio": 0.9847,
+      "overrun_gt_105": 0.0
+    },
+    {
+      "family": "xRouteBench_ID",
+      "scenario": "XRB_ID_Stationary",
+      "policy": "CosineKernelRidge|EWMA-PM",
+      "mean_quality_pp": 78.6023,
+      "budget_ratio": 0.9588,
+      "overrun_gt_105": 0.0
+    },
+    {
+      "family": "xRouteBench_ID",
+      "scenario": "XRB_ID_Stationary",
+      "policy": "CosineSoftmaxAttn|EWMA-PM",
+      "mean_quality_pp": 79.3979,
+      "budget_ratio": 1.0061,
+      "overrun_gt_105": 0.0
+    },
+    {
+      "family": "xRouteBench_ID",
+      "scenario": "XRB_ID_Stationary",
+      "policy": "DualBranch-SwiGLU|EWMA-PM",
+      "mean_quality_pp": 79.2609,
+      "budget_ratio": 1.0052,
+      "overrun_gt_105": 0.0
+    },
+    {
+      "family": "xRouteBench_ID",
+      "scenario": "XRB_ID_Stationary",
+      "policy": "Embed+ET|EWMA-PM",
+      "mean_quality_pp": 80.5106,
+      "budget_ratio": 0.9924,
+      "overrun_gt_105": 0.0
+    },
+    {
+      "family": "xRouteBench_ID",
+      "scenario": "XRB_ID_Stationary",
+      "policy": "Embed+ET|None",
+      "mean_quality_pp": 80.4967,
+      "budget_ratio": 0.997,
+      "overrun_gt_105": 0.0
+    },
+    {
+      "family": "xRouteBench_ID",
+      "scenario": "XRB_ID_Stationary",
+      "policy": "GlobalMean|None",
+      "mean_quality_pp": 74.4691,
+      "budget_ratio": 1.0059,
+      "overrun_gt_105": 0.0
+    },
+    {
+      "family": "xRouteBench_ID",
+      "scenario": "XRB_ID_Stationary",
+      "policy": "LightGBM-PCA|EWMA-PM",
+      "mean_quality_pp": 78.2431,
+      "budget_ratio": 0.9534,
+      "overrun_gt_105": 0.0
+    },
+    {
+      "family": "xRouteBench_ID",
+      "scenario": "XRB_ID_Stationary",
+      "policy": "LinearProbe-L2|EWMA-PM",
+      "mean_quality_pp": 78.3904,
+      "budget_ratio": 0.9739,
+      "overrun_gt_105": 0.0
+    },
+    {
+      "family": "xRouteBench_ID",
+      "scenario": "XRB_ID_Stationary",
+      "policy": "OldMLP|None",
+      "mean_quality_pp": 78.5421,
+      "budget_ratio": 0.9688,
+      "overrun_gt_105": 0.0
+    },
+    {
+      "family": "xRouteBench_ID",
+      "scenario": "XRB_ID_Stationary",
+      "policy": "ResPrior-MLP|ADP-HT",
+      "mean_quality_pp": 77.5199,
+      "budget_ratio": 0.8912,
+      "overrun_gt_105": 0.0
+    },
+    {
+      "family": "xRouteBench_ID",
+      "scenario": "XRB_ID_Stationary",
+      "policy": "ResPrior-MLP|EWMA-PM",
+      "mean_quality_pp": 79.3884,
+      "budget_ratio": 1.0002,
+      "overrun_gt_105": 0.0
+    },
+    {
+      "family": "xRouteBench_ID",
+      "scenario": "XRB_ID_Stationary",
+      "policy": "ResPrior-MLP|None",
+      "mean_quality_pp": 79.4202,
+      "budget_ratio": 1.0008,
+      "overrun_gt_105": 0.0
+    },
+    {
+      "family": "xRouteBench_ID",
+      "scenario": "XRB_ID_Stationary",
+      "policy": "TFIDF+ET|EWMA-PM",
+      "mean_quality_pp": 80.1437,
+      "budget_ratio": 0.99,
+      "overrun_gt_105": 0.0
+    },
+    {
+      "family": "xRouteBench_ID",
+      "scenario": "XRB_ID_Stationary",
+      "policy": "TFIDF+ET|None",
+      "mean_quality_pp": 80.1843,
+      "budget_ratio": 0.9914,
+      "overrun_gt_105": 0.0
+    },
+    {
+      "family": "xRouteBench_ID",
+      "scenario": "XRB_ID_Stationary",
+      "policy": "ValStacked|ADP-HT",
+      "mean_quality_pp": 78.2038,
+      "budget_ratio": 0.8826,
+      "overrun_gt_105": 0.0
+    },
+    {
+      "family": "xRouteBench_ID",
+      "scenario": "XRB_ID_Stationary",
+      "policy": "ValStacked|EWMA-PM",
+      "mean_quality_pp": 80.4496,
+      "budget_ratio": 0.9988,
+      "overrun_gt_105": 0.0
+    },
+    {
+      "family": "xRouteBench_ID",
+      "scenario": "XRB_ID_Stationary",
+      "policy": "ValStacked|None",
+      "mean_quality_pp": 80.4409,
+      "budget_ratio": 1.0015,
+      "overrun_gt_105": 0.0
+    },
+    {
+      "family": "xRouteBench_ID",
+      "scenario": "XRB_ID_Stationary",
+      "policy": "ValStacked|TrueC_ORACLE",
+      "mean_quality_pp": 80.4518,
+      "budget_ratio": 1.0011,
+      "overrun_gt_105": 0.0
+    },
+    {
+      "family": "xRouteBench_LODO",
+      "scenario": "XRB_LODO_Shift_4x_025x",
+      "policy": "BilinearMF-MLP|EWMA-PM",
+      "mean_quality_pp": 61.5365,
+      "budget_ratio": 0.7724,
+      "overrun_gt_105": 0.1077
+    },
+    {
+      "family": "xRouteBench_LODO",
+      "scenario": "XRB_LODO_Shift_4x_025x",
+      "policy": "Calib-EquiRouterV2-Paced",
+      "mean_quality_pp": 59.7702,
+      "budget_ratio": 0.7132,
+      "overrun_gt_105": 0.1846
+    },
+    {
+      "family": "xRouteBench_LODO",
+      "scenario": "XRB_LODO_Shift_4x_025x",
+      "policy": "Calib-EquiRouterV2-Threshold",
+      "mean_quality_pp": 60.1618,
+      "budget_ratio": 1.1262,
+      "overrun_gt_105": 0.2769
+    },
+    {
+      "family": "xRouteBench_LODO",
+      "scenario": "XRB_LODO_Shift_4x_025x",
+      "policy": "CatBoost-PCA|EWMA-PM",
+      "mean_quality_pp": 62.1981,
+      "budget_ratio": 0.7758,
+      "overrun_gt_105": 0.1385
+    },
+    {
+      "family": "xRouteBench_LODO",
+      "scenario": "XRB_LODO_Shift_4x_025x",
+      "policy": "CosineKernelRidge|EWMA-PM",
+      "mean_quality_pp": 63.2932,
+      "budget_ratio": 0.7743,
+      "overrun_gt_105": 0.1846
+    },
+    {
+      "family": "xRouteBench_LODO",
+      "scenario": "XRB_LODO_Shift_4x_025x",
+      "policy": "CosineSoftmaxAttn|EWMA-PM",
+      "mean_quality_pp": 63.6815,
+      "budget_ratio": 0.7534,
+      "overrun_gt_105": 0.1385
+    },
+    {
+      "family": "xRouteBench_LODO",
+      "scenario": "XRB_LODO_Shift_4x_025x",
+      "policy": "DualBranch-SwiGLU|EWMA-PM",
+      "mean_quality_pp": 63.1232,
+      "budget_ratio": 0.7858,
+      "overrun_gt_105": 0.1077
+    },
+    {
+      "family": "xRouteBench_LODO",
+      "scenario": "XRB_LODO_Shift_4x_025x",
+      "policy": "Embed+ET|EWMA-PM",
+      "mean_quality_pp": 62.6933,
+      "budget_ratio": 0.7437,
+      "overrun_gt_105": 0.1538
+    },
+    {
+      "family": "xRouteBench_LODO",
+      "scenario": "XRB_LODO_Shift_4x_025x",
+      "policy": "Embed+ET|None",
+      "mean_quality_pp": 61.3629,
+      "budget_ratio": 0.8636,
+      "overrun_gt_105": 0.1538
+    },
+    {
+      "family": "xRouteBench_LODO",
+      "scenario": "XRB_LODO_Shift_4x_025x",
+      "policy": "GlobalMean|None",
+      "mean_quality_pp": 64.504,
+      "budget_ratio": 0.7954,
+      "overrun_gt_105": 0.1231
+    },
+    {
+      "family": "xRouteBench_LODO",
+      "scenario": "XRB_LODO_Shift_4x_025x",
+      "policy": "LightGBM-PCA|EWMA-PM",
+      "mean_quality_pp": 61.0818,
+      "budget_ratio": 0.7568,
+      "overrun_gt_105": 0.1846
+    },
+    {
+      "family": "xRouteBench_LODO",
+      "scenario": "XRB_LODO_Shift_4x_025x",
+      "policy": "LinearProbe-L2|EWMA-PM",
+      "mean_quality_pp": 62.7992,
+      "budget_ratio": 0.7961,
+      "overrun_gt_105": 0.1846
+    },
+    {
+      "family": "xRouteBench_LODO",
+      "scenario": "XRB_LODO_Shift_4x_025x",
+      "policy": "OldMLP|None",
+      "mean_quality_pp": 60.0104,
+      "budget_ratio": 0.9002,
+      "overrun_gt_105": 0.2154
+    },
+    {
+      "family": "xRouteBench_LODO",
+      "scenario": "XRB_LODO_Shift_4x_025x",
+      "policy": "ResPrior-MLP|ADP-HT",
+      "mean_quality_pp": 62.9247,
+      "budget_ratio": 0.7152,
+      "overrun_gt_105": 0.0462
+    },
+    {
+      "family": "xRouteBench_LODO",
+      "scenario": "XRB_LODO_Shift_4x_025x",
+      "policy": "ResPrior-MLP|EWMA-PM",
+      "mean_quality_pp": 62.4578,
+      "budget_ratio": 0.8202,
+      "overrun_gt_105": 0.1692
+    },
+    {
+      "family": "xRouteBench_LODO",
+      "scenario": "XRB_LODO_Shift_4x_025x",
+      "policy": "ResPrior-MLP|None",
+      "mean_quality_pp": 61.5551,
+      "budget_ratio": 0.9584,
+      "overrun_gt_105": 0.2308
+    },
+    {
+      "family": "xRouteBench_LODO",
+      "scenario": "XRB_LODO_Shift_4x_025x",
+      "policy": "TFIDF+ET|EWMA-PM",
+      "mean_quality_pp": 62.3149,
+      "budget_ratio": 0.7636,
+      "overrun_gt_105": 0.2
+    },
+    {
+      "family": "xRouteBench_LODO",
+      "scenario": "XRB_LODO_Shift_4x_025x",
+      "policy": "TFIDF+ET|None",
+      "mean_quality_pp": 61.0316,
+      "budget_ratio": 0.8486,
+      "overrun_gt_105": 0.1846
+    },
+    {
+      "family": "xRouteBench_LODO",
+      "scenario": "XRB_LODO_Shift_4x_025x",
+      "policy": "ValStacked|ADP-HT",
+      "mean_quality_pp": 63.5319,
+      "budget_ratio": 0.6929,
+      "overrun_gt_105": 0.0462
+    },
+    {
+      "family": "xRouteBench_LODO",
+      "scenario": "XRB_LODO_Shift_4x_025x",
+      "policy": "ValStacked|EWMA-PM",
+      "mean_quality_pp": 63.5339,
+      "budget_ratio": 0.773,
+      "overrun_gt_105": 0.1385
+    },
+    {
+      "family": "xRouteBench_LODO",
+      "scenario": "XRB_LODO_Shift_4x_025x",
+      "policy": "ValStacked|None",
+      "mean_quality_pp": 61.9919,
+      "budget_ratio": 0.8691,
+      "overrun_gt_105": 0.2
+    },
+    {
+      "family": "xRouteBench_LODO",
+      "scenario": "XRB_LODO_Shift_4x_025x",
+      "policy": "ValStacked|TrueC_ORACLE",
+      "mean_quality_pp": 63.7456,
+      "budget_ratio": 0.7055,
+      "overrun_gt_105": 0.0462
+    },
+    {
+      "family": "xRouteBench_LODO",
+      "scenario": "XRB_LODO_Stationary",
+      "policy": "BilinearMF-MLP|EWMA-PM",
+      "mean_quality_pp": 60.1622,
+      "budget_ratio": 0.9476,
+      "overrun_gt_105": 0.1846
+    },
+    {
+      "family": "xRouteBench_LODO",
+      "scenario": "XRB_LODO_Stationary",
+      "policy": "Calib-EquiRouterV2-Paced",
+      "mean_quality_pp": 59.918,
+      "budget_ratio": 0.4172,
+      "overrun_gt_105": 0.0769
+    },
+    {
+      "family": "xRouteBench_LODO",
+      "scenario": "XRB_LODO_Stationary",
+      "policy": "Calib-EquiRouterV2-Threshold",
+      "mean_quality_pp": 60.1618,
+      "budget_ratio": 0.5098,
+      "overrun_gt_105": 0.1385
+    },
+    {
+      "family": "xRouteBench_LODO",
+      "scenario": "XRB_LODO_Stationary",
+      "policy": "CatBoost-PCA|EWMA-PM",
+      "mean_quality_pp": 61.8859,
+      "budget_ratio": 1.0098,
+      "overrun_gt_105": 0.1846
+    },
+    {
+      "family": "xRouteBench_LODO",
+      "scenario": "XRB_LODO_Stationary",
+      "policy": "CosineKernelRidge|EWMA-PM",
+      "mean_quality_pp": 62.2263,
+      "budget_ratio": 0.939,
+      "overrun_gt_105": 0.1846
+    },
+    {
+      "family": "xRouteBench_LODO",
+      "scenario": "XRB_LODO_Stationary",
+      "policy": "CosineSoftmaxAttn|EWMA-PM",
+      "mean_quality_pp": 62.2284,
+      "budget_ratio": 1.0363,
+      "overrun_gt_105": 0.2
+    },
+    {
+      "family": "xRouteBench_LODO",
+      "scenario": "XRB_LODO_Stationary",
+      "policy": "DualBranch-SwiGLU|EWMA-PM",
+      "mean_quality_pp": 61.3589,
+      "budget_ratio": 1.0199,
+      "overrun_gt_105": 0.2154
+    },
+    {
+      "family": "xRouteBench_LODO",
+      "scenario": "XRB_LODO_Stationary",
+      "policy": "Embed+ET|EWMA-PM",
+      "mean_quality_pp": 62.1219,
+      "budget_ratio": 1.0226,
+      "overrun_gt_105": 0.2615
+    },
+    {
+      "family": "xRouteBench_LODO",
+      "scenario": "XRB_LODO_Stationary",
+      "policy": "Embed+ET|None",
+      "mean_quality_pp": 61.5944,
+      "budget_ratio": 1.061,
+      "overrun_gt_105": 0.3231
+    },
+    {
+      "family": "xRouteBench_LODO",
+      "scenario": "XRB_LODO_Stationary",
+      "policy": "GlobalMean|None",
+      "mean_quality_pp": 62.7246,
+      "budget_ratio": 1.0206,
+      "overrun_gt_105": 0.1231
+    },
+    {
+      "family": "xRouteBench_LODO",
+      "scenario": "XRB_LODO_Stationary",
+      "policy": "LightGBM-PCA|EWMA-PM",
+      "mean_quality_pp": 60.5194,
+      "budget_ratio": 0.9221,
+      "overrun_gt_105": 0.2308
+    },
+    {
+      "family": "xRouteBench_LODO",
+      "scenario": "XRB_LODO_Stationary",
+      "policy": "LinearProbe-L2|EWMA-PM",
+      "mean_quality_pp": 61.9671,
+      "budget_ratio": 0.9605,
+      "overrun_gt_105": 0.2
+    },
+    {
+      "family": "xRouteBench_LODO",
+      "scenario": "XRB_LODO_Stationary",
+      "policy": "OldMLP|None",
+      "mean_quality_pp": 60.2602,
+      "budget_ratio": 0.9796,
+      "overrun_gt_105": 0.1538
+    },
+    {
+      "family": "xRouteBench_LODO",
+      "scenario": "XRB_LODO_Stationary",
+      "policy": "ResPrior-MLP|ADP-HT",
+      "mean_quality_pp": 60.899,
+      "budget_ratio": 0.866,
+      "overrun_gt_105": 0.0
+    },
+    {
+      "family": "xRouteBench_LODO",
+      "scenario": "XRB_LODO_Stationary",
+      "policy": "ResPrior-MLP|EWMA-PM",
+      "mean_quality_pp": 61.4455,
+      "budget_ratio": 1.0145,
+      "overrun_gt_105": 0.2462
+    },
+    {
+      "family": "xRouteBench_LODO",
+      "scenario": "XRB_LODO_Stationary",
+      "policy": "ResPrior-MLP|None",
+      "mean_quality_pp": 61.2149,
+      "budget_ratio": 1.0417,
+      "overrun_gt_105": 0.2769
+    },
+    {
+      "family": "xRouteBench_LODO",
+      "scenario": "XRB_LODO_Stationary",
+      "policy": "TFIDF+ET|EWMA-PM",
+      "mean_quality_pp": 61.7,
+      "budget_ratio": 1.0132,
+      "overrun_gt_105": 0.2923
+    },
+    {
+      "family": "xRouteBench_LODO",
+      "scenario": "XRB_LODO_Stationary",
+      "policy": "TFIDF+ET|None",
+      "mean_quality_pp": 61.4181,
+      "budget_ratio": 1.0348,
+      "overrun_gt_105": 0.3846
+    },
+    {
+      "family": "xRouteBench_LODO",
+      "scenario": "XRB_LODO_Stationary",
+      "policy": "ValStacked|ADP-HT",
+      "mean_quality_pp": 61.4763,
+      "budget_ratio": 0.901,
+      "overrun_gt_105": 0.0
+    },
+    {
+      "family": "xRouteBench_LODO",
+      "scenario": "XRB_LODO_Stationary",
+      "policy": "ValStacked|EWMA-PM",
+      "mean_quality_pp": 62.2054,
+      "budget_ratio": 1.0308,
+      "overrun_gt_105": 0.2615
+    },
+    {
+      "family": "xRouteBench_LODO",
+      "scenario": "XRB_LODO_Stationary",
+      "policy": "ValStacked|None",
+      "mean_quality_pp": 61.7531,
+      "budget_ratio": 1.0546,
+      "overrun_gt_105": 0.2615
+    },
+    {
+      "family": "xRouteBench_LODO",
+      "scenario": "XRB_LODO_Stationary",
+      "policy": "ValStacked|TrueC_ORACLE",
+      "mean_quality_pp": 62.276,
+      "budget_ratio": 1.033,
+      "overrun_gt_105": 0.2462
+    }
+  ],
+  "matched_spend_dq_vs_tfidf_et_none": [
+    {
+      "family": "DARS",
+      "scenario": "DARS_Asymmetric_4x_025x",
+      "policy": "BilinearMF-MLP|EWMA-PM",
+      "dq_vs_tfidf_et_none_pp": 10.11
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_Asymmetric_4x_025x",
+      "policy": "Calib-EquiRouterV2-Paced",
+      "dq_vs_tfidf_et_none_pp": 6.701
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_Asymmetric_4x_025x",
+      "policy": "Calib-EquiRouterV2-Threshold",
+      "dq_vs_tfidf_et_none_pp": 1.076
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_Asymmetric_4x_025x",
+      "policy": "CatBoost-PCA|EWMA-PM",
+      "dq_vs_tfidf_et_none_pp": 0.842
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_Asymmetric_4x_025x",
+      "policy": "CosineKernelRidge|EWMA-PM",
+      "dq_vs_tfidf_et_none_pp": 7.941
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_Asymmetric_4x_025x",
+      "policy": "CosineSoftmaxAttn|EWMA-PM",
+      "dq_vs_tfidf_et_none_pp": 5.336
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_Asymmetric_4x_025x",
+      "policy": "DualBranch-SwiGLU|EWMA-PM",
+      "dq_vs_tfidf_et_none_pp": 7.931
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_Asymmetric_4x_025x",
+      "policy": "Embed+ET|EWMA-PM",
+      "dq_vs_tfidf_et_none_pp": 7.779
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_Asymmetric_4x_025x",
+      "policy": "Embed+ET|None",
+      "dq_vs_tfidf_et_none_pp": -2.471
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_Asymmetric_4x_025x",
+      "policy": "GlobalMean|None",
+      "dq_vs_tfidf_et_none_pp": 4.536
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_Asymmetric_4x_025x",
+      "policy": "LightGBM-PCA|EWMA-PM",
+      "dq_vs_tfidf_et_none_pp": 0.258
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_Asymmetric_4x_025x",
+      "policy": "LinearProbe-L2|EWMA-PM",
+      "dq_vs_tfidf_et_none_pp": 6.311
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_Asymmetric_4x_025x",
+      "policy": "OldMLP|None",
+      "dq_vs_tfidf_et_none_pp": -4.601
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_Asymmetric_4x_025x",
+      "policy": "ResPrior-MLP|ADP-HT",
+      "dq_vs_tfidf_et_none_pp": 12.169
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_Asymmetric_4x_025x",
+      "policy": "ResPrior-MLP|EWMA-PM",
+      "dq_vs_tfidf_et_none_pp": 10.61
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_Asymmetric_4x_025x",
+      "policy": "ResPrior-MLP|None",
+      "dq_vs_tfidf_et_none_pp": 3.982
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_Asymmetric_4x_025x",
+      "policy": "TFIDF+ET|EWMA-PM",
+      "dq_vs_tfidf_et_none_pp": 6.106
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_Asymmetric_4x_025x",
+      "policy": "ValStacked|ADP-HT",
+      "dq_vs_tfidf_et_none_pp": 4.496
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_Asymmetric_4x_025x",
+      "policy": "ValStacked|EWMA-PM",
+      "dq_vs_tfidf_et_none_pp": 4.02
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_Asymmetric_4x_025x",
+      "policy": "ValStacked|None",
+      "dq_vs_tfidf_et_none_pp": -2.429
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_Asymmetric_4x_025x",
+      "policy": "ValStacked|TrueC_ORACLE",
+      "dq_vs_tfidf_et_none_pp": 4.121
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_Authentic_Stationary",
+      "policy": "BilinearMF-MLP|EWMA-PM",
+      "dq_vs_tfidf_et_none_pp": -0.09
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_Authentic_Stationary",
+      "policy": "Calib-EquiRouterV2-Paced",
+      "dq_vs_tfidf_et_none_pp": 0.054
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_Authentic_Stationary",
+      "policy": "Calib-EquiRouterV2-Threshold",
+      "dq_vs_tfidf_et_none_pp": 0.559
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_Authentic_Stationary",
+      "policy": "CatBoost-PCA|EWMA-PM",
+      "dq_vs_tfidf_et_none_pp": -0.3
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_Authentic_Stationary",
+      "policy": "CosineKernelRidge|EWMA-PM",
+      "dq_vs_tfidf_et_none_pp": 0.152
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_Authentic_Stationary",
+      "policy": "CosineSoftmaxAttn|EWMA-PM",
+      "dq_vs_tfidf_et_none_pp": 0.19
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_Authentic_Stationary",
+      "policy": "DualBranch-SwiGLU|EWMA-PM",
+      "dq_vs_tfidf_et_none_pp": 0.1
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_Authentic_Stationary",
+      "policy": "Embed+ET|EWMA-PM",
+      "dq_vs_tfidf_et_none_pp": 0.383
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_Authentic_Stationary",
+      "policy": "Embed+ET|None",
+      "dq_vs_tfidf_et_none_pp": 0.216
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_Authentic_Stationary",
+      "policy": "GlobalMean|None",
+      "dq_vs_tfidf_et_none_pp": -0.114
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_Authentic_Stationary",
+      "policy": "LightGBM-PCA|EWMA-PM",
+      "dq_vs_tfidf_et_none_pp": -1.185
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_Authentic_Stationary",
+      "policy": "LinearProbe-L2|EWMA-PM",
+      "dq_vs_tfidf_et_none_pp": 0.285
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_Authentic_Stationary",
+      "policy": "OldMLP|None",
+      "dq_vs_tfidf_et_none_pp": -2.38
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_Authentic_Stationary",
+      "policy": "ResPrior-MLP|ADP-HT",
+      "dq_vs_tfidf_et_none_pp": -0.745
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_Authentic_Stationary",
+      "policy": "ResPrior-MLP|EWMA-PM",
+      "dq_vs_tfidf_et_none_pp": 0.209
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_Authentic_Stationary",
+      "policy": "ResPrior-MLP|None",
+      "dq_vs_tfidf_et_none_pp": 0.279
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_Authentic_Stationary",
+      "policy": "TFIDF+ET|EWMA-PM",
+      "dq_vs_tfidf_et_none_pp": -0.016
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_Authentic_Stationary",
+      "policy": "ValStacked|ADP-HT",
+      "dq_vs_tfidf_et_none_pp": -1.099
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_Authentic_Stationary",
+      "policy": "ValStacked|EWMA-PM",
+      "dq_vs_tfidf_et_none_pp": -0.139
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_Authentic_Stationary",
+      "policy": "ValStacked|None",
+      "dq_vs_tfidf_et_none_pp": -0.264
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_Authentic_Stationary",
+      "policy": "ValStacked|TrueC_ORACLE",
+      "dq_vs_tfidf_et_none_pp": 0.104
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_ProdMoh_Nov2026",
+      "policy": "BilinearMF-MLP|EWMA-PM",
+      "dq_vs_tfidf_et_none_pp": 0.053
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_ProdMoh_Nov2026",
+      "policy": "Calib-EquiRouterV2-Paced",
+      "dq_vs_tfidf_et_none_pp": 0.171
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_ProdMoh_Nov2026",
+      "policy": "Calib-EquiRouterV2-Threshold",
+      "dq_vs_tfidf_et_none_pp": 0.486
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_ProdMoh_Nov2026",
+      "policy": "CatBoost-PCA|EWMA-PM",
+      "dq_vs_tfidf_et_none_pp": -0.407
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_ProdMoh_Nov2026",
+      "policy": "CosineKernelRidge|EWMA-PM",
+      "dq_vs_tfidf_et_none_pp": 0.237
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_ProdMoh_Nov2026",
+      "policy": "CosineSoftmaxAttn|EWMA-PM",
+      "dq_vs_tfidf_et_none_pp": 0.347
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_ProdMoh_Nov2026",
+      "policy": "DualBranch-SwiGLU|EWMA-PM",
+      "dq_vs_tfidf_et_none_pp": 0.057
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_ProdMoh_Nov2026",
+      "policy": "Embed+ET|EWMA-PM",
+      "dq_vs_tfidf_et_none_pp": 0.26
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_ProdMoh_Nov2026",
+      "policy": "Embed+ET|None",
+      "dq_vs_tfidf_et_none_pp": 0.134
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_ProdMoh_Nov2026",
+      "policy": "GlobalMean|None",
+      "dq_vs_tfidf_et_none_pp": 0.054
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_ProdMoh_Nov2026",
+      "policy": "LightGBM-PCA|EWMA-PM",
+      "dq_vs_tfidf_et_none_pp": -1.15
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_ProdMoh_Nov2026",
+      "policy": "LinearProbe-L2|EWMA-PM",
+      "dq_vs_tfidf_et_none_pp": 0.305
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_ProdMoh_Nov2026",
+      "policy": "OldMLP|None",
+      "dq_vs_tfidf_et_none_pp": -2.418
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_ProdMoh_Nov2026",
+      "policy": "ResPrior-MLP|ADP-HT",
+      "dq_vs_tfidf_et_none_pp": -0.732
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_ProdMoh_Nov2026",
+      "policy": "ResPrior-MLP|EWMA-PM",
+      "dq_vs_tfidf_et_none_pp": 0.308
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_ProdMoh_Nov2026",
+      "policy": "ResPrior-MLP|None",
+      "dq_vs_tfidf_et_none_pp": 0.478
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_ProdMoh_Nov2026",
+      "policy": "TFIDF+ET|EWMA-PM",
+      "dq_vs_tfidf_et_none_pp": 0.115
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_ProdMoh_Nov2026",
+      "policy": "ValStacked|ADP-HT",
+      "dq_vs_tfidf_et_none_pp": -0.701
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_ProdMoh_Nov2026",
+      "policy": "ValStacked|EWMA-PM",
+      "dq_vs_tfidf_et_none_pp": 0.06
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_ProdMoh_Nov2026",
+      "policy": "ValStacked|None",
+      "dq_vs_tfidf_et_none_pp": -0.078
+    },
+    {
+      "family": "DARS",
+      "scenario": "DARS_ProdMoh_Nov2026",
+      "policy": "ValStacked|TrueC_ORACLE",
+      "dq_vs_tfidf_et_none_pp": 0.208
+    },
+    {
+      "family": "xRouteBench_ID",
+      "scenario": "XRB_ID_Shift_4x_025x",
+      "policy": "BilinearMF-MLP|EWMA-PM",
+      "dq_vs_tfidf_et_none_pp": 0.212
+    },
+    {
+      "family": "xRouteBench_ID",
+      "scenario": "XRB_ID_Shift_4x_025x",
+      "policy": "Calib-EquiRouterV2-Paced",
+      "dq_vs_tfidf_et_none_pp": -1.754
+    },
+    {
+      "family": "xRouteBench_ID",
+      "scenario": "XRB_ID_Shift_4x_025x",
+      "policy": "Calib-EquiRouterV2-Threshold",
+      "dq_vs_tfidf_et_none_pp": -2.606
+    },
+    {
+      "family": "xRouteBench_ID",
+      "scenario": "XRB_ID_Shift_4x_025x",
+      "policy": "CatBoost-PCA|EWMA-PM",
+      "dq_vs_tfidf_et_none_pp": 1.227
+    },
+    {
+      "family": "xRouteBench_ID",
+      "scenario": "XRB_ID_Shift_4x_025x",
+      "policy": "CosineKernelRidge|EWMA-PM",
+      "dq_vs_tfidf_et_none_pp": 0.462
+    },
+    {
+      "family": "xRouteBench_ID",
+      "scenario": "XRB_ID_Shift_4x_025x",
+      "policy": "CosineSoftmaxAttn|EWMA-PM",
+      "dq_vs_tfidf_et_none_pp": 1.213
+    },
+    {
+      "family": "xRouteBench_ID",
+      "scenario": "XRB_ID_Shift_4x_025x",
+      "policy": "DualBranch-SwiGLU|EWMA-PM",
+      "dq_vs_tfidf_et_none_pp": 1.394
+    },
+    {
+      "family": "xRouteBench_ID",
+      "scenario": "XRB_ID_Shift_4x_025x",
+      "policy": "Embed+ET|EWMA-PM",
+      "dq_vs_tfidf_et_none_pp": 2.606
+    },
+    {
+      "family": "xRouteBench_ID",
+      "scenario": "XRB_ID_Shift_4x_025x",
+      "policy": "Embed+ET|None",
+      "dq_vs_tfidf_et_none_pp": 0.404
+    },
+    {
+      "family": "xRouteBench_ID",
+      "scenario": "XRB_ID_Shift_4x_025x",
+      "policy": "GlobalMean|None",
+      "dq_vs_tfidf_et_none_pp": -5.31
+    },
+    {
+      "family": "xRouteBench_ID",
+      "scenario": "XRB_ID_Shift_4x_025x",
+      "policy": "LightGBM-PCA|EWMA-PM",
+      "dq_vs_tfidf_et_none_pp": 0.677
+    },
+    {
+      "family": "xRouteBench_ID",
+      "scenario": "XRB_ID_Shift_4x_025x",
+      "policy": "LinearProbe-L2|EWMA-PM",
+      "dq_vs_tfidf_et_none_pp": 0.44
+    },
+    {
+      "family": "xRouteBench_ID",
+      "scenario": "XRB_ID_Shift_4x_025x",
+      "policy": "OldMLP|None",
+      "dq_vs_tfidf_et_none_pp": -1.036
+    },
+    {
+      "family": "xRouteBench_ID",
+      "scenario": "XRB_ID_Shift_4x_025x",
+      "policy": "ResPrior-MLP|ADP-HT",
+      "dq_vs_tfidf_et_none_pp": 1.088
+    },
+    {
+      "family": "xRouteBench_ID",
+      "scenario": "XRB_ID_Shift_4x_025x",
+      "policy": "ResPrior-MLP|EWMA-PM",
+      "dq_vs_tfidf_et_none_pp": 1.443
+    },
+    {
+      "family": "xRouteBench_ID",
+      "scenario": "XRB_ID_Shift_4x_025x",
+      "policy": "ResPrior-MLP|None",
+      "dq_vs_tfidf_et_none_pp": -1.039
+    },
+    {
+      "family": "xRouteBench_ID",
+      "scenario": "XRB_ID_Shift_4x_025x",
+      "policy": "TFIDF+ET|EWMA-PM",
+      "dq_vs_tfidf_et_none_pp": 2.021
+    },
+    {
+      "family": "xRouteBench_ID",
+      "scenario": "XRB_ID_Shift_4x_025x",
+      "policy": "ValStacked|ADP-HT",
+      "dq_vs_tfidf_et_none_pp": 1.907
+    },
+    {
+      "family": "xRouteBench_ID",
+      "scenario": "XRB_ID_Shift_4x_025x",
+      "policy": "ValStacked|EWMA-PM",
+      "dq_vs_tfidf_et_none_pp": 2.461
+    },
+    {
+      "family": "xRouteBench_ID",
+      "scenario": "XRB_ID_Shift_4x_025x",
+      "policy": "ValStacked|None",
+      "dq_vs_tfidf_et_none_pp": -0.031
+    },
+    {
+      "family": "xRouteBench_ID",
+      "scenario": "XRB_ID_Shift_4x_025x",
+      "policy": "ValStacked|TrueC_ORACLE",
+      "dq_vs_tfidf_et_none_pp": 3.116
+    },
+    {
+      "family": "xRouteBench_ID",
+      "scenario": "XRB_ID_Stationary",
+      "policy": "BilinearMF-MLP|EWMA-PM",
+      "dq_vs_tfidf_et_none_pp": -3.39
+    },
+    {
+      "family": "xRouteBench_ID",
+      "scenario": "XRB_ID_Stationary",
+      "policy": "Calib-EquiRouterV2-Paced",
+      "dq_vs_tfidf_et_none_pp": -2.92
+    },
+    {
+      "family": "xRouteBench_ID",
+      "scenario": "XRB_ID_Stationary",
+      "policy": "Calib-EquiRouterV2-Threshold",
+      "dq_vs_tfidf_et_none_pp": -2.963
+    },
+    {
+      "family": "xRouteBench_ID",
+      "scenario": "XRB_ID_Stationary",
+      "policy": "CatBoost-PCA|EWMA-PM",
+      "dq_vs_tfidf_et_none_pp": -1.196
+    },
+    {
+      "family": "xRouteBench_ID",
+      "scenario": "XRB_ID_Stationary",
+      "policy": "CosineKernelRidge|EWMA-PM",
+      "dq_vs_tfidf_et_none_pp": -1.641
+    },
+    {
+      "family": "xRouteBench_ID",
+      "scenario": "XRB_ID_Stationary",
+      "policy": "CosineSoftmaxAttn|EWMA-PM",
+      "dq_vs_tfidf_et_none_pp": -0.916
+    },
+    {
+      "family": "xRouteBench_ID",
+      "scenario": "XRB_ID_Stationary",
+      "policy": "DualBranch-SwiGLU|EWMA-PM",
+      "dq_vs_tfidf_et_none_pp": -1.061
+    },
+    {
+      "family": "xRouteBench_ID",
+      "scenario": "XRB_ID_Stationary",
+      "policy": "Embed+ET|EWMA-PM",
+      "dq_vs_tfidf_et_none_pp": 0.272
+    },
+    {
+      "family": "xRouteBench_ID",
+      "scenario": "XRB_ID_Stationary",
+      "policy": "Embed+ET|None",
+      "dq_vs_tfidf_et_none_pp": 0.251
+    },
+    {
+      "family": "xRouteBench_ID",
+      "scenario": "XRB_ID_Stationary",
+      "policy": "GlobalMean|None",
+      "dq_vs_tfidf_et_none_pp": -5.98
+    },
+    {
+      "family": "xRouteBench_ID",
+      "scenario": "XRB_ID_Stationary",
+      "policy": "LightGBM-PCA|EWMA-PM",
+      "dq_vs_tfidf_et_none_pp": -1.995
+    },
+    {
+      "family": "xRouteBench_ID",
+      "scenario": "XRB_ID_Stationary",
+      "policy": "LinearProbe-L2|EWMA-PM",
+      "dq_vs_tfidf_et_none_pp": -1.905
+    },
+    {
+      "family": "xRouteBench_ID",
+      "scenario": "XRB_ID_Stationary",
+      "policy": "OldMLP|None",
+      "dq_vs_tfidf_et_none_pp": -1.7
+    },
+    {
+      "family": "xRouteBench_ID",
+      "scenario": "XRB_ID_Stationary",
+      "policy": "ResPrior-MLP|ADP-HT",
+      "dq_vs_tfidf_et_none_pp": -2.41
+    },
+    {
+      "family": "xRouteBench_ID",
+      "scenario": "XRB_ID_Stationary",
+      "policy": "ResPrior-MLP|EWMA-PM",
+      "dq_vs_tfidf_et_none_pp": -0.864
+    },
+    {
+      "family": "xRouteBench_ID",
+      "scenario": "XRB_ID_Stationary",
+      "policy": "ResPrior-MLP|None",
+      "dq_vs_tfidf_et_none_pp": -0.814
+    },
+    {
+      "family": "xRouteBench_ID",
+      "scenario": "XRB_ID_Stationary",
+      "policy": "TFIDF+ET|EWMA-PM",
+      "dq_vs_tfidf_et_none_pp": -0.04
+    },
+    {
+      "family": "xRouteBench_ID",
+      "scenario": "XRB_ID_Stationary",
+      "policy": "ValStacked|ADP-HT",
+      "dq_vs_tfidf_et_none_pp": -1.608
+    },
+    {
+      "family": "xRouteBench_ID",
+      "scenario": "XRB_ID_Stationary",
+      "policy": "ValStacked|EWMA-PM",
+      "dq_vs_tfidf_et_none_pp": 0.188
+    },
+    {
+      "family": "xRouteBench_ID",
+      "scenario": "XRB_ID_Stationary",
+      "policy": "ValStacked|None",
+      "dq_vs_tfidf_et_none_pp": 0.206
+    },
+    {
+      "family": "xRouteBench_ID",
+      "scenario": "XRB_ID_Stationary",
+      "policy": "ValStacked|TrueC_ORACLE",
+      "dq_vs_tfidf_et_none_pp": 0.204
+    },
+    {
+      "family": "xRouteBench_LODO",
+      "scenario": "XRB_LODO_Shift_4x_025x",
+      "policy": "BilinearMF-MLP|EWMA-PM",
+      "dq_vs_tfidf_et_none_pp": 0.092
+    },
+    {
+      "family": "xRouteBench_LODO",
+      "scenario": "XRB_LODO_Shift_4x_025x",
+      "policy": "Calib-EquiRouterV2-Paced",
+      "dq_vs_tfidf_et_none_pp": -1.018
+    },
+    {
+      "family": "xRouteBench_LODO",
+      "scenario": "XRB_LODO_Shift_4x_025x",
+      "policy": "Calib-EquiRouterV2-Threshold",
+      "dq_vs_tfidf_et_none_pp": -2.379
+    },
+    {
+      "family": "xRouteBench_LODO",
+      "scenario": "XRB_LODO_Shift_4x_025x",
+      "policy": "CatBoost-PCA|EWMA-PM",
+      "dq_vs_tfidf_et_none_pp": 1.467
+    },
+    {
+      "family": "xRouteBench_LODO",
+      "scenario": "XRB_LODO_Shift_4x_025x",
+      "policy": "CosineKernelRidge|EWMA-PM",
+      "dq_vs_tfidf_et_none_pp": 3.617
+    },
+    {
+      "family": "xRouteBench_LODO",
+      "scenario": "XRB_LODO_Shift_4x_025x",
+      "policy": "CosineSoftmaxAttn|EWMA-PM",
+      "dq_vs_tfidf_et_none_pp": 4.649
+    },
+    {
+      "family": "xRouteBench_LODO",
+      "scenario": "XRB_LODO_Shift_4x_025x",
+      "policy": "DualBranch-SwiGLU|EWMA-PM",
+      "dq_vs_tfidf_et_none_pp": 1.055
+    },
+    {
+      "family": "xRouteBench_LODO",
+      "scenario": "XRB_LODO_Shift_4x_025x",
+      "policy": "Embed+ET|EWMA-PM",
+      "dq_vs_tfidf_et_none_pp": 1.275
+    },
+    {
+      "family": "xRouteBench_LODO",
+      "scenario": "XRB_LODO_Shift_4x_025x",
+      "policy": "Embed+ET|None",
+      "dq_vs_tfidf_et_none_pp": 0.793
+    },
+    {
+      "family": "xRouteBench_LODO",
+      "scenario": "XRB_LODO_Shift_4x_025x",
+      "policy": "GlobalMean|None",
+      "dq_vs_tfidf_et_none_pp": 1.486
+    },
+    {
+      "family": "xRouteBench_LODO",
+      "scenario": "XRB_LODO_Shift_4x_025x",
+      "policy": "LightGBM-PCA|EWMA-PM",
+      "dq_vs_tfidf_et_none_pp": -0.247
+    },
+    {
+      "family": "xRouteBench_LODO",
+      "scenario": "XRB_LODO_Shift_4x_025x",
+      "policy": "LinearProbe-L2|EWMA-PM",
+      "dq_vs_tfidf_et_none_pp": 2.245
+    },
+    {
+      "family": "xRouteBench_LODO",
+      "scenario": "XRB_LODO_Shift_4x_025x",
+      "policy": "OldMLP|None",
+      "dq_vs_tfidf_et_none_pp": -2.253
+    },
+    {
+      "family": "xRouteBench_LODO",
+      "scenario": "XRB_LODO_Shift_4x_025x",
+      "policy": "ResPrior-MLP|ADP-HT",
+      "dq_vs_tfidf_et_none_pp": 3.802
+    },
+    {
+      "family": "xRouteBench_LODO",
+      "scenario": "XRB_LODO_Shift_4x_025x",
+      "policy": "ResPrior-MLP|EWMA-PM",
+      "dq_vs_tfidf_et_none_pp": 2.072
+    },
+    {
+      "family": "xRouteBench_LODO",
+      "scenario": "XRB_LODO_Shift_4x_025x",
+      "policy": "ResPrior-MLP|None",
+      "dq_vs_tfidf_et_none_pp": -0.524
+    },
+    {
+      "family": "xRouteBench_LODO",
+      "scenario": "XRB_LODO_Shift_4x_025x",
+      "policy": "TFIDF+ET|EWMA-PM",
+      "dq_vs_tfidf_et_none_pp": 1.178
+    },
+    {
+      "family": "xRouteBench_LODO",
+      "scenario": "XRB_LODO_Shift_4x_025x",
+      "policy": "ValStacked|ADP-HT",
+      "dq_vs_tfidf_et_none_pp": 3.691
+    },
+    {
+      "family": "xRouteBench_LODO",
+      "scenario": "XRB_LODO_Shift_4x_025x",
+      "policy": "ValStacked|EWMA-PM",
+      "dq_vs_tfidf_et_none_pp": 1.081
+    },
+    {
+      "family": "xRouteBench_LODO",
+      "scenario": "XRB_LODO_Shift_4x_025x",
+      "policy": "ValStacked|None",
+      "dq_vs_tfidf_et_none_pp": 0.013
+    },
+    {
+      "family": "xRouteBench_LODO",
+      "scenario": "XRB_LODO_Shift_4x_025x",
+      "policy": "ValStacked|TrueC_ORACLE",
+      "dq_vs_tfidf_et_none_pp": 1.539
+    },
+    {
+      "family": "xRouteBench_LODO",
+      "scenario": "XRB_LODO_Stationary",
+      "policy": "BilinearMF-MLP|EWMA-PM",
+      "dq_vs_tfidf_et_none_pp": -2.095
+    },
+    {
+      "family": "xRouteBench_LODO",
+      "scenario": "XRB_LODO_Stationary",
+      "policy": "Calib-EquiRouterV2-Paced",
+      "dq_vs_tfidf_et_none_pp": -1.119
+    },
+    {
+      "family": "xRouteBench_LODO",
+      "scenario": "XRB_LODO_Stationary",
+      "policy": "Calib-EquiRouterV2-Threshold",
+      "dq_vs_tfidf_et_none_pp": -1.083
+    },
+    {
+      "family": "xRouteBench_LODO",
+      "scenario": "XRB_LODO_Stationary",
+      "policy": "CatBoost-PCA|EWMA-PM",
+      "dq_vs_tfidf_et_none_pp": 0.351
+    },
+    {
+      "family": "xRouteBench_LODO",
+      "scenario": "XRB_LODO_Stationary",
+      "policy": "CosineKernelRidge|EWMA-PM",
+      "dq_vs_tfidf_et_none_pp": 0.21
+    },
+    {
+      "family": "xRouteBench_LODO",
+      "scenario": "XRB_LODO_Stationary",
+      "policy": "CosineSoftmaxAttn|EWMA-PM",
+      "dq_vs_tfidf_et_none_pp": 1.438
+    },
+    {
+      "family": "xRouteBench_LODO",
+      "scenario": "XRB_LODO_Stationary",
+      "policy": "DualBranch-SwiGLU|EWMA-PM",
+      "dq_vs_tfidf_et_none_pp": -0.672
+    },
+    {
+      "family": "xRouteBench_LODO",
+      "scenario": "XRB_LODO_Stationary",
+      "policy": "Embed+ET|EWMA-PM",
+      "dq_vs_tfidf_et_none_pp": 0.905
+    },
+    {
+      "family": "xRouteBench_LODO",
+      "scenario": "XRB_LODO_Stationary",
+      "policy": "Embed+ET|None",
+      "dq_vs_tfidf_et_none_pp": -0.023
+    },
+    {
+      "family": "xRouteBench_LODO",
+      "scenario": "XRB_LODO_Stationary",
+      "policy": "GlobalMean|None",
+      "dq_vs_tfidf_et_none_pp": 0.551
+    },
+    {
+      "family": "xRouteBench_LODO",
+      "scenario": "XRB_LODO_Stationary",
+      "policy": "LightGBM-PCA|EWMA-PM",
+      "dq_vs_tfidf_et_none_pp": -1.015
+    },
+    {
+      "family": "xRouteBench_LODO",
+      "scenario": "XRB_LODO_Stationary",
+      "policy": "LinearProbe-L2|EWMA-PM",
+      "dq_vs_tfidf_et_none_pp": -0.108
+    },
+    {
+      "family": "xRouteBench_LODO",
+      "scenario": "XRB_LODO_Stationary",
+      "policy": "OldMLP|None",
+      "dq_vs_tfidf_et_none_pp": -1.375
+    },
+    {
+      "family": "xRouteBench_LODO",
+      "scenario": "XRB_LODO_Stationary",
+      "policy": "ResPrior-MLP|ADP-HT",
+      "dq_vs_tfidf_et_none_pp": -0.629
+    },
+    {
+      "family": "xRouteBench_LODO",
+      "scenario": "XRB_LODO_Stationary",
+      "policy": "ResPrior-MLP|EWMA-PM",
+      "dq_vs_tfidf_et_none_pp": -0.318
+    },
+    {
+      "family": "xRouteBench_LODO",
+      "scenario": "XRB_LODO_Stationary",
+      "policy": "ResPrior-MLP|None",
+      "dq_vs_tfidf_et_none_pp": -0.891
+    },
+    {
+      "family": "xRouteBench_LODO",
+      "scenario": "XRB_LODO_Stationary",
+      "policy": "TFIDF+ET|EWMA-PM",
+      "dq_vs_tfidf_et_none_pp": 0.517
+    },
+    {
+      "family": "xRouteBench_LODO",
+      "scenario": "XRB_LODO_Stationary",
+      "policy": "ValStacked|ADP-HT",
+      "dq_vs_tfidf_et_none_pp": -0.036
+    },
+    {
+      "family": "xRouteBench_LODO",
+      "scenario": "XRB_LODO_Stationary",
+      "policy": "ValStacked|EWMA-PM",
+      "dq_vs_tfidf_et_none_pp": 0.502
+    },
+    {
+      "family": "xRouteBench_LODO",
+      "scenario": "XRB_LODO_Stationary",
+      "policy": "ValStacked|None",
+      "dq_vs_tfidf_et_none_pp": -0.214
+    },
+    {
+      "family": "xRouteBench_LODO",
+      "scenario": "XRB_LODO_Stationary",
+      "policy": "ValStacked|TrueC_ORACLE",
+      "dq_vs_tfidf_et_none_pp": 0.574
+    }
+  ]
+}
+=== FULL_JSON_END ===

@@ -1,0 +1,21 @@
+MODE=MAIN, rows=1000000. ESTIMATED cost = tokens x OpenAI 2023 public list price (gpt-3.5-turbo 0.0015/0.002, gpt-4-8k 0.03/0.06 USD per 1K in/out).
+Best hybrid (chosen on stable validation): H[LSTM+LogEWMA]
+(a) S0_stable vs best simple (EWMA): -38.7% (CI -0.4088..-0.2531 mUSD) -> PASS
+(b) B_shock_2x           [in-range     ] vs best simple (EWMA        )   +21.3% (CI +0.0670..+0.2724)  SIGNIFICANTLY WORSE | vs val-best (EWMA) +21.3%
+(b) B_shock_4x           [in-range     ] vs best simple (EWMA        )   +68.2% (CI +0.7254..+1.4570)  SIGNIFICANTLY WORSE | vs val-best (EWMA) +68.2%
+(b) B_shock_8x           [in-range (=R)] vs best simple (EWMA        )  +106.1% (CI +2.3412..+4.3714)  SIGNIFICANTLY WORSE | vs val-best (EWMA) +106.1%
+(b) C_drift              [OUT (ramp)   ] vs best simple (EWMA        )    -3.9% (CI -0.1865..+0.0652) | vs val-best (EWMA) -3.9%
+(b) U1_cut_0.5x          [in-range     ] vs best simple (EWMA        )   +28.6% (CI +0.0175..+0.1035)  SIGNIFICANTLY WORSE | vs val-best (EWMA) +28.6%
+(b) U2_cut_0.25x         [in-range     ] vs best simple (EWMA        )  +168.8% (CI +0.0982..+0.2441)  SIGNIFICANTLY WORSE | vs val-best (EWMA) +168.8%
+(b) U3_jump_16x          [OUT          ] vs best simple (EWMA        )  +133.0% (CI +5.9448..+10.8102)  SIGNIFICANTLY WORSE | vs val-best (EWMA) +133.0%
+(b) U4_cut_0.1x          [OUT          ] vs best simple (EWMA        )  +479.5% (CI +0.1203..+0.2873)  SIGNIFICANTLY WORSE | vs val-best (EWMA) +479.5%
+(b) U5_revert_4x         [OUT          ] vs best simple (EWMA        )   +86.0% (CI +0.5578..+1.1963)  SIGNIFICANTLY WORSE | vs val-best (EWMA) +86.0%
+(b) U6_gpt4only_4x       [in-range     ] vs best simple (EWMA        )   +59.5% (CI +0.4042..+1.0713)  SIGNIFICANTLY WORSE | vs val-best (EWMA) +59.5%
+(b) U7_chatgptonly_4x    [in-range     ] vs best simple (EWMA        )   +28.1% (CI +0.1386..+0.2935)  SIGNIFICANTLY WORSE | vs val-best (EWMA) +28.1%
+(b) U8_ramp_up_8x        [OUT          ] vs best simple (EWMA        )   +83.5% (CI +1.1205..+1.8660)  SIGNIFICANTLY WORSE | vs val-best (EWMA) +83.5%
+(b) U9_ramp_down_0.25x   [OUT          ] vs best simple (EWMA        )   +16.6% (CI +0.0042..+0.0758)  SIGNIFICANTLY WORSE | vs val-best (EWMA) +16.6%
+Recovery flag (best hybrid > 2x best simple): B_shock_2x, B_shock_4x, B_shock_8x, U1_cut_0.5x, U2_cut_0.25x, U3_jump_16x, U4_cut_0.1x, U5_revert_4x, U6_gpt4only_4x, U7_chatgptonly_4x
+Double-count illustration B_shock_8x: naive Aug x LogEWMA(r) 64.7318 vs best hybrid 6.3241 vs LogEWMA 3.3605 mUSD
+Double-count illustration U3_jump_16x: naive Aug x LogEWMA(r) 322.2559 vs best hybrid 14.3073 vs LogEWMA 6.7292 mUSD
+VERDICT: FAIL - (b) significantly worse on B_shock_2x, B_shock_4x, B_shock_8x, U1_cut_0.5x, U2_cut_0.25x, U3_jump_16x, U4_cut_0.1x, U5_revert_4x, U6_gpt4only_4x, U7_chatgptonly_4x, U8_ramp_up_8x, U9_ramp_down_0.25x
+Scope: one trace, 2 models, ESTIMATED costs, synthetic multipliers; 'best simple' chosen on test (conservative).

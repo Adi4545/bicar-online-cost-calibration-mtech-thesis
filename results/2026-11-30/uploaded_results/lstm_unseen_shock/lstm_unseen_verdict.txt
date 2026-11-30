@@ -1,0 +1,13 @@
+MODE=MAIN, rows=1000000, post-shock rows=75000. ESTIMATED cost = tokens x OpenAI 2023 public list price (gpt-3.5-turbo 0.0015/0.002, gpt-4-8k 0.03/0.06 USD per 1K in/out).
+U1_cut_0.5x          [in-range] vs hardest simple (EWMA): -18.1% (CI -0.0477..-0.0220 mUSD)  better than all 4
+U2_cut_0.25x         [in-range] vs hardest simple (EWMA): -9.8% (CI -0.0163..-0.0028 mUSD)  better than all 4
+U3_jump_16x          [OUT     ] vs hardest simple (EWMA): +17.5% (CI +0.6992..+1.4443 mUSD)  SIGNIFICANTLY WORSE than EWMA,MovingAvg
+U4_cut_0.1x          [OUT     ] vs hardest simple (EWMA): +149.9% (CI +0.0488..+0.0753 mUSD)  SIGNIFICANTLY WORSE than LogEWMA,EWMA,MovingAvg,AdaptiveEWMA
+U5_revert_4x         [OUT     ] vs hardest simple (EWMA): -28.9% (CI -0.3755..-0.2058 mUSD)  better than all 4
+U6_gpt4only_4x       [in-range] vs hardest simple (EWMA): -23.2% (CI -0.3570..-0.1911 mUSD)  better than all 4
+U7_chatgptonly_4x    [in-range] vs hardest simple (EWMA): -29.9% (CI -0.2753..-0.1745 mUSD)  better than all 4
+U8_ramp_up_8x        [OUT     ] vs hardest simple (EWMA): -24.9% (CI -0.5522..-0.3281 mUSD)  better than all 4
+U9_ramp_down_0.25x   [OUT     ] vs hardest simple (EWMA): -23.4% (CI -0.0726..-0.0388 mUSD)  better than all 4
+Recovery flag (shockAug > 2x best simple method): U1_cut_0.5x, U2_cut_0.25x, U3_jump_16x, U4_cut_0.1x, U5_revert_4x, U6_gpt4only_4x, U7_chatgptonly_4x
+VERDICT: FAIL: the shock-augmented LSTM does NOT generalise. It is significantly worse than a simple method on U3_jump_16x (vs EWMA,MovingAvg); U4_cut_0.1x (vs LogEWMA,EWMA,MovingAvg,AdaptiveEWMA).
+Scope: one trace, 2 models, ESTIMATED costs, synthetic multipliers; in-range scenarios are not truly unseen (see the augmentation record).

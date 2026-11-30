@@ -1,0 +1,18 @@
+{
+ "logewma_reimpl_maxabs": 0.0,
+ "ewma_reimpl_maxabs": 0.0,
+ "lstm_mae_recomputed_matches": true,
+ "future_perturbation_maxabs_change": {
+  "LastRatio": 0.0,
+  "MovingAvg": 0.0,
+  "EWMA": 0.0,
+  "LogEWMA": 0.0,
+  "AdaptiveEWMA": 0.0,
+  "LSTM": 1.7881393432617188e-07,
+  "GRU": 1.1920928955078125e-07,
+  "LSTM-noCurInput": 1.1920928955078125e-07,
+  "LSTM-shockAug": 2.980232238769531e-07
+ },
+ "leakage_free": true,
+ "lstm_one_by_one_vs_batched_maxabs": 2.384185791015625e-07
+}

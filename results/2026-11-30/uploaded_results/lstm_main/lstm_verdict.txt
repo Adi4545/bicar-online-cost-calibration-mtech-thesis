@@ -1,0 +1,13 @@
+MODE=MAIN, rows=1000000, test rows=150000. ESTIMATED cost = tokens x OpenAI 2023 public list price (gpt-3.5-turbo 0.0015/0.002, gpt-4-8k 0.03/0.06 USD per 1K in/out).
+LSTM: stable MAE vs LogEWMA -41.98% (95% CI -0.45910..-0.29189 mUSD) -> criterion1 PASS; not worse after shocks: FAIL; router overrun within 1pp: PASS
+   B_shock_2x post-shock MAE vs LogEWMA +105.53% (CI +0.72910..+1.06558)
+   B_shock_4x post-shock MAE vs LogEWMA +202.10% (CI +2.84467..+4.02889)
+   B_shock_8x post-shock MAE vs LogEWMA +266.98% (CI +7.60678..+10.55597)
+GRU: stable MAE vs LogEWMA -41.29% (95% CI -0.45142..-0.28813 mUSD) -> criterion1 PASS; not worse after shocks: FAIL; router overrun within 1pp: PASS
+   B_shock_2x post-shock MAE vs LogEWMA +103.80% (CI +0.72260..+1.03685)
+   B_shock_4x post-shock MAE vs LogEWMA +180.09% (CI +2.53795..+3.59272)
+   B_shock_8x post-shock MAE vs LogEWMA +223.10% (CI +6.25801..+8.97871)
+Ablation: LSTM without current input length, stable MAE vs LogEWMA -7.48% (if this is ~0 while LSTM is better, the gain comes from the input-length feature, not from sequence memory).
+Shock-augmented LSTM, 8x post-shock MAE vs LogEWMA -25.59% (CI -1.12679..-0.62687).
+VERDICT: LSTM/GRU advantage NOT shown. Under the pre-registered rule, the learned calibrators did not beat log-ratio EWMA by a meaningful, statistically clear margin while staying safe under price shocks and in the router. The simpler method should be preferred.
+Scope: one public trace (2 models), estimated costs, synthetic price multipliers, a 2-arm spending-only router.

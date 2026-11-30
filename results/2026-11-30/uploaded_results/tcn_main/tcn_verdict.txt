@@ -1,0 +1,21 @@
+MODE=MAIN, rows=1000000. ESTIMATED cost = tokens x OpenAI 2023 public list price (gpt-3.5-turbo 0.0015/0.002, gpt-4-8k 0.03/0.06 USD per 1K in/out).
+Selected TCN (frozen before test): {"channels": 16, "seq": 20, "lr": 0.001, "head": "direct", "dilations": [1, 2, 4, 8], "receptive_field": 31, "kernel": 3, "val_cost_mae": 0.0007053412304836531, "params": 3297, "epochs": 20}
+EWMA (reference): {'a': 0.1}
+ (a) S0_stable TCN vs EWMA: -37.3%  (CI -0.3949..-0.2439 mUSD; MAE TCN 0.5284 vs EWMA 0.8422)  SIGNIFICANTLY BETTER
+ (b) B_shock_2x             [in-range]  +120.5% (CI +0.7728..+1.1054 mUSD)  SIGNIFICANTLY WORSE
+ (b) B_shock_4x             [in-range]  +208.5% (CI +2.6818..+3.8076 mUSD)  SIGNIFICANTLY WORSE
+ (b) B_shock_8x             [in-range (=R)]  +263.1% (CI +6.7498..+9.6474 mUSD)  SIGNIFICANTLY WORSE
+ (b) C_drift                [OUT (ramp)]  +89.1% (CI +1.0864..+1.6520 mUSD)  SIGNIFICANTLY WORSE
+ (b) U1_cut_0.5x            [in-range]  +307.8% (CI +0.5002..+0.6932 mUSD)  SIGNIFICANTLY WORSE
+ (b) U2_cut_0.25x           [in-range]  +1056.3% (CI +0.8678..+1.2032 mUSD)  SIGNIFICANTLY WORSE
+ (b) U3_jump_16x            [OUT]  +318.0% (CI +16.5109..+23.0304 mUSD)  SIGNIFICANTLY WORSE
+ (b) U4_cut_0.1x            [OUT]  +3208.8% (CI +1.1043..+1.5212 mUSD)  SIGNIFICANTLY WORSE
+ (b) U5_revert_4x           [OUT]  +146.1% (CI +0.9556..+1.9885 mUSD)  SIGNIFICANTLY WORSE
+ (b) U6_gpt4only_4x         [in-range]  +154.2% (CI +1.2987..+2.3926 mUSD)  SIGNIFICANTLY WORSE
+ (b) U7_chatgptonly_4x      [in-range]  +168.6% (CI +1.1324..+1.4015 mUSD)  SIGNIFICANTLY WORSE
+ (b) U8_ramp_up_8x          [OUT]  +211.9% (CI +2.9797..+4.5546 mUSD)  SIGNIFICANTLY WORSE
+ (b) U9_ramp_down_0.25x     [OUT]  +150.3% (CI +0.2634..+0.4485 mUSD)  SIGNIFICANTLY WORSE
+Recovery flag (TCN > 2x EWMA, not part of the verdict): B_shock_2x, B_shock_4x, B_shock_8x, U1_cut_0.5x, U2_cut_0.25x, U3_jump_16x, U4_cut_0.1x, U5_revert_4x, U6_gpt4only_4x, U7_chatgptonly_4x
+Exploratory (not in the verdict): TCN-shockAug vs EWMA on S0_stable -18.3% (CI -0.2105..-0.1025 mUSD)
+VERDICT: FAIL - (b) significantly worse than EWMA, or CI missing, on B_shock_2x, B_shock_4x, B_shock_8x, C_drift, U1_cut_0.5x, U2_cut_0.25x, U3_jump_16x, U4_cut_0.1x, U5_revert_4x, U6_gpt4only_4x, U7_chatgptonly_4x, U8_ramp_up_8x, U9_ramp_down_0.25x
+Scope: one trace, 2 models, ESTIMATED costs (not invoices), synthetic multipliers. The TCN config was chosen on validation; the verdict uses that frozen config only.

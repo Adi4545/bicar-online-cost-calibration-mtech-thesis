@@ -1,0 +1,79 @@
+method,params,val_cost_mae
+LastRatio,{},0.0014680832695252507
+MovingAvg,"{""K"": 5}",0.0011849993298477758
+MovingAvg,"{""K"": 10}",0.0011599660058015846
+MovingAvg,"{""K"": 20}",0.0011711935974861103
+MovingAvg,"{""K"": 50}",0.001209022299580316
+MovingAvg,"{""K"": 100}",0.0012536069421263509
+MovingAvg,"{""K"": 200}",0.0012957075567212883
+MovingAvg,"{""K"": 500}",0.001368940387977215
+MovingAvg,"{""K"": 1000}",0.0014411119575596944
+EWMA,"{""a"": 0.001}",0.0014853883683476903
+EWMA,"{""a"": 0.003}",0.0013588755366452457
+EWMA,"{""a"": 0.01}",0.0012637635205030259
+EWMA,"{""a"": 0.03}",0.0011936798783461833
+EWMA,"{""a"": 0.1}",0.0011456361044687596
+EWMA,"{""a"": 0.3}",0.0011675850288849455
+EWMA,"{""a"": 0.5}",0.001229311777473051
+LogEWMA,"{""a"": 0.001}",0.0015544888083124874
+LogEWMA,"{""a"": 0.003}",0.0014284688180065178
+LogEWMA,"{""a"": 0.01}",0.0013263444507318047
+LogEWMA,"{""a"": 0.03}",0.001250104996504
+LogEWMA,"{""a"": 0.1}",0.0011938775295140289
+LogEWMA,"{""a"": 0.3}",0.0011991941832333436
+LogEWMA,"{""a"": 0.5}",0.0012463986520953934
+AdaptiveEWMA,"{""phi"": 0.01, ""amin"": 0.001, ""amax"": 0.3}",0.0012160818759692899
+AdaptiveEWMA,"{""phi"": 0.01, ""amin"": 0.001, ""amax"": 1.0}",0.001216207421708658
+AdaptiveEWMA,"{""phi"": 0.01, ""amin"": 0.01, ""amax"": 0.3}",0.0012156512398881823
+AdaptiveEWMA,"{""phi"": 0.01, ""amin"": 0.01, ""amax"": 1.0}",0.0012157754487045057
+AdaptiveEWMA,"{""phi"": 0.01, ""amin"": 0.03, ""amax"": 0.3}",0.0012127159420565166
+AdaptiveEWMA,"{""phi"": 0.01, ""amin"": 0.03, ""amax"": 1.0}",0.0012128373559790338
+AdaptiveEWMA,"{""phi"": 0.03, ""amin"": 0.001, ""amax"": 0.3}",0.0012082936328538607
+AdaptiveEWMA,"{""phi"": 0.03, ""amin"": 0.001, ""amax"": 1.0}",0.001210699446916657
+AdaptiveEWMA,"{""phi"": 0.03, ""amin"": 0.01, ""amax"": 0.3}",0.0012081057740334553
+AdaptiveEWMA,"{""phi"": 0.03, ""amin"": 0.01, ""amax"": 1.0}",0.0012105233408459763
+AdaptiveEWMA,"{""phi"": 0.03, ""amin"": 0.03, ""amax"": 0.3}",0.0012066029175789891
+AdaptiveEWMA,"{""phi"": 0.03, ""amin"": 0.03, ""amax"": 1.0}",0.0012089881035076799
+AdaptiveEWMA,"{""phi"": 0.1, ""amin"": 0.001, ""amax"": 0.3}",0.0012206891814189214
+AdaptiveEWMA,"{""phi"": 0.1, ""amin"": 0.001, ""amax"": 1.0}",0.0012478240440818938
+AdaptiveEWMA,"{""phi"": 0.1, ""amin"": 0.01, ""amax"": 0.3}",0.0012206126799072605
+AdaptiveEWMA,"{""phi"": 0.1, ""amin"": 0.01, ""amax"": 1.0}",0.0012477207185197323
+AdaptiveEWMA,"{""phi"": 0.1, ""amin"": 0.03, ""amax"": 0.3}",0.0012201350141043369
+AdaptiveEWMA,"{""phi"": 0.1, ""amin"": 0.03, ""amax"": 1.0}",0.0012469934464587823
+AdaptiveEWMA,"{""phi"": 0.3, ""amin"": 0.001, ""amax"": 0.3}",0.0012257953547570087
+AdaptiveEWMA,"{""phi"": 0.3, ""amin"": 0.001, ""amax"": 1.0}",0.0013451066488406342
+AdaptiveEWMA,"{""phi"": 0.3, ""amin"": 0.01, ""amax"": 0.3}",0.0012257466743461887
+AdaptiveEWMA,"{""phi"": 0.3, ""amin"": 0.01, ""amax"": 1.0}",0.001345062400544725
+AdaptiveEWMA,"{""phi"": 0.3, ""amin"": 0.03, ""amax"": 0.3}",0.001225421733013405
+AdaptiveEWMA,"{""phi"": 0.3, ""amin"": 0.03, ""amax"": 1.0}",0.0013446483644954427
+LogEWMA-shockTuned,"{""a"": 0.001}",0.002678206828176995
+LogEWMA-shockTuned,"{""a"": 0.003}",0.002378393861969535
+LogEWMA-shockTuned,"{""a"": 0.01}",0.0021465097816350817
+LogEWMA-shockTuned,"{""a"": 0.03}",0.001999751019617789
+LogEWMA-shockTuned,"{""a"": 0.1}",0.0019037166825539543
+LogEWMA-shockTuned,"{""a"": 0.3}",0.0019113293662903672
+LogEWMA-shockTuned,"{""a"": 0.5}",0.0019816747214256958
+AdaptiveEWMA-shockTuned,"{""phi"": 0.01, ""amin"": 0.001, ""amax"": 0.3}",0.0019319168570688665
+AdaptiveEWMA-shockTuned,"{""phi"": 0.01, ""amin"": 0.001, ""amax"": 1.0}",0.0019322084225264977
+AdaptiveEWMA-shockTuned,"{""phi"": 0.01, ""amin"": 0.01, ""amax"": 0.3}",0.0019311620222280564
+AdaptiveEWMA-shockTuned,"{""phi"": 0.01, ""amin"": 0.01, ""amax"": 1.0}",0.001931448167145933
+AdaptiveEWMA-shockTuned,"{""phi"": 0.01, ""amin"": 0.03, ""amax"": 0.3}",0.0019265654995995131
+AdaptiveEWMA-shockTuned,"{""phi"": 0.01, ""amin"": 0.03, ""amax"": 1.0}",0.0019268402103151414
+AdaptiveEWMA-shockTuned,"{""phi"": 0.03, ""amin"": 0.001, ""amax"": 0.3}",0.0019229494284283852
+AdaptiveEWMA-shockTuned,"{""phi"": 0.03, ""amin"": 0.001, ""amax"": 1.0}",0.0019276372427417072
+AdaptiveEWMA-shockTuned,"{""phi"": 0.03, ""amin"": 0.01, ""amax"": 0.3}",0.0019226877948578052
+AdaptiveEWMA-shockTuned,"{""phi"": 0.03, ""amin"": 0.01, ""amax"": 1.0}",0.0019274055462136842
+AdaptiveEWMA-shockTuned,"{""phi"": 0.03, ""amin"": 0.03, ""amax"": 0.3}",0.0019204539970225178
+AdaptiveEWMA-shockTuned,"{""phi"": 0.03, ""amin"": 0.03, ""amax"": 1.0}",0.0019251298107463117
+AdaptiveEWMA-shockTuned,"{""phi"": 0.1, ""amin"": 0.001, ""amax"": 0.3}",0.001948991685599674
+AdaptiveEWMA-shockTuned,"{""phi"": 0.1, ""amin"": 0.001, ""amax"": 1.0}",0.0019934063924040555
+AdaptiveEWMA-shockTuned,"{""phi"": 0.1, ""amin"": 0.01, ""amax"": 0.3}",0.0019488720942893785
+AdaptiveEWMA-shockTuned,"{""phi"": 0.1, ""amin"": 0.01, ""amax"": 1.0}",0.0019932257140042125
+AdaptiveEWMA-shockTuned,"{""phi"": 0.1, ""amin"": 0.03, ""amax"": 0.3}",0.0019480867791838114
+AdaptiveEWMA-shockTuned,"{""phi"": 0.1, ""amin"": 0.03, ""amax"": 1.0}",0.0019920073171864634
+AdaptiveEWMA-shockTuned,"{""phi"": 0.3, ""amin"": 0.001, ""amax"": 0.3}",0.00195547326050977
+AdaptiveEWMA-shockTuned,"{""phi"": 0.3, ""amin"": 0.001, ""amax"": 1.0}",0.0021471769695268306
+AdaptiveEWMA-shockTuned,"{""phi"": 0.3, ""amin"": 0.01, ""amax"": 0.3}",0.0019554019758913415
+AdaptiveEWMA-shockTuned,"{""phi"": 0.3, ""amin"": 0.01, ""amax"": 1.0}",0.0021471094086448535
+AdaptiveEWMA-shockTuned,"{""phi"": 0.3, ""amin"": 0.03, ""amax"": 0.3}",0.0019548909970471353
+AdaptiveEWMA-shockTuned,"{""phi"": 0.3, ""amin"": 0.03, ""amax"": 1.0}",0.0021464606382030527

@@ -1,0 +1,80 @@
+{
+ "written_before_test": true,
+ "official_method": "TCN",
+ "reference": "EWMA (alpha tuned on stable validation only)",
+ "pass_rule": {
+  "a_stable": "On S0_stable (whole test period), TCN cost-MAE is lower than EWMA and the 95% paired block-bootstrap CI of (TCN MAE - EWMA MAE) is entirely below 0.",
+  "b_shocks": "On every shock scenario (B_shock_2x/4x/8x, C_drift, U1-U9), TCN is not significantly worse than EWMA: the 95% CI of (TCN MAE - EWMA MAE) is not entirely above 0 (ci_lo <= 0). Metric window: t0..end for B/U, whole test period for C_drift.",
+  "official": "The validation-selected TCN (no shock augmentation) decides the verdict. TCN-shockAug is reported only.",
+  "ci_missing": "If a CI cannot be computed, that comparison is inconclusive and the rule fails."
+ },
+ "fixed_lstm_cfg": {
+  "cell": "LSTM",
+  "hidden": 16,
+  "L": 50,
+  "lr": 0.001,
+  "head": "direct"
+ },
+ "tcn_grid": {
+  "channels": [
+   16,
+   32
+  ],
+  "window": [
+   20,
+   50
+  ],
+  "lr": [
+   0.001,
+   0.0001
+  ],
+  "head": "direct",
+  "kernel": 3,
+  "selected_on": "stable validation cost-MAE"
+ },
+ "selected_tcn": {
+  "channels": 16,
+  "seq": 20,
+  "lr": 0.001,
+  "head": "direct",
+  "dilations": [
+   1,
+   2,
+   4,
+   8
+  ],
+  "receptive_field": 31,
+  "kernel": 3,
+  "val_cost_mae": 0.0007053412304836531,
+  "params": 3297,
+  "epochs": 20
+ },
+ "selected_ewma": {
+  "a": 0.1
+ },
+ "seed": 707,
+ "split": [
+  0.7,
+  0.15,
+  0.15
+ ],
+ "mode": "MAIN",
+ "n_rows": 1000000,
+ "price_note": "ESTIMATED cost = tokens x OpenAI 2023 public list price (gpt-3.5-turbo 0.0015/0.002, gpt-4-8k 0.03/0.06 USD per 1K in/out)",
+ "scenarios": [
+  "S0_stable",
+  "B_shock_2x",
+  "B_shock_4x",
+  "B_shock_8x",
+  "C_drift",
+  "U1_cut_0.5x",
+  "U2_cut_0.25x",
+  "U3_jump_16x",
+  "U4_cut_0.1x",
+  "U5_revert_4x",
+  "U6_gpt4only_4x",
+  "U7_chatgptonly_4x",
+  "U8_ramp_up_8x",
+  "U9_ramp_down_0.25x"
+ ]
+}

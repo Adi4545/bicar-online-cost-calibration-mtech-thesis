@@ -1,0 +1,11 @@
+PRE-REGISTRATION (written after validation selection, before test)
+MODE=MAIN  N=1000000  seed=707
+ESTIMATED cost = tokens x OpenAI 2023 public list price (gpt-3.5-turbo 0.0015/0.002, gpt-4-8k 0.03/0.06 USD per 1K in/out)
+Official method: TCN  selected={'channels': 16, 'seq': 20, 'lr': 0.001, 'head': 'direct', 'dilations': [1, 2, 4, 8], 'receptive_field': 31, 'kernel': 3, 'val_cost_mae': 0.0007053412304836531, 'params': 3297, 'epochs': 20}
+EWMA (reference) alpha={'a': 0.1}
+LSTM (baseline, not re-tuned): {'cell': 'LSTM', 'hidden': 16, 'L': 50, 'lr': 0.001, 'head': 'direct'}
+Pass rule:
+  (a) On S0_stable (whole test period), TCN cost-MAE is lower than EWMA and the 95% paired block-bootstrap CI of (TCN MAE - EWMA MAE) is entirely below 0.
+  (b) On every shock scenario (B_shock_2x/4x/8x, C_drift, U1-U9), TCN is not significantly worse than EWMA: the 95% CI of (TCN MAE - EWMA MAE) is not entirely above 0 (ci_lo <= 0). Metric window: t0..end for B/U, whole test period for C_drift.
+  The validation-selected TCN (no shock augmentation) decides the verdict. TCN-shockAug is reported only.
+Scenarios: S0_stable, B_shock_2x, B_shock_4x, B_shock_8x, C_drift, U1_cut_0.5x, U2_cut_0.25x, U3_jump_16x, U4_cut_0.1x, U5_revert_4x, U6_gpt4only_4x, U7_chatgptonly_4x, U8_ramp_up_8x, U9_ramp_down_0.25x

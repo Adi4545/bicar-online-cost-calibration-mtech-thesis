@@ -1,0 +1,3 @@
+cell,hidden,seq,lr,head,no_cur,aug,val_cost_mae,epochs,train_sec,params,peak_gpu_mb,rss_delta_mb,tag
+LSTM,16,50,0.001,direct,False,False,0.0006842318362837973,20,219.0,2145,,32.1,LSTM
+LSTM,16,50,0.001,direct,False,True,0.0008572550610189198,15,168.8,2145,,29.1,LSTM-aug

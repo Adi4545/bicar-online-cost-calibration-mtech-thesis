@@ -1,0 +1,28 @@
+{
+ "perturb_NoCalib": 0.0,
+ "perturb_EWMA": 0.0,
+ "perturb_LogEWMA": 0.0,
+ "perturb_AdaptiveEWMA": 0.0,
+ "perturb_MovingAvg": 0.0,
+ "perturb_LSTM": 0.0,
+ "perturb_LSTM-shockAug": 0.0,
+ "perturb_TCN": 0.0,
+ "perturb_TCN-shockAug": 0.0,
+ "leakage_free": true,
+ "ewma_reimpl_maxabs": 0.0,
+ "logewma_reimpl_maxabs": 0.0,
+ "tcn_one_by_one_vs_batched_maxabs": 1.1920928955078125e-07,
+ "models_frozen": true,
+ "preregistration_present": true,
+ "aug_spec": {
+  "prob_shock": 0.5,
+  "log_multiplier": "Uniform(ln 0.25, ln 10)",
+  "multiplier_range": [
+   0.25,
+   10.0
+  ],
+  "shape": "single step at j0 ~ UniformInt{0..L}; history[j>=j0] and target shifted by ln s",
+  "per": "each training sequence (one model's history)",
+  "applies_to": "training only"
+ }
+}

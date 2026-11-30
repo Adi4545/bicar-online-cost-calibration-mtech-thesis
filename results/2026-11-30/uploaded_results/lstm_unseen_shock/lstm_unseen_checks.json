@@ -1,0 +1,21 @@
+{
+ "perturb_LSTM": 4.76837158203125e-07,
+ "perturb_LSTM-shockAug": 1.430511474609375e-06,
+ "perturb_LogEWMA": 0.0,
+ "perturb_EWMA": 0.0,
+ "perturb_MovingAvg": 0.0,
+ "perturb_AdaptiveEWMA": 0.0,
+ "leakage_free": true,
+ "R_step8x_shockAug_vs_LogEWMA_pct": -25.59,
+ "aug_spec": {
+  "prob_shock": 0.5,
+  "log_multiplier": "Uniform(ln 0.25, ln 10)",
+  "multiplier_range": [
+   0.25,
+   10.0
+  ],
+  "shape": "single step at j0 ~ UniformInt{0..L}; history[j>=j0] and target shifted by ln s",
+  "per": "each training sequence (one model's history)",
+  "applies_to": "training only"
+ }
+}
