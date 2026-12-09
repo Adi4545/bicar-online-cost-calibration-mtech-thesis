@@ -1,0 +1,62 @@
+{
+ "ActiveHike5x_HardStop|EWMA-PM_HS": {
+  "committed_q_pp": 61.817,
+  "rerun_q_pp": 61.313,
+  "committed_compl": 96.33,
+  "rerun_compl": 95.85
+ },
+ "ActiveHike5x_HardStop|None_Tuned_HS": {
+  "committed_q_pp": 59.606,
+  "rerun_q_pp": 60.177,
+  "committed_compl": 88.86,
+  "rerun_compl": 90.4
+ },
+ "ActiveHike5x_HardStop|RepairedGuard_TrainP99_HS": {
+  "committed_q_pp": 62.257,
+  "rerun_q_pp": 61.687,
+  "committed_compl": 97.18,
+  "rerun_compl": 96.35
+ },
+ "ActiveHike5x_HardStop|TariffInformed_HS": {
+  "committed_q_pp": 61.831,
+  "rerun_q_pp": 61.513,
+  "committed_compl": 96.35,
+  "rerun_compl": 96.34
+ },
+ "ActiveHike5x_HardStop|TrueC_ORACLE_HS": {
+  "committed_q_pp": 66.562,
+  "rerun_q_pp": 65.954,
+  "committed_compl": 98.81,
+  "rerun_compl": 98.89
+ },
+ "LODO_Stationary_HardStop|EWMA-PM_HS": {
+  "committed_q_pp": 63.62,
+  "rerun_q_pp": 63.665,
+  "committed_compl": 97.37,
+  "rerun_compl": 97.2
+ },
+ "LODO_Stationary_HardStop|None_Tuned_HS": {
+  "committed_q_pp": 63.589,
+  "rerun_q_pp": 63.194,
+  "committed_compl": 97.06,
+  "rerun_compl": 97.31
+ },
+ "LODO_Stationary_HardStop|RepairedGuard_TrainP99_HS": {
+  "committed_q_pp": 64.305,
+  "rerun_q_pp": 64.584,
+  "committed_compl": 98.92,
+  "rerun_compl": 98.96
+ },
+ "LODO_Stationary_HardStop|TariffInformed_HS": {
+  "committed_q_pp": 63.561,
+  "rerun_q_pp": 63.157,
+  "committed_compl": 97.13,
+  "rerun_compl": 97.18
+ },
+ "LODO_Stationary_HardStop|TrueC_ORACLE_HS": {
+  "committed_q_pp": 66.63,
+  "rerun_q_pp": 66.031,
+  "committed_compl": 99.25,
+  "rerun_compl": 99.12
+ }
+}

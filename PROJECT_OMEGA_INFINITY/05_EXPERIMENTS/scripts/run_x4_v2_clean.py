@@ -39,7 +39,10 @@ from fresh_exp_common import (
 )
 from stats_repaired import monotone_frontier
 
-OUT_DIR = ROOT / "PROJECT_OMEGA_INFINITY" / "05_EXPERIMENTS" / "results"
+import os
+# Output dir is configurable so reruns never overwrite committed results (BICAR_OUT_DIR).
+from pathlib import Path as _P
+OUT_DIR = _P(os.environ["BICAR_OUT_DIR"]) if os.environ.get("BICAR_OUT_DIR") else ROOT / "PROJECT_OMEGA_INFINITY" / "05_EXPERIMENTS" / "results"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 SEEDS = [404, 505, 606]

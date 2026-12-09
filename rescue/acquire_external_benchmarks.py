@@ -7,7 +7,9 @@
    -> Extracts wide N x 20 base-LLM matrix (prompt, domain, score__, cost__, in_tok__, out_tok__,
       p_in__, p_out__), verifies zero prompt overlap with SPROUT-o3mini & RouterBench-0shot,
       and falls back to Wikit/RoutingCompendium (32.76 MB) only if upstream shard lacks complete rows.
-3. Updates state/dataset_registry.json and verifies all checksums via download_verify.py.
+3. Writes observed metadata to state/dataset_registry.local.json (or, only with
+   --update-registry, to the committed state/dataset_registry.json) and verifies local
+   files against the COMMITTED registry.
 """
 from __future__ import annotations
 
@@ -217,14 +219,25 @@ def acquire_fusionbench_raw() -> Dict[str, Any]:
 
 
 def main() -> None:
-    reg_path = STATE_DIR / "dataset_registry.json"
-    reg = json.loads(reg_path.read_text(encoding="utf-8"))
+    import argparse
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--update-registry", action="store_true",
+                    help="explicitly overwrite the committed state/dataset_registry.json "
+                         "(default: write observed metadata to state/dataset_registry.local.json)")
+    args = ap.parse_args()
+    sys.path.insert(0, str(ROOT / "data" / "acquisition"))
+    from registry_tools import (COMMITTED_REGISTRY, load_committed_copy, print_report,  # noqa: E402
+                                save_observed_registry, verify_against_registry)
+    # Review fix 2026-12-09: mutate a COPY of the committed registry; the committed file is
+    # only overwritten with --update-registry, then local files are verified against it.
+    reg = load_committed_copy()
     acquire_autobench_extra(reg)
     fb_info = acquire_fusionbench_raw()
     reg["datasets"]["fusionbench"] = fb_info
     reg["updated_at"] = dt.datetime.now().astimezone().isoformat(timespec="seconds")
-    reg_path.write_text(json.dumps(reg, indent=2), encoding="utf-8")
-    print("[REGISTRY] Updated state/dataset_registry.json", flush=True)
+    target = save_observed_registry(reg, update_committed=args.update_registry)
+    print(f"[REGISTRY] Observed metadata written to {target.relative_to(ROOT)}", flush=True)
+    print_report(verify_against_registry(COMMITTED_REGISTRY, ROOT))
 
 
 if __name__ == "__main__":

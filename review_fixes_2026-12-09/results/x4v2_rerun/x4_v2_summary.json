@@ -1,0 +1,1936 @@
+{
+  "prereg_amendment_commit": "110746062f474f51468ee0041959aaec8ff9afe7",
+  "elapsed_s": 825.22,
+  "n_curve_rows": 11700,
+  "scope": "soft_budget_matched_spend_x4_v2_ex_ante_target_budgets",
+  "regimes": {
+    "LODO_Stationary": {
+      "counterfactual": false,
+      "E1_ExtraTrees_vs_BestSimple": {
+        "n_clusters": 14,
+        "n_families": 2,
+        "mean_pp": 1.8593,
+        "median_pp": 0.4074,
+        "sd_pp": 3.3079,
+        "ci95": [
+          0.3413,
+          3.5743
+        ],
+        "wins": 9,
+        "sign_p": 0.4239501953125,
+        "wilcoxon_p": 0.118896484375,
+        "tost_margin_pp": 0.25,
+        "tost_p": 0.9540939068389253,
+        "equivalent_at_005": false,
+        "family_means_pp": {
+          "LLMRouterBench-Untouched20": 1.8679,
+          "xRouteBench-Generic": 1.8528
+        },
+        "lofo_range": [
+          1.8528,
+          1.8679
+        ],
+        "tost_p_020": 0.958415996323185,
+        "tost_p_030": 0.9493726816188668,
+        "clusters": {
+          "LLMRouterBench-Untouched20|bbh": 7.0092,
+          "LLMRouterBench-Untouched20|emorynlp": -0.2168,
+          "LLMRouterBench-Untouched20|kandk": -0.5729,
+          "LLMRouterBench-Untouched20|korbench": 4.7764,
+          "LLMRouterBench-Untouched20|medqa": -1.6864,
+          "LLMRouterBench-Untouched20|meld": 1.8979,
+          "xRouteBench-Generic|arc_challenge": 0.5376,
+          "xRouteBench-Generic|boolq": 0.3894,
+          "xRouteBench-Generic|commonsense_qa": -0.1385,
+          "xRouteBench-Generic|hellaswag": 0.3629,
+          "xRouteBench-Generic|mbpp": 9.5163,
+          "xRouteBench-Generic|mmlu": -0.7428,
+          "xRouteBench-Generic|openbook_qa": 4.472,
+          "xRouteBench-Generic|squad": 0.4253
+        },
+        "eq_qual_savings_median_pct": -1.46,
+        "eq_qual_coverage_median_pct": 69.2
+      },
+      "E2_ValTuned_vs_PDBase002": {
+        "n_clusters": 14,
+        "n_families": 2,
+        "mean_pp": -0.0791,
+        "median_pp": -0.1482,
+        "sd_pp": 0.6445,
+        "ci95": [
+          -0.3823,
+          0.2647
+        ],
+        "wins": 7,
+        "sign_p": 1.0,
+        "wilcoxon_p": 0.625732421875,
+        "tost_margin_pp": 0.25,
+        "tost_p": 0.1696445620898909,
+        "equivalent_at_005": false,
+        "family_means_pp": {
+          "LLMRouterBench-Untouched20": 0.1832,
+          "xRouteBench-Generic": -0.2759
+        },
+        "lofo_range": [
+          -0.2759,
+          0.1832
+        ],
+        "tost_p_020": 0.2476077962808579,
+        "tost_p_030": 0.11106190450817527,
+        "clusters": {
+          "LLMRouterBench-Untouched20|bbh": -0.7442,
+          "LLMRouterBench-Untouched20|emorynlp": -0.4808,
+          "LLMRouterBench-Untouched20|kandk": 1.3911,
+          "LLMRouterBench-Untouched20|korbench": 0.7414,
+          "LLMRouterBench-Untouched20|medqa": 0.4889,
+          "LLMRouterBench-Untouched20|meld": -0.2972,
+          "xRouteBench-Generic|arc_challenge": 0.1121,
+          "xRouteBench-Generic|boolq": -0.4023,
+          "xRouteBench-Generic|commonsense_qa": 0.1434,
+          "xRouteBench-Generic|hellaswag": -0.5864,
+          "xRouteBench-Generic|mbpp": -1.0883,
+          "xRouteBench-Generic|mmlu": -0.4076,
+          "xRouteBench-Generic|openbook_qa": 0.0008,
+          "xRouteBench-Generic|squad": 0.0212
+        },
+        "eq_qual_savings_median_pct": -1.38,
+        "eq_qual_coverage_median_pct": 87.9
+      },
+      "E3_EWMA_vs_None": {
+        "n_clusters": 14,
+        "n_families": 2,
+        "mean_pp": 0.3283,
+        "median_pp": 0.0394,
+        "sd_pp": 0.7954,
+        "ci95": [
+          -0.0316,
+          0.752
+        ],
+        "wins": 7,
+        "sign_p": 1.0,
+        "wilcoxon_p": 0.2957763671875,
+        "tost_margin_pp": 0.25,
+        "tost_p": 0.6407575838613786,
+        "equivalent_at_005": false,
+        "family_means_pp": {
+          "LLMRouterBench-Untouched20": 0.9609,
+          "xRouteBench-Generic": -0.1461
+        },
+        "lofo_range": [
+          -0.1461,
+          0.9609
+        ],
+        "tost_p_020": 0.7217646940102298,
+        "tost_p_030": 0.5519684169761185,
+        "clusters": {
+          "LLMRouterBench-Untouched20|bbh": 1.4656,
+          "LLMRouterBench-Untouched20|emorynlp": -0.0868,
+          "LLMRouterBench-Untouched20|kandk": 0.6443,
+          "LLMRouterBench-Untouched20|korbench": 2.3094,
+          "LLMRouterBench-Untouched20|medqa": 0.7551,
+          "LLMRouterBench-Untouched20|meld": 0.6776,
+          "xRouteBench-Generic|arc_challenge": -0.0745,
+          "xRouteBench-Generic|boolq": -0.0943,
+          "xRouteBench-Generic|commonsense_qa": 0.1477,
+          "xRouteBench-Generic|hellaswag": -0.049,
+          "xRouteBench-Generic|mbpp": -0.7557,
+          "xRouteBench-Generic|mmlu": 0.1082,
+          "xRouteBench-Generic|openbook_qa": -0.0294,
+          "xRouteBench-Generic|squad": -0.4217
+        },
+        "eq_qual_savings_median_pct": 4.1,
+        "eq_qual_coverage_median_pct": 85.7
+      },
+      "E3_BiCaR_Shared_vs_None": {
+        "n_clusters": 14,
+        "n_families": 2,
+        "mean_pp": 0.4188,
+        "median_pp": 0.0141,
+        "sd_pp": 1.5246,
+        "ci95": [
+          -0.1275,
+          1.2742
+        ],
+        "wins": 8,
+        "sign_p": 0.79052734375,
+        "wilcoxon_p": 0.463134765625,
+        "tost_margin_pp": 0.25,
+        "tost_p": 0.6573159835123077,
+        "equivalent_at_005": false,
+        "family_means_pp": {
+          "LLMRouterBench-Untouched20": 1.0795,
+          "xRouteBench-Generic": -0.0767
+        },
+        "lofo_range": [
+          -0.0767,
+          1.0795
+        ],
+        "tost_p_020": 0.6998537244629419,
+        "tost_p_030": 0.6124206005593354,
+        "clusters": {
+          "LLMRouterBench-Untouched20|bbh": 0.9266,
+          "LLMRouterBench-Untouched20|emorynlp": 0.1866,
+          "LLMRouterBench-Untouched20|kandk": -0.8636,
+          "LLMRouterBench-Untouched20|korbench": 5.5244,
+          "LLMRouterBench-Untouched20|medqa": 0.4611,
+          "LLMRouterBench-Untouched20|meld": 0.2419,
+          "xRouteBench-Generic|arc_challenge": -0.0768,
+          "xRouteBench-Generic|boolq": -0.1149,
+          "xRouteBench-Generic|commonsense_qa": -0.0619,
+          "xRouteBench-Generic|hellaswag": 0.0025,
+          "xRouteBench-Generic|mbpp": 0.1158,
+          "xRouteBench-Generic|mmlu": 0.0257,
+          "xRouteBench-Generic|openbook_qa": -0.0532,
+          "xRouteBench-Generic|squad": -0.4504
+        },
+        "eq_qual_savings_median_pct": -0.02,
+        "eq_qual_coverage_median_pct": 93.1
+      },
+      "E4_Predictor_minus_Controller": {
+        "n_clusters": 14,
+        "n_families": 2,
+        "mean_pp": 1.9384,
+        "median_pp": 0.6086,
+        "sd_pp": 3.6351,
+        "ci95": [
+          0.2458,
+          3.8638
+        ],
+        "wins": 10,
+        "sign_p": 0.1795654296875,
+        "wilcoxon_p": 0.0579833984375,
+        "tost_margin_pp": 0.25,
+        "tost_p": 0.947076439581384,
+        "equivalent_at_005": false,
+        "family_means_pp": {
+          "LLMRouterBench-Untouched20": 1.6847,
+          "xRouteBench-Generic": 2.1287
+        },
+        "lofo_range": [
+          1.6847,
+          2.1287
+        ],
+        "clusters": {
+          "LLMRouterBench-Untouched20|bbh": 7.7534,
+          "LLMRouterBench-Untouched20|emorynlp": 0.264,
+          "LLMRouterBench-Untouched20|kandk": -1.964,
+          "LLMRouterBench-Untouched20|korbench": 4.035,
+          "LLMRouterBench-Untouched20|medqa": -2.1753,
+          "LLMRouterBench-Untouched20|meld": 2.1951,
+          "xRouteBench-Generic|arc_challenge": 0.4255,
+          "xRouteBench-Generic|boolq": 0.7917,
+          "xRouteBench-Generic|commonsense_qa": -0.2819,
+          "xRouteBench-Generic|hellaswag": 0.9493,
+          "xRouteBench-Generic|mbpp": 10.6046,
+          "xRouteBench-Generic|mmlu": -0.3352,
+          "xRouteBench-Generic|openbook_qa": 4.4712,
+          "xRouteBench-Generic|squad": 0.4041
+        }
+      },
+      "TariffInformed_vs_EWMA": {
+        "n_clusters": 14,
+        "n_families": 2,
+        "mean_pp": -0.4249,
+        "median_pp": -0.1065,
+        "sd_pp": 0.9484,
+        "ci95": [
+          -0.9289,
+          0.0219
+        ],
+        "wins": 4,
+        "sign_p": 0.1795654296875,
+        "wilcoxon_p": 0.0784912109375,
+        "tost_margin_pp": 0.25,
+        "tost_p": 0.7488016954607573,
+        "equivalent_at_005": false,
+        "family_means_pp": {
+          "LLMRouterBench-Untouched20": -1.1522,
+          "xRouteBench-Generic": 0.1206
+        },
+        "lofo_range": [
+          -1.1522,
+          0.1206
+        ],
+        "tost_p_020": 0.8044395614299912,
+        "tost_p_030": 0.6847554993937467,
+        "clusters": {
+          "LLMRouterBench-Untouched20|bbh": -1.9982,
+          "LLMRouterBench-Untouched20|emorynlp": -0.1103,
+          "LLMRouterBench-Untouched20|kandk": -0.4678,
+          "LLMRouterBench-Untouched20|korbench": -2.684,
+          "LLMRouterBench-Untouched20|medqa": -1.0792,
+          "LLMRouterBench-Untouched20|meld": -0.5734,
+          "xRouteBench-Generic|arc_challenge": 0.0455,
+          "xRouteBench-Generic|boolq": 0.2433,
+          "xRouteBench-Generic|commonsense_qa": -0.1026,
+          "xRouteBench-Generic|hellaswag": -0.0324,
+          "xRouteBench-Generic|mbpp": 1.0645,
+          "xRouteBench-Generic|mmlu": -0.2785,
+          "xRouteBench-Generic|openbook_qa": 0.1014,
+          "xRouteBench-Generic|squad": -0.0766
+        },
+        "eq_qual_savings_median_pct": -6.13,
+        "eq_qual_coverage_median_pct": 89.0
+      },
+      "TrueC_ORACLE_vs_TariffInformed": {
+        "n_clusters": 14,
+        "n_families": 2,
+        "mean_pp": 2.6406,
+        "median_pp": 0.3356,
+        "sd_pp": 5.2676,
+        "ci95": [
+          0.1721,
+          5.5324
+        ],
+        "wins": 11,
+        "sign_p": 0.057373046875,
+        "wilcoxon_p": 0.0166015625,
+        "tost_margin_pp": 0.25,
+        "tost_p": 0.943357023151511,
+        "equivalent_at_005": false,
+        "family_means_pp": {
+          "LLMRouterBench-Untouched20": 6.6043,
+          "xRouteBench-Generic": -0.3322
+        },
+        "lofo_range": [
+          -0.3322,
+          6.6043
+        ],
+        "tost_p_020": 0.9466869486329844,
+        "tost_p_030": 0.9398453156740787,
+        "clusters": {
+          "LLMRouterBench-Untouched20|bbh": 8.8266,
+          "LLMRouterBench-Untouched20|emorynlp": 0.3119,
+          "LLMRouterBench-Untouched20|kandk": 7.4365,
+          "LLMRouterBench-Untouched20|korbench": 15.887,
+          "LLMRouterBench-Untouched20|medqa": 7.2624,
+          "LLMRouterBench-Untouched20|meld": -0.0984,
+          "xRouteBench-Generic|arc_challenge": -0.0287,
+          "xRouteBench-Generic|boolq": 0.0079,
+          "xRouteBench-Generic|commonsense_qa": 0.2608,
+          "xRouteBench-Generic|hellaswag": 0.3593,
+          "xRouteBench-Generic|mbpp": -4.3806,
+          "xRouteBench-Generic|mmlu": 0.3733,
+          "xRouteBench-Generic|openbook_qa": 0.189,
+          "xRouteBench-Generic|squad": 0.5612
+        },
+        "eq_qual_savings_median_pct": 14.75,
+        "eq_qual_coverage_median_pct": 75.0
+      },
+      "ExtraTrees_vs_Random2ModelMix_Paced": {
+        "n_clusters": 14,
+        "n_families": 2,
+        "mean_pp": 1.9811,
+        "median_pp": 1.4956,
+        "sd_pp": 2.8998,
+        "ci95": [
+          0.6218,
+          3.5442
+        ],
+        "wins": 10,
+        "sign_p": 0.1795654296875,
+        "wilcoxon_p": 0.020263671875,
+        "tost_margin_pp": 0.25,
+        "tost_p": 0.9781474525402053,
+        "equivalent_at_005": false,
+        "family_means_pp": {
+          "LLMRouterBench-Untouched20": -0.1399,
+          "xRouteBench-Generic": 3.5718
+        },
+        "lofo_range": [
+          -0.1399,
+          3.5718
+        ],
+        "tost_p_020": 0.9806051372582264,
+        "tost_p_030": 0.9753981439184685,
+        "clusters": {
+          "LLMRouterBench-Untouched20|bbh": 0.451,
+          "LLMRouterBench-Untouched20|emorynlp": -1.19,
+          "LLMRouterBench-Untouched20|kandk": 1.4865,
+          "LLMRouterBench-Untouched20|korbench": -0.3091,
+          "LLMRouterBench-Untouched20|medqa": -0.2412,
+          "LLMRouterBench-Untouched20|meld": -1.0363,
+          "xRouteBench-Generic|arc_challenge": 1.5048,
+          "xRouteBench-Generic|boolq": 0.1149,
+          "xRouteBench-Generic|commonsense_qa": 5.6799,
+          "xRouteBench-Generic|hellaswag": 6.642,
+          "xRouteBench-Generic|mbpp": 8.1286,
+          "xRouteBench-Generic|mmlu": 2.5884,
+          "xRouteBench-Generic|openbook_qa": 1.7279,
+          "xRouteBench-Generic|squad": 2.1877
+        },
+        "eq_qual_savings_median_pct": 7.51,
+        "eq_qual_coverage_median_pct": 64.7
+      },
+      "ExtraTrees_vs_HistGBR": {
+        "n_clusters": 14,
+        "n_families": 2,
+        "mean_pp": 2.4455,
+        "median_pp": 1.63,
+        "sd_pp": 2.8206,
+        "ci95": [
+          1.2368,
+          3.993
+        ],
+        "wins": 13,
+        "sign_p": 0.0018310546875,
+        "wilcoxon_p": 0.0003662109375,
+        "tost_margin_pp": 0.25,
+        "tost_p": 0.9939430002283952,
+        "equivalent_at_005": false,
+        "family_means_pp": {
+          "LLMRouterBench-Untouched20": 2.4828,
+          "xRouteBench-Generic": 2.4175
+        },
+        "lofo_range": [
+          2.4175,
+          2.4828
+        ],
+        "tost_p_020": 0.994667723137588,
+        "tost_p_030": 0.9931210573040552,
+        "clusters": {
+          "LLMRouterBench-Untouched20|bbh": 3.4376,
+          "LLMRouterBench-Untouched20|emorynlp": 0.9402,
+          "LLMRouterBench-Untouched20|kandk": 3.3852,
+          "LLMRouterBench-Untouched20|korbench": 4.3824,
+          "LLMRouterBench-Untouched20|medqa": 1.6751,
+          "LLMRouterBench-Untouched20|meld": 1.0765,
+          "xRouteBench-Generic|arc_challenge": 0.8545,
+          "xRouteBench-Generic|boolq": 1.585,
+          "xRouteBench-Generic|commonsense_qa": 0.297,
+          "xRouteBench-Generic|hellaswag": -0.4331,
+          "xRouteBench-Generic|mbpp": 11.055,
+          "xRouteBench-Generic|mmlu": 2.8062,
+          "xRouteBench-Generic|openbook_qa": 2.3529,
+          "xRouteBench-Generic|squad": 0.8227
+        },
+        "eq_qual_savings_median_pct": 23.71,
+        "eq_qual_coverage_median_pct": 67.4
+      },
+      "ExtraTrees_vs_Ridge": {
+        "n_clusters": 14,
+        "n_families": 2,
+        "mean_pp": 1.8593,
+        "median_pp": 0.4074,
+        "sd_pp": 3.3079,
+        "ci95": [
+          0.3413,
+          3.5743
+        ],
+        "wins": 9,
+        "sign_p": 0.4239501953125,
+        "wilcoxon_p": 0.118896484375,
+        "tost_margin_pp": 0.25,
+        "tost_p": 0.9540939068389253,
+        "equivalent_at_005": false,
+        "family_means_pp": {
+          "LLMRouterBench-Untouched20": 1.8679,
+          "xRouteBench-Generic": 1.8528
+        },
+        "lofo_range": [
+          1.8528,
+          1.8679
+        ],
+        "tost_p_020": 0.958415996323185,
+        "tost_p_030": 0.9493726816188668,
+        "clusters": {
+          "LLMRouterBench-Untouched20|bbh": 7.0092,
+          "LLMRouterBench-Untouched20|emorynlp": -0.2168,
+          "LLMRouterBench-Untouched20|kandk": -0.5729,
+          "LLMRouterBench-Untouched20|korbench": 4.7764,
+          "LLMRouterBench-Untouched20|medqa": -1.6864,
+          "LLMRouterBench-Untouched20|meld": 1.8979,
+          "xRouteBench-Generic|arc_challenge": 0.5376,
+          "xRouteBench-Generic|boolq": 0.3894,
+          "xRouteBench-Generic|commonsense_qa": -0.1385,
+          "xRouteBench-Generic|hellaswag": 0.3629,
+          "xRouteBench-Generic|mbpp": 9.5163,
+          "xRouteBench-Generic|mmlu": -0.7428,
+          "xRouteBench-Generic|openbook_qa": 4.472,
+          "xRouteBench-Generic|squad": 0.4253
+        },
+        "eq_qual_savings_median_pct": -1.46,
+        "eq_qual_coverage_median_pct": 69.2
+      },
+      "ExtraTrees_vs_StaticLambda": {
+        "n_clusters": 12,
+        "n_families": 2,
+        "mean_pp": -0.4115,
+        "median_pp": -0.5131,
+        "sd_pp": 0.8077,
+        "ci95": [
+          -0.8862,
+          -0.0157
+        ],
+        "wins": 4,
+        "sign_p": 0.3876953125,
+        "wilcoxon_p": 0.06396484375,
+        "tost_margin_pp": 0.25,
+        "tost_p": 0.7485620617190899,
+        "equivalent_at_005": false,
+        "family_means_pp": {
+          "LLMRouterBench-Untouched20": -0.5494,
+          "xRouteBench-Generic": -0.3426
+        },
+        "lofo_range": [
+          -0.5494,
+          -0.3426
+        ],
+        "tost_p_020": 0.808104020406196,
+        "tost_p_030": 0.6790788886211896,
+        "clusters": {
+          "LLMRouterBench-Untouched20|bbh": -2.501,
+          "LLMRouterBench-Untouched20|kandk": 0.5536,
+          "LLMRouterBench-Untouched20|korbench": -0.7761,
+          "LLMRouterBench-Untouched20|medqa": 0.5259,
+          "xRouteBench-Generic|arc_challenge": -0.2533,
+          "xRouteBench-Generic|boolq": -0.5466,
+          "xRouteBench-Generic|commonsense_qa": -0.5728,
+          "xRouteBench-Generic|hellaswag": 0.2028,
+          "xRouteBench-Generic|mbpp": -0.6071,
+          "xRouteBench-Generic|mmlu": -0.6425,
+          "xRouteBench-Generic|openbook_qa": 0.1585,
+          "xRouteBench-Generic|squad": -0.4796
+        },
+        "eq_qual_savings_median_pct": -23.62,
+        "eq_qual_coverage_median_pct": 96.6
+      },
+      "safety": {
+        "ExtraTrees|PD_Base002|None": {
+          "n": 225,
+          "mean_br": 0.872,
+          "overrun_gt_105_rate": 0.0533,
+          "max_trace_br": 1.7092,
+          "fallback_rate": 0.0204
+        },
+        "ExtraTrees|ValTuned|None": {
+          "n": 225,
+          "mean_br": 0.9096,
+          "overrun_gt_105_rate": 0.0667,
+          "max_trace_br": 1.2311,
+          "fallback_rate": 0.0382
+        },
+        "ExtraTrees|ValTuned|EWMA-PM": {
+          "n": 225,
+          "mean_br": 0.905,
+          "overrun_gt_105_rate": 0.0533,
+          "max_trace_br": 1.3859,
+          "fallback_rate": 0.034
+        },
+        "ExtraTrees|ValTuned|BiCaR-Shared": {
+          "n": 225,
+          "mean_br": 0.9056,
+          "overrun_gt_105_rate": 0.0622,
+          "max_trace_br": 1.2366,
+          "fallback_rate": 0.0377
+        },
+        "ExtraTrees|ValTuned|TariffInformed": {
+          "n": 225,
+          "mean_br": 0.915,
+          "overrun_gt_105_rate": 0.1111,
+          "max_trace_br": 1.2511,
+          "fallback_rate": 0.039
+        },
+        "ExtraTrees|StaticLambda|None": {
+          "n": 225,
+          "mean_br": 1.1442,
+          "overrun_gt_105_rate": 0.3556,
+          "max_trace_br": 13.4022,
+          "fallback_rate": 0.0
+        },
+        "Random2ModelMix_Paced": {
+          "n": 225,
+          "mean_br": 0.8418,
+          "overrun_gt_105_rate": 0.1911,
+          "max_trace_br": 2.051,
+          "fallback_rate": 0.0
+        },
+        "OfflineLP_TrueCQ_Exact [ORACLE]": {
+          "n": 225,
+          "mean_br": 0.3315,
+          "overrun_gt_105_rate": 0.0,
+          "max_trace_br": 1.0,
+          "fallback_rate": 0.0
+        }
+      }
+    },
+    "LODO_TariffShift": {
+      "counterfactual": true,
+      "E1_ExtraTrees_vs_BestSimple": {
+        "n_clusters": 15,
+        "n_families": 2,
+        "mean_pp": 1.2348,
+        "median_pp": 0.3531,
+        "sd_pp": 4.913,
+        "ci95": [
+          -0.8068,
+          3.943
+        ],
+        "wins": 9,
+        "sign_p": 0.6072387695312499,
+        "wilcoxon_p": 0.42120361328125,
+        "tost_margin_pp": 0.25,
+        "tost_p": 0.7747647805959743,
+        "equivalent_at_005": false,
+        "family_means_pp": {
+          "LLMRouterBench-Untouched20": 0.4818,
+          "xRouteBench-Generic": 1.7368
+        },
+        "lofo_range": [
+          0.4818,
+          1.7368
+        ],
+        "tost_p_020": 0.785847168131163,
+        "tost_p_030": 0.7633285771807418,
+        "clusters": {
+          "LLMRouterBench-Untouched20|bbh": 0.3531,
+          "LLMRouterBench-Untouched20|emorynlp": 1.2631,
+          "LLMRouterBench-Untouched20|kandk": -1.0355,
+          "LLMRouterBench-Untouched20|korbench": 2.9212,
+          "LLMRouterBench-Untouched20|medqa": -0.9833,
+          "LLMRouterBench-Untouched20|meld": 0.3725,
+          "xRouteBench-Generic|arc_challenge": 0.8613,
+          "xRouteBench-Generic|boolq": 0.8621,
+          "xRouteBench-Generic|commonsense_qa": 0.1497,
+          "xRouteBench-Generic|gsm8k": -6.5517,
+          "xRouteBench-Generic|hellaswag": -0.0829,
+          "xRouteBench-Generic|mbpp": 16.4634,
+          "xRouteBench-Generic|mmlu": -0.0541,
+          "xRouteBench-Generic|openbook_qa": 5.5231,
+          "xRouteBench-Generic|squad": -1.54
+        },
+        "eq_qual_savings_median_pct": 1.96,
+        "eq_qual_coverage_median_pct": 90.2
+      },
+      "E2_ValTuned_vs_PDBase002": {
+        "n_clusters": 15,
+        "n_families": 2,
+        "mean_pp": 0.2692,
+        "median_pp": 0.2484,
+        "sd_pp": 0.6013,
+        "ci95": [
+          0.0154,
+          0.5952
+        ],
+        "wins": 11,
+        "sign_p": 0.057373046875,
+        "wilcoxon_p": 0.06403929052055472,
+        "tost_margin_pp": 0.25,
+        "tost_p": 0.54830382706721,
+        "equivalent_at_005": false,
+        "family_means_pp": {
+          "LLMRouterBench-Untouched20": 0.2274,
+          "xRouteBench-Generic": 0.297
+        },
+        "lofo_range": [
+          0.2274,
+          0.297
+        ],
+        "tost_p_020": 0.6686629945349645,
+        "tost_p_030": 0.42277500668251516,
+        "clusters": {
+          "LLMRouterBench-Untouched20|bbh": 0.573,
+          "LLMRouterBench-Untouched20|emorynlp": 0.2984,
+          "LLMRouterBench-Untouched20|kandk": 0.2755,
+          "LLMRouterBench-Untouched20|korbench": -0.0342,
+          "LLMRouterBench-Untouched20|medqa": 0.2484,
+          "LLMRouterBench-Untouched20|meld": 0.0035,
+          "xRouteBench-Generic|arc_challenge": 0.2899,
+          "xRouteBench-Generic|boolq": 0.4598,
+          "xRouteBench-Generic|commonsense_qa": 0.1826,
+          "xRouteBench-Generic|gsm8k": 0.0,
+          "xRouteBench-Generic|hellaswag": 0.1346,
+          "xRouteBench-Generic|mbpp": -0.5228,
+          "xRouteBench-Generic|mmlu": -0.5498,
+          "xRouteBench-Generic|openbook_qa": 0.6039,
+          "xRouteBench-Generic|squad": 2.0751
+        },
+        "eq_qual_savings_median_pct": 2.36,
+        "eq_qual_coverage_median_pct": 91.0
+      },
+      "E3_EWMA_vs_None": {
+        "n_clusters": 14,
+        "n_families": 2,
+        "mean_pp": 1.8373,
+        "median_pp": -0.42,
+        "sd_pp": 8.2078,
+        "ci95": [
+          -1.2713,
+          6.6353
+        ],
+        "wins": 5,
+        "sign_p": 0.4239501953125,
+        "wilcoxon_p": 0.3575439453125,
+        "tost_margin_pp": 0.25,
+        "tost_p": 0.7589391265648504,
+        "equivalent_at_005": false,
+        "family_means_pp": {
+          "LLMRouterBench-Untouched20": 5.4306,
+          "xRouteBench-Generic": -0.8576
+        },
+        "lofo_range": [
+          -0.8576,
+          5.4306
+        ],
+        "tost_p_020": 0.7656470570078338,
+        "tost_p_030": 0.7521156850054127,
+        "clusters": {
+          "LLMRouterBench-Untouched20|bbh": 9.8295,
+          "LLMRouterBench-Untouched20|emorynlp": -0.362,
+          "LLMRouterBench-Untouched20|kandk": 28.0628,
+          "LLMRouterBench-Untouched20|korbench": -2.9239,
+          "LLMRouterBench-Untouched20|medqa": -0.9762,
+          "LLMRouterBench-Untouched20|meld": -1.0465,
+          "xRouteBench-Generic|arc_challenge": -0.478,
+          "xRouteBench-Generic|boolq": -1.6092,
+          "xRouteBench-Generic|commonsense_qa": 0.139,
+          "xRouteBench-Generic|hellaswag": 0.0336,
+          "xRouteBench-Generic|mbpp": 0.9658,
+          "xRouteBench-Generic|mmlu": -0.7539,
+          "xRouteBench-Generic|openbook_qa": -0.2839,
+          "xRouteBench-Generic|squad": -4.8743
+        },
+        "eq_qual_savings_median_pct": -0.35,
+        "eq_qual_coverage_median_pct": 84.6
+      },
+      "E3_BiCaR_Shared_vs_None": {
+        "n_clusters": 15,
+        "n_families": 2,
+        "mean_pp": 0.1702,
+        "median_pp": -0.0905,
+        "sd_pp": 1.5756,
+        "ci95": [
+          -0.4095,
+          1.0037
+        ],
+        "wins": 4,
+        "sign_p": 0.1795654296875,
+        "wilcoxon_p": 0.3626859408352129,
+        "tost_margin_pp": 0.25,
+        "tost_p": 0.4236402640474807,
+        "equivalent_at_005": false,
+        "family_means_pp": {
+          "LLMRouterBench-Untouched20": 0.9206,
+          "xRouteBench-Generic": -0.3301
+        },
+        "lofo_range": [
+          -0.3301,
+          0.9206
+        ],
+        "tost_p_020": 0.4713082299483424,
+        "tost_p_030": 0.3771825108904005,
+        "clusters": {
+          "LLMRouterBench-Untouched20|bbh": 0.3584,
+          "LLMRouterBench-Untouched20|emorynlp": -0.1203,
+          "LLMRouterBench-Untouched20|kandk": -0.1014,
+          "LLMRouterBench-Untouched20|korbench": 5.6116,
+          "LLMRouterBench-Untouched20|medqa": -0.0324,
+          "LLMRouterBench-Untouched20|meld": -0.1922,
+          "xRouteBench-Generic|arc_challenge": -0.0905,
+          "xRouteBench-Generic|boolq": -0.5747,
+          "xRouteBench-Generic|commonsense_qa": -0.0678,
+          "xRouteBench-Generic|gsm8k": 0.0,
+          "xRouteBench-Generic|hellaswag": 0.202,
+          "xRouteBench-Generic|mbpp": -0.7175,
+          "xRouteBench-Generic|mmlu": 0.1534,
+          "xRouteBench-Generic|openbook_qa": -0.2952,
+          "xRouteBench-Generic|squad": -1.5806
+        },
+        "eq_qual_savings_median_pct": -0.43,
+        "eq_qual_coverage_median_pct": 82.8
+      },
+      "E4_Predictor_minus_Controller": {
+        "n_clusters": 15,
+        "n_families": 2,
+        "mean_pp": 0.9656,
+        "median_pp": 0.369,
+        "sd_pp": 5.1312,
+        "ci95": [
+          -1.1675,
+          3.7915
+        ],
+        "wins": 8,
+        "sign_p": 1.0,
+        "wilcoxon_p": 0.638671875,
+        "tost_margin_pp": 0.25,
+        "tost_p": 0.7012044885445993,
+        "equivalent_at_005": false,
+        "family_means_pp": {
+          "LLMRouterBench-Untouched20": 0.2544,
+          "xRouteBench-Generic": 1.4397
+        },
+        "lofo_range": [
+          0.2544,
+          1.4397
+        ],
+        "clusters": {
+          "LLMRouterBench-Untouched20|bbh": -0.2199,
+          "LLMRouterBench-Untouched20|emorynlp": 0.9647,
+          "LLMRouterBench-Untouched20|kandk": -1.311,
+          "LLMRouterBench-Untouched20|korbench": 2.9554,
+          "LLMRouterBench-Untouched20|medqa": -1.2317,
+          "LLMRouterBench-Untouched20|meld": 0.369,
+          "xRouteBench-Generic|arc_challenge": 0.5714,
+          "xRouteBench-Generic|boolq": 0.4023,
+          "xRouteBench-Generic|commonsense_qa": -0.0329,
+          "xRouteBench-Generic|gsm8k": -6.5517,
+          "xRouteBench-Generic|hellaswag": -0.2175,
+          "xRouteBench-Generic|mbpp": 16.9862,
+          "xRouteBench-Generic|mmlu": 0.4957,
+          "xRouteBench-Generic|openbook_qa": 4.9192,
+          "xRouteBench-Generic|squad": -3.6151
+        }
+      },
+      "TariffInformed_vs_EWMA": {
+        "n_clusters": 15,
+        "n_families": 2,
+        "mean_pp": -0.2715,
+        "median_pp": -0.0161,
+        "sd_pp": 4.8481,
+        "ci95": [
+          -2.8524,
+          1.8737
+        ],
+        "wins": 7,
+        "sign_p": 1.0,
+        "wilcoxon_p": 0.67877197265625,
+        "tost_margin_pp": 0.25,
+        "tost_p": 0.5067158216778131,
+        "equivalent_at_005": false,
+        "family_means_pp": {
+          "LLMRouterBench-Untouched20": -1.0415,
+          "xRouteBench-Generic": 0.2419
+        },
+        "lofo_range": [
+          -1.0415,
+          0.2419
+        ],
+        "tost_p_020": 0.5223564741332247,
+        "tost_p_030": 0.4910636959592667,
+        "clusters": {
+          "LLMRouterBench-Untouched20|bbh": -0.7355,
+          "LLMRouterBench-Untouched20|emorynlp": -1.1544,
+          "LLMRouterBench-Untouched20|kandk": -1.4123,
+          "LLMRouterBench-Untouched20|korbench": 11.0848,
+          "LLMRouterBench-Untouched20|medqa": -14.0158,
+          "LLMRouterBench-Untouched20|meld": -0.0161,
+          "xRouteBench-Generic|arc_challenge": 0.2005,
+          "xRouteBench-Generic|boolq": 0.6378,
+          "xRouteBench-Generic|commonsense_qa": -0.3073,
+          "xRouteBench-Generic|gsm8k": 0.1217,
+          "xRouteBench-Generic|hellaswag": -0.4009,
+          "xRouteBench-Generic|mbpp": 2.1186,
+          "xRouteBench-Generic|mmlu": 0.7662,
+          "xRouteBench-Generic|openbook_qa": 0.1232,
+          "xRouteBench-Generic|squad": -1.0825
+        },
+        "eq_qual_savings_median_pct": 2.51,
+        "eq_qual_coverage_median_pct": 82.7
+      },
+      "TrueC_ORACLE_vs_TariffInformed": {
+        "n_clusters": 15,
+        "n_families": 2,
+        "mean_pp": 5.9229,
+        "median_pp": 0.6893,
+        "sd_pp": 11.3021,
+        "ci95": [
+          1.2037,
+          12.4284
+        ],
+        "wins": 12,
+        "sign_p": 0.03515625,
+        "wilcoxon_p": 0.00262451171875,
+        "tost_margin_pp": 0.25,
+        "tost_p": 0.9638621843020488,
+        "equivalent_at_005": false,
+        "family_means_pp": {
+          "LLMRouterBench-Untouched20": 14.1598,
+          "xRouteBench-Generic": 0.4316
+        },
+        "lofo_range": [
+          0.4316,
+          14.1598
+        ],
+        "tost_p_020": 0.9649651665987763,
+        "tost_p_030": 0.9627277675472263,
+        "clusters": {
+          "LLMRouterBench-Untouched20|bbh": 5.3063,
+          "LLMRouterBench-Untouched20|emorynlp": 2.0802,
+          "LLMRouterBench-Untouched20|kandk": 37.2829,
+          "LLMRouterBench-Untouched20|korbench": 11.1122,
+          "LLMRouterBench-Untouched20|medqa": 27.5523,
+          "LLMRouterBench-Untouched20|meld": 1.625,
+          "xRouteBench-Generic|arc_challenge": 0.2962,
+          "xRouteBench-Generic|boolq": -0.3479,
+          "xRouteBench-Generic|commonsense_qa": 0.4267,
+          "xRouteBench-Generic|gsm8k": -0.3733,
+          "xRouteBench-Generic|hellaswag": 0.2616,
+          "xRouteBench-Generic|mbpp": 2.2968,
+          "xRouteBench-Generic|mmlu": 0.6893,
+          "xRouteBench-Generic|openbook_qa": -0.0302,
+          "xRouteBench-Generic|squad": 0.6653
+        },
+        "eq_qual_savings_median_pct": 7.72,
+        "eq_qual_coverage_median_pct": 94.9
+      },
+      "ExtraTrees_vs_Random2ModelMix_Paced": {
+        "n_clusters": 14,
+        "n_families": 2,
+        "mean_pp": 1.8673,
+        "median_pp": 0.2558,
+        "sd_pp": 4.3395,
+        "ci95": [
+          -0.0393,
+          4.3095
+        ],
+        "wins": 8,
+        "sign_p": 0.79052734375,
+        "wilcoxon_p": 0.267578125,
+        "tost_margin_pp": 0.25,
+        "tost_p": 0.9067268639193743,
+        "equivalent_at_005": false,
+        "family_means_pp": {
+          "LLMRouterBench-Untouched20": 0.3841,
+          "xRouteBench-Generic": 2.9797
+        },
+        "lofo_range": [
+          0.3841,
+          2.9797
+        ],
+        "tost_p_020": 0.9129086995228928,
+        "tost_p_030": 0.9001869427654176,
+        "clusters": {
+          "LLMRouterBench-Untouched20|bbh": 3.1292,
+          "LLMRouterBench-Untouched20|emorynlp": 0.3178,
+          "LLMRouterBench-Untouched20|kandk": 0.1939,
+          "LLMRouterBench-Untouched20|korbench": -0.6273,
+          "LLMRouterBench-Untouched20|medqa": -0.0278,
+          "LLMRouterBench-Untouched20|meld": -0.6812,
+          "xRouteBench-Generic|arc_challenge": 1.1177,
+          "xRouteBench-Generic|commonsense_qa": 5.8783,
+          "xRouteBench-Generic|gsm8k": -1.3793,
+          "xRouteBench-Generic|hellaswag": 6.4854,
+          "xRouteBench-Generic|mbpp": 13.7931,
+          "xRouteBench-Generic|mmlu": -2.9654,
+          "xRouteBench-Generic|openbook_qa": 1.7969,
+          "xRouteBench-Generic|squad": -0.8894
+        },
+        "eq_qual_savings_median_pct": -3.8,
+        "eq_qual_coverage_median_pct": 92.9
+      },
+      "ExtraTrees_vs_HistGBR": {
+        "n_clusters": 15,
+        "n_families": 2,
+        "mean_pp": 1.7244,
+        "median_pp": 1.0571,
+        "sd_pp": 4.7996,
+        "ci95": [
+          -0.2321,
+          4.2876
+        ],
+        "wins": 11,
+        "sign_p": 0.11846923828124999,
+        "wilcoxon_p": 0.072998046875,
+        "tost_margin_pp": 0.25,
+        "tost_p": 0.8730406489145056,
+        "equivalent_at_005": false,
+        "family_means_pp": {
+          "LLMRouterBench-Untouched20": 0.6194,
+          "xRouteBench-Generic": 2.4611
+        },
+        "lofo_range": [
+          0.6194,
+          2.4611
+        ],
+        "tost_p_020": 0.880540243771549,
+        "tost_p_030": 0.8651824945452818,
+        "clusters": {
+          "LLMRouterBench-Untouched20|bbh": 6.0548,
+          "LLMRouterBench-Untouched20|emorynlp": 1.3784,
+          "LLMRouterBench-Untouched20|kandk": -5.1346,
+          "LLMRouterBench-Untouched20|korbench": -0.4819,
+          "LLMRouterBench-Untouched20|medqa": 1.1841,
+          "LLMRouterBench-Untouched20|meld": 0.7159,
+          "xRouteBench-Generic|arc_challenge": 0.563,
+          "xRouteBench-Generic|boolq": 1.0571,
+          "xRouteBench-Generic|commonsense_qa": 1.0565,
+          "xRouteBench-Generic|gsm8k": -0.0277,
+          "xRouteBench-Generic|hellaswag": 1.1694,
+          "xRouteBench-Generic|mbpp": 16.2069,
+          "xRouteBench-Generic|mmlu": 2.8571,
+          "xRouteBench-Generic|openbook_qa": 3.1711,
+          "xRouteBench-Generic|squad": -3.9035
+        },
+        "eq_qual_savings_median_pct": 23.42,
+        "eq_qual_coverage_median_pct": 76.5
+      },
+      "ExtraTrees_vs_Ridge": {
+        "n_clusters": 15,
+        "n_families": 2,
+        "mean_pp": 1.2348,
+        "median_pp": 0.3531,
+        "sd_pp": 4.913,
+        "ci95": [
+          -0.8068,
+          3.943
+        ],
+        "wins": 9,
+        "sign_p": 0.6072387695312499,
+        "wilcoxon_p": 0.42120361328125,
+        "tost_margin_pp": 0.25,
+        "tost_p": 0.7747647805959743,
+        "equivalent_at_005": false,
+        "family_means_pp": {
+          "LLMRouterBench-Untouched20": 0.4818,
+          "xRouteBench-Generic": 1.7368
+        },
+        "lofo_range": [
+          0.4818,
+          1.7368
+        ],
+        "tost_p_020": 0.785847168131163,
+        "tost_p_030": 0.7633285771807418,
+        "clusters": {
+          "LLMRouterBench-Untouched20|bbh": 0.3531,
+          "LLMRouterBench-Untouched20|emorynlp": 1.2631,
+          "LLMRouterBench-Untouched20|kandk": -1.0355,
+          "LLMRouterBench-Untouched20|korbench": 2.9212,
+          "LLMRouterBench-Untouched20|medqa": -0.9833,
+          "LLMRouterBench-Untouched20|meld": 0.3725,
+          "xRouteBench-Generic|arc_challenge": 0.8613,
+          "xRouteBench-Generic|boolq": 0.8621,
+          "xRouteBench-Generic|commonsense_qa": 0.1497,
+          "xRouteBench-Generic|gsm8k": -6.5517,
+          "xRouteBench-Generic|hellaswag": -0.0829,
+          "xRouteBench-Generic|mbpp": 16.4634,
+          "xRouteBench-Generic|mmlu": -0.0541,
+          "xRouteBench-Generic|openbook_qa": 5.5231,
+          "xRouteBench-Generic|squad": -1.54
+        },
+        "eq_qual_savings_median_pct": 1.96,
+        "eq_qual_coverage_median_pct": 90.2
+      },
+      "ExtraTrees_vs_StaticLambda": {
+        "n_clusters": 15,
+        "n_families": 2,
+        "mean_pp": -0.245,
+        "median_pp": -0.1941,
+        "sd_pp": 1.1672,
+        "ci95": [
+          -0.8218,
+          0.3337
+        ],
+        "wins": 6,
+        "sign_p": 0.6072387695312499,
+        "wilcoxon_p": 0.27685546875,
+        "tost_margin_pp": 0.25,
+        "tost_p": 0.493493341522478,
+        "equivalent_at_005": false,
+        "family_means_pp": {
+          "LLMRouterBench-Untouched20": -0.5251,
+          "xRouteBench-Generic": -0.0583
+        },
+        "lofo_range": [
+          -0.5251,
+          -0.0583
+        ],
+        "tost_p_020": 0.5582800941907728,
+        "tost_p_030": 0.42889687509283697,
+        "clusters": {
+          "LLMRouterBench-Untouched20|bbh": 0.0336,
+          "LLMRouterBench-Untouched20|emorynlp": -1.0652,
+          "LLMRouterBench-Untouched20|kandk": -0.2106,
+          "LLMRouterBench-Untouched20|korbench": 0.543,
+          "LLMRouterBench-Untouched20|medqa": 0.103,
+          "LLMRouterBench-Untouched20|meld": -2.5542,
+          "xRouteBench-Generic|arc_challenge": -0.1941,
+          "xRouteBench-Generic|boolq": -1.1494,
+          "xRouteBench-Generic|commonsense_qa": -1.0959,
+          "xRouteBench-Generic|gsm8k": -0.0862,
+          "xRouteBench-Generic|hellaswag": 0.3237,
+          "xRouteBench-Generic|mbpp": -0.9027,
+          "xRouteBench-Generic|mmlu": -0.7524,
+          "xRouteBench-Generic|openbook_qa": 0.581,
+          "xRouteBench-Generic|squad": 2.7517
+        },
+        "eq_qual_savings_median_pct": -2.14,
+        "eq_qual_coverage_median_pct": 88.2
+      },
+      "safety": {
+        "ExtraTrees|PD_Base002|None": {
+          "n": 225,
+          "mean_br": 0.9183,
+          "overrun_gt_105_rate": 0.1867,
+          "max_trace_br": 6.2873,
+          "fallback_rate": 0.0796
+        },
+        "ExtraTrees|ValTuned|None": {
+          "n": 225,
+          "mean_br": 0.9187,
+          "overrun_gt_105_rate": 0.2489,
+          "max_trace_br": 6.1606,
+          "fallback_rate": 0.0898
+        },
+        "ExtraTrees|ValTuned|EWMA-PM": {
+          "n": 225,
+          "mean_br": 0.7636,
+          "overrun_gt_105_rate": 0.0978,
+          "max_trace_br": 1.7613,
+          "fallback_rate": 0.0446
+        },
+        "ExtraTrees|ValTuned|BiCaR-Shared": {
+          "n": 225,
+          "mean_br": 0.927,
+          "overrun_gt_105_rate": 0.1911,
+          "max_trace_br": 6.3062,
+          "fallback_rate": 0.0798
+        },
+        "ExtraTrees|ValTuned|TariffInformed": {
+          "n": 225,
+          "mean_br": 0.8409,
+          "overrun_gt_105_rate": 0.1956,
+          "max_trace_br": 3.8916,
+          "fallback_rate": 0.1004
+        },
+        "ExtraTrees|StaticLambda|None": {
+          "n": 225,
+          "mean_br": 1.0864,
+          "overrun_gt_105_rate": 0.3289,
+          "max_trace_br": 13.4253,
+          "fallback_rate": 0.0
+        },
+        "Random2ModelMix_Paced": {
+          "n": 225,
+          "mean_br": 0.9346,
+          "overrun_gt_105_rate": 0.3022,
+          "max_trace_br": 6.3738,
+          "fallback_rate": 0.0
+        },
+        "OfflineLP_TrueCQ_Exact [ORACLE]": {
+          "n": 225,
+          "mean_br": 0.3463,
+          "overrun_gt_105_rate": 0.0,
+          "max_trace_br": 1.0,
+          "fallback_rate": 0.0
+        }
+      }
+    },
+    "ID_Stationary": {
+      "counterfactual": false,
+      "E1_ExtraTrees_vs_BestSimple": {
+        "n_clusters": 13,
+        "n_families": 2,
+        "mean_pp": 1.1123,
+        "median_pp": 0.1114,
+        "sd_pp": 2.0784,
+        "ci95": [
+          0.0091,
+          2.2158
+        ],
+        "wins": 7,
+        "sign_p": 1.0,
+        "wilcoxon_p": 0.21630859375,
+        "tost_margin_pp": 0.25,
+        "tost_p": 0.919738876007834,
+        "equivalent_at_005": false,
+        "family_means_pp": {
+          "LLMRouterBench-Untouched20": 1.4135,
+          "xRouteBench-Generic": 0.8541
+        },
+        "lofo_range": [
+          0.8541,
+          1.4135
+        ],
+        "tost_p_020": 0.9302494365695959,
+        "tost_p_030": 0.9079072440325442,
+        "clusters": {
+          "LLMRouterBench-Untouched20|bbh": 2.7589,
+          "LLMRouterBench-Untouched20|emorynlp": -1.0502,
+          "LLMRouterBench-Untouched20|kandk": 0.1114,
+          "LLMRouterBench-Untouched20|korbench": 3.1885,
+          "LLMRouterBench-Untouched20|medqa": 4.0463,
+          "LLMRouterBench-Untouched20|meld": -0.5741,
+          "xRouteBench-Generic|arc_challenge": 3.9239,
+          "xRouteBench-Generic|commonsense_qa": 3.3329,
+          "xRouteBench-Generic|gsm8k": 1.599,
+          "xRouteBench-Generic|hellaswag": -0.1677,
+          "xRouteBench-Generic|mbpp": -0.2453,
+          "xRouteBench-Generic|mmlu": -1.4974,
+          "xRouteBench-Generic|openbook_qa": -0.9665
+        },
+        "eq_qual_savings_median_pct": -0.09,
+        "eq_qual_coverage_median_pct": 85.7
+      },
+      "E2_ValTuned_vs_PDBase002": {
+        "n_clusters": 14,
+        "n_families": 2,
+        "mean_pp": -0.1466,
+        "median_pp": -0.1976,
+        "sd_pp": 0.7529,
+        "ci95": [
+          -0.5556,
+          0.1893
+        ],
+        "wins": 6,
+        "sign_p": 0.79052734375,
+        "wilcoxon_p": 0.6697998046875,
+        "tost_margin_pp": 0.25,
+        "tost_p": 0.3079121076074197,
+        "equivalent_at_005": false,
+        "family_means_pp": {
+          "LLMRouterBench-Untouched20": -0.221,
+          "xRouteBench-Generic": -0.0907
+        },
+        "lofo_range": [
+          -0.221,
+          -0.0907
+        ],
+        "tost_p_020": 0.3973540781642459,
+        "tost_p_030": 0.22967274961552397,
+        "clusters": {
+          "LLMRouterBench-Untouched20|bbh": -2.2648,
+          "LLMRouterBench-Untouched20|emorynlp": 0.1281,
+          "LLMRouterBench-Untouched20|kandk": -0.2029,
+          "LLMRouterBench-Untouched20|korbench": 0.9632,
+          "LLMRouterBench-Untouched20|medqa": -0.2741,
+          "LLMRouterBench-Untouched20|meld": 0.3245,
+          "xRouteBench-Generic|arc_challenge": -0.3118,
+          "xRouteBench-Generic|boolq": 0.4034,
+          "xRouteBench-Generic|commonsense_qa": 0.6128,
+          "xRouteBench-Generic|gsm8k": -0.4983,
+          "xRouteBench-Generic|hellaswag": -0.1923,
+          "xRouteBench-Generic|mbpp": -0.6021,
+          "xRouteBench-Generic|mmlu": -0.2718,
+          "xRouteBench-Generic|openbook_qa": 0.1344
+        },
+        "eq_qual_savings_median_pct": -5.52,
+        "eq_qual_coverage_median_pct": 93.7
+      },
+      "E3_EWMA_vs_None": {
+        "n_clusters": 14,
+        "n_families": 2,
+        "mean_pp": -0.4196,
+        "median_pp": -0.1748,
+        "sd_pp": 0.8972,
+        "ci95": [
+          -0.8698,
+          0.0173
+        ],
+        "wins": 3,
+        "sign_p": 0.057373046875,
+        "wilcoxon_p": 0.0166015625,
+        "tost_margin_pp": 0.25,
+        "tost_p": 0.7540654384114757,
+        "equivalent_at_005": false,
+        "family_means_pp": {
+          "LLMRouterBench-Untouched20": -0.431,
+          "xRouteBench-Generic": -0.4111
+        },
+        "lofo_range": [
+          -0.431,
+          -0.4111
+        ],
+        "tost_p_020": 0.8117803684107291,
+        "tost_p_030": 0.6868637238302016,
+        "clusters": {
+          "LLMRouterBench-Untouched20|bbh": 1.4777,
+          "LLMRouterBench-Untouched20|emorynlp": 0.0037,
+          "LLMRouterBench-Untouched20|kandk": -2.4255,
+          "LLMRouterBench-Untouched20|korbench": -1.1716,
+          "LLMRouterBench-Untouched20|medqa": -0.1574,
+          "LLMRouterBench-Untouched20|meld": -0.3126,
+          "xRouteBench-Generic|arc_challenge": 0.0076,
+          "xRouteBench-Generic|boolq": -0.1923,
+          "xRouteBench-Generic|commonsense_qa": -0.6351,
+          "xRouteBench-Generic|gsm8k": -0.6516,
+          "xRouteBench-Generic|hellaswag": -0.0436,
+          "xRouteBench-Generic|mbpp": -1.5735,
+          "xRouteBench-Generic|mmlu": -0.1488,
+          "xRouteBench-Generic|openbook_qa": -0.0514
+        },
+        "eq_qual_savings_median_pct": -4.2,
+        "eq_qual_coverage_median_pct": 94.3
+      },
+      "E3_BiCaR_Shared_vs_None": {
+        "n_clusters": 14,
+        "n_families": 2,
+        "mean_pp": 0.1573,
+        "median_pp": 0.0699,
+        "sd_pp": 0.6385,
+        "ci95": [
+          -0.1258,
+          0.5054
+        ],
+        "wins": 8,
+        "sign_p": 0.79052734375,
+        "wilcoxon_p": 0.6697998046875,
+        "tost_margin_pp": 0.25,
+        "tost_p": 0.29810453465875064,
+        "equivalent_at_005": false,
+        "family_means_pp": {
+          "LLMRouterBench-Untouched20": 0.3025,
+          "xRouteBench-Generic": 0.0484
+        },
+        "lofo_range": [
+          0.0484,
+          0.3025
+        ],
+        "tost_p_020": 0.4031833859037402,
+        "tost_p_030": 0.20908598028755276,
+        "clusters": {
+          "LLMRouterBench-Untouched20|bbh": 1.8829,
+          "LLMRouterBench-Untouched20|emorynlp": 0.1598,
+          "LLMRouterBench-Untouched20|kandk": 0.9296,
+          "LLMRouterBench-Untouched20|korbench": -0.6778,
+          "LLMRouterBench-Untouched20|medqa": -0.1871,
+          "LLMRouterBench-Untouched20|meld": -0.2924,
+          "xRouteBench-Generic|arc_challenge": 0.0122,
+          "xRouteBench-Generic|boolq": -0.2564,
+          "xRouteBench-Generic|commonsense_qa": -0.3732,
+          "xRouteBench-Generic|gsm8k": 0.1277,
+          "xRouteBench-Generic|hellaswag": -0.1208,
+          "xRouteBench-Generic|mbpp": 0.318,
+          "xRouteBench-Generic|mmlu": 0.5178,
+          "xRouteBench-Generic|openbook_qa": 0.1621
+        },
+        "eq_qual_savings_median_pct": 0.46,
+        "eq_qual_coverage_median_pct": 90.9
+      },
+      "E4_Predictor_minus_Controller": {
+        "n_clusters": 13,
+        "n_families": 2,
+        "mean_pp": 1.3011,
+        "median_pp": 0.3568,
+        "sd_pp": 2.2679,
+        "ci95": [
+          0.0616,
+          2.4951
+        ],
+        "wins": 9,
+        "sign_p": 0.266845703125,
+        "wilcoxon_p": 0.10986328125,
+        "tost_margin_pp": 0.25,
+        "tost_p": 0.9397220129803271,
+        "equivalent_at_005": false,
+        "family_means_pp": {
+          "LLMRouterBench-Untouched20": 1.6345,
+          "xRouteBench-Generic": 1.0154
+        },
+        "lofo_range": [
+          1.0154,
+          1.6345
+        ],
+        "clusters": {
+          "LLMRouterBench-Untouched20|bbh": 5.0237,
+          "LLMRouterBench-Untouched20|emorynlp": -1.1783,
+          "LLMRouterBench-Untouched20|kandk": 0.3143,
+          "LLMRouterBench-Untouched20|korbench": 2.2253,
+          "LLMRouterBench-Untouched20|medqa": 4.3204,
+          "LLMRouterBench-Untouched20|meld": -0.8986,
+          "xRouteBench-Generic|arc_challenge": 4.2357,
+          "xRouteBench-Generic|commonsense_qa": 2.7201,
+          "xRouteBench-Generic|gsm8k": 2.0973,
+          "xRouteBench-Generic|hellaswag": 0.0246,
+          "xRouteBench-Generic|mbpp": 0.3568,
+          "xRouteBench-Generic|mmlu": -1.2256,
+          "xRouteBench-Generic|openbook_qa": -1.1009
+        }
+      },
+      "TariffInformed_vs_EWMA": {
+        "n_clusters": 14,
+        "n_families": 2,
+        "mean_pp": 0.3236,
+        "median_pp": 0.1547,
+        "sd_pp": 0.8705,
+        "ci95": [
+          -0.0991,
+          0.7636
+        ],
+        "wins": 10,
+        "sign_p": 0.1795654296875,
+        "wilcoxon_p": 0.0579833984375,
+        "tost_margin_pp": 0.25,
+        "tost_p": 0.6215850018094945,
+        "equivalent_at_005": false,
+        "family_means_pp": {
+          "LLMRouterBench-Untouched20": 0.2542,
+          "xRouteBench-Generic": 0.3756
+        },
+        "lofo_range": [
+          0.2542,
+          0.3756
+        ],
+        "tost_p_020": 0.6978724749678065,
+        "tost_p_030": 0.5395842000059303,
+        "clusters": {
+          "LLMRouterBench-Untouched20|bbh": -1.5218,
+          "LLMRouterBench-Untouched20|emorynlp": 0.1012,
+          "LLMRouterBench-Untouched20|kandk": 1.7405,
+          "LLMRouterBench-Untouched20|korbench": 0.8805,
+          "LLMRouterBench-Untouched20|medqa": 0.211,
+          "LLMRouterBench-Untouched20|meld": 0.1137,
+          "xRouteBench-Generic|arc_challenge": -0.0874,
+          "xRouteBench-Generic|boolq": 0.192,
+          "xRouteBench-Generic|commonsense_qa": 0.6549,
+          "xRouteBench-Generic|gsm8k": 0.309,
+          "xRouteBench-Generic|hellaswag": -0.0899,
+          "xRouteBench-Generic|mbpp": 2.1196,
+          "xRouteBench-Generic|mmlu": 0.1174,
+          "xRouteBench-Generic|openbook_qa": -0.2109
+        },
+        "eq_qual_savings_median_pct": 4.62,
+        "eq_qual_coverage_median_pct": 97.6
+      },
+      "TrueC_ORACLE_vs_TariffInformed": {
+        "n_clusters": 14,
+        "n_families": 2,
+        "mean_pp": 2.6327,
+        "median_pp": 0.0537,
+        "sd_pp": 6.6862,
+        "ci95": [
+          0.0034,
+          6.4807
+        ],
+        "wins": 9,
+        "sign_p": 0.4239501953125,
+        "wilcoxon_p": 0.3575439453125,
+        "tost_margin_pp": 0.25,
+        "tost_p": 0.8973447172648078,
+        "equivalent_at_005": false,
+        "family_means_pp": {
+          "LLMRouterBench-Untouched20": 6.7391,
+          "xRouteBench-Generic": -0.4472
+        },
+        "lofo_range": [
+          -0.4472,
+          6.7391
+        ],
+        "tost_p_020": 0.9017305978036154,
+        "tost_p_030": 0.8928010615660195,
+        "clusters": {
+          "LLMRouterBench-Untouched20|bbh": 6.4524,
+          "LLMRouterBench-Untouched20|emorynlp": -0.5249,
+          "LLMRouterBench-Untouched20|kandk": 23.7187,
+          "LLMRouterBench-Untouched20|korbench": 7.1912,
+          "LLMRouterBench-Untouched20|medqa": 3.6576,
+          "LLMRouterBench-Untouched20|meld": -0.0603,
+          "xRouteBench-Generic|arc_challenge": 0.1539,
+          "xRouteBench-Generic|boolq": 0.001,
+          "xRouteBench-Generic|commonsense_qa": -0.3332,
+          "xRouteBench-Generic|gsm8k": -0.9561,
+          "xRouteBench-Generic|hellaswag": 0.085,
+          "xRouteBench-Generic|mbpp": -2.7443,
+          "xRouteBench-Generic|mmlu": 0.1938,
+          "xRouteBench-Generic|openbook_qa": 0.0225
+        },
+        "eq_qual_savings_median_pct": 16.88,
+        "eq_qual_coverage_median_pct": 83.0
+      },
+      "ExtraTrees_vs_Random2ModelMix_Paced": {
+        "n_clusters": 14,
+        "n_families": 2,
+        "mean_pp": 4.8207,
+        "median_pp": 3.0478,
+        "sd_pp": 6.4389,
+        "ci95": [
+          1.7399,
+          8.0373
+        ],
+        "wins": 10,
+        "sign_p": 0.1795654296875,
+        "wilcoxon_p": 0.020263671875,
+        "tost_margin_pp": 0.25,
+        "tost_p": 0.9901083389200701,
+        "equivalent_at_005": false,
+        "family_means_pp": {
+          "LLMRouterBench-Untouched20": 3.8734,
+          "xRouteBench-Generic": 5.5311
+        },
+        "lofo_range": [
+          3.8734,
+          5.5311
+        ],
+        "tost_p_020": 0.9906407521311997,
+        "tost_p_030": 0.9895464570525859,
+        "clusters": {
+          "LLMRouterBench-Untouched20|bbh": 8.3755,
+          "LLMRouterBench-Untouched20|emorynlp": -2.9027,
+          "LLMRouterBench-Untouched20|kandk": -0.1886,
+          "LLMRouterBench-Untouched20|korbench": 17.0214,
+          "LLMRouterBench-Untouched20|medqa": 2.311,
+          "LLMRouterBench-Untouched20|meld": -1.376,
+          "xRouteBench-Generic|arc_challenge": 0.2276,
+          "xRouteBench-Generic|boolq": -0.8628,
+          "xRouteBench-Generic|commonsense_qa": 9.1858,
+          "xRouteBench-Generic|gsm8k": 16.1846,
+          "xRouteBench-Generic|hellaswag": 10.5095,
+          "xRouteBench-Generic|mbpp": 3.881,
+          "xRouteBench-Generic|mmlu": 3.7846,
+          "xRouteBench-Generic|openbook_qa": 1.3388
+        },
+        "eq_qual_savings_median_pct": 39.73,
+        "eq_qual_coverage_median_pct": 33.3
+      },
+      "safety": {
+        "ExtraTrees|PD_Base002|None": {
+          "n": 225,
+          "mean_br": 0.8682,
+          "overrun_gt_105_rate": 0.0044,
+          "max_trace_br": 1.0715,
+          "fallback_rate": 0.0106
+        },
+        "ExtraTrees|ValTuned|None": {
+          "n": 225,
+          "mean_br": 0.8914,
+          "overrun_gt_105_rate": 0.0533,
+          "max_trace_br": 1.1861,
+          "fallback_rate": 0.0453
+        },
+        "ExtraTrees|ValTuned|EWMA-PM": {
+          "n": 225,
+          "mean_br": 0.8949,
+          "overrun_gt_105_rate": 0.0444,
+          "max_trace_br": 1.3646,
+          "fallback_rate": 0.05
+        },
+        "ExtraTrees|ValTuned|BiCaR-Shared": {
+          "n": 225,
+          "mean_br": 0.8829,
+          "overrun_gt_105_rate": 0.0533,
+          "max_trace_br": 1.1937,
+          "fallback_rate": 0.0345
+        },
+        "ExtraTrees|ValTuned|TariffInformed": {
+          "n": 225,
+          "mean_br": 0.8931,
+          "overrun_gt_105_rate": 0.0667,
+          "max_trace_br": 1.2053,
+          "fallback_rate": 0.0447
+        },
+        "Random2ModelMix_Paced": {
+          "n": 225,
+          "mean_br": 0.8101,
+          "overrun_gt_105_rate": 0.0578,
+          "max_trace_br": 1.1718,
+          "fallback_rate": 0.0
+        },
+        "OfflineLP_TrueCQ_Exact [ORACLE]": {
+          "n": 225,
+          "mean_br": 0.3161,
+          "overrun_gt_105_rate": 0.0,
+          "max_trace_br": 1.0,
+          "fallback_rate": 0.0
+        }
+      }
+    },
+    "ID_TariffShift": {
+      "counterfactual": true,
+      "E1_ExtraTrees_vs_BestSimple": {
+        "n_clusters": 13,
+        "n_families": 2,
+        "mean_pp": -0.4652,
+        "median_pp": 0.9156,
+        "sd_pp": 5.0204,
+        "ci95": [
+          -3.5264,
+          1.586
+        ],
+        "wins": 7,
+        "sign_p": 1.0,
+        "wilcoxon_p": 0.497314453125,
+        "tost_margin_pp": 0.25,
+        "tost_p": 0.5601182222913149,
+        "equivalent_at_005": false,
+        "family_means_pp": {
+          "LLMRouterBench-Untouched20": -1.4468,
+          "xRouteBench-Generic": 0.3763
+        },
+        "lofo_range": [
+          -1.4468,
+          0.3763
+        ],
+        "tost_p_020": 0.5739240346841786,
+        "tost_p_030": 0.5462293492567791,
+        "clusters": {
+          "LLMRouterBench-Untouched20|bbh": 2.5223,
+          "LLMRouterBench-Untouched20|emorynlp": -0.1644,
+          "LLMRouterBench-Untouched20|kandk": -16.0009,
+          "LLMRouterBench-Untouched20|korbench": 2.2548,
+          "LLMRouterBench-Untouched20|medqa": 3.9663,
+          "LLMRouterBench-Untouched20|meld": -1.259,
+          "xRouteBench-Generic|arc_challenge": -0.1309,
+          "xRouteBench-Generic|commonsense_qa": 1.2675,
+          "xRouteBench-Generic|gsm8k": 0.9156,
+          "xRouteBench-Generic|hellaswag": 1.783,
+          "xRouteBench-Generic|mbpp": 2.3794,
+          "xRouteBench-Generic|mmlu": -2.9596,
+          "xRouteBench-Generic|openbook_qa": -0.6211
+        },
+        "eq_qual_savings_median_pct": 7.58,
+        "eq_qual_coverage_median_pct": 83.6
+      },
+      "E2_ValTuned_vs_PDBase002": {
+        "n_clusters": 14,
+        "n_families": 2,
+        "mean_pp": -0.2085,
+        "median_pp": -0.3776,
+        "sd_pp": 0.8628,
+        "ci95": [
+          -0.6109,
+          0.2482
+        ],
+        "wins": 6,
+        "sign_p": 0.79052734375,
+        "wilcoxon_p": 0.2957763671875,
+        "tost_margin_pp": 0.25,
+        "tost_p": 0.4299460033603254,
+        "equivalent_at_005": false,
+        "family_means_pp": {
+          "LLMRouterBench-Untouched20": 0.0217,
+          "xRouteBench-Generic": -0.3811
+        },
+        "lofo_range": [
+          -0.3811,
+          0.0217
+        ],
+        "tost_p_020": 0.514396433461594,
+        "tost_p_030": 0.3489439883521226,
+        "clusters": {
+          "LLMRouterBench-Untouched20|bbh": -0.9861,
+          "LLMRouterBench-Untouched20|emorynlp": 0.178,
+          "LLMRouterBench-Untouched20|kandk": 0.1337,
+          "LLMRouterBench-Untouched20|korbench": 0.5774,
+          "LLMRouterBench-Untouched20|medqa": 0.5698,
+          "LLMRouterBench-Untouched20|meld": -0.3429,
+          "xRouteBench-Generic|arc_challenge": -0.6864,
+          "xRouteBench-Generic|boolq": -0.4124,
+          "xRouteBench-Generic|commonsense_qa": -0.4467,
+          "xRouteBench-Generic|gsm8k": -1.1787,
+          "xRouteBench-Generic|hellaswag": -1.19,
+          "xRouteBench-Generic|mbpp": 1.882,
+          "xRouteBench-Generic|mmlu": -1.1339,
+          "xRouteBench-Generic|openbook_qa": 0.1175
+        },
+        "eq_qual_savings_median_pct": -0.31,
+        "eq_qual_coverage_median_pct": 97.6
+      },
+      "E3_EWMA_vs_None": {
+        "n_clusters": 14,
+        "n_families": 2,
+        "mean_pp": 2.3364,
+        "median_pp": 0.5058,
+        "sd_pp": 5.1314,
+        "ci95": [
+          0.3687,
+          5.3431
+        ],
+        "wins": 11,
+        "sign_p": 0.057373046875,
+        "wilcoxon_p": 0.0418701171875,
+        "tost_margin_pp": 0.25,
+        "tost_p": 0.9239375788195128,
+        "equivalent_at_005": false,
+        "family_means_pp": {
+          "LLMRouterBench-Untouched20": 4.539,
+          "xRouteBench-Generic": 0.6844
+        },
+        "lofo_range": [
+          0.6844,
+          4.539
+        ],
+        "tost_p_020": 0.9283557626186155,
+        "tost_p_030": 0.9192896195632964,
+        "clusters": {
+          "LLMRouterBench-Untouched20|bbh": 6.6373,
+          "LLMRouterBench-Untouched20|emorynlp": 0.8807,
+          "LLMRouterBench-Untouched20|kandk": 18.8559,
+          "LLMRouterBench-Untouched20|korbench": 2.039,
+          "LLMRouterBench-Untouched20|medqa": -0.4643,
+          "LLMRouterBench-Untouched20|meld": -0.7146,
+          "xRouteBench-Generic|arc_challenge": 0.4594,
+          "xRouteBench-Generic|boolq": 0.3517,
+          "xRouteBench-Generic|commonsense_qa": 0.743,
+          "xRouteBench-Generic|gsm8k": -0.5627,
+          "xRouteBench-Generic|hellaswag": 0.5473,
+          "xRouteBench-Generic|mbpp": 0.0455,
+          "xRouteBench-Generic|mmlu": 3.4266,
+          "xRouteBench-Generic|openbook_qa": 0.4642
+        },
+        "eq_qual_savings_median_pct": 12.72,
+        "eq_qual_coverage_median_pct": 100.0
+      },
+      "E3_BiCaR_Shared_vs_None": {
+        "n_clusters": 14,
+        "n_families": 2,
+        "mean_pp": 0.0886,
+        "median_pp": 0.0428,
+        "sd_pp": 0.418,
+        "ci95": [
+          -0.1217,
+          0.2951
+        ],
+        "wins": 8,
+        "sign_p": 0.79052734375,
+        "wilcoxon_p": 0.5015869140625,
+        "tost_margin_pp": 0.25,
+        "tost_p": 0.08614341152235444,
+        "equivalent_at_005": false,
+        "family_means_pp": {
+          "LLMRouterBench-Untouched20": 0.187,
+          "xRouteBench-Generic": 0.0148
+        },
+        "lofo_range": [
+          0.0148,
+          0.187
+        ],
+        "tost_p_020": 0.168509303768513,
+        "tost_p_030": 0.04048914786597054,
+        "clusters": {
+          "LLMRouterBench-Untouched20|bbh": 0.7359,
+          "LLMRouterBench-Untouched20|emorynlp": 0.0628,
+          "LLMRouterBench-Untouched20|kandk": 0.5101,
+          "LLMRouterBench-Untouched20|korbench": 0.3516,
+          "LLMRouterBench-Untouched20|medqa": -0.4706,
+          "LLMRouterBench-Untouched20|meld": -0.0677,
+          "xRouteBench-Generic|arc_challenge": 0.0228,
+          "xRouteBench-Generic|boolq": 0.6893,
+          "xRouteBench-Generic|commonsense_qa": -0.0238,
+          "xRouteBench-Generic|gsm8k": 0.2188,
+          "xRouteBench-Generic|hellaswag": -0.0926,
+          "xRouteBench-Generic|mbpp": -0.7783,
+          "xRouteBench-Generic|mmlu": 0.2464,
+          "xRouteBench-Generic|openbook_qa": -0.1639
+        },
+        "eq_qual_savings_median_pct": -0.88,
+        "eq_qual_coverage_median_pct": 100.0
+      },
+      "E4_Predictor_minus_Controller": {
+        "n_clusters": 13,
+        "n_families": 2,
+        "mean_pp": -0.2724,
+        "median_pp": 0.5555,
+        "sd_pp": 5.0627,
+        "ci95": [
+          -3.3163,
+          1.7417
+        ],
+        "wins": 8,
+        "sign_p": 0.5810546875,
+        "wilcoxon_p": 0.339599609375,
+        "tost_margin_pp": 0.25,
+        "tost_p": 0.5062221688538542,
+        "equivalent_at_005": false,
+        "family_means_pp": {
+          "LLMRouterBench-Untouched20": -1.4685,
+          "xRouteBench-Generic": 0.7529
+        },
+        "lofo_range": [
+          -1.4685,
+          0.7529
+        ],
+        "clusters": {
+          "LLMRouterBench-Untouched20|bbh": 3.5084,
+          "LLMRouterBench-Untouched20|emorynlp": -0.3424,
+          "LLMRouterBench-Untouched20|kandk": -16.1346,
+          "LLMRouterBench-Untouched20|korbench": 1.6774,
+          "LLMRouterBench-Untouched20|medqa": 3.3965,
+          "LLMRouterBench-Untouched20|meld": -0.9161,
+          "xRouteBench-Generic|arc_challenge": 0.5555,
+          "xRouteBench-Generic|commonsense_qa": 1.7142,
+          "xRouteBench-Generic|gsm8k": 2.0943,
+          "xRouteBench-Generic|hellaswag": 2.973,
+          "xRouteBench-Generic|mbpp": 0.4974,
+          "xRouteBench-Generic|mmlu": -1.8257,
+          "xRouteBench-Generic|openbook_qa": -0.7386
+        }
+      },
+      "TariffInformed_vs_EWMA": {
+        "n_clusters": 14,
+        "n_families": 2,
+        "mean_pp": -0.0653,
+        "median_pp": -0.2546,
+        "sd_pp": 0.6777,
+        "ci95": [
+          -0.3913,
+          0.2905
+        ],
+        "wins": 6,
+        "sign_p": 0.79052734375,
+        "wilcoxon_p": 0.5830078125,
+        "tost_margin_pp": 0.25,
+        "tost_p": 0.1632184713266322,
+        "equivalent_at_005": false,
+        "family_means_pp": {
+          "LLMRouterBench-Untouched20": -0.4166,
+          "xRouteBench-Generic": 0.1982
+        },
+        "lofo_range": [
+          -0.4166,
+          0.1982
+        ],
+        "tost_p_020": 0.2351354370019671,
+        "tost_p_030": 0.10878460761408153,
+        "clusters": {
+          "LLMRouterBench-Untouched20|bbh": -0.4258,
+          "LLMRouterBench-Untouched20|emorynlp": -0.4202,
+          "LLMRouterBench-Untouched20|kandk": -0.8681,
+          "LLMRouterBench-Untouched20|korbench": 0.5111,
+          "LLMRouterBench-Untouched20|medqa": -0.7843,
+          "LLMRouterBench-Untouched20|meld": -0.5124,
+          "xRouteBench-Generic|arc_challenge": 0.0057,
+          "xRouteBench-Generic|boolq": 0.1428,
+          "xRouteBench-Generic|commonsense_qa": -0.4974,
+          "xRouteBench-Generic|gsm8k": 1.1198,
+          "xRouteBench-Generic|hellaswag": 0.3962,
+          "xRouteBench-Generic|mbpp": 1.2449,
+          "xRouteBench-Generic|mmlu": -0.7373,
+          "xRouteBench-Generic|openbook_qa": -0.089
+        },
+        "eq_qual_savings_median_pct": -1.12,
+        "eq_qual_coverage_median_pct": 98.4
+      },
+      "TrueC_ORACLE_vs_TariffInformed": {
+        "n_clusters": 15,
+        "n_families": 2,
+        "mean_pp": 2.1473,
+        "median_pp": 0.3862,
+        "sd_pp": 3.9,
+        "ci95": [
+          0.5505,
+          4.3714
+        ],
+        "wins": 10,
+        "sign_p": 0.1795654296875,
+        "wilcoxon_p": 0.03546470751403722,
+        "tost_margin_pp": 0.25,
+        "tost_p": 0.9597571342984305,
+        "equivalent_at_005": false,
+        "family_means_pp": {
+          "LLMRouterBench-Untouched20": 5.0495,
+          "xRouteBench-Generic": 0.2124
+        },
+        "lofo_range": [
+          0.2124,
+          5.0495
+        ],
+        "tost_p_020": 0.9631901935923632,
+        "tost_p_030": 0.9560383393443616,
+        "clusters": {
+          "LLMRouterBench-Untouched20|bbh": 3.4502,
+          "LLMRouterBench-Untouched20|emorynlp": -0.0291,
+          "LLMRouterBench-Untouched20|kandk": 14.3487,
+          "LLMRouterBench-Untouched20|korbench": 3.6612,
+          "LLMRouterBench-Untouched20|medqa": 6.0819,
+          "LLMRouterBench-Untouched20|meld": 2.784,
+          "xRouteBench-Generic|arc_challenge": -0.3793,
+          "xRouteBench-Generic|boolq": 0.5131,
+          "xRouteBench-Generic|commonsense_qa": 0.2396,
+          "xRouteBench-Generic|gsm8k": -0.2493,
+          "xRouteBench-Generic|hellaswag": -0.8174,
+          "xRouteBench-Generic|mbpp": 2.1956,
+          "xRouteBench-Generic|mmlu": 0.3862,
+          "xRouteBench-Generic|openbook_qa": 0.0235,
+          "xRouteBench-Generic|squad": 0.0
+        },
+        "eq_qual_savings_median_pct": 16.13,
+        "eq_qual_coverage_median_pct": 91.7
+      },
+      "ExtraTrees_vs_Random2ModelMix_Paced": {
+        "n_clusters": 14,
+        "n_families": 2,
+        "mean_pp": 5.0069,
+        "median_pp": 4.7243,
+        "sd_pp": 6.8747,
+        "ci95": [
+          1.8641,
+          8.6403
+        ],
+        "wins": 9,
+        "sign_p": 0.4239501953125,
+        "wilcoxon_p": 0.029541015625,
+        "tost_margin_pp": 0.25,
+        "tost_p": 0.9887649328827631,
+        "equivalent_at_005": false,
+        "family_means_pp": {
+          "LLMRouterBench-Untouched20": 8.7853,
+          "xRouteBench-Generic": 2.1731
+        },
+        "lofo_range": [
+          2.1731,
+          8.7853
+        ],
+        "tost_p_020": 0.9893303933262496,
+        "tost_p_030": 0.9881704444074121,
+        "clusters": {
+          "LLMRouterBench-Untouched20|bbh": 10.1892,
+          "LLMRouterBench-Untouched20|emorynlp": -0.2868,
+          "LLMRouterBench-Untouched20|kandk": 17.4468,
+          "LLMRouterBench-Untouched20|korbench": 20.0834,
+          "LLMRouterBench-Untouched20|medqa": 6.2509,
+          "LLMRouterBench-Untouched20|meld": -0.9718,
+          "xRouteBench-Generic|arc_challenge": -0.4099,
+          "xRouteBench-Generic|boolq": -1.9068,
+          "xRouteBench-Generic|commonsense_qa": 5.9325,
+          "xRouteBench-Generic|gsm8k": 4.9456,
+          "xRouteBench-Generic|hellaswag": 5.1883,
+          "xRouteBench-Generic|mbpp": 4.5029,
+          "xRouteBench-Generic|mmlu": -1.5908,
+          "xRouteBench-Generic|openbook_qa": 0.7227
+        },
+        "eq_qual_savings_median_pct": 25.59,
+        "eq_qual_coverage_median_pct": 60.2
+      },
+      "safety": {
+        "ExtraTrees|PD_Base002|None": {
+          "n": 225,
+          "mean_br": 0.7989,
+          "overrun_gt_105_rate": 0.1156,
+          "max_trace_br": 2.061,
+          "fallback_rate": 0.0338
+        },
+        "ExtraTrees|ValTuned|None": {
+          "n": 225,
+          "mean_br": 0.8182,
+          "overrun_gt_105_rate": 0.1511,
+          "max_trace_br": 1.9239,
+          "fallback_rate": 0.0558
+        },
+        "ExtraTrees|ValTuned|EWMA-PM": {
+          "n": 225,
+          "mean_br": 0.793,
+          "overrun_gt_105_rate": 0.04,
+          "max_trace_br": 1.1545,
+          "fallback_rate": 0.0357
+        },
+        "ExtraTrees|ValTuned|BiCaR-Shared": {
+          "n": 225,
+          "mean_br": 0.8066,
+          "overrun_gt_105_rate": 0.1156,
+          "max_trace_br": 1.9137,
+          "fallback_rate": 0.0413
+        },
+        "ExtraTrees|ValTuned|TariffInformed": {
+          "n": 225,
+          "mean_br": 0.7973,
+          "overrun_gt_105_rate": 0.08,
+          "max_trace_br": 1.238,
+          "fallback_rate": 0.0393
+        },
+        "Random2ModelMix_Paced": {
+          "n": 225,
+          "mean_br": 0.7455,
+          "overrun_gt_105_rate": 0.2089,
+          "max_trace_br": 2.0888,
+          "fallback_rate": 0.0
+        },
+        "OfflineLP_TrueCQ_Exact [ORACLE]": {
+          "n": 225,
+          "mean_br": 0.3223,
+          "overrun_gt_105_rate": 0.0,
+          "max_trace_br": 1.0,
+          "fallback_rate": 0.0
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,682 @@
+{
+  "elapsed_s": 285.4,
+  "n_rows": 2970,
+  "summary": {
+    "ActiveHike5x": {
+      "0.15": {
+        "ExAnteCap_max_EWMA": {
+          "n_traces": 45,
+          "mean_quality_pp": 60.995,
+          "mean_completion_pct": 95.73,
+          "mean_abstain_pct": 4.27,
+          "overrun_trace_pct": 6.67,
+          "mean_budget_ratio": 0.9566,
+          "max_budget_ratio": 1.0056,
+          "mean_bound_violation_pct": 1.696
+        },
+        "ExAnteCap_max_None": {
+          "n_traces": 45,
+          "mean_quality_pp": 56.994,
+          "mean_completion_pct": 83.69,
+          "mean_abstain_pct": 16.31,
+          "overrun_trace_pct": 40.0,
+          "mean_budget_ratio": 0.9593,
+          "max_budget_ratio": 1.008,
+          "mean_bound_violation_pct": 40.626
+        },
+        "ExAnteCap_q95_EWMA": {
+          "n_traces": 45,
+          "mean_quality_pp": 61.282,
+          "mean_completion_pct": 95.85,
+          "mean_abstain_pct": 4.15,
+          "overrun_trace_pct": 33.33,
+          "mean_budget_ratio": 0.9653,
+          "max_budget_ratio": 1.1011,
+          "mean_bound_violation_pct": 11.93
+        },
+        "ExAnteCap_q95_None": {
+          "n_traces": 45,
+          "mean_quality_pp": 56.874,
+          "mean_completion_pct": 83.55,
+          "mean_abstain_pct": 16.45,
+          "overrun_trace_pct": 48.89,
+          "mean_budget_ratio": 0.9632,
+          "max_budget_ratio": 1.008,
+          "mean_bound_violation_pct": 48.977
+        },
+        "ExAnteCap_q99_EWMA": {
+          "n_traces": 45,
+          "mean_quality_pp": 61.391,
+          "mean_completion_pct": 96.15,
+          "mean_abstain_pct": 3.85,
+          "overrun_trace_pct": 17.78,
+          "mean_budget_ratio": 0.9604,
+          "max_budget_ratio": 1.0168,
+          "mean_bound_violation_pct": 4.229
+        },
+        "ExAnteCap_q99_None": {
+          "n_traces": 45,
+          "mean_quality_pp": 56.93,
+          "mean_completion_pct": 83.57,
+          "mean_abstain_pct": 16.43,
+          "overrun_trace_pct": 44.44,
+          "mean_budget_ratio": 0.9619,
+          "max_budget_ratio": 1.008,
+          "mean_bound_violation_pct": 46.334
+        },
+        "Hindsight_EWMA": {
+          "n_traces": 45,
+          "mean_quality_pp": 61.179,
+          "mean_completion_pct": 95.9,
+          "mean_abstain_pct": null,
+          "overrun_trace_pct": 0.0,
+          "mean_budget_ratio": 0.9565,
+          "max_budget_ratio": 0.9999,
+          "mean_bound_violation_pct": null
+        },
+        "Hindsight_None": {
+          "n_traces": 45,
+          "mean_quality_pp": 56.983,
+          "mean_completion_pct": 84.39,
+          "mean_abstain_pct": null,
+          "overrun_trace_pct": 0.0,
+          "mean_budget_ratio": 0.9613,
+          "max_budget_ratio": 1.0,
+          "mean_bound_violation_pct": null
+        },
+        "Hindsight_TariffInformed": {
+          "n_traces": 45,
+          "mean_quality_pp": 61.158,
+          "mean_completion_pct": 96.08,
+          "mean_abstain_pct": null,
+          "overrun_trace_pct": 0.0,
+          "mean_budget_ratio": 0.9551,
+          "max_budget_ratio": 1.0,
+          "mean_bound_violation_pct": null
+        },
+        "Hindsight_TrainP99Guard_EWMA": {
+          "n_traces": 45,
+          "mean_quality_pp": 61.504,
+          "mean_completion_pct": 96.59,
+          "mean_abstain_pct": null,
+          "overrun_trace_pct": 0.0,
+          "mean_budget_ratio": 0.9543,
+          "max_budget_ratio": 0.9999,
+          "mean_bound_violation_pct": null
+        },
+        "Hindsight_TrueC_ORACLE": {
+          "n_traces": 45,
+          "mean_quality_pp": 65.645,
+          "mean_completion_pct": 98.52,
+          "mean_abstain_pct": null,
+          "overrun_trace_pct": 0.0,
+          "mean_budget_ratio": 0.9619,
+          "max_budget_ratio": 1.0,
+          "mean_bound_violation_pct": null
+        }
+      },
+      "0.275_legacy": {
+        "ExAnteCap_max_EWMA": {
+          "n_traces": 45,
+          "mean_quality_pp": 63.1,
+          "mean_completion_pct": 97.7,
+          "mean_abstain_pct": 2.3,
+          "overrun_trace_pct": 8.89,
+          "mean_budget_ratio": 0.9292,
+          "max_budget_ratio": 1.0035,
+          "mean_bound_violation_pct": 1.676
+        },
+        "ExAnteCap_max_None": {
+          "n_traces": 45,
+          "mean_quality_pp": 62.749,
+          "mean_completion_pct": 94.11,
+          "mean_abstain_pct": 5.89,
+          "overrun_trace_pct": 26.67,
+          "mean_budget_ratio": 0.9339,
+          "max_budget_ratio": 1.004,
+          "mean_bound_violation_pct": 34.702
+        },
+        "ExAnteCap_q95_EWMA": {
+          "n_traces": 45,
+          "mean_quality_pp": 62.632,
+          "mean_completion_pct": 97.05,
+          "mean_abstain_pct": 2.95,
+          "overrun_trace_pct": 24.44,
+          "mean_budget_ratio": 0.9319,
+          "max_budget_ratio": 1.0058,
+          "mean_bound_violation_pct": 12.463
+        },
+        "ExAnteCap_q95_None": {
+          "n_traces": 45,
+          "mean_quality_pp": 62.438,
+          "mean_completion_pct": 93.61,
+          "mean_abstain_pct": 6.39,
+          "overrun_trace_pct": 35.56,
+          "mean_budget_ratio": 0.9371,
+          "max_budget_ratio": 1.0396,
+          "mean_bound_violation_pct": 42.492
+        },
+        "ExAnteCap_q99_EWMA": {
+          "n_traces": 45,
+          "mean_quality_pp": 62.862,
+          "mean_completion_pct": 97.27,
+          "mean_abstain_pct": 2.73,
+          "overrun_trace_pct": 15.56,
+          "mean_budget_ratio": 0.9306,
+          "max_budget_ratio": 1.0035,
+          "mean_bound_violation_pct": 4.46
+        },
+        "ExAnteCap_q99_None": {
+          "n_traces": 45,
+          "mean_quality_pp": 62.528,
+          "mean_completion_pct": 93.7,
+          "mean_abstain_pct": 6.3,
+          "overrun_trace_pct": 31.11,
+          "mean_budget_ratio": 0.9354,
+          "max_budget_ratio": 1.004,
+          "mean_bound_violation_pct": 39.575
+        },
+        "Hindsight_EWMA": {
+          "n_traces": 45,
+          "mean_quality_pp": 62.454,
+          "mean_completion_pct": 96.76,
+          "mean_abstain_pct": null,
+          "overrun_trace_pct": 0.0,
+          "mean_budget_ratio": 0.9297,
+          "max_budget_ratio": 1.0,
+          "mean_bound_violation_pct": null
+        },
+        "Hindsight_None": {
+          "n_traces": 45,
+          "mean_quality_pp": 62.229,
+          "mean_completion_pct": 93.33,
+          "mean_abstain_pct": null,
+          "overrun_trace_pct": 0.0,
+          "mean_budget_ratio": 0.9351,
+          "max_budget_ratio": 1.0,
+          "mean_bound_violation_pct": null
+        },
+        "Hindsight_TariffInformed": {
+          "n_traces": 45,
+          "mean_quality_pp": 62.503,
+          "mean_completion_pct": 96.63,
+          "mean_abstain_pct": null,
+          "overrun_trace_pct": 0.0,
+          "mean_budget_ratio": 0.9294,
+          "max_budget_ratio": 1.0,
+          "mean_bound_violation_pct": null
+        },
+        "Hindsight_TrainP99Guard_EWMA": {
+          "n_traces": 45,
+          "mean_quality_pp": 63.01,
+          "mean_completion_pct": 97.78,
+          "mean_abstain_pct": null,
+          "overrun_trace_pct": 0.0,
+          "mean_budget_ratio": 0.9276,
+          "max_budget_ratio": 1.0,
+          "mean_bound_violation_pct": null
+        },
+        "Hindsight_TrueC_ORACLE": {
+          "n_traces": 45,
+          "mean_quality_pp": 67.478,
+          "mean_completion_pct": 99.1,
+          "mean_abstain_pct": null,
+          "overrun_trace_pct": 0.0,
+          "mean_budget_ratio": 0.9325,
+          "max_budget_ratio": 1.0,
+          "mean_bound_violation_pct": null
+        }
+      },
+      "0.30": {
+        "ExAnteCap_max_EWMA": {
+          "n_traces": 45,
+          "mean_quality_pp": 63.249,
+          "mean_completion_pct": 97.79,
+          "mean_abstain_pct": 2.21,
+          "overrun_trace_pct": 8.89,
+          "mean_budget_ratio": 0.9241,
+          "max_budget_ratio": 1.0311,
+          "mean_bound_violation_pct": 1.758
+        },
+        "ExAnteCap_max_None": {
+          "n_traces": 45,
+          "mean_quality_pp": 63.034,
+          "mean_completion_pct": 94.55,
+          "mean_abstain_pct": 5.45,
+          "overrun_trace_pct": 22.22,
+          "mean_budget_ratio": 0.9272,
+          "max_budget_ratio": 1.0064,
+          "mean_bound_violation_pct": 33.312
+        },
+        "ExAnteCap_q95_EWMA": {
+          "n_traces": 45,
+          "mean_quality_pp": 62.568,
+          "mean_completion_pct": 96.51,
+          "mean_abstain_pct": 3.49,
+          "overrun_trace_pct": 24.44,
+          "mean_budget_ratio": 0.9266,
+          "max_budget_ratio": 1.017,
+          "mean_bound_violation_pct": 12.598
+        },
+        "ExAnteCap_q95_None": {
+          "n_traces": 45,
+          "mean_quality_pp": 62.944,
+          "mean_completion_pct": 94.22,
+          "mean_abstain_pct": 5.78,
+          "overrun_trace_pct": 33.33,
+          "mean_budget_ratio": 0.9324,
+          "max_budget_ratio": 1.0954,
+          "mean_bound_violation_pct": 41.051
+        },
+        "ExAnteCap_q99_EWMA": {
+          "n_traces": 45,
+          "mean_quality_pp": 62.509,
+          "mean_completion_pct": 96.53,
+          "mean_abstain_pct": 3.47,
+          "overrun_trace_pct": 20.0,
+          "mean_budget_ratio": 0.9307,
+          "max_budget_ratio": 1.2105,
+          "mean_bound_violation_pct": 4.648
+        },
+        "ExAnteCap_q99_None": {
+          "n_traces": 45,
+          "mean_quality_pp": 63.064,
+          "mean_completion_pct": 94.41,
+          "mean_abstain_pct": 5.59,
+          "overrun_trace_pct": 35.56,
+          "mean_budget_ratio": 0.9313,
+          "max_budget_ratio": 1.0986,
+          "mean_bound_violation_pct": 38.065
+        },
+        "Hindsight_EWMA": {
+          "n_traces": 45,
+          "mean_quality_pp": 62.148,
+          "mean_completion_pct": 96.05,
+          "mean_abstain_pct": null,
+          "overrun_trace_pct": 0.0,
+          "mean_budget_ratio": 0.9231,
+          "max_budget_ratio": 1.0,
+          "mean_bound_violation_pct": null
+        },
+        "Hindsight_None": {
+          "n_traces": 45,
+          "mean_quality_pp": 62.774,
+          "mean_completion_pct": 94.03,
+          "mean_abstain_pct": null,
+          "overrun_trace_pct": 0.0,
+          "mean_budget_ratio": 0.9282,
+          "max_budget_ratio": 0.9999,
+          "mean_bound_violation_pct": null
+        },
+        "Hindsight_TariffInformed": {
+          "n_traces": 45,
+          "mean_quality_pp": 62.615,
+          "mean_completion_pct": 96.87,
+          "mean_abstain_pct": null,
+          "overrun_trace_pct": 0.0,
+          "mean_budget_ratio": 0.926,
+          "max_budget_ratio": 1.0,
+          "mean_bound_violation_pct": null
+        },
+        "Hindsight_TrainP99Guard_EWMA": {
+          "n_traces": 45,
+          "mean_quality_pp": 62.931,
+          "mean_completion_pct": 97.33,
+          "mean_abstain_pct": null,
+          "overrun_trace_pct": 0.0,
+          "mean_budget_ratio": 0.9203,
+          "max_budget_ratio": 1.0,
+          "mean_bound_violation_pct": null
+        },
+        "Hindsight_TrueC_ORACLE": {
+          "n_traces": 45,
+          "mean_quality_pp": 67.623,
+          "mean_completion_pct": 99.29,
+          "mean_abstain_pct": null,
+          "overrun_trace_pct": 0.0,
+          "mean_budget_ratio": 0.9277,
+          "max_budget_ratio": 1.0,
+          "mean_bound_violation_pct": null
+        }
+      }
+    },
+    "LODO_Stationary": {
+      "0.15": {
+        "ExAnteCap_max_EWMA": {
+          "n_traces": 45,
+          "mean_quality_pp": 64.42,
+          "mean_completion_pct": 99.56,
+          "mean_abstain_pct": 0.44,
+          "overrun_trace_pct": 2.22,
+          "mean_budget_ratio": 0.9427,
+          "max_budget_ratio": 1.0944,
+          "mean_bound_violation_pct": 0.708
+        },
+        "ExAnteCap_max_None": {
+          "n_traces": 45,
+          "mean_quality_pp": 64.019,
+          "mean_completion_pct": 98.58,
+          "mean_abstain_pct": 1.42,
+          "overrun_trace_pct": 4.44,
+          "mean_budget_ratio": 0.9463,
+          "max_budget_ratio": 1.1185,
+          "mean_bound_violation_pct": 9.933
+        },
+        "ExAnteCap_q95_EWMA": {
+          "n_traces": 45,
+          "mean_quality_pp": 63.19,
+          "mean_completion_pct": 97.32,
+          "mean_abstain_pct": 2.68,
+          "overrun_trace_pct": 17.78,
+          "mean_budget_ratio": 0.9568,
+          "max_budget_ratio": 1.0643,
+          "mean_bound_violation_pct": 8.494
+        },
+        "ExAnteCap_q95_None": {
+          "n_traces": 45,
+          "mean_quality_pp": 63.424,
+          "mean_completion_pct": 97.29,
+          "mean_abstain_pct": 2.71,
+          "overrun_trace_pct": 20.0,
+          "mean_budget_ratio": 0.9654,
+          "max_budget_ratio": 1.2292,
+          "mean_bound_violation_pct": 22.628
+        },
+        "ExAnteCap_q99_EWMA": {
+          "n_traces": 45,
+          "mean_quality_pp": 63.914,
+          "mean_completion_pct": 98.86,
+          "mean_abstain_pct": 1.14,
+          "overrun_trace_pct": 6.67,
+          "mean_budget_ratio": 0.9612,
+          "max_budget_ratio": 1.3801,
+          "mean_bound_violation_pct": 2.618
+        },
+        "ExAnteCap_q99_None": {
+          "n_traces": 45,
+          "mean_quality_pp": 63.894,
+          "mean_completion_pct": 98.19,
+          "mean_abstain_pct": 1.81,
+          "overrun_trace_pct": 11.11,
+          "mean_budget_ratio": 0.9549,
+          "max_budget_ratio": 1.189,
+          "mean_bound_violation_pct": 17.076
+        },
+        "Hindsight_EWMA": {
+          "n_traces": 45,
+          "mean_quality_pp": 63.147,
+          "mean_completion_pct": 97.19,
+          "mean_abstain_pct": null,
+          "overrun_trace_pct": 0.0,
+          "mean_budget_ratio": 0.9478,
+          "max_budget_ratio": 1.0,
+          "mean_bound_violation_pct": null
+        },
+        "Hindsight_None": {
+          "n_traces": 45,
+          "mean_quality_pp": 63.205,
+          "mean_completion_pct": 96.94,
+          "mean_abstain_pct": null,
+          "overrun_trace_pct": 0.0,
+          "mean_budget_ratio": 0.9458,
+          "max_budget_ratio": 1.0,
+          "mean_bound_violation_pct": null
+        },
+        "Hindsight_TariffInformed": {
+          "n_traces": 45,
+          "mean_quality_pp": 63.132,
+          "mean_completion_pct": 97.03,
+          "mean_abstain_pct": null,
+          "overrun_trace_pct": 0.0,
+          "mean_budget_ratio": 0.9438,
+          "max_budget_ratio": 0.9998,
+          "mean_bound_violation_pct": null
+        },
+        "Hindsight_TrainP99Guard_EWMA": {
+          "n_traces": 45,
+          "mean_quality_pp": 63.757,
+          "mean_completion_pct": 98.7,
+          "mean_abstain_pct": null,
+          "overrun_trace_pct": 0.0,
+          "mean_budget_ratio": 0.9426,
+          "max_budget_ratio": 0.9999,
+          "mean_bound_violation_pct": null
+        },
+        "Hindsight_TrueC_ORACLE": {
+          "n_traces": 45,
+          "mean_quality_pp": 65.826,
+          "mean_completion_pct": 99.03,
+          "mean_abstain_pct": null,
+          "overrun_trace_pct": 0.0,
+          "mean_budget_ratio": 0.9538,
+          "max_budget_ratio": 1.0,
+          "mean_bound_violation_pct": null
+        }
+      },
+      "0.275_legacy": {
+        "ExAnteCap_max_EWMA": {
+          "n_traces": 45,
+          "mean_quality_pp": 65.027,
+          "mean_completion_pct": 99.47,
+          "mean_abstain_pct": 0.53,
+          "overrun_trace_pct": 4.44,
+          "mean_budget_ratio": 0.9107,
+          "max_budget_ratio": 1.0224,
+          "mean_bound_violation_pct": 0.765
+        },
+        "ExAnteCap_max_None": {
+          "n_traces": 45,
+          "mean_quality_pp": 64.656,
+          "mean_completion_pct": 98.84,
+          "mean_abstain_pct": 1.16,
+          "overrun_trace_pct": 4.44,
+          "mean_budget_ratio": 0.9164,
+          "max_budget_ratio": 1.0627,
+          "mean_bound_violation_pct": 9.523
+        },
+        "ExAnteCap_q95_EWMA": {
+          "n_traces": 45,
+          "mean_quality_pp": 64.53,
+          "mean_completion_pct": 98.18,
+          "mean_abstain_pct": 1.82,
+          "overrun_trace_pct": 13.33,
+          "mean_budget_ratio": 0.9177,
+          "max_budget_ratio": 1.0151,
+          "mean_bound_violation_pct": 8.478
+        },
+        "ExAnteCap_q95_None": {
+          "n_traces": 45,
+          "mean_quality_pp": 64.305,
+          "mean_completion_pct": 97.71,
+          "mean_abstain_pct": 2.29,
+          "overrun_trace_pct": 17.78,
+          "mean_budget_ratio": 0.924,
+          "max_budget_ratio": 1.0427,
+          "mean_bound_violation_pct": 21.602
+        },
+        "ExAnteCap_q99_EWMA": {
+          "n_traces": 45,
+          "mean_quality_pp": 64.555,
+          "mean_completion_pct": 98.74,
+          "mean_abstain_pct": 1.26,
+          "overrun_trace_pct": 11.11,
+          "mean_budget_ratio": 0.9173,
+          "max_budget_ratio": 1.0538,
+          "mean_bound_violation_pct": 2.679
+        },
+        "ExAnteCap_q99_None": {
+          "n_traces": 45,
+          "mean_quality_pp": 64.433,
+          "mean_completion_pct": 98.05,
+          "mean_abstain_pct": 1.95,
+          "overrun_trace_pct": 13.33,
+          "mean_budget_ratio": 0.9248,
+          "max_budget_ratio": 1.1066,
+          "mean_bound_violation_pct": 16.348
+        },
+        "Hindsight_EWMA": {
+          "n_traces": 45,
+          "mean_quality_pp": 64.094,
+          "mean_completion_pct": 97.55,
+          "mean_abstain_pct": null,
+          "overrun_trace_pct": 0.0,
+          "mean_budget_ratio": 0.9143,
+          "max_budget_ratio": 0.9999,
+          "mean_bound_violation_pct": null
+        },
+        "Hindsight_None": {
+          "n_traces": 45,
+          "mean_quality_pp": 63.973,
+          "mean_completion_pct": 97.17,
+          "mean_abstain_pct": null,
+          "overrun_trace_pct": 0.0,
+          "mean_budget_ratio": 0.9142,
+          "max_budget_ratio": 1.0,
+          "mean_bound_violation_pct": null
+        },
+        "Hindsight_TariffInformed": {
+          "n_traces": 45,
+          "mean_quality_pp": 63.99,
+          "mean_completion_pct": 97.23,
+          "mean_abstain_pct": null,
+          "overrun_trace_pct": 0.0,
+          "mean_budget_ratio": 0.9124,
+          "max_budget_ratio": 1.0,
+          "mean_bound_violation_pct": null
+        },
+        "Hindsight_TrainP99Guard_EWMA": {
+          "n_traces": 45,
+          "mean_quality_pp": 64.854,
+          "mean_completion_pct": 99.13,
+          "mean_abstain_pct": null,
+          "overrun_trace_pct": 0.0,
+          "mean_budget_ratio": 0.9126,
+          "max_budget_ratio": 1.0,
+          "mean_bound_violation_pct": null
+        },
+        "Hindsight_TrueC_ORACLE": {
+          "n_traces": 45,
+          "mean_quality_pp": 67.434,
+          "mean_completion_pct": 99.47,
+          "mean_abstain_pct": null,
+          "overrun_trace_pct": 0.0,
+          "mean_budget_ratio": 0.9184,
+          "max_budget_ratio": 1.0,
+          "mean_bound_violation_pct": null
+        }
+      },
+      "0.30": {
+        "ExAnteCap_max_EWMA": {
+          "n_traces": 45,
+          "mean_quality_pp": 65.041,
+          "mean_completion_pct": 99.65,
+          "mean_abstain_pct": 0.35,
+          "overrun_trace_pct": 0.0,
+          "mean_budget_ratio": 0.9041,
+          "max_budget_ratio": 0.9997,
+          "mean_bound_violation_pct": 0.754
+        },
+        "ExAnteCap_max_None": {
+          "n_traces": 45,
+          "mean_quality_pp": 64.883,
+          "mean_completion_pct": 98.94,
+          "mean_abstain_pct": 1.06,
+          "overrun_trace_pct": 4.44,
+          "mean_budget_ratio": 0.9103,
+          "max_budget_ratio": 1.0589,
+          "mean_bound_violation_pct": 9.478
+        },
+        "ExAnteCap_q95_EWMA": {
+          "n_traces": 45,
+          "mean_quality_pp": 64.068,
+          "mean_completion_pct": 97.52,
+          "mean_abstain_pct": 2.48,
+          "overrun_trace_pct": 15.56,
+          "mean_budget_ratio": 0.9143,
+          "max_budget_ratio": 1.0738,
+          "mean_bound_violation_pct": 8.599
+        },
+        "ExAnteCap_q95_None": {
+          "n_traces": 45,
+          "mean_quality_pp": 64.503,
+          "mean_completion_pct": 97.66,
+          "mean_abstain_pct": 2.34,
+          "overrun_trace_pct": 13.33,
+          "mean_budget_ratio": 0.9174,
+          "max_budget_ratio": 1.0428,
+          "mean_bound_violation_pct": 21.43
+        },
+        "ExAnteCap_q99_EWMA": {
+          "n_traces": 45,
+          "mean_quality_pp": 64.382,
+          "mean_completion_pct": 98.32,
+          "mean_abstain_pct": 1.68,
+          "overrun_trace_pct": 8.89,
+          "mean_budget_ratio": 0.9114,
+          "max_budget_ratio": 1.0738,
+          "mean_bound_violation_pct": 2.668
+        },
+        "ExAnteCap_q99_None": {
+          "n_traces": 45,
+          "mean_quality_pp": 64.515,
+          "mean_completion_pct": 97.96,
+          "mean_abstain_pct": 2.04,
+          "overrun_trace_pct": 11.11,
+          "mean_budget_ratio": 0.918,
+          "max_budget_ratio": 1.0937,
+          "mean_bound_violation_pct": 16.126
+        },
+        "Hindsight_EWMA": {
+          "n_traces": 45,
+          "mean_quality_pp": 63.906,
+          "mean_completion_pct": 97.31,
+          "mean_abstain_pct": null,
+          "overrun_trace_pct": 0.0,
+          "mean_budget_ratio": 0.9051,
+          "max_budget_ratio": 1.0,
+          "mean_bound_violation_pct": null
+        },
+        "Hindsight_None": {
+          "n_traces": 45,
+          "mean_quality_pp": 64.191,
+          "mean_completion_pct": 97.23,
+          "mean_abstain_pct": null,
+          "overrun_trace_pct": 0.0,
+          "mean_budget_ratio": 0.9117,
+          "max_budget_ratio": 0.9999,
+          "mean_bound_violation_pct": null
+        },
+        "Hindsight_TariffInformed": {
+          "n_traces": 45,
+          "mean_quality_pp": 64.237,
+          "mean_completion_pct": 97.38,
+          "mean_abstain_pct": null,
+          "overrun_trace_pct": 0.0,
+          "mean_budget_ratio": 0.9085,
+          "max_budget_ratio": 0.9999,
+          "mean_bound_violation_pct": null
+        },
+        "Hindsight_TrainP99Guard_EWMA": {
+          "n_traces": 45,
+          "mean_quality_pp": 64.531,
+          "mean_completion_pct": 98.49,
+          "mean_abstain_pct": null,
+          "overrun_trace_pct": 0.0,
+          "mean_budget_ratio": 0.9016,
+          "max_budget_ratio": 1.0,
+          "mean_bound_violation_pct": null
+        },
+        "Hindsight_TrueC_ORACLE": {
+          "n_traces": 45,
+          "mean_quality_pp": 67.637,
+          "mean_completion_pct": 99.45,
+          "mean_abstain_pct": null,
+          "overrun_trace_pct": 0.0,
+          "mean_budget_ratio": 0.9129,
+          "max_budget_ratio": 1.0,
+          "mean_bound_violation_pct": null
+        }
+      }
+    }
+  }
+}

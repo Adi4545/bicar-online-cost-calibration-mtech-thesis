@@ -29,3 +29,6 @@ scratch/
 *.bbl
 *.blg
 *.toc
+
+# local re-acquisition metadata (review fix 2026-12-09)
+state/dataset_registry.local.json

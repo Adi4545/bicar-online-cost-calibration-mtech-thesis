@@ -1,0 +1,17 @@
+[AutoBench] Downloading questions.csv ...
+[AutoBench] Downloading matrix.parquet ...
+[AutoBench] questions=(252, 11), matrix=(5428, 12)
+[FusionBench] Downloading train/data-00000-of-00001.parquet from ulab-ai/FusionBench@3ccab4823df6 ...
+[FusionBench] Raw rows=255920, columns=['task_name', 'task_id', 'task_description', 'query', 'ground_truth', 'metric', 'llm', 'input_price', 'output_price', 'input_tokens_num', 'output_tokens_num', 'response', 'llm_description', 'cost', 'performance', 'llm_judge']
+[FusionBench] Compact saved: fusionbench_compact.parquet (2.85 MB), rows=6286, models=20, hash_overlap=0, prefix_overlap=0
+[FusionBench] Domains (14): {'math': 504, 'trivia_qa': 500, 'squad': 500, 'hellaswag': 500, 'openbook_qa': 500, 'commonsense_qa': 500, 'arc_challenge': 500, 'boolq': 500, 'mmlu': 500, 'gsm8k': 500, 'natural_qa': 427, 'gpqa': 400, 'mbpp': 335, 'human_eval': 120}
+[REGISTRY] Observed metadata written to state/dataset_registry.local.json
+SHA_MISMATCH_ROWCOUNT_MATCH  sprout_o3mini                expected=feae58fba399427e actual=07697766e84a2853 rows(expected/actual)=43288/43288
+SHA_MISMATCH_ROWCOUNT_MATCH  routerbench_0shot            expected=7e9a4557ac552715 actual=223f1accc732c936 rows(expected/actual)=36497/36497
+SHA_MISMATCH_ROWCOUNT_MATCH  routerbench_5shot            expected=1af3b5c8d890d9d6 actual=61fbd3042cc51583 rows(expected/actual)=36511/36511
+VERIFIED                     autobench_answers.parquet    expected=4a588e9f7d78847a actual=4a588e9f7d78847a rows(expected/actual)=None/5040
+VERIFIED                     autobench_decisions.parquet  expected=fa930effbc2bf868 actual=fa930effbc2bf868 rows(expected/actual)=None/7046
+VERIFIED                     autobench_questions.csv      expected=c09fff8818218333 actual=c09fff8818218333 rows(expected/actual)=None/None
+VERIFIED                     autobench_matrix.parquet     expected=a3e6b4891c67c322 actual=a3e6b4891c67c322 rows(expected/actual)=None/5428
+SHA_MISMATCH_ROWCOUNT_MATCH  fusionbench                  expected=268d666fdf796b0d actual=9957641d37459357 rows(expected/actual)=6286/6286
+4/8 artifacts match the committed registry byte-for-byte.

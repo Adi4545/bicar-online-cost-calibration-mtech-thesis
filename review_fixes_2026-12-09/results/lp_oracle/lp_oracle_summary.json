@@ -1,0 +1,42 @@
+{
+  "elapsed_s": 480.4,
+  "n_streams": 900,
+  "RouterBench-0shot": {
+    "n_streams": 450,
+    "exact_feasible": 450,
+    "exact_infeasible": 0,
+    "legacy_mean_quality": 0.8793,
+    "legacy_mean_asserted_br": 0.8223,
+    "legacy_primal_mean_br": 1.0471,
+    "legacy_primal_max_br": 2.3282,
+    "legacy_primal_n_br_gt_1.00005": 221,
+    "legacy_primal_n_br_gt_1.05": 193,
+    "exact_mean_quality_feasible": 0.8793,
+    "exact_mean_br_feasible": 0.5087,
+    "exact_max_br_feasible": 1.0,
+    "max_abs_legacy_minus_exact_quality": 0.0,
+    "pd_mean_quality": 0.6687,
+    "truec_mean_quality": 0.6726,
+    "headroom_exactLP_minus_PD_pp": 21.06,
+    "headroom_TrueC_minus_PD_pp": 0.396
+  },
+  "SPROUT-o3mini": {
+    "n_streams": 450,
+    "exact_feasible": 450,
+    "exact_infeasible": 0,
+    "legacy_mean_quality": 0.9827,
+    "legacy_mean_asserted_br": 1.0,
+    "legacy_primal_mean_br": 4.7089,
+    "legacy_primal_max_br": 11.5705,
+    "legacy_primal_n_br_gt_1.00005": 417,
+    "legacy_primal_n_br_gt_1.05": 369,
+    "exact_mean_quality_feasible": 0.9827,
+    "exact_mean_br_feasible": 0.599,
+    "exact_max_br_feasible": 1.0,
+    "max_abs_legacy_minus_exact_quality": 0.0,
+    "pd_mean_quality": 0.7954,
+    "truec_mean_quality": 0.8097,
+    "headroom_exactLP_minus_PD_pp": 18.73,
+    "headroom_TrueC_minus_PD_pp": 1.428
+  }
+}

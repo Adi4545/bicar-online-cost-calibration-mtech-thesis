@@ -1,0 +1,16 @@
+
+=== RESCUE SUITE 1: Multi-Split (101,202,303) x {Ridge, HistGBR} LODO ===
+  [SPROUT-o3mini] RAGBench       done (136.8s)
+  [SPROUT-o3mini] MMLU-Pro       done (126.2s)
+  [SPROUT-o3mini] GPQA           done (144.4s)
+  [SPROUT-o3mini] MuSR           done (139.4s)
+  [SPROUT-o3mini] MATH           done (128.3s)
+  [RouterBench-0shot] MBPP           done (112.1s)
+  [RouterBench-0shot] Chinese-Eval   done (112.1s)
+  [RouterBench-0shot] GSM8K          done (102.7s)
+  [RouterBench-0shot] Enterprise-NLP done (111.1s)
+  [RouterBench-0shot] MMLU           done (95.6s)
+[Suite 1] Saved 7560 rows in 1208.9s
+
+SELECTED RESCUE SUITES (['1']) COMPLETED CLEANLY IN 1209.5s!
+exit=0

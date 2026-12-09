@@ -1,5 +1,16 @@
 # Experiment Report — `PROJECT OMEGA INFINITY` (Clean `X4_v2` & `X5_v2` Confirmation)
 
+> **Post-review corrections (2026-12-09).** These corrections take precedence over the text below. Full details are in `thesis/mtech_thesis.md` §7.8, `CHANGES_2026-12-09.md` and `REPRODUCIBILITY.md`.
+> - **`+1.64 pp` (BiCaR-Shared vs EWMA-PM) is one held-out-domain cell** (RouterBench Ridge, MBPP). Across all 4 matched-spend Pareto scenarios the mean is `−0.25 pp` and the median `−0.51 pp` (2/4 positive). Across 20 Suite-1 cells the mean is `+0.23 pp` and the median `+0.19 pp` (16/20 positive).
+> - **Stationary "no difference" is inconclusive.** X4v2 EWMA-PM − None, n = 14 domains: held-out `+0.063 pp`, TOST p = `0.101` (±0.25) / `0.056` (±0.30); in-distribution `−0.070 pp`, TOST p = `0.260` / `0.206`. Equivalence is not shown.
+> - **The held-out tariff-shift `+2.13 pp` is driven by `kandk`** (`+33.4 pp`). The median is `−0.11 pp`, and the mean without `kandk` is `−0.28 pp`. The in-distribution shift gain is robust (median `+0.84 pp`, 14/14 positive).
+> - **Same-pipeline re-runs, not independent or blind.** Pinned-environment re-runs match the committed results exactly, while newer library versions drift. 4/8 dataset files are byte-identical on re-acquisition; the other 4/8 match on rows and content only. FusionBench and AutoBench were acquired later through the same pipeline, so they are not blind.
+> - **The X5v2 "hard stop" is a hindsight-admission diagnostic** (it saw the bill before admitting a call). The deployable ex-ante cap (`src/routing/ex_ante_cap.py`, best variant max + EWMA) puts 0% (stationary) and 8.9% (5× hike) of traces over budget at bf = 0.30, with max spend/B of 1.031 (1.094 worst over all tested budgets). No tested ex-ante rule guarantees ≤ B.
+> - **Offline LP oracle:** its quality matches the exact LP (900/900 feasible). Its printed B/b (1.000 / 0.822) was not measured; the measured minimum-cost optimal spend is 0.599 / 0.509.
+> - **Citation:** arXiv:2604.08075 (Dual-Pool Token-Budget Routing) replaces an earlier arXiv listing that was withdrawn as its duplicate.
+
+
+
 **Pre-Registration Amendment Lock:** [`prereg_v2_amendment.yaml`](file:///Users/adityasharma/Downloads/my%20mtech%20thesis/omega_absolute/PROJECT_OMEGA_INFINITY/05_EXPERIMENTS/prereg_v2_amendment.yaml) (`commit bf631dd040f3a167e6e5e8840e96372a729d2e18`, committed prior to running `run_x4_v2_clean.py` and `run_x5_v2_clean.py`).  
 **Fresh Zero-Overlap Evaluation Corpora:** `xRouteBench-Generic` (`4,323` rows, `18` models, `9` domains) + `LLMRouterBench-Untouched20` (`5,725` rows, `11` models, `6` domains), across fresh seeds `[404, 505, 606]`.
 
@@ -65,9 +76,9 @@ Across all **`15` LODO clusters × `3` seeds** with fixed nominal `C_true` and `
 | `active_hike_5x` | +0.2918 (`0.670`, `1.533`) | +0.4357 (`0.358`, `4.443`) | -0.1279 (`0.626`, `2.491`) | **+5.0391** (`0.013`) | — |
 | `unselected_cut_015x` | +3.1378 (`0.068`, `1.218`) | +0.3571 (`0.735`, `1.150`) | **+4.1357** (`0.033`, `1.684`) | +4.9205 (`0.040`) | — |
 
-### 2.1 Hard-Stop Budget Arm (`ADP-HT` Scope Check, `max_br <= 1.0000` Strictly)
+### 2.1 Hindsight-Admission Diagnostic (formerly "Hard-Stop Budget Arm"; it admits a call only after seeing that call's realised bill, so it is not deployable; see the ex-ante cap in `review_fixes_2026-12-09/results/x5_exante_pinned/`)
 
-When exhaustion halts remaining queries (`q = 0` after `spent + c_t > B_total`):
+When exhaustion halts remaining queries (`q = 0` after `spent + c_t > B_total`, where `c_t` is the **realised** bill, which is hindsight information). Note: the column labelled `bf = 0.30` was computed as `(b(0.20)+b(0.35))/2 = b(0.275)`:
 - **`LODO_Stationary_HardStop` (`counterfactual: false`):** `None_Tuned_HS = 63.589 pp` (`97.06%` completion) vs `EWMA-PM_HS = 63.620 pp` (`97.37%`) vs `TariffInformed_HS = 63.561 pp` (`97.13%`) vs **`RepairedGuard_TrainP99_HS = 64.305 pp` (`98.92%`)** vs `TrueC_ORACLE_HS = 66.630 pp` (`99.25%`).
 - **`ActiveHike5x_HardStop` (`counterfactual: true`):** `None_Tuned_HS = 59.606 pp` (`88.86%`) vs `EWMA-PM_HS = 61.817 pp` (`96.33%`) vs `TariffInformed_HS = 61.831 pp` (`96.35%`) vs **`RepairedGuard_TrainP99_HS = 62.257 pp` (`97.18%`)** vs `TrueC_ORACLE_HS = 66.562 pp` (`98.81%`).
 

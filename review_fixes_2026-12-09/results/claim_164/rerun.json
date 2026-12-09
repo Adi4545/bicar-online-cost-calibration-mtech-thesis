@@ -1,0 +1,100 @@
+{
+  "suite5": {
+    "per_scenario": {
+      "FB_5x_deepseekr1": {
+        "Shared_minus_EWMA_pp": 0.103,
+        "HierClip_minus_EWMA_pp": 0.109,
+        "Shared_minus_PD_pp": 0.2,
+        "EWMA_minus_PD_pp": 0.097
+      },
+      "FB_MBPP_mixed": {
+        "Shared_minus_EWMA_pp": -1.234,
+        "HierClip_minus_EWMA_pp": -0.111,
+        "Shared_minus_PD_pp": 0.697,
+        "EWMA_minus_PD_pp": 1.931
+      },
+      "RB_MBPP_mixed": {
+        "Shared_minus_EWMA_pp": 1.955,
+        "HierClip_minus_EWMA_pp": 1.698,
+        "Shared_minus_PD_pp": 2.103,
+        "EWMA_minus_PD_pp": 0.148
+      },
+      "SP_5x_gpt4omini": {
+        "Shared_minus_EWMA_pp": -1.577,
+        "HierClip_minus_EWMA_pp": -0.293,
+        "Shared_minus_PD_pp": 0.211,
+        "EWMA_minus_PD_pp": 1.787
+      }
+    },
+    "mean_over_4_scenarios_pp": -0.188,
+    "median_over_4_scenarios_pp": -0.566
+  },
+  "suite1": {
+    "RouterBench-0shot|hgb": {
+      "per_domain_Shared_minus_EWMA_pp": {
+        "Chinese-Eval": 0.741,
+        "MBPP": 0.329,
+        "GSM8K": 0.255,
+        "Enterprise-NLP": 0.063,
+        "MMLU": 0.043
+      },
+      "n_domains": 5,
+      "mean_pp": 0.286,
+      "median_pp": 0.255,
+      "wins": 5,
+      "wilcoxon_p": 0.0625,
+      "mean_without_MBPP_pp": 0.275
+    },
+    "RouterBench-0shot|ridge_dense": {
+      "per_domain_Shared_minus_EWMA_pp": {
+        "MBPP": 0.977,
+        "Chinese-Eval": 0.757,
+        "GSM8K": 0.433,
+        "Enterprise-NLP": 0.139,
+        "MMLU": 0.11
+      },
+      "n_domains": 5,
+      "mean_pp": 0.483,
+      "median_pp": 0.433,
+      "wins": 5,
+      "wilcoxon_p": 0.0625,
+      "mean_without_MBPP_pp": 0.36
+    },
+    "SPROUT-o3mini|hgb": {
+      "per_domain_Shared_minus_EWMA_pp": {
+        "MATH": 0.313,
+        "GPQA": 0.311,
+        "MMLU-Pro": 0.199,
+        "MuSR": 0.158,
+        "RAGBench": -0.124
+      },
+      "n_domains": 5,
+      "mean_pp": 0.171,
+      "median_pp": 0.199,
+      "wins": 4,
+      "wilcoxon_p": 0.125,
+      "mean_without_MBPP_pp": 0.171
+    },
+    "SPROUT-o3mini|ridge_dense": {
+      "per_domain_Shared_minus_EWMA_pp": {
+        "GPQA": 0.4,
+        "MMLU-Pro": 0.287,
+        "MATH": 0.104,
+        "MuSR": -0.014,
+        "RAGBench": -0.322
+      },
+      "n_domains": 5,
+      "mean_pp": 0.091,
+      "median_pp": 0.104,
+      "wins": 3,
+      "wilcoxon_p": 0.625,
+      "mean_without_MBPP_pp": 0.091
+    },
+    "pooled_all_dataset_backbone_domain_cells": {
+      "n": 20,
+      "mean_pp": 0.258,
+      "median_pp": 0.227,
+      "wins": 17
+    }
+  }
+}
