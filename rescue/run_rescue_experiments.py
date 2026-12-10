@@ -46,7 +46,9 @@ from src.routing.baselines import run_calibration_baseline
 from src.routing.bicar import run_bicar_policy
 from src.routing.policies import StreamBatch, build_stream, calibrate_static_lambda, run_online_policy
 
-OUT_DIR = ROOT / "rescue" / "results"
+import os
+# Configurable so reruns do not overwrite committed results (RESCUE_OUT_DIR).
+OUT_DIR = Path(os.environ["RESCUE_OUT_DIR"]) if os.environ.get("RESCUE_OUT_DIR") else ROOT / "rescue" / "results"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
 

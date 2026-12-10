@@ -1,0 +1,53 @@
+[SPROUT-o3mini] RAGBench done 46s
+[SPROUT-o3mini] MMLU-Pro done 90s
+[SPROUT-o3mini] GPQA done 133s
+[SPROUT-o3mini] MuSR done 176s
+[SPROUT-o3mini] MATH done 221s
+[RouterBench-0shot] MBPP done 253s
+[RouterBench-0shot] Chinese-Eval done 282s
+[RouterBench-0shot] GSM8K done 316s
+[RouterBench-0shot] Enterprise-NLP done 348s
+[RouterBench-0shot] MMLU done 379s
+{
+ "elapsed_s": 379.2,
+ "n_streams": 900,
+ "RouterBench-0shot": {
+  "n_streams": 450,
+  "exact_feasible": 450,
+  "exact_infeasible": 0,
+  "legacy_mean_quality": 0.8793,
+  "legacy_mean_asserted_br": 0.8223,
+  "legacy_primal_mean_br": 1.0471,
+  "legacy_primal_max_br": 2.3282,
+  "legacy_primal_n_br_gt_1.00005": 221,
+  "legacy_primal_n_br_gt_1.05": 193,
+  "exact_mean_quality_feasible": 0.8793,
+  "exact_mean_br_feasible": 0.5087,
+  "exact_max_br_feasible": 1.0,
+  "max_abs_legacy_minus_exact_quality": 0.0,
+  "pd_mean_quality": 0.6681,
+  "truec_mean_quality": 0.6726,
+  "headroom_exactLP_minus_PD_pp": 21.12,
+  "headroom_TrueC_minus_PD_pp": 0.45
+ },
+ "SPROUT-o3mini": {
+  "n_streams": 450,
+  "exact_feasible": 450,
+  "exact_infeasible": 0,
+  "legacy_mean_quality": 0.9827,
+  "legacy_mean_asserted_br": 1.0,
+  "legacy_primal_mean_br": 4.7089,
+  "legacy_primal_max_br": 11.5705,
+  "legacy_primal_n_br_gt_1.00005": 417,
+  "legacy_primal_n_br_gt_1.05": 369,
+  "exact_mean_quality_feasible": 0.9827,
+  "exact_mean_br_feasible": 0.599,
+  "exact_max_br_feasible": 1.0,
+  "max_abs_legacy_minus_exact_quality": 0.0,
+  "pd_mean_quality": 0.796,
+  "truec_mean_quality": 0.81,
+  "headroom_exactLP_minus_PD_pp": 18.67,
+  "headroom_TrueC_minus_PD_pp": 1.409
+ }
+}
+exit=0

@@ -1,0 +1,10 @@
+{
+  "featurizer_single_query_ms": 1.657,
+  "ridge_predictor_single_query_ms": 0.0955,
+  "hgb_predictor_single_query_ms": 14.024,
+  "pd_base_step_ms": 0.01585,
+  "ewma_pm_step_ms": 0.0351,
+  "bicar_shared_step_ms": 0.04816,
+  "bicar_hier_step_ms": 0.06033,
+  "bicar_hier_clip_step_ms": 0.08405
+}

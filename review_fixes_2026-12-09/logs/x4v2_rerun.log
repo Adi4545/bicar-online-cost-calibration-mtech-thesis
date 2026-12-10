@@ -1,0 +1,122 @@
+{
+  "prereg_amendment_commit": "110746062f474f51468ee0041959aaec8ff9afe7",
+  "elapsed_s": 825.22,
+  "n_curve_rows": 11700,
+  "scope": "soft_budget_matched_spend_x4_v2_ex_ante_target_budgets",
+  "regimes": {
+    "LODO_Stationary": {
+      "counterfactual": false,
+      "E1_ExtraTrees_vs_BestSimple": {
+        "n_clusters": 14,
+        "n_families": 2,
+        "mean_pp": 1.8593,
+        "median_pp": 0.4074,
+        "sd_pp": 3.3079,
+        "ci95": [
+          0.3413,
+          3.5743
+        ],
+        "wins": 9,
+        "sign_p": 0.4239501953125,
+        "wilcoxon_p": 0.118896484375,
+        "tost_margin_pp": 0.25,
+        "tost_p": 0.9540939068389253,
+        "equivalent_at_005": false,
+        "family_means_pp": {
+          "LLMRouterBench-Untouched20": 1.8679,
+          "xRouteBench-Generic": 1.8528
+        },
+        "lofo_range": [
+          1.8528,
+          1.8679
+        ],
+        "tost_p_020": 0.958415996323185,
+        "tost_p_030": 0.9493726816188668,
+        "clusters": {
+          "LLMRouterBench-Untouched20|bbh": 7.0092,
+          "LLMRouterBench-Untouched20|emorynlp": -0.2168,
+          "LLMRouterBench-Untouched20|kandk": -0.5729,
+          "LLMRouterBench-Untouched20|korbench": 4.7764,
+          "LLMRouterBench-Untouched20|medqa": -1.6864,
+          "LLMRouterBench-Untouched20|meld": 1.8979,
+          "xRouteBench-Generic|arc_challenge": 0.5376,
+          "xRouteBench-Generic|boolq": 0.3894,
+          "xRouteBench-Generic|commonsense_qa": -0.1385,
+          "xRouteBench-Generic|hellaswag": 0.3629,
+          "xRouteBench-Generic|mbpp": 9.5163,
+          "xRouteBench-Generic|mmlu": -0.7428,
+          "xRouteBench-Generic|openbook_qa": 4.472,
+          "xRouteBench-Generic|squad": 0.4253
+        },
+        "eq_qual_savings_median_pct": -1.46,
+        "eq_qual_coverage_median_pct": 69.2
+      },
+      "E2_ValTuned_vs_PDBase002": {
+        "n_clusters": 14,
+        "n_families": 2,
+        "mean_pp": -0.0791,
+        "median_pp": -0.1482,
+        "sd_pp": 0.6445,
+        "ci95": [
+          -0.3823,
+          0.2647
+        ],
+        "wins": 7,
+        "sign_p": 1.0,
+        "wilcoxon_p": 0.625732421875,
+        "tost_margin_pp": 0.25,
+        "tost_p": 0.1696445620898909,
+        "equivalent_at_005": false,
+        "family_means_pp": {
+          "LLMRouterBench-Untouched20": 0.1832,
+          "xRouteBench-Generic": -0.2759
+        },
+        "lofo_range": [
+          -0.2759,
+          0.1832
+        ],
+        "tost_p_020": 0.2476077962808579,
+        "tost_p_030": 0.11106190450817527,
+        "clusters": {
+          "LLMRouterBench-Untouched20|bbh": -0.7442,
+          "LLMRouterBench-Untouched20|emorynlp": -0.4808,
+          "LLMRouterBench-Untouched20|kandk": 1.3911,
+          "LLMRouterBench-Untouched20|korbench": 0.7414,
+          "LLMRouterBench-Untouched20|medqa": 0.4889,
+          "LLMRouterBench-Untouched20|meld": -0.2972,
+          "xRouteBench-Generic|arc_challenge": 0.1121,
+          "xRouteBench-Generic|boolq": -0.4023,
+          "xRouteBench-Generic|commonsense_qa": 0.1434,
+          "xRouteBench-Generic|hellaswag": -0.5864,
+          "xRouteBench-Generic|mbpp": -1.0883,
+          "xRouteBench-Generic|mmlu": -0.4076,
+          "xRouteBench-Generic|openbook_qa": 0.0008,
+          "xRouteBench-Generic|squad": 0.0212
+        },
+        "eq_qual_savings_median_pct": -1.38,
+        "eq_qual_coverage_median_pct": 87.9
+      },
+      "E3_EWMA_vs_None": {
+        "n_clusters": 14,
+        "n_families": 2,
+        "mean_pp": 0.3283,
+        "median_pp": 0.0394,
+        "sd_pp": 0.7954,
+        "ci95": [
+          -0.0316,
+          0.752
+        ],
+        "wins": 7,
+        "sign_p": 1.0,
+        "wilcoxon_p": 0.2957763671875,
+        "tost_margin_pp": 0.25,
+        "tost_p": 0.6407575838613786,
+        "equivalent_at_005": false,
+        "family_means_pp": {
+          "LLMRouterBench-Untouched20": 0.9609,
+          "xRouteBench-Generic": -0.1461
+        },
+        "lofo_range": [
+          -0.1461,
+        
+exit=0

@@ -16,6 +16,7 @@ Acquires and verifies:
 Usage:
   python3 data/acquisition/download_verify.py
   python3 data/acquisition/download_verify.py --verify-only
+  python3 data/acquisition/download_verify.py --update-registry   # explicit, overwrites committed registry
 """
 from __future__ import annotations
 
@@ -33,6 +34,8 @@ import numpy as np
 import pandas as pd
 import pyarrow.parquet as pq
 import requests
+import sys as _sys0
+_sys0.path.insert(0, str(Path(__file__).resolve().parent))
 
 ROOT = Path(__file__).resolve().parents[2]
 RAW_DIR = ROOT / "data" / "raw"
@@ -360,43 +363,26 @@ def acquire_autobench_2026() -> Dict[str, Any]:
 
 
 def verify_only() -> None:
-    reg_path = STATE_DIR / "dataset_registry.json"
-    if not reg_path.exists():
+    """Verify local artifacts against the COMMITTED registry; never writes anything.
+
+    Review fix 2026-12-09: delegates to registry_tools, which also reports whether a
+    byte-level SHA mismatch still has the registered row count (re-serialisation)."""
+    import sys as _sys
+    _sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from registry_tools import COMMITTED_REGISTRY, print_report, verify_against_registry  # noqa: E402
+    if not COMMITTED_REGISTRY.exists():
         raise SystemExit("ERROR: state/dataset_registry.json not found.")
-    reg = json.loads(reg_path.read_text(encoding="utf-8"))
-    checks = [
-        ("sprout_o3mini", reg["datasets"]["sprout_o3mini"]["local_file"], reg["datasets"]["sprout_o3mini"]["local_sha256"]),
-        ("routerbench_0shot", reg["datasets"]["routerbench"]["variants"]["0shot"]["local_file"], reg["datasets"]["routerbench"]["variants"]["0shot"]["local_sha256"]),
-        ("routerbench_5shot", reg["datasets"]["routerbench"]["variants"]["5shot"]["local_file"], reg["datasets"]["routerbench"]["variants"]["5shot"]["local_sha256"]),
-        ("autobench_answers", reg["datasets"]["autobench_2026"]["files"]["answers.parquet"]["local_file"], reg["datasets"]["autobench_2026"]["files"]["answers.parquet"]["sha256"]),
-        ("autobench_decisions", reg["datasets"]["autobench_2026"]["files"]["decisions.parquet"]["local_file"], reg["datasets"]["autobench_2026"]["files"]["decisions.parquet"]["sha256"]),
-    ]
-    if "questions.csv" in reg["datasets"]["autobench_2026"]["files"]:
-        checks.append(("autobench_questions", reg["datasets"]["autobench_2026"]["files"]["questions.csv"]["local_file"], reg["datasets"]["autobench_2026"]["files"]["questions.csv"]["sha256"]))
-    if "matrix.parquet" in reg["datasets"]["autobench_2026"]["files"]:
-        checks.append(("autobench_matrix", reg["datasets"]["autobench_2026"]["files"]["matrix.parquet"]["local_file"], reg["datasets"]["autobench_2026"]["files"]["matrix.parquet"]["sha256"]))
-    if "fusionbench" in reg["datasets"]:
-        checks.append(("fusionbench", reg["datasets"]["fusionbench"]["local_file"], reg["datasets"]["fusionbench"]["local_sha256"]))
-    all_ok = True
-    for name, rel, expected in checks:
-        p = ROOT / rel
-        if not p.exists():
-            print(f"FAIL {name}: missing {rel}")
-            all_ok = False
-            continue
-        actual = sha256_file(p)
-        ok = actual == expected
-        print(f"{'VERIFIED' if ok else 'MISMATCH'} {name:20s} sha256={actual[:16]}... bytes={p.stat().st_size}")
-        if not ok:
-            all_ok = False
-    if not all_ok:
+    if not print_report(verify_against_registry(COMMITTED_REGISTRY, ROOT)):
         raise SystemExit(1)
-    print(f"ALL {len(checks)}/{len(checks)} DATASET ARTIFACTS VERIFIED.")
 
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--verify-only", action="store_true")
+    ap.add_argument("--verify-only", action="store_true",
+                    help="verify local files against the COMMITTED state/dataset_registry.json (read-only)")
+    ap.add_argument("--update-registry", action="store_true",
+                    help="explicitly overwrite the committed state/dataset_registry.json with newly observed "
+                         "metadata (default: write state/dataset_registry.local.json instead)")
     args = ap.parse_args()
     if args.verify_only:
         verify_only()
@@ -416,8 +402,11 @@ def main() -> None:
             "autobench_2026": ab_info,
         },
     }
-    (STATE_DIR / "dataset_registry.json").write_text(json.dumps(registry, indent=2), encoding="utf-8")
-    print("\n=== DATASET ACQUISITION COMPLETE ===")
+    # Review fix 2026-12-09: never silently overwrite the committed registry and then
+    # "verify" against the file we just wrote (that check could not fail).
+    from registry_tools import save_observed_registry  # noqa: E402
+    target = save_observed_registry(registry, update_committed=args.update_registry)
+    print(f"\n=== DATASET ACQUISITION COMPLETE (observed metadata -> {target.relative_to(ROOT)}) ===")
     verify_only()
 
 

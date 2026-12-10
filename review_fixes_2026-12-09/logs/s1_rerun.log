@@ -1,0 +1,76 @@
+
+=== RESCUE SUITE 1: Multi-Split (101,202,303) x {Ridge, HistGBR} LODO ===
+/workspace/repos/bicar-online-cost-calibration-mtech-thesis/src/data/loaders.py:205: UserWarning: you are shuffling a 'ArrowStringArray' object which is not a subclass of 'Sequence'; `shuffle` is not guaranteed to behave correctly. E.g., non-numpy array/tensor objects with view semantics may contain duplicates after shuffling.
+  rng.shuffle(unique_hashes)
+/workspace/repos/bicar-online-cost-calibration-mtech-thesis/src/data/loaders.py:205: UserWarning: you are shuffling a 'ArrowStringArray' object which is not a subclass of 'Sequence'; `shuffle` is not guaranteed to behave correctly. E.g., non-numpy array/tensor objects with view semantics may contain duplicates after shuffling.
+  rng.shuffle(unique_hashes)
+/workspace/repos/bicar-online-cost-calibration-mtech-thesis/src/data/loaders.py:205: UserWarning: you are shuffling a 'ArrowStringArray' object which is not a subclass of 'Sequence'; `shuffle` is not guaranteed to behave correctly. E.g., non-numpy array/tensor objects with view semantics may contain duplicates after shuffling.
+  rng.shuffle(unique_hashes)
+  [SPROUT-o3mini] RAGBench       done (133.0s)
+/workspace/repos/bicar-online-cost-calibration-mtech-thesis/src/data/loaders.py:205: UserWarning: you are shuffling a 'ArrowStringArray' object which is not a subclass of 'Sequence'; `shuffle` is not guaranteed to behave correctly. E.g., non-numpy array/tensor objects with view semantics may contain duplicates after shuffling.
+  rng.shuffle(unique_hashes)
+/workspace/repos/bicar-online-cost-calibration-mtech-thesis/src/data/loaders.py:205: UserWarning: you are shuffling a 'ArrowStringArray' object which is not a subclass of 'Sequence'; `shuffle` is not guaranteed to behave correctly. E.g., non-numpy array/tensor objects with view semantics may contain duplicates after shuffling.
+  rng.shuffle(unique_hashes)
+/workspace/repos/bicar-online-cost-calibration-mtech-thesis/src/data/loaders.py:205: UserWarning: you are shuffling a 'ArrowStringArray' object which is not a subclass of 'Sequence'; `shuffle` is not guaranteed to behave correctly. E.g., non-numpy array/tensor objects with view semantics may contain duplicates after shuffling.
+  rng.shuffle(unique_hashes)
+  [SPROUT-o3mini] MMLU-Pro       done (111.0s)
+/workspace/repos/bicar-online-cost-calibration-mtech-thesis/src/data/loaders.py:205: UserWarning: you are shuffling a 'ArrowStringArray' object which is not a subclass of 'Sequence'; `shuffle` is not guaranteed to behave correctly. E.g., non-numpy array/tensor objects with view semantics may contain duplicates after shuffling.
+  rng.shuffle(unique_hashes)
+/workspace/repos/bicar-online-cost-calibration-mtech-thesis/src/data/loaders.py:205: UserWarning: you are shuffling a 'ArrowStringArray' object which is not a subclass of 'Sequence'; `shuffle` is not guaranteed to behave correctly. E.g., non-numpy array/tensor objects with view semantics may contain duplicates after shuffling.
+  rng.shuffle(unique_hashes)
+/workspace/repos/bicar-online-cost-calibration-mtech-thesis/src/data/loaders.py:205: UserWarning: you are shuffling a 'ArrowStringArray' object which is not a subclass of 'Sequence'; `shuffle` is not guaranteed to behave correctly. E.g., non-numpy array/tensor objects with view semantics may contain duplicates after shuffling.
+  rng.shuffle(unique_hashes)
+  [SPROUT-o3mini] GPQA           done (136.7s)
+/workspace/repos/bicar-online-cost-calibration-mtech-thesis/src/data/loaders.py:205: UserWarning: you are shuffling a 'ArrowStringArray' object which is not a subclass of 'Sequence'; `shuffle` is not guaranteed to behave correctly. E.g., non-numpy array/tensor objects with view semantics may contain duplicates after shuffling.
+  rng.shuffle(unique_hashes)
+/workspace/repos/bicar-online-cost-calibration-mtech-thesis/src/data/loaders.py:205: UserWarning: you are shuffling a 'ArrowStringArray' object which is not a subclass of 'Sequence'; `shuffle` is not guaranteed to behave correctly. E.g., non-numpy array/tensor objects with view semantics may contain duplicates after shuffling.
+  rng.shuffle(unique_hashes)
+/workspace/repos/bicar-online-cost-calibration-mtech-thesis/src/data/loaders.py:205: UserWarning: you are shuffling a 'ArrowStringArray' object which is not a subclass of 'Sequence'; `shuffle` is not guaranteed to behave correctly. E.g., non-numpy array/tensor objects with view semantics may contain duplicates after shuffling.
+  rng.shuffle(unique_hashes)
+  [SPROUT-o3mini] MuSR           done (135.6s)
+/workspace/repos/bicar-online-cost-calibration-mtech-thesis/src/data/loaders.py:205: UserWarning: you are shuffling a 'ArrowStringArray' object which is not a subclass of 'Sequence'; `shuffle` is not guaranteed to behave correctly. E.g., non-numpy array/tensor objects with view semantics may contain duplicates after shuffling.
+  rng.shuffle(unique_hashes)
+/workspace/repos/bicar-online-cost-calibration-mtech-thesis/src/data/loaders.py:205: UserWarning: you are shuffling a 'ArrowStringArray' object which is not a subclass of 'Sequence'; `shuffle` is not guaranteed to behave correctly. E.g., non-numpy array/tensor objects with view semantics may contain duplicates after shuffling.
+  rng.shuffle(unique_hashes)
+/workspace/repos/bicar-online-cost-calibration-mtech-thesis/src/data/loaders.py:205: UserWarning: you are shuffling a 'ArrowStringArray' object which is not a subclass of 'Sequence'; `shuffle` is not guaranteed to behave correctly. E.g., non-numpy array/tensor objects with view semantics may contain duplicates after shuffling.
+  rng.shuffle(unique_hashes)
+  [SPROUT-o3mini] MATH           done (115.0s)
+/workspace/repos/bicar-online-cost-calibration-mtech-thesis/src/data/loaders.py:205: UserWarning: you are shuffling a 'ArrowStringArray' object which is not a subclass of 'Sequence'; `shuffle` is not guaranteed to behave correctly. E.g., non-numpy array/tensor objects with view semantics may contain duplicates after shuffling.
+  rng.shuffle(unique_hashes)
+/workspace/repos/bicar-online-cost-calibration-mtech-thesis/src/data/loaders.py:205: UserWarning: you are shuffling a 'ArrowStringArray' object which is not a subclass of 'Sequence'; `shuffle` is not guaranteed to behave correctly. E.g., non-numpy array/tensor objects with view semantics may contain duplicates after shuffling.
+  rng.shuffle(unique_hashes)
+/workspace/repos/bicar-online-cost-calibration-mtech-thesis/src/data/loaders.py:205: UserWarning: you are shuffling a 'ArrowStringArray' object which is not a subclass of 'Sequence'; `shuffle` is not guaranteed to behave correctly. E.g., non-numpy array/tensor objects with view semantics may contain duplicates after shuffling.
+  rng.shuffle(unique_hashes)
+  [RouterBench-0shot] MBPP           done (100.4s)
+/workspace/repos/bicar-online-cost-calibration-mtech-thesis/src/data/loaders.py:205: UserWarning: you are shuffling a 'ArrowStringArray' object which is not a subclass of 'Sequence'; `shuffle` is not guaranteed to behave correctly. E.g., non-numpy array/tensor objects with view semantics may contain duplicates after shuffling.
+  rng.shuffle(unique_hashes)
+/workspace/repos/bicar-online-cost-calibration-mtech-thesis/src/data/loaders.py:205: UserWarning: you are shuffling a 'ArrowStringArray' object which is not a subclass of 'Sequence'; `shuffle` is not guaranteed to behave correctly. E.g., non-numpy array/tensor objects with view semantics may contain duplicates after shuffling.
+  rng.shuffle(unique_hashes)
+/workspace/repos/bicar-online-cost-calibration-mtech-thesis/src/data/loaders.py:205: UserWarning: you are shuffling a 'ArrowStringArray' object which is not a subclass of 'Sequence'; `shuffle` is not guaranteed to behave correctly. E.g., non-numpy array/tensor objects with view semantics may contain duplicates after shuffling.
+  rng.shuffle(unique_hashes)
+  [RouterBench-0shot] Chinese-Eval   done (96.0s)
+/workspace/repos/bicar-online-cost-calibration-mtech-thesis/src/data/loaders.py:205: UserWarning: you are shuffling a 'ArrowStringArray' object which is not a subclass of 'Sequence'; `shuffle` is not guaranteed to behave correctly. E.g., non-numpy array/tensor objects with view semantics may contain duplicates after shuffling.
+  rng.shuffle(unique_hashes)
+/workspace/repos/bicar-online-cost-calibration-mtech-thesis/src/data/loaders.py:205: UserWarning: you are shuffling a 'ArrowStringArray' object which is not a subclass of 'Sequence'; `shuffle` is not guaranteed to behave correctly. E.g., non-numpy array/tensor objects with view semantics may contain duplicates after shuffling.
+  rng.shuffle(unique_hashes)
+/workspace/repos/bicar-online-cost-calibration-mtech-thesis/src/data/loaders.py:205: UserWarning: you are shuffling a 'ArrowStringArray' object which is not a subclass of 'Sequence'; `shuffle` is not guaranteed to behave correctly. E.g., non-numpy array/tensor objects with view semantics may contain duplicates after shuffling.
+  rng.shuffle(unique_hashes)
+  [RouterBench-0shot] GSM8K          done (84.4s)
+/workspace/repos/bicar-online-cost-calibration-mtech-thesis/src/data/loaders.py:205: UserWarning: you are shuffling a 'ArrowStringArray' object which is not a subclass of 'Sequence'; `shuffle` is not guaranteed to behave correctly. E.g., non-numpy array/tensor objects with view semantics may contain duplicates after shuffling.
+  rng.shuffle(unique_hashes)
+/workspace/repos/bicar-online-cost-calibration-mtech-thesis/src/data/loaders.py:205: UserWarning: you are shuffling a 'ArrowStringArray' object which is not a subclass of 'Sequence'; `shuffle` is not guaranteed to behave correctly. E.g., non-numpy array/tensor objects with view semantics may contain duplicates after shuffling.
+  rng.shuffle(unique_hashes)
+/workspace/repos/bicar-online-cost-calibration-mtech-thesis/src/data/loaders.py:205: UserWarning: you are shuffling a 'ArrowStringArray' object which is not a subclass of 'Sequence'; `shuffle` is not guaranteed to behave correctly. E.g., non-numpy array/tensor objects with view semantics may contain duplicates after shuffling.
+  rng.shuffle(unique_hashes)
+  [RouterBench-0shot] Enterprise-NLP done (94.6s)
+/workspace/repos/bicar-online-cost-calibration-mtech-thesis/src/data/loaders.py:205: UserWarning: you are shuffling a 'ArrowStringArray' object which is not a subclass of 'Sequence'; `shuffle` is not guaranteed to behave correctly. E.g., non-numpy array/tensor objects with view semantics may contain duplicates after shuffling.
+  rng.shuffle(unique_hashes)
+/workspace/repos/bicar-online-cost-calibration-mtech-thesis/src/data/loaders.py:205: UserWarning: you are shuffling a 'ArrowStringArray' object which is not a subclass of 'Sequence'; `shuffle` is not guaranteed to behave correctly. E.g., non-numpy array/tensor objects with view semantics may contain duplicates after shuffling.
+  rng.shuffle(unique_hashes)
+/workspace/repos/bicar-online-cost-calibration-mtech-thesis/src/data/loaders.py:205: UserWarning: you are shuffling a 'ArrowStringArray' object which is not a subclass of 'Sequence'; `shuffle` is not guaranteed to behave correctly. E.g., non-numpy array/tensor objects with view semantics may contain duplicates after shuffling.
+  rng.shuffle(unique_hashes)
+  [RouterBench-0shot] MMLU           done (72.4s)
+[Suite 1] Saved 7560 rows in 1079.3s
+
+SELECTED RESCUE SUITES (['1']) COMPLETED CLEANLY IN 1079.8s!
+exit=0

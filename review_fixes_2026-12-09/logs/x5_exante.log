@@ -1,0 +1,108 @@
+[xRouteBench-Generic] done at 124s
+[LLMRouterBench-Untouched20] done at 218s
+{
+ "elapsed_s": 218.3,
+ "n_rows": 2970,
+ "summary": {
+  "ActiveHike5x": {
+   "0.15": {
+    "ExAnteCap_max_EWMA": {
+     "n_traces": 45,
+     "mean_quality_pp": 61.237,
+     "mean_completion_pct": 95.72,
+     "mean_abstain_pct": 4.28,
+     "overrun_trace_pct": 4.44,
+     "mean_budget_ratio": 0.9597,
+     "max_budget_ratio": 1.0227,
+     "mean_bound_violation_pct": 1.746
+    },
+    "ExAnteCap_max_None": {
+     "n_traces": 45,
+     "mean_quality_pp": 58.362,
+     "mean_completion_pct": 86.18,
+     "mean_abstain_pct": 13.82,
+     "overrun_trace_pct": 35.56,
+     "mean_budget_ratio": 0.9613,
+     "max_budget_ratio": 1.009,
+     "mean_bound_violation_pct": 38.643
+    },
+    "ExAnteCap_q95_EWMA": {
+     "n_traces": 45,
+     "mean_quality_pp": 60.826,
+     "mean_completion_pct": 95.29,
+     "mean_abstain_pct": 4.71,
+     "overrun_trace_pct": 28.89,
+     "mean_budget_ratio": 0.9653,
+     "max_budget_ratio": 1.0135,
+     "mean_bound_violation_pct": 11.823
+    },
+    "ExAnteCap_q95_None": {
+     "n_traces": 45,
+     "mean_quality_pp": 58.287,
+     "mean_completion_pct": 86.01,
+     "mean_abstain_pct": 13.99,
+     "overrun_trace_pct": 53.33,
+     "mean_budget_ratio": 0.9648,
+     "max_budget_ratio": 1.009,
+     "mean_bound_violation_pct": 46.744
+    },
+    "ExAnteCap_q99_EWMA": {
+     "n_traces": 45,
+     "mean_quality_pp": 60.822,
+     "mean_completion_pct": 95.22,
+     "mean_abstain_pct": 4.78,
+     "overrun_trace_pct": 17.78,
+     "mean_budget_ratio": 0.9707,
+     "max_budget_ratio": 1.3711,
+     "mean_bound_violation_pct": 4.325
+    },
+    "ExAnteCap_q99_None": {
+     "n_traces": 45,
+     "mean_quality_pp": 58.387,
+     "mean_completion_pct": 86.14,
+     "mean_abstain_pct": 13.86,
+     "overrun_trace_pct": 35.56,
+     "mean_budget_ratio": 0.9621,
+     "max_budget_ratio": 1.009,
+     "mean_bound_violation_pct": 44.016
+    },
+    "Hindsight_EWMA": {
+     "n_traces": 45,
+     "mean_quality_pp": 60.573,
+     "mean_completion_pct": 95.26,
+     "mean_abstain_pct": null,
+     "overrun_trace_pct": 0.0,
+     "mean_budget_ratio": 0.9581,
+     "max_budget_ratio": 1.0,
+     "mean_bound_violation_pct": null
+    },
+    "Hindsight_None": {
+     "n_traces": 45,
+     "mean_quality_pp": 58.333,
+     "mean_completion_pct": 86.84,
+     "mean_abstain_pct": null,
+     "overrun_trace_pct": 0.0,
+     "mean_budget_ratio": 0.9631,
+     "max_budget_ratio": 0.9999,
+     "mean_bound_violation_pct": null
+    },
+    "Hindsight_TariffInformed": {
+     "n_traces": 45,
+     "mean_quality_pp": 61.204,
+     "mean_completion_pct": 96.2,
+     "mean_abstain_pct": null,
+     "overrun_trace_pct": 0.0,
+     "mean_budget_ratio": 0.9614,
+     "max_budget_ratio": 0.9999,
+     "mean_bound_violation_pct": null
+    },
+    "Hindsight_TrainP99Guard_EWMA": {
+     "n_traces": 45,
+     "mean_quality_pp": 60.894,
+     "mean_completion_pct": 95.61,
+     "mean_abstain_pct": null,
+     "overrun_trace_pct": 0.0,
+     "mean_budget_ratio": 0.9588,
+     "max_budget_ratio": 0.9999,
+     "mean_bound_violation_pct": 
+exit=0

@@ -1,0 +1,3 @@
+Spend-adjusted predictor effect on routing quality (pp): OLS quality ~ fold x bf x seed x regime x method FE + budget_ratio + variant (ref tfidf_ridge)
+stationary slope dQ/d(br)=0.119 {'emb_ridge': np.float64(-1.98), 'emb_surf_ridge': np.float64(-1.76), 'emb_tfidf_ridge': np.float64(-0.73), 'tfidf_hgb': np.float64(-0.76)}
+tariff_shift slope dQ/d(br)=-0.059 {'emb_ridge': np.float64(-1.95), 'emb_surf_ridge': np.float64(-2.13), 'emb_tfidf_ridge': np.float64(-1.28), 'tfidf_hgb': np.float64(-0.66)}

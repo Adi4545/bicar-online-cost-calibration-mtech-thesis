@@ -1,0 +1,126 @@
+/workspace/repos/bicar-venv-pinned/lib/python3.11/site-packages/scipy/stats/_morestats.py:4088: UserWarning: Exact p-value calculation does not work if there are zeros. Switching to normal approximation.
+  warnings.warn("Exact p-value calculation does not work if there are "
+/workspace/repos/bicar-venv-pinned/lib/python3.11/site-packages/scipy/stats/_morestats.py:4088: UserWarning: Exact p-value calculation does not work if there are zeros. Switching to normal approximation.
+  warnings.warn("Exact p-value calculation does not work if there are "
+{
+  "prereg_amendment_commit": "110746062f474f51468ee0041959aaec8ff9afe7",
+  "elapsed_s": 1118.34,
+  "n_curve_rows": 11700,
+  "scope": "soft_budget_matched_spend_x4_v2_ex_ante_target_budgets",
+  "regimes": {
+    "LODO_Stationary": {
+      "counterfactual": false,
+      "E1_ExtraTrees_vs_BestSimple": {
+        "n_clusters": 14,
+        "n_families": 2,
+        "mean_pp": 2.0079,
+        "median_pp": 0.6458,
+        "sd_pp": 3.9185,
+        "ci95": [
+          0.2255,
+          4.1411
+        ],
+        "wins": 9,
+        "sign_p": 0.4239501953125,
+        "wilcoxon_p": 0.172607421875,
+        "tost_margin_pp": 0.25,
+        "tost_p": 0.9414533501031865,
+        "equivalent_at_005": false,
+        "family_means_pp": {
+          "LLMRouterBench-Untouched20": 1.916,
+          "xRouteBench-Generic": 2.0768
+        },
+        "lofo_range": [
+          1.916,
+          2.0768
+        ],
+        "tost_p_020": 0.9460209631563599,
+        "tost_p_030": 0.9365500308783141,
+        "clusters": {
+          "LLMRouterBench-Untouched20|bbh": 6.4908,
+          "LLMRouterBench-Untouched20|emorynlp": 0.6489,
+          "LLMRouterBench-Untouched20|kandk": -1.5471,
+          "LLMRouterBench-Untouched20|korbench": 6.2309,
+          "LLMRouterBench-Untouched20|medqa": -1.2137,
+          "LLMRouterBench-Untouched20|meld": 0.8863,
+          "xRouteBench-Generic|arc_challenge": 0.6427,
+          "xRouteBench-Generic|boolq": 0.8083,
+          "xRouteBench-Generic|commonsense_qa": -0.0958,
+          "xRouteBench-Generic|hellaswag": -0.0269,
+          "xRouteBench-Generic|mbpp": 12.2406,
+          "xRouteBench-Generic|mmlu": -1.3034,
+          "xRouteBench-Generic|openbook_qa": 4.1692,
+          "xRouteBench-Generic|squad": 0.18
+        },
+        "eq_qual_savings_median_pct": -7.86,
+        "eq_qual_coverage_median_pct": 82.8
+      },
+      "E2_ValTuned_vs_PDBase002": {
+        "n_clusters": 14,
+        "n_families": 2,
+        "mean_pp": 0.0123,
+        "median_pp": 0.0312,
+        "sd_pp": 0.6019,
+        "ci95": [
+          -0.2797,
+          0.3267
+        ],
+        "wins": 7,
+        "sign_p": 1.0,
+        "wilcoxon_p": 1.0,
+        "tost_margin_pp": 0.25,
+        "tost_p": 0.08165020306187822,
+        "equivalent_at_005": false,
+        "family_means_pp": {
+          "LLMRouterBench-Untouched20": 0.1097,
+          "xRouteBench-Generic": -0.0608
+        },
+        "lofo_range": [
+          -0.0608,
+          0.1097
+        ],
+        "tost_p_020": 0.13211228610313597,
+        "tost_p_030": 0.048501617883917485,
+        "clusters": {
+          "LLMRouterBench-Untouched20|bbh": -0.7829,
+          "LLMRouterBench-Untouched20|emorynlp": -0.1536,
+          "LLMRouterBench-Untouched20|kandk": 1.144,
+          "LLMRouterBench-Untouched20|korbench": 1.2095,
+          "LLMRouterBench-Untouched20|medqa": -0.6187,
+          "LLMRouterBench-Untouched20|meld": -0.1399,
+          "xRouteBench-Generic|arc_challenge": 0.1441,
+          "xRouteBench-Generic|boolq": 0.1763,
+          "xRouteBench-Generic|commonsense_qa": 0.2099,
+          "xRouteBench-Generic|hellaswag": -0.4625,
+          "xRouteBench-Generic|mbpp": -0.0186,
+          "xRouteBench-Generic|mmlu": -0.752,
+          "xRouteBench-Generic|openbook_qa": 0.1357,
+          "xRouteBench-Generic|squad": 0.0811
+        },
+        "eq_qual_savings_median_pct": 0.0,
+        "eq_qual_coverage_median_pct": 84.2
+      },
+      "E3_EWMA_vs_None": {
+        "n_clusters": 14,
+        "n_families": 2,
+        "mean_pp": 0.0625,
+        "median_pp": 0.0696,
+        "sd_pp": 0.5219,
+        "ci95": [
+          -0.2113,
+          0.339
+        ],
+        "wins": 8,
+        "sign_p": 0.79052734375,
+        "wilcoxon_p": 0.625732421875,
+        "tost_margin_pp": 0.25,
+        "tost_p": 0.10085664569521305,
+        "equivalent_at_005": false,
+        "family_means_pp": {
+          "LLMRouterBench-Untouched20": 0.2242,
+          "xRouteBench-Generic": -0.0589
+        },
+        "lofo_range": [
+          -0.0589,
+          0.
+exit=0

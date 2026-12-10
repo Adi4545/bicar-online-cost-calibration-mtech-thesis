@@ -1,5 +1,16 @@
 # M.Tech Thesis Viva Defence Presentation Deck
 
+> **Post-review corrections (2026-12-09).** These corrections take precedence over the text below. Full details are in `thesis/mtech_thesis.md` §7.8, `CHANGES_2026-12-09.md` and `REPRODUCIBILITY.md`.
+> - **`+1.64 pp` (BiCaR-Shared vs EWMA-PM) is one held-out-domain cell** (RouterBench Ridge, MBPP). Across all 4 matched-spend Pareto scenarios the mean is `−0.25 pp` and the median `−0.51 pp` (2/4 positive). Across 20 Suite-1 cells the mean is `+0.23 pp` and the median `+0.19 pp` (16/20 positive).
+> - **Stationary "no difference" is inconclusive.** X4v2 EWMA-PM − None, n = 14 domains: held-out `+0.063 pp`, TOST p = `0.101` (±0.25) / `0.056` (±0.30); in-distribution `−0.070 pp`, TOST p = `0.260` / `0.206`. Equivalence is not shown.
+> - **The held-out tariff-shift `+2.13 pp` is driven by `kandk`** (`+33.4 pp`). The median is `−0.11 pp`, and the mean without `kandk` is `−0.28 pp`. The in-distribution shift gain is robust (median `+0.84 pp`, 14/14 positive).
+> - **Same-pipeline re-runs, not independent or blind.** Pinned-environment re-runs match the committed results exactly, while newer library versions drift. 4/8 dataset files are byte-identical on re-acquisition; the other 4/8 match on rows and content only. FusionBench and AutoBench were acquired later through the same pipeline, so they are not blind.
+> - **The X5v2 "hard stop" is a hindsight-admission diagnostic** (it saw the bill before admitting a call). The deployable ex-ante cap (`src/routing/ex_ante_cap.py`, best variant max + EWMA) puts 0% (stationary) and 8.9% (5× hike) of traces over budget at bf = 0.30, with max spend/B of 1.031 (1.094 worst over all tested budgets). No tested ex-ante rule guarantees ≤ B.
+> - **Offline LP oracle:** its quality matches the exact LP (900/900 feasible). Its printed B/b (1.000 / 0.822) was not measured; the measured minimum-cost optimal spend is 0.599 / 0.509.
+> - **Citation:** arXiv:2604.08075 (Dual-Pool Token-Budget Routing) replaces an earlier arXiv listing that was withdrawn as its duplicate.
+
+
+
 **Thesis Title:** *Online Cost Calibration for Budget-Constrained Multi-LLM Routing: A Theoretical and Empirical Study of Price Drift, Domain Shift, and Predictor Strength*  
 **Deck Structure:** 20 Core Defence Slides (**19.0 minutes**) + 4 Hostile-Question Backup Slides (**B1–B4**)  
 **Ground-Truth Verification:** Every metric, clustered Holm $p$-value, proposition, and figure matches verified repository artifacts (`results/tables/table1..table13`, `rescue_v3/v3_diagnostics_summary.json`, `rescue/omega_inf_diagnostics/diagnostics_summary.json`, `max_abs_diff = 0.000e+00`). All earlier unclustered stream-level $p$-values (`DEFF = 5.0–15.6`) are permanently retracted.
@@ -61,7 +72,7 @@
 - **58-Entry Audited Bibliography (`58/58` `.tex`/`.bib` bijection):** Zero fabricated citations; 3 automated ID collisions quarantined.
 - **Offline routers (`RouteLLM`, `CARROT`, `OmniRouter`, `RACER`, `UCCI`):** Static thresholds fail under shift (`27.2%–31.0%` fallback).
 - **Label-dependent online routers (`PILOT`, `ParetoBandit`, `ADP-HT`, `WISERouter`, `SLARouter`, `DR-Sparse`, `BaRP`):** Require online quality/user feedback $y_t$; stripped of $y_t$, reduce to blind scalar pacing.
-- **Explicitly credited label-free & RLS prior art:** `Smoothie` (unbudgeted), `Chen2026PoolRouting` (homogeneous-pool EMA token calibration), `D-LinUCB` (Russac 2019), `EFRA` (Salgado 1988), `Leaky RLS` (Horita 2004), and `GF-RLS` (Lai & Bernstein 2024).
+- **Explicitly credited label-free & RLS prior art:** `Smoothie` (unbudgeted), `Liu2026DualPool` (Dual-Pool Token-Budget Routing, arXiv:2604.08075: EMA bytes-to-token calibration from usage receipts for GPU-pool dispatch), `D-LinUCB` (Russac 2019), `EFRA` (Salgado 1988), `Leaky RLS` (Horita 2004), and `GF-RLS` (Lai & Bernstein 2024).
 
 ---
 
@@ -115,7 +126,7 @@
 
 - **`SPROUT-o3mini`:** `43,012` clean prompts, `14` LLMs (`118.99x` spread).
 - **`RouterBench` `0-shot`/`5-shot`:** `36,481` / `36,469` prompts (`72.0x`), `26,802` aligned `0->5-shot` pairs.
-- **Blind Prospective `FusionBench`:** `6,286` untouched prompts (`0` overlap with SPROUT/RB; `5/8` unseen LODO domain names), `20` open-weight LLMs.
+- **Later-Acquired `FusionBench` (same pipeline, not blind):** `6,286` untouched prompts (`0` overlap with SPROUT/RB; `5/8` unseen LODO domain names), `20` open-weight LLMs.
 - **Contextual `AutoBench-2026-10`:** `201` raw-text prompts $\times$ `20` Oct-2026 LLMs (`352.5x`).
 - **Clustered Inference:** Retracted stream-level $p$-values (`DEFF = 5.0–15.6`); active `holm_bonferroni()` over true independent clusters (`n=10`, `n=8` domains; `n=5/4/9` shock models, **Table 11**).
 
@@ -134,13 +145,13 @@
 
 ## Slide 12: Prospective `24,025`-Stream Evaluation — Simplification Trigger Fired!
 
-- **Broad Log-Cost MAE Reduction (4/4 families Holm-significant vs raw):** S1 `Ridge` `10/10` ($p_{\text{Holm}}=0.0156$), S1 `HistGBR` `9/10` ($0.0234$), blind `FusionBench Ridge` `8/8` ($0.0312$), `FB HistGBR` `7/8` ($0.0469$); NS vs `EWMA-PM` on `FB` (`p_Holm = 0.1094`).
+- **Broad Log-Cost MAE Reduction (4/4 families Holm-significant vs raw):** S1 `Ridge` `10/10` ($p_{\text{Holm}}=0.0156$), S1 `HistGBR` `9/10` ($0.0234$), later-acquired `FusionBench Ridge` `8/8` ($0.0312$), `FB HistGBR` `7/8` ($0.0469$); NS vs `EWMA-PM` on `FB` (`p_Holm = 0.1094`).
 - **Locked Simplification Trigger Substantively FIRED on Accuracy:**
   - `S2B` Bill Drift (`n=5` models): `EWMA-PM` wins **`5/5`** (`-0.193 pp`, cell `p=0.0125`).
   - `S2A` Token Tables (`6` scenarios): `EWMA-PM` wins `4/6` (`-0.075 pp`).
-  - `S3B` Blind `FusionBench` Shocks (`n=4` models): `EWMA-PM` wins **`3/4`** (`-0.034 pp`; OLS-corrected `-0.042 pp`).
+  - `S3B` Later-acquired `FusionBench` Shocks (`n=4` models): `EWMA-PM` wins **`3/4`** (`-0.034 pp`; OLS-corrected `-0.042 pp`).
   - **Exploratory Pooled Shocks (`n=9`):** `EWMA-PM` beats `BiCaR-Hier-Clip` on **`8/9` (`p=0.0117`)** (`8/8` excl. `deepseek-r1`, `p=0.0078`).
-  - `S3A` Blind `FB Ridge mixed`: `EWMA-PM` (`+0.371 pp, 8/8, p_Holm=0.0469`) & `BiCaR-Shared` (`+0.299 pp, 8/8, p_Holm=0.0469`) both beat `BiCaR-Hier-Clip` (`+0.276 pp, 7/8, p_Holm=0.0625`).
+  - `S3A` Later-acquired `FB Ridge mixed`: `EWMA-PM` (`+0.371 pp, 8/8, p_Holm=0.0469`) & `BiCaR-Shared` (`+0.299 pp, 8/8, p_Holm=0.0469`) both beat `BiCaR-Hier-Clip` (`+0.276 pp, 7/8, p_Holm=0.0625`).
 
 **Visuals:** `../results/figures/fig9_simple_baselines_price_drift.png` & `../results/figures/fig10_fusionbench_prospective.png`.
 
@@ -160,7 +171,7 @@
 ## Slide 14: Predictor Strength (`Ridge` vs `HistGBR`), 2-Way ANOVA & Pareto Trade-Off
 
 - **2-Way ANOVA Variance Shift (`Figure 13b`):**
-  - `RouterBench Ridge`: **`79.4%` shared query variance (`%Q`)** vs `2.1%` per-model (`%M`) $\implies$ `BiCaR-Shared` leads (`+1.64 pp` / `Hier-Clip +1.86 pp` `RB_MBPP_mixed` matched-spend Pareto over `EWMA-PM`, `8/10` Tier-B Holdouts / `6/7` Virgin-7 `+0.414 pp`, `8/8` `FB Ridge` pooled $p_{\text{Holm}}=0.0469$).
+  - `RouterBench Ridge`: **`79.4%` shared query variance (`%Q`)** vs `2.1%` per-model (`%M`) $\implies$ `BiCaR-Shared` leads (`+1.64 pp` [single held-out-domain cell: RouterBench Ridge, MBPP; across all 4 matched-spend Pareto scenarios `BiCaR-Shared − EWMA-PM` is mean `−0.25 pp` / median `−0.51 pp` (2/4 positive); across 20 Suite-1 dataset×backbone×domain cells mean `+0.23 pp` / median `+0.19 pp` (16/20 positive)] / `Hier-Clip +1.86 pp` `RB_MBPP_mixed` matched-spend Pareto over `EWMA-PM`, `8/10` Tier-B Holdouts / `6/7` Unused-split-7 (previously unused split, same pipeline) `+0.414 pp`, `8/8` `FB Ridge` pooled $p_{\text{Holm}}=0.0469$).
   - `FusionBench HistGBR`: Residual variance drops `<0.5x`, `%Q` drops to **`33.3%`**, CoT noise `%E` rises to **`62.4%`**; all calibrators and `TrueC-PD` (`+0.195 pp, p=0.25`) collapse to null ($p_{\text{Holm}}=1.0000$).
 - **Deployment Speed Advantage (`Table 10`):** `PromptFeaturizer + Ridge + BiCaR-Shared` = **`1.69 ms/q`** (`EWMA-PM` **`1.68 ms/q`**, `Hier-Clip` **`1.73 ms/q`**) end-to-end CPU vs `HistGBR + BiCaR-Hier-Clip` **`19.84 ms/q`** (**`11.5x–11.8x` faster**!).
 
@@ -194,7 +205,7 @@
 
 1. **Never use static $\lambda$** (`27%–77%` fallback) — pace online with $\eta \le 0.02$.
 2. **Per-model API tariff drift $\implies$ `EWMA-PM`** (`0.045 ms/q` calibrator; `1.68 ms/q` E2E Ridge, 2 scalars/arm, beats `BiCaR-Hier-Clip` `8/9` shocks $p=0.0117$).
-3. **Shared prompt drift + latency-critical linear stack $\implies$ `BiCaR-Shared + Ridge`** (`1.69 ms/q` E2E CPU = `11.7x` faster than `HistGBR 19.84 ms/q`, wins `8/8` blind `FB Ridge` $p_{\text{Holm}}=0.0469$ & `+1.64 pp` `MBPP` Pareto; `Hier-Clip +1.86 pp`).
+3. **Shared prompt drift + latency-critical linear stack $\implies$ `BiCaR-Shared + Ridge`** (`1.69 ms/q` E2E CPU = `11.7x` faster than `HistGBR 19.84 ms/q`, wins `8/8` later-acquired `FB Ridge` $p_{\text{Holm}}=0.0469$ & `+1.64 pp` [single held-out-domain cell: RouterBench Ridge, MBPP; across all 4 matched-spend Pareto scenarios `BiCaR-Shared − EWMA-PM` is mean `−0.25 pp` / median `−0.51 pp` (2/4 positive); across 20 Suite-1 dataset×backbone×domain cells mean `+0.23 pp` / median `+0.19 pp` (16/20 positive)] `MBPP` Pareto; `Hier-Clip +1.86 pp`).
 4. **Always anchor contextual ridge with undecayed $\mu I$** (Prop. 4) and add **provider `max_tokens` caps** (Prop. 5) on heavy-tailed reasoning pools.
 
 **Visual:** `../results/figures/fig14_regime_map_and_budget_tails.png`.

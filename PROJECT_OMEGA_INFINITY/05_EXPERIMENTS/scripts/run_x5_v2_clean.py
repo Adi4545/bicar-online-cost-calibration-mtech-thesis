@@ -9,7 +9,8 @@ Fixes ALL defects from PR #2's `E05`/`E05b`:
    `TariffInformed` knowing only base mult=1.0, zero realized-noise leak), plus counterfactual `active_hike_5x`
    and `unselected_cut_015x`. Compares `StaticLambda_Safe`, `None_Tuned`, `EWMA-PM`, `BiCaR-Shared`,
    `TariffInformed`, and `TrueC [ORACLE]` at exact common spend (`eta` tuned on `id_val`).
-3. Part B (Hard-Stop Budget Arm — `ADP-HT` / `N3` scope check): enforces strict hard-stop halting
+3. Part B (HINDSIGHT-ADMISSION DIAGNOSTIC, formerly 'Hard-Stop Budget Arm'; it checks the realised bill
+   c_t before admitting a call, so it is NOT deployable — see src/routing/ex_ante_cap.py): enforces halting
    (`if spent + c_t > B_total: halt, q=0` -> `budget_ratio <= 1.0` strictly on 100% of traces) across all 15 LODO
    clusters at `bf in {0.15, 0.30}` comparing `None_Tuned`, `EWMA-PM`, `RepairedGuard_TrainP99`,
    `TariffInformed`, and `TrueC [ORACLE]`.
@@ -41,7 +42,10 @@ from fresh_exp_common import (
 from router_repaired import PerModelEWMA, _pick_on_state
 from run_x4_v2_clean import ALL_DOMAINS, ex_ante_target_budget_grid, tune_eta_pair_on_val
 
-OUT_DIR = ROOT / "PROJECT_OMEGA_INFINITY" / "05_EXPERIMENTS" / "results"
+import os
+# Output dir is configurable so reruns never overwrite committed results (BICAR_OUT_DIR).
+from pathlib import Path as _P
+OUT_DIR = _P(os.environ["BICAR_OUT_DIR"]) if os.environ.get("BICAR_OUT_DIR") else ROOT / "PROJECT_OMEGA_INFINITY" / "05_EXPERIMENTS" / "results"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 SEEDS = [404, 505, 606]
 BFS = [0.10, 0.20, 0.35, 0.50, 0.70]
@@ -204,7 +208,15 @@ def main() -> None:
                     ("ActiveHike5x_HardStop", C_all[lt_sub] * hike_m[None, :], c_tar_hike, True),
                 ]:
                     for bf_t in [0.15, 0.30]:
-                        b_t = b_map_nom[0.10] + (bf_t - 0.10) / 0.10 * (b_map_nom[0.20] - b_map_nom[0.10]) if bf_t == 0.15 else (b_map_nom[0.20] + b_map_nom[0.35]) / 2.0
+                        # 2026-12-09 fix: the legacy code used (b(0.20)+b(0.35))/2 == b(0.275) for the
+                        # cell labelled bf=0.30. Default is now the exact linear interpolation at 0.30;
+                        # set X5_LEGACY_BF030=1 to reproduce the committed (mislabelled) value.
+                        if bf_t == 0.15:
+                            b_t = b_map_nom[0.10] + (bf_t - 0.10) / 0.10 * (b_map_nom[0.20] - b_map_nom[0.10])
+                        elif os.environ.get("X5_LEGACY_BF030") == "1":
+                            b_t = (b_map_nom[0.20] + b_map_nom[0.35]) / 2.0
+                        else:
+                            b_t = b_map_nom[0.20] + (bf_t - 0.20) / 0.15 * (b_map_nom[0.35] - b_map_nom[0.20])
                         for hpol, ch_h, cm_h, gm_h, e_h in [
                             ("None_Tuned_HS", pt_l["C_hat"], "identity", None, eta_none),
                             ("EWMA-PM_HS", pt_l["C_hat"], "ewma_pm", None, eta_ewma),

@@ -20,7 +20,9 @@ from sklearn.linear_model import Ridge
 from sklearn.neighbors import KNeighborsRegressor
 from sklearn.preprocessing import StandardScaler
 
-ROOT = Path("/Users/adityasharma/Downloads/my mtech thesis/omega_absolute")
+import os
+# Repo-relative root (was a hard-coded macOS path); override with BICAR_ROOT.
+ROOT = Path(os.environ.get("BICAR_ROOT", str(Path(__file__).resolve().parents[3])))
 REPAIR_SRC = ROOT / "PROJECT_OMEGA_INFINITY" / "02_SCIENTIFIC_REPAIRS" / "src"
 for p in (str(ROOT), str(REPAIR_SRC)):
     if p not in sys.path:

@@ -389,7 +389,7 @@ class PdfFlowCanvas:
         self.ax.axis("off")
         # Running header & footer
         self.ax.text(
-            self.x_left, 1.0 - (0.34 / self.PAGE_H_IN), self.doc_title[:92],
+            self.x_left, 1.0 - (0.34 / self.PAGE_H_IN), self.doc_title,
             fontsize=7.5, color="#64748b", va="center", ha="left", parse_math=False,
         )
         self.ax.plot(
@@ -417,10 +417,35 @@ class PdfFlowCanvas:
             lines.extend(wrapped if wrapped else [""])
         return lines
 
+    def _wrap_measured(self, text: str, cpl: int, fs: float, bold: bool = False, width_frac: float = None) -> List[str]:
+        """Greedy wrap that shrinks the line length until every line fits the text column."""
+        if self.fig is None:
+            return self._wrap(text, cpl)
+        avail = (self.x_right - self.x_left) if width_frac is None else width_frac
+        renderer = self.fig.canvas.get_renderer()
+        fig_w_px = self.fig.get_figwidth() * self.fig.dpi
+        c = int(cpl)
+        while c > 16:
+            lines = self._wrap(text, c)
+            ok = True
+            for ln in lines:
+                t = self.ax.text(0, 0, ln, fontsize=fs, fontweight="bold" if bold else "normal", parse_math=False)
+                w = t.get_window_extent(renderer=renderer).width / fig_w_px
+                t.remove()
+                if w > avail * 0.995:
+                    ok = False
+                    break
+            if ok:
+                return lines
+            c -= 2
+        return self._wrap(text, c)
+
     def draw_part_banner(self, text: str) -> None:
         if self.y_cur < self.y_top - 0.04:
             self._new_page()
-        lines = self._wrap(text, 72)
+        if self.fig is None:
+            self._new_page()
+        lines = self._wrap_measured(text, 72, 11.0, bold=True, width_frac=(self.x_right - self.x_left) - 0.03)
         h_pts = max(28.0, len(lines) * 15.0 + 14.0)
         dy = self._pt_to_dy(h_pts)
         rect = patches.FancyBboxPatch(
@@ -449,7 +474,9 @@ class PdfFlowCanvas:
             4: (9.6, 13.0, "#334155", False, 5.0, 3.0, 92),
         }.get(level, (9.2, 12.5, "#334155", False, 4.0, 2.5, 96))
         fs, lh, color, rule, pad_top, pad_bot, cpl = cfg
-        lines = self._wrap(text, cpl)
+        # Review fix 2026-12-09: wrap headings by *measured* rendered width so long upper-case
+        # bold titles (e.g. the thesis title) are no longer clipped at the right page edge.
+        lines = self._wrap_measured(text, cpl, fs, bold=True)
         needed = pad_top + len(lines) * lh + pad_bot + 22.0  # prevent orphan headings
         self.ensure_space(needed)
         self.y_cur -= self._pt_to_dy(pad_top)
