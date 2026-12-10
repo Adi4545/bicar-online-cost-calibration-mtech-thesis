@@ -1,0 +1,22 @@
+| dataset | domain | split | median_mean_log | median_sd_log | median_jensen_factor | lognormal_pred | median_rho | rho_spread_across_models |
+|---|---|---|---|---|---|---|---|---|
+| SPROUT-o3mini | RAGBench | val | -0.16 | 0.561 | 1.168 | 1.171 | 0.853 | 1.869 |
+| SPROUT-o3mini | RAGBench | ood | -0.539 | 0.633 | 1.312 | 1.222 | 0.448 | 2.284 |
+| SPROUT-o3mini | MMLU-Pro | val | -0.165 | 0.567 | 1.177 | 1.174 | 0.869 | 1.672 |
+| SPROUT-o3mini | MMLU-Pro | ood | -0.395 | 0.571 | 1.24 | 1.178 | 0.605 | 3.901 |
+| SPROUT-o3mini | GPQA | val | -0.151 | 0.573 | 1.183 | 1.178 | 0.856 | 1.806 |
+| SPROUT-o3mini | GPQA | ood | 0.085 | 0.571 | 1.233 | 1.178 | 1.017 | 3.701 |
+| SPROUT-o3mini | MuSR | val | -0.165 | 0.573 | 1.187 | 1.179 | 0.85 | 1.83 |
+| SPROUT-o3mini | MuSR | ood | 0.197 | 0.338 | 1.063 | 1.059 | 1.1 | 1.952 |
+| SPROUT-o3mini | MATH | val | -0.132 | 0.54 | 1.159 | 1.157 | 0.868 | 1.589 |
+| SPROUT-o3mini | MATH | ood | -0.256 | 0.625 | 1.263 | 1.216 | 0.771 | 3.086 |
+| RouterBench-0shot | MBPP | val | -0.023 | 0.163 | 1.021 | 1.013 | 0.971 | 1.032 |
+| RouterBench-0shot | MBPP | ood | 1.787 | 0.383 | 1.079 | 1.076 | 5.99 | 2.925 |
+| RouterBench-0shot | Chinese-Eval | val | -0.015 | 0.168 | 1.023 | 1.014 | 0.98 | 1.019 |
+| RouterBench-0shot | Chinese-Eval | ood | 0.463 | 1.211 | 2.177 | 2.081 | 0.615 | 1.764 |
+| RouterBench-0shot | GSM8K | val | -0.017 | 0.143 | 1.016 | 1.01 | 0.976 | 1.028 |
+| RouterBench-0shot | GSM8K | ood | 0.678 | 0.184 | 1.017 | 1.017 | 1.957 | 2.01 |
+| RouterBench-0shot | Enterprise-NLP | val | -0.02 | 0.18 | 1.026 | 1.016 | 0.975 | 1.027 |
+| RouterBench-0shot | Enterprise-NLP | ood | -0.006 | 0.229 | 1.045 | 1.027 | 0.983 | 1.744 |
+| RouterBench-0shot | MMLU | val | -0.021 | 0.186 | 1.021 | 1.017 | 0.976 | 1.023 |
+| RouterBench-0shot | MMLU | ood | 0.122 | 0.183 | 1.017 | 1.017 | 1.127 | 1.084 |

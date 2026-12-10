@@ -1,0 +1,1531 @@
+dataset,domain,schedule,seed,method,delta_pp,span
+RouterBench-0shot,Chinese-Eval,mixed_uniform,0,Static-lambda0,0.14282654782729054,0.9251464481458762
+RouterBench-0shot,Chinese-Eval,mixed_uniform,0,RunAvg-PM,0.45410914162776805,0.9838346658077505
+RouterBench-0shot,Chinese-Eval,mixed_uniform,0,EWMA-PM,0.23679492244934863,0.9871073071438042
+RouterBench-0shot,Chinese-Eval,mixed_uniform,0,BiCaR-Shared,-0.03961822058327158,0.9996413661971232
+RouterBench-0shot,Chinese-Eval,mixed_uniform,0,BiCaR-PerModel,-0.2775681274064965,0.9921377263322635
+RouterBench-0shot,Chinese-Eval,mixed_uniform,0,BiCaR-Hier,-0.38168922808193173,0.9939949239397051
+RouterBench-0shot,Chinese-Eval,mixed_uniform,0,BiCaR-Hier-InterceptOnly,-0.1880260053352103,0.9950289845890482
+RouterBench-0shot,Chinese-Eval,mixed_uniform,0,BiCaR-Hier-Clip,-0.3937888353928045,0.9939949239397051
+RouterBench-0shot,Chinese-Eval,mixed_uniform,0,Unbounded-RLS,0.4164143005143117,0.9953978107536942
+RouterBench-0shot,Chinese-Eval,mixed_uniform,0,BiCaR-Hier-NoCap,-0.38168922808193173,0.9939949239397051
+RouterBench-0shot,Chinese-Eval,mixed_uniform,0,PD-Base-NoCap,0.09446833227172391,1.0
+RouterBench-0shot,Chinese-Eval,mixed_uniform,0,EMA-pacer,-1.235404524195772,0.9410533574094792
+RouterBench-0shot,Chinese-Eval,mixed_uniform,0,BiCaR-Hier+EMA,-0.3768931500062749,0.9432683941250817
+RouterBench-0shot,Chinese-Eval,mixed_uniform,0,Pathwise,-0.20128465371323756,0.8945872045364313
+RouterBench-0shot,Chinese-Eval,mixed_uniform,0,BiCaR-Hier+Pathwise,-0.4892942601320698,0.8897079598827827
+RouterBench-0shot,Chinese-Eval,mixed_uniform,0,TrueC-PD (leaky oracle),1.6597025815517767,0.984786597861008
+RouterBench-0shot,Chinese-Eval,mixed_uniform,0,LP-oracle (clairvoyant),30.683433667709338,0.07575451558545201
+RouterBench-0shot,Chinese-Eval,mixed_uniform,1,Static-lambda0,1.00764113301193,0.950693924477135
+RouterBench-0shot,Chinese-Eval,mixed_uniform,1,RunAvg-PM,0.4848185094799291,0.9840064618304996
+RouterBench-0shot,Chinese-Eval,mixed_uniform,1,EWMA-PM,0.18218351708731007,0.9852658611777886
+RouterBench-0shot,Chinese-Eval,mixed_uniform,1,BiCaR-Shared,0.4856666317100178,0.9991512770282174
+RouterBench-0shot,Chinese-Eval,mixed_uniform,1,BiCaR-PerModel,0.17065577300439116,0.9855565408882514
+RouterBench-0shot,Chinese-Eval,mixed_uniform,1,BiCaR-Hier,0.4128803723364953,0.9927837123344744
+RouterBench-0shot,Chinese-Eval,mixed_uniform,1,BiCaR-Hier-InterceptOnly,0.5223191221946948,0.9954047463129848
+RouterBench-0shot,Chinese-Eval,mixed_uniform,1,BiCaR-Hier-Clip,0.4127973041673343,0.9927837123344744
+RouterBench-0shot,Chinese-Eval,mixed_uniform,1,Unbounded-RLS,0.5264920728809557,0.9994946754955657
+RouterBench-0shot,Chinese-Eval,mixed_uniform,1,BiCaR-Hier-NoCap,0.4239738904434063,0.9926784261547941
+RouterBench-0shot,Chinese-Eval,mixed_uniform,1,PD-Base-NoCap,0.0,1.0
+RouterBench-0shot,Chinese-Eval,mixed_uniform,1,EMA-pacer,-1.026679862911294,0.9527888536449877
+RouterBench-0shot,Chinese-Eval,mixed_uniform,1,BiCaR-Hier+EMA,-0.45057458945309037,0.953347010756785
+RouterBench-0shot,Chinese-Eval,mixed_uniform,1,Pathwise,-0.1959067304322204,0.8992597994848709
+RouterBench-0shot,Chinese-Eval,mixed_uniform,1,BiCaR-Hier+Pathwise,0.4383098489414863,0.8982661849306672
+RouterBench-0shot,Chinese-Eval,mixed_uniform,1,TrueC-PD (leaky oracle),1.4404612476207532,0.9723469586787171
+RouterBench-0shot,Chinese-Eval,mixed_uniform,1,LP-oracle (clairvoyant),29.841740932250104,0.05399067725248505
+RouterBench-0shot,Chinese-Eval,mixed_uniform,2,Static-lambda0,0.2530586029363633,0.9422459472649813
+RouterBench-0shot,Chinese-Eval,mixed_uniform,2,RunAvg-PM,0.5483681653184931,0.9900569378435148
+RouterBench-0shot,Chinese-Eval,mixed_uniform,2,EWMA-PM,0.5614816267088969,0.995170333099355
+RouterBench-0shot,Chinese-Eval,mixed_uniform,2,BiCaR-Shared,0.21046265881820148,0.9992942577642201
+RouterBench-0shot,Chinese-Eval,mixed_uniform,2,BiCaR-PerModel,0.4042999467336372,0.9906788063519034
+RouterBench-0shot,Chinese-Eval,mixed_uniform,2,BiCaR-Hier,0.6610357672879843,0.9956998124463171
+RouterBench-0shot,Chinese-Eval,mixed_uniform,2,BiCaR-Hier-InterceptOnly,0.5401384368616604,0.9990369720455227
+RouterBench-0shot,Chinese-Eval,mixed_uniform,2,BiCaR-Hier-Clip,0.6610357672879843,0.9956998124463171
+RouterBench-0shot,Chinese-Eval,mixed_uniform,2,Unbounded-RLS,0.8336347585473476,0.996727515673273
+RouterBench-0shot,Chinese-Eval,mixed_uniform,2,BiCaR-Hier-NoCap,0.6610357672879843,0.9956998124463171
+RouterBench-0shot,Chinese-Eval,mixed_uniform,2,PD-Base-NoCap,0.0,1.0
+RouterBench-0shot,Chinese-Eval,mixed_uniform,2,EMA-pacer,-1.7595241792576815,0.9487615896864678
+RouterBench-0shot,Chinese-Eval,mixed_uniform,2,BiCaR-Hier+EMA,-0.8025383909988761,0.9443182737339718
+RouterBench-0shot,Chinese-Eval,mixed_uniform,2,Pathwise,-0.15229267156107795,0.8832116224952563
+RouterBench-0shot,Chinese-Eval,mixed_uniform,2,BiCaR-Hier+Pathwise,0.4225672991221927,0.8806686852024911
+RouterBench-0shot,Chinese-Eval,mixed_uniform,2,TrueC-PD (leaky oracle),1.4095062077637053,0.98414386296507
+RouterBench-0shot,Chinese-Eval,mixed_uniform,2,LP-oracle (clairvoyant),29.046582317812742,0.03742897772527293
+RouterBench-0shot,Chinese-Eval,ood_front_burst,0,Static-lambda0,0.03912325329877575,0.8716772768269644
+RouterBench-0shot,Chinese-Eval,ood_front_burst,0,RunAvg-PM,-0.012719891943021366,0.9775924894001998
+RouterBench-0shot,Chinese-Eval,ood_front_burst,0,EWMA-PM,0.7147566821317781,0.9881999929214138
+RouterBench-0shot,Chinese-Eval,ood_front_burst,0,BiCaR-Shared,0.6849882088586057,0.9899929121051856
+RouterBench-0shot,Chinese-Eval,ood_front_burst,0,BiCaR-PerModel,0.8586672048830266,0.9908022261467933
+RouterBench-0shot,Chinese-Eval,ood_front_burst,0,BiCaR-Hier,0.7235094572426775,0.9904055729586998
+RouterBench-0shot,Chinese-Eval,ood_front_burst,0,BiCaR-Hier-InterceptOnly,0.8463260020950685,0.991358494244357
+RouterBench-0shot,Chinese-Eval,ood_front_burst,0,BiCaR-Hier-Clip,0.7575380933095133,0.9904055729586998
+RouterBench-0shot,Chinese-Eval,ood_front_burst,0,Unbounded-RLS,0.9330770833117583,0.9888185293075049
+RouterBench-0shot,Chinese-Eval,ood_front_burst,0,BiCaR-Hier-NoCap,0.7361021331071669,0.9903145938246656
+RouterBench-0shot,Chinese-Eval,ood_front_burst,0,PD-Base-NoCap,0.0,1.0
+RouterBench-0shot,Chinese-Eval,ood_front_burst,0,EMA-pacer,-0.6821078930944964,0.971227696622818
+RouterBench-0shot,Chinese-Eval,ood_front_burst,0,BiCaR-Hier+EMA,0.10459538949419311,0.961593176614521
+RouterBench-0shot,Chinese-Eval,ood_front_burst,0,Pathwise,-0.05841439215753752,0.7929527403785797
+RouterBench-0shot,Chinese-Eval,ood_front_burst,0,BiCaR-Hier+Pathwise,0.5702385625766979,0.7916606096944441
+RouterBench-0shot,Chinese-Eval,ood_front_burst,0,TrueC-PD (leaky oracle),1.4527243506820682,0.9921287597870382
+RouterBench-0shot,Chinese-Eval,ood_front_burst,0,LP-oracle (clairvoyant),32.15149192172197,0.04505609698514307
+RouterBench-0shot,Chinese-Eval,ood_front_burst,1,Static-lambda0,0.08246329979577638,0.8678866336465036
+RouterBench-0shot,Chinese-Eval,ood_front_burst,1,RunAvg-PM,0.5170515851372457,0.9781352625284288
+RouterBench-0shot,Chinese-Eval,ood_front_burst,1,EWMA-PM,0.13398659590324513,0.9916804302528
+RouterBench-0shot,Chinese-Eval,ood_front_burst,1,BiCaR-Shared,0.5848808243929042,0.9926602128199319
+RouterBench-0shot,Chinese-Eval,ood_front_burst,1,BiCaR-PerModel,0.41695113108401216,0.9824005347138994
+RouterBench-0shot,Chinese-Eval,ood_front_burst,1,BiCaR-Hier,0.6529433655285359,0.9905581983631564
+RouterBench-0shot,Chinese-Eval,ood_front_burst,1,BiCaR-Hier-InterceptOnly,0.5704181683781613,0.992020943666293
+RouterBench-0shot,Chinese-Eval,ood_front_burst,1,BiCaR-Hier-Clip,0.6423282474850893,0.9905581983631564
+RouterBench-0shot,Chinese-Eval,ood_front_burst,1,Unbounded-RLS,0.7424631556669752,0.9925218494623613
+RouterBench-0shot,Chinese-Eval,ood_front_burst,1,BiCaR-Hier-NoCap,0.6529433655285359,0.9905581983631564
+RouterBench-0shot,Chinese-Eval,ood_front_burst,1,PD-Base-NoCap,0.0,1.0
+RouterBench-0shot,Chinese-Eval,ood_front_burst,1,EMA-pacer,-0.5744588772777774,0.9556252857937745
+RouterBench-0shot,Chinese-Eval,ood_front_burst,1,BiCaR-Hier+EMA,0.20395998305689034,0.9615597654900209
+RouterBench-0shot,Chinese-Eval,ood_front_burst,1,Pathwise,0.06918572693314218,0.8029186413523849
+RouterBench-0shot,Chinese-Eval,ood_front_burst,1,BiCaR-Hier+Pathwise,0.4349841302387816,0.8013364460009799
+RouterBench-0shot,Chinese-Eval,ood_front_burst,1,TrueC-PD (leaky oracle),1.4497812766302758,0.9975827611186923
+RouterBench-0shot,Chinese-Eval,ood_front_burst,1,LP-oracle (clairvoyant),27.49783836755242,0.0734149369879925
+RouterBench-0shot,Chinese-Eval,ood_front_burst,2,Static-lambda0,0.3836585277976923,0.8896691217718957
+RouterBench-0shot,Chinese-Eval,ood_front_burst,2,RunAvg-PM,0.09615570711797261,0.9652249117693212
+RouterBench-0shot,Chinese-Eval,ood_front_burst,2,EWMA-PM,0.27321052918986766,0.9885710033546345
+RouterBench-0shot,Chinese-Eval,ood_front_burst,2,BiCaR-Shared,0.6498145417206516,0.9905966751428066
+RouterBench-0shot,Chinese-Eval,ood_front_burst,2,BiCaR-PerModel,0.12815459824435038,0.9869492332333569
+RouterBench-0shot,Chinese-Eval,ood_front_burst,2,BiCaR-Hier,0.5248923327316675,0.9889005587838493
+RouterBench-0shot,Chinese-Eval,ood_front_burst,2,BiCaR-Hier-InterceptOnly,0.6811499108241392,0.9865886598978169
+RouterBench-0shot,Chinese-Eval,ood_front_burst,2,BiCaR-Hier-Clip,0.5248923327316675,0.9889005587838493
+RouterBench-0shot,Chinese-Eval,ood_front_burst,2,Unbounded-RLS,0.5184614065040023,0.9902416208006728
+RouterBench-0shot,Chinese-Eval,ood_front_burst,2,BiCaR-Hier-NoCap,0.5248923327316675,0.9889005587838493
+RouterBench-0shot,Chinese-Eval,ood_front_burst,2,PD-Base-NoCap,0.0,1.0
+RouterBench-0shot,Chinese-Eval,ood_front_burst,2,EMA-pacer,-1.2931853918898213,0.9630794683837144
+RouterBench-0shot,Chinese-Eval,ood_front_burst,2,BiCaR-Hier+EMA,0.1190921771949931,0.973661349999585
+RouterBench-0shot,Chinese-Eval,ood_front_burst,2,Pathwise,-0.24160524003913508,0.7818840632275879
+RouterBench-0shot,Chinese-Eval,ood_front_burst,2,BiCaR-Hier+Pathwise,0.709915104080828,0.7834729236941584
+RouterBench-0shot,Chinese-Eval,ood_front_burst,2,TrueC-PD (leaky oracle),0.9421473837948469,0.9947716215106257
+RouterBench-0shot,Chinese-Eval,ood_front_burst,2,LP-oracle (clairvoyant),28.746305240500433,0.06505129987141221
+RouterBench-0shot,Chinese-Eval,ood_mid_burst,0,Static-lambda0,-0.040062806360083414,0.8724465827195139
+RouterBench-0shot,Chinese-Eval,ood_mid_burst,0,RunAvg-PM,0.5435885695770466,0.9938930782807602
+RouterBench-0shot,Chinese-Eval,ood_mid_burst,0,EWMA-PM,0.34489001988701773,0.9895441022819017
+RouterBench-0shot,Chinese-Eval,ood_mid_burst,0,BiCaR-Shared,0.7423203084284324,0.9897110897683484
+RouterBench-0shot,Chinese-Eval,ood_mid_burst,0,BiCaR-PerModel,0.5253636832336426,0.9896092179990681
+RouterBench-0shot,Chinese-Eval,ood_mid_burst,0,BiCaR-Hier,0.9551529448835652,0.9912767651838917
+RouterBench-0shot,Chinese-Eval,ood_mid_burst,0,BiCaR-Hier-InterceptOnly,0.4722045566482578,0.9887051721280479
+RouterBench-0shot,Chinese-Eval,ood_mid_burst,0,BiCaR-Hier-Clip,0.9551529448835652,0.9912767651838917
+RouterBench-0shot,Chinese-Eval,ood_mid_burst,0,Unbounded-RLS,1.1399625999688112,0.990233584138994
+RouterBench-0shot,Chinese-Eval,ood_mid_burst,0,BiCaR-Hier-NoCap,0.9551529448835652,0.9912767651838917
+RouterBench-0shot,Chinese-Eval,ood_mid_burst,0,PD-Base-NoCap,0.0,1.0
+RouterBench-0shot,Chinese-Eval,ood_mid_burst,0,EMA-pacer,-0.6998161169634614,0.9754564175176851
+RouterBench-0shot,Chinese-Eval,ood_mid_burst,0,BiCaR-Hier+EMA,-0.24759195544007895,0.9652268473730107
+RouterBench-0shot,Chinese-Eval,ood_mid_burst,0,Pathwise,-0.1484989345840404,0.8263293842391327
+RouterBench-0shot,Chinese-Eval,ood_mid_burst,0,BiCaR-Hier+Pathwise,0.6660504325747212,0.819010530799674
+RouterBench-0shot,Chinese-Eval,ood_mid_burst,0,TrueC-PD (leaky oracle),1.4414657687393486,0.993946214062089
+RouterBench-0shot,Chinese-Eval,ood_mid_burst,0,LP-oracle (clairvoyant),32.025016781162286,0.045016367422792206
+RouterBench-0shot,Chinese-Eval,ood_mid_burst,1,Static-lambda0,0.0751597522834615,0.8682550399639893
+RouterBench-0shot,Chinese-Eval,ood_mid_burst,1,RunAvg-PM,0.10868086445399427,0.9931106596804358
+RouterBench-0shot,Chinese-Eval,ood_mid_burst,1,EWMA-PM,0.35096335673484447,0.9916072956614109
+RouterBench-0shot,Chinese-Eval,ood_mid_burst,1,BiCaR-Shared,0.6429408336117817,0.9967891634873125
+RouterBench-0shot,Chinese-Eval,ood_mid_burst,1,BiCaR-PerModel,0.15965451388210283,0.981950871138912
+RouterBench-0shot,Chinese-Eval,ood_mid_burst,1,BiCaR-Hier,0.6229906347838821,0.9955106133768956
+RouterBench-0shot,Chinese-Eval,ood_mid_burst,1,BiCaR-Hier-InterceptOnly,0.4097179688672625,0.9963792115832661
+RouterBench-0shot,Chinese-Eval,ood_mid_burst,1,BiCaR-Hier-Clip,0.6229906347838821,0.9955106133768956
+RouterBench-0shot,Chinese-Eval,ood_mid_burst,1,Unbounded-RLS,1.124643317877613,0.9892800823331886
+RouterBench-0shot,Chinese-Eval,ood_mid_burst,1,BiCaR-Hier-NoCap,0.6229906347838821,0.9955106133768956
+RouterBench-0shot,Chinese-Eval,ood_mid_burst,1,PD-Base-NoCap,0.0,1.0
+RouterBench-0shot,Chinese-Eval,ood_mid_burst,1,EMA-pacer,-1.1541953272531984,0.9605970554802832
+RouterBench-0shot,Chinese-Eval,ood_mid_burst,1,BiCaR-Hier+EMA,0.0509182323398889,0.9637140965747419
+RouterBench-0shot,Chinese-Eval,ood_mid_burst,1,Pathwise,0.084376944273437,0.8262499355805536
+RouterBench-0shot,Chinese-Eval,ood_mid_burst,1,BiCaR-Hier+Pathwise,0.44008982060937996,0.8282781493196656
+RouterBench-0shot,Chinese-Eval,ood_mid_burst,1,TrueC-PD (leaky oracle),1.5164364135264705,0.9985343456086565
+RouterBench-0shot,Chinese-Eval,ood_mid_burst,1,LP-oracle (clairvoyant),27.630456772428296,0.07338378654792674
+RouterBench-0shot,Chinese-Eval,ood_mid_burst,2,Static-lambda0,0.27176318023381896,0.889566387525248
+RouterBench-0shot,Chinese-Eval,ood_mid_burst,2,RunAvg-PM,0.3995866275316686,0.9933947594704081
+RouterBench-0shot,Chinese-Eval,ood_mid_burst,2,EWMA-PM,0.4087023417764115,0.9877695337517522
+RouterBench-0shot,Chinese-Eval,ood_mid_burst,2,BiCaR-Shared,0.4546680655612505,0.9888471367776128
+RouterBench-0shot,Chinese-Eval,ood_mid_burst,2,BiCaR-PerModel,0.2352175959236007,0.987458947153176
+RouterBench-0shot,Chinese-Eval,ood_mid_burst,2,BiCaR-Hier,0.3456104882116122,0.9898485589253779
+RouterBench-0shot,Chinese-Eval,ood_mid_burst,2,BiCaR-Hier-InterceptOnly,0.7132674400427064,0.9913992313483801
+RouterBench-0shot,Chinese-Eval,ood_mid_burst,2,BiCaR-Hier-Clip,0.3456104882116122,0.9898485589253779
+RouterBench-0shot,Chinese-Eval,ood_mid_burst,2,Unbounded-RLS,0.5597184499458407,0.9892386573272854
+RouterBench-0shot,Chinese-Eval,ood_mid_burst,2,BiCaR-Hier-NoCap,0.3456104882116122,0.9898485589253779
+RouterBench-0shot,Chinese-Eval,ood_mid_burst,2,PD-Base-NoCap,0.0,1.0
+RouterBench-0shot,Chinese-Eval,ood_mid_burst,2,EMA-pacer,-0.9030807389681215,0.9648974718482526
+RouterBench-0shot,Chinese-Eval,ood_mid_burst,2,BiCaR-Hier+EMA,0.015613552635521444,0.9713599244675628
+RouterBench-0shot,Chinese-Eval,ood_mid_burst,2,Pathwise,-0.15161252184744,0.8140444480697366
+RouterBench-0shot,Chinese-Eval,ood_mid_burst,2,BiCaR-Hier+Pathwise,0.41898763418998186,0.811229308573321
+RouterBench-0shot,Chinese-Eval,ood_mid_burst,2,TrueC-PD (leaky oracle),0.9985913620067066,0.9950420172497596
+RouterBench-0shot,Chinese-Eval,ood_mid_burst,2,LP-oracle (clairvoyant),28.720205151455986,0.06505881251620126
+RouterBench-0shot,Enterprise-NLP,mixed_uniform,0,Static-lambda0,0.6173316529431361,0.9962335459078838
+RouterBench-0shot,Enterprise-NLP,mixed_uniform,0,RunAvg-PM,-0.1173965630999163,0.9993604977877124
+RouterBench-0shot,Enterprise-NLP,mixed_uniform,0,EWMA-PM,-0.09183110221880497,0.9997979412019967
+RouterBench-0shot,Enterprise-NLP,mixed_uniform,0,BiCaR-Shared,-0.11629160211153078,0.9989538051671943
+RouterBench-0shot,Enterprise-NLP,mixed_uniform,0,BiCaR-PerModel,0.126868446750521,0.9995073294694409
+RouterBench-0shot,Enterprise-NLP,mixed_uniform,0,BiCaR-Hier,0.0008706116001064856,0.9990489164655066
+RouterBench-0shot,Enterprise-NLP,mixed_uniform,0,BiCaR-Hier-InterceptOnly,0.11106898046934077,0.9990383192086906
+RouterBench-0shot,Enterprise-NLP,mixed_uniform,0,BiCaR-Hier-Clip,0.0008706116001064856,0.9990489164655066
+RouterBench-0shot,Enterprise-NLP,mixed_uniform,0,Unbounded-RLS,-0.2555589698093286,0.9979412322886398
+RouterBench-0shot,Enterprise-NLP,mixed_uniform,0,BiCaR-Hier-NoCap,0.020623158758255045,0.9990333935423207
+RouterBench-0shot,Enterprise-NLP,mixed_uniform,0,PD-Base-NoCap,0.013850632881712954,0.9999401839938645
+RouterBench-0shot,Enterprise-NLP,mixed_uniform,0,EMA-pacer,-0.8321201203176685,0.9852381014523713
+RouterBench-0shot,Enterprise-NLP,mixed_uniform,0,BiCaR-Hier+EMA,-0.6888503963186423,0.9840575478414827
+RouterBench-0shot,Enterprise-NLP,mixed_uniform,0,Pathwise,-0.28410822129089297,0.9980600575411538
+RouterBench-0shot,Enterprise-NLP,mixed_uniform,0,BiCaR-Hier+Pathwise,-0.22403982485730012,0.9988424483896648
+RouterBench-0shot,Enterprise-NLP,mixed_uniform,0,TrueC-PD (leaky oracle),0.04454402589409767,0.9915067502312414
+RouterBench-0shot,Enterprise-NLP,mixed_uniform,0,LP-oracle (clairvoyant),22.6762688584175,0.03639735696682233
+RouterBench-0shot,Enterprise-NLP,mixed_uniform,1,Static-lambda0,0.6209718914093685,0.9944290257404927
+RouterBench-0shot,Enterprise-NLP,mixed_uniform,1,RunAvg-PM,0.11967224580197922,0.9980247455955631
+RouterBench-0shot,Enterprise-NLP,mixed_uniform,1,EWMA-PM,-0.1582662499056937,0.9957895000493836
+RouterBench-0shot,Enterprise-NLP,mixed_uniform,1,BiCaR-Shared,-0.03158453563523267,0.9979192409869293
+RouterBench-0shot,Enterprise-NLP,mixed_uniform,1,BiCaR-PerModel,0.01395701601420285,0.9982419167917851
+RouterBench-0shot,Enterprise-NLP,mixed_uniform,1,BiCaR-Hier,-0.09205631689061988,0.9983633665744208
+RouterBench-0shot,Enterprise-NLP,mixed_uniform,1,BiCaR-Hier-InterceptOnly,-0.12099673871324512,0.997876971219923
+RouterBench-0shot,Enterprise-NLP,mixed_uniform,1,BiCaR-Hier-Clip,-0.09205631689061988,0.9983633665744208
+RouterBench-0shot,Enterprise-NLP,mixed_uniform,1,Unbounded-RLS,-0.2889436773268841,0.9975302387809253
+RouterBench-0shot,Enterprise-NLP,mixed_uniform,1,BiCaR-Hier-NoCap,-0.08757903548800527,0.9983633665744208
+RouterBench-0shot,Enterprise-NLP,mixed_uniform,1,PD-Base-NoCap,0.026148616767002864,1.0
+RouterBench-0shot,Enterprise-NLP,mixed_uniform,1,EMA-pacer,-1.2767510976355112,0.9878813384036745
+RouterBench-0shot,Enterprise-NLP,mixed_uniform,1,BiCaR-Hier+EMA,-0.783981732331668,0.9905982654020026
+RouterBench-0shot,Enterprise-NLP,mixed_uniform,1,Pathwise,0.08699206181860575,0.9952722056787907
+RouterBench-0shot,Enterprise-NLP,mixed_uniform,1,BiCaR-Hier+Pathwise,-0.22991329696053242,0.9948679028929202
+RouterBench-0shot,Enterprise-NLP,mixed_uniform,1,TrueC-PD (leaky oracle),0.017693224603831936,0.9955527431448608
+RouterBench-0shot,Enterprise-NLP,mixed_uniform,1,LP-oracle (clairvoyant),23.401794878427296,0.04273935928223492
+RouterBench-0shot,Enterprise-NLP,mixed_uniform,2,Static-lambda0,0.6687140322427467,0.9915198217660358
+RouterBench-0shot,Enterprise-NLP,mixed_uniform,2,RunAvg-PM,-0.10438278589163019,0.9996437395743929
+RouterBench-0shot,Enterprise-NLP,mixed_uniform,2,EWMA-PM,-0.26536417044454197,0.998893109002616
+RouterBench-0shot,Enterprise-NLP,mixed_uniform,2,BiCaR-Shared,-0.10777737663991616,0.9981861757709289
+RouterBench-0shot,Enterprise-NLP,mixed_uniform,2,BiCaR-PerModel,-0.16895828556644688,0.9993343763123321
+RouterBench-0shot,Enterprise-NLP,mixed_uniform,2,BiCaR-Hier,-0.237331966209112,0.9992253674252535
+RouterBench-0shot,Enterprise-NLP,mixed_uniform,2,BiCaR-Hier-InterceptOnly,-0.2763193815116125,0.9992433409803912
+RouterBench-0shot,Enterprise-NLP,mixed_uniform,2,BiCaR-Hier-Clip,-0.237331966209112,0.9992253674252535
+RouterBench-0shot,Enterprise-NLP,mixed_uniform,2,Unbounded-RLS,-0.19160018995989958,0.9979691693412944
+RouterBench-0shot,Enterprise-NLP,mixed_uniform,2,BiCaR-Hier-NoCap,-0.23902482502074918,0.9992340003225654
+RouterBench-0shot,Enterprise-NLP,mixed_uniform,2,PD-Base-NoCap,-0.007224527033486083,1.0
+RouterBench-0shot,Enterprise-NLP,mixed_uniform,2,EMA-pacer,-1.106880340280199,0.9980409860839351
+RouterBench-0shot,Enterprise-NLP,mixed_uniform,2,BiCaR-Hier+EMA,-1.2144899138152994,0.9948655114111657
+RouterBench-0shot,Enterprise-NLP,mixed_uniform,2,Pathwise,-0.2707465142250385,0.996288572074482
+RouterBench-0shot,Enterprise-NLP,mixed_uniform,2,BiCaR-Hier+Pathwise,-0.09290499732512103,0.9966507127572091
+RouterBench-0shot,Enterprise-NLP,mixed_uniform,2,TrueC-PD (leaky oracle),-0.09947168416080387,0.9935497386564818
+RouterBench-0shot,Enterprise-NLP,mixed_uniform,2,LP-oracle (clairvoyant),23.819454965482947,0.06171802290277257
+RouterBench-0shot,Enterprise-NLP,ood_front_burst,0,Static-lambda0,0.6665051172694803,0.9558296661485844
+RouterBench-0shot,Enterprise-NLP,ood_front_burst,0,RunAvg-PM,0.04413465611109757,0.9969532912557122
+RouterBench-0shot,Enterprise-NLP,ood_front_burst,0,EWMA-PM,-0.10494220325034576,0.9966038449913664
+RouterBench-0shot,Enterprise-NLP,ood_front_burst,0,BiCaR-Shared,0.27258491709027055,0.9978755282077683
+RouterBench-0shot,Enterprise-NLP,ood_front_burst,0,BiCaR-PerModel,0.113619722147007,0.9981570549938257
+RouterBench-0shot,Enterprise-NLP,ood_front_burst,0,BiCaR-Hier,-0.03855988539585553,0.997321199910785
+RouterBench-0shot,Enterprise-NLP,ood_front_burst,0,BiCaR-Hier-InterceptOnly,-0.058367140753148306,0.9977754297749715
+RouterBench-0shot,Enterprise-NLP,ood_front_burst,0,BiCaR-Hier-Clip,-0.03855988539585553,0.997321199910785
+RouterBench-0shot,Enterprise-NLP,ood_front_burst,0,Unbounded-RLS,-0.17947725714506646,0.9952996818819774
+RouterBench-0shot,Enterprise-NLP,ood_front_burst,0,BiCaR-Hier-NoCap,-0.03855988539585553,0.997321199910785
+RouterBench-0shot,Enterprise-NLP,ood_front_burst,0,PD-Base-NoCap,0.0,1.0
+RouterBench-0shot,Enterprise-NLP,ood_front_burst,0,EMA-pacer,-0.3703212407223617,0.9870769361697987
+RouterBench-0shot,Enterprise-NLP,ood_front_burst,0,BiCaR-Hier+EMA,-0.318771338991084,0.9870119680946337
+RouterBench-0shot,Enterprise-NLP,ood_front_burst,0,Pathwise,0.0632288257459237,0.9601685887425322
+RouterBench-0shot,Enterprise-NLP,ood_front_burst,0,BiCaR-Hier+Pathwise,0.022383601120026242,0.9602269841103812
+RouterBench-0shot,Enterprise-NLP,ood_front_burst,0,TrueC-PD (leaky oracle),-0.17740139459476723,0.9983610825339961
+RouterBench-0shot,Enterprise-NLP,ood_front_burst,0,LP-oracle (clairvoyant),23.42525474328174,0.06268675736689881
+RouterBench-0shot,Enterprise-NLP,ood_front_burst,1,Static-lambda0,0.898148680111504,0.9511008176170264
+RouterBench-0shot,Enterprise-NLP,ood_front_burst,1,RunAvg-PM,0.0031320542124575468,0.9976324207360389
+RouterBench-0shot,Enterprise-NLP,ood_front_burst,1,EWMA-PM,-0.10124985585473212,0.9996129181271547
+RouterBench-0shot,Enterprise-NLP,ood_front_burst,1,BiCaR-Shared,0.2813153547413094,0.999466039646929
+RouterBench-0shot,Enterprise-NLP,ood_front_burst,1,BiCaR-PerModel,-0.14427345893507493,0.997546837743474
+RouterBench-0shot,Enterprise-NLP,ood_front_burst,1,BiCaR-Hier,0.22873261351085716,0.999098202917605
+RouterBench-0shot,Enterprise-NLP,ood_front_burst,1,BiCaR-Hier-InterceptOnly,0.19952904058435195,0.999098202917605
+RouterBench-0shot,Enterprise-NLP,ood_front_burst,1,BiCaR-Hier-Clip,0.22873261351085716,0.999098202917605
+RouterBench-0shot,Enterprise-NLP,ood_front_burst,1,Unbounded-RLS,-0.12017990447552052,0.999151742539311
+RouterBench-0shot,Enterprise-NLP,ood_front_burst,1,BiCaR-Hier-NoCap,0.228214640645092,0.9988719125168923
+RouterBench-0shot,Enterprise-NLP,ood_front_burst,1,PD-Base-NoCap,0.003646408092052411,0.9996658049431298
+RouterBench-0shot,Enterprise-NLP,ood_front_burst,1,EMA-pacer,-0.38288368121702376,0.9787481788527865
+RouterBench-0shot,Enterprise-NLP,ood_front_burst,1,BiCaR-Hier+EMA,-0.6624991821017119,0.9802473171933789
+RouterBench-0shot,Enterprise-NLP,ood_front_burst,1,Pathwise,0.129561702670685,0.9569145068743959
+RouterBench-0shot,Enterprise-NLP,ood_front_burst,1,BiCaR-Hier+Pathwise,0.04501859957495924,0.956242840048995
+RouterBench-0shot,Enterprise-NLP,ood_front_burst,1,TrueC-PD (leaky oracle),0.22421120566225738,0.9978819042187104
+RouterBench-0shot,Enterprise-NLP,ood_front_burst,1,LP-oracle (clairvoyant),23.6440801928391,0.038685576364262474
+RouterBench-0shot,Enterprise-NLP,ood_front_burst,2,Static-lambda0,0.9870076842699689,0.960264575065636
+RouterBench-0shot,Enterprise-NLP,ood_front_burst,2,RunAvg-PM,-0.46400061041696006,0.9990604377484527
+RouterBench-0shot,Enterprise-NLP,ood_front_burst,2,EWMA-PM,-0.49431270172226505,0.9985352042367845
+RouterBench-0shot,Enterprise-NLP,ood_front_burst,2,BiCaR-Shared,-0.0795367427210465,0.99976604744059
+RouterBench-0shot,Enterprise-NLP,ood_front_burst,2,BiCaR-PerModel,-0.4291864849982119,0.9995757548259602
+RouterBench-0shot,Enterprise-NLP,ood_front_burst,2,BiCaR-Hier,-0.3896058298848857,0.9993231851902492
+RouterBench-0shot,Enterprise-NLP,ood_front_burst,2,BiCaR-Hier-InterceptOnly,-0.3042176050177403,0.9986545869531067
+RouterBench-0shot,Enterprise-NLP,ood_front_burst,2,BiCaR-Hier-Clip,-0.3896058298848857,0.9993231851902492
+RouterBench-0shot,Enterprise-NLP,ood_front_burst,2,Unbounded-RLS,-0.515390648099995,0.9961923403242133
+RouterBench-0shot,Enterprise-NLP,ood_front_burst,2,BiCaR-Hier-NoCap,-0.2834650424706524,0.9991378207643158
+RouterBench-0shot,Enterprise-NLP,ood_front_burst,2,PD-Base-NoCap,0.10757706542767664,1.0
+RouterBench-0shot,Enterprise-NLP,ood_front_burst,2,EMA-pacer,-0.877049809834233,0.9844192558169932
+RouterBench-0shot,Enterprise-NLP,ood_front_burst,2,BiCaR-Hier+EMA,-0.28203962628970203,0.9856338926053151
+RouterBench-0shot,Enterprise-NLP,ood_front_burst,2,Pathwise,-0.27553764005497783,0.962243769117503
+RouterBench-0shot,Enterprise-NLP,ood_front_burst,2,BiCaR-Hier+Pathwise,-0.5992163765325529,0.9648993334723168
+RouterBench-0shot,Enterprise-NLP,ood_front_burst,2,TrueC-PD (leaky oracle),0.04146056527589792,0.9952988622445339
+RouterBench-0shot,Enterprise-NLP,ood_front_burst,2,LP-oracle (clairvoyant),24.339045108961585,0.05160382500273766
+RouterBench-0shot,Enterprise-NLP,ood_mid_burst,0,Static-lambda0,0.488608379791188,0.9536297038661863
+RouterBench-0shot,Enterprise-NLP,ood_mid_burst,0,RunAvg-PM,-0.19219987187291565,0.996796245457513
+RouterBench-0shot,Enterprise-NLP,ood_mid_burst,0,EWMA-PM,-0.23498565104647184,0.9960378515096695
+RouterBench-0shot,Enterprise-NLP,ood_mid_burst,0,BiCaR-Shared,-0.15478365522734805,0.9972324817197514
+RouterBench-0shot,Enterprise-NLP,ood_mid_burst,0,BiCaR-PerModel,-0.09541925891747383,0.9987959098115554
+RouterBench-0shot,Enterprise-NLP,ood_mid_burst,0,BiCaR-Hier,-0.234154446625368,0.9980958438398113
+RouterBench-0shot,Enterprise-NLP,ood_mid_burst,0,BiCaR-Hier-InterceptOnly,-0.2802939385549905,0.9973823737531928
+RouterBench-0shot,Enterprise-NLP,ood_mid_burst,0,BiCaR-Hier-Clip,-0.234154446625368,0.9980958438398113
+RouterBench-0shot,Enterprise-NLP,ood_mid_burst,0,Unbounded-RLS,-0.16717096490205563,0.9966127778847751
+RouterBench-0shot,Enterprise-NLP,ood_mid_burst,0,BiCaR-Hier-NoCap,-0.234154446625368,0.9980958438398113
+RouterBench-0shot,Enterprise-NLP,ood_mid_burst,0,PD-Base-NoCap,0.0,1.0
+RouterBench-0shot,Enterprise-NLP,ood_mid_burst,0,EMA-pacer,-0.5118356453023267,0.988309374123103
+RouterBench-0shot,Enterprise-NLP,ood_mid_burst,0,BiCaR-Hier+EMA,-0.7753892439209977,0.9848624492651061
+RouterBench-0shot,Enterprise-NLP,ood_mid_burst,0,Pathwise,0.002907058168915455,0.9600603874048902
+RouterBench-0shot,Enterprise-NLP,ood_mid_burst,0,BiCaR-Hier+Pathwise,-0.33435766241812814,0.9603098446938929
+RouterBench-0shot,Enterprise-NLP,ood_mid_burst,0,TrueC-PD (leaky oracle),-0.45435201355302013,0.9998977722445683
+RouterBench-0shot,Enterprise-NLP,ood_mid_burst,0,LP-oracle (clairvoyant),23.39067154663512,0.06273206990085356
+RouterBench-0shot,Enterprise-NLP,ood_mid_burst,1,Static-lambda0,0.9903149907898978,0.9451926333537578
+RouterBench-0shot,Enterprise-NLP,ood_mid_burst,1,RunAvg-PM,-0.09226721947160854,0.9986484481615483
+RouterBench-0shot,Enterprise-NLP,ood_mid_burst,1,EWMA-PM,-0.2180118495679153,0.9995219578398216
+RouterBench-0shot,Enterprise-NLP,ood_mid_burst,1,BiCaR-Shared,0.16883046845147476,0.9992405700779156
+RouterBench-0shot,Enterprise-NLP,ood_mid_burst,1,BiCaR-PerModel,0.012684409147766473,0.9996892542915431
+RouterBench-0shot,Enterprise-NLP,ood_mid_burst,1,BiCaR-Hier,-0.0661898477406595,0.9993690164172767
+RouterBench-0shot,Enterprise-NLP,ood_mid_burst,1,BiCaR-Hier-InterceptOnly,0.027966321626706758,0.9993690164172767
+RouterBench-0shot,Enterprise-NLP,ood_mid_burst,1,BiCaR-Hier-Clip,-0.0661898477406595,0.9993690164172767
+RouterBench-0shot,Enterprise-NLP,ood_mid_burst,1,Unbounded-RLS,0.07503448768214582,0.9989953818389348
+RouterBench-0shot,Enterprise-NLP,ood_mid_burst,1,BiCaR-Hier-NoCap,-0.0022038431765025734,0.9991270938006745
+RouterBench-0shot,Enterprise-NLP,ood_mid_burst,1,PD-Base-NoCap,0.0035684911259465935,0.999665048709807
+RouterBench-0shot,Enterprise-NLP,ood_mid_burst,1,EMA-pacer,-0.3214692005517179,0.9760029037343639
+RouterBench-0shot,Enterprise-NLP,ood_mid_burst,1,BiCaR-Hier+EMA,-0.35576943050402576,0.9762868942225245
+RouterBench-0shot,Enterprise-NLP,ood_mid_burst,1,Pathwise,0.06409174145007057,0.9522499720285474
+RouterBench-0shot,Enterprise-NLP,ood_mid_burst,1,BiCaR-Hier+Pathwise,-0.000449155687974212,0.9522193208009261
+RouterBench-0shot,Enterprise-NLP,ood_mid_burst,1,TrueC-PD (leaky oracle),0.25364095895068317,0.9996535348497179
+RouterBench-0shot,Enterprise-NLP,ood_mid_burst,1,LP-oracle (clairvoyant),23.810728056924916,0.038778541833488035
+RouterBench-0shot,Enterprise-NLP,ood_mid_burst,2,Static-lambda0,1.1537171625425486,0.9577223781720848
+RouterBench-0shot,Enterprise-NLP,ood_mid_burst,2,RunAvg-PM,-0.017651070750716258,0.9989323553552152
+RouterBench-0shot,Enterprise-NLP,ood_mid_burst,2,EWMA-PM,-0.1675700305627572,0.9991772872935368
+RouterBench-0shot,Enterprise-NLP,ood_mid_burst,2,BiCaR-Shared,0.3216355783832796,0.9989023937251537
+RouterBench-0shot,Enterprise-NLP,ood_mid_burst,2,BiCaR-PerModel,-0.3135681418789318,0.9995695581531567
+RouterBench-0shot,Enterprise-NLP,ood_mid_burst,2,BiCaR-Hier,-0.031425985483394925,0.9997885913654146
+RouterBench-0shot,Enterprise-NLP,ood_mid_burst,2,BiCaR-Hier-InterceptOnly,-0.010068915823723046,0.9986782588002386
+RouterBench-0shot,Enterprise-NLP,ood_mid_burst,2,BiCaR-Hier-Clip,-0.031425985483394925,0.9997885913654146
+RouterBench-0shot,Enterprise-NLP,ood_mid_burst,2,Unbounded-RLS,-0.08142554788231848,0.9997210460041581
+RouterBench-0shot,Enterprise-NLP,ood_mid_burst,2,BiCaR-Hier-NoCap,0.07495919794929762,0.9995367347721119
+RouterBench-0shot,Enterprise-NLP,ood_mid_burst,2,PD-Base-NoCap,0.10731051145110371,1.0
+RouterBench-0shot,Enterprise-NLP,ood_mid_burst,2,EMA-pacer,-0.5996468348760402,0.9840888442144071
+RouterBench-0shot,Enterprise-NLP,ood_mid_burst,2,BiCaR-Hier+EMA,-0.5331702689465203,0.981300361934969
+RouterBench-0shot,Enterprise-NLP,ood_mid_burst,2,Pathwise,-0.31539190357075597,0.9631655055181888
+RouterBench-0shot,Enterprise-NLP,ood_mid_burst,2,BiCaR-Hier+Pathwise,-0.4312468820783266,0.963168393476146
+RouterBench-0shot,Enterprise-NLP,ood_mid_burst,2,TrueC-PD (leaky oracle),0.15702665743646094,0.9942867657931036
+RouterBench-0shot,Enterprise-NLP,ood_mid_burst,2,LP-oracle (clairvoyant),24.370144612985747,0.051638204572040734
+RouterBench-0shot,GSM8K,mixed_uniform,0,Static-lambda0,0.35914799404069697,0.9658961754257317
+RouterBench-0shot,GSM8K,mixed_uniform,0,RunAvg-PM,-0.0019528115814182456,0.9981385078309597
+RouterBench-0shot,GSM8K,mixed_uniform,0,EWMA-PM,-0.043178239628915094,0.9978559230024788
+RouterBench-0shot,GSM8K,mixed_uniform,0,BiCaR-Shared,1.2430434055717399,0.9991147441209468
+RouterBench-0shot,GSM8K,mixed_uniform,0,BiCaR-PerModel,-0.07642171629528605,0.9981573743994011
+RouterBench-0shot,GSM8K,mixed_uniform,0,BiCaR-Hier,1.1102235620039238,0.9986014135481217
+RouterBench-0shot,GSM8K,mixed_uniform,0,BiCaR-Hier-InterceptOnly,1.0716954060342943,0.9994572549335574
+RouterBench-0shot,GSM8K,mixed_uniform,0,BiCaR-Hier-Clip,1.1102235620039238,0.9986014135481217
+RouterBench-0shot,GSM8K,mixed_uniform,0,Unbounded-RLS,1.1088506016744901,0.9978927975251489
+RouterBench-0shot,GSM8K,mixed_uniform,0,BiCaR-Hier-NoCap,1.1325662142452444,0.9985881533299193
+RouterBench-0shot,GSM8K,mixed_uniform,0,PD-Base-NoCap,0.029063446369733015,0.9978155859394588
+RouterBench-0shot,GSM8K,mixed_uniform,0,EMA-pacer,-0.20157434470451108,0.9966130059661262
+RouterBench-0shot,GSM8K,mixed_uniform,0,BiCaR-Hier+EMA,0.32010690569700273,0.9938090423147081
+RouterBench-0shot,GSM8K,mixed_uniform,0,Pathwise,0.08357320474668484,0.9991057020575144
+RouterBench-0shot,GSM8K,mixed_uniform,0,BiCaR-Hier+Pathwise,1.108876944415698,0.9978243562692758
+RouterBench-0shot,GSM8K,mixed_uniform,0,TrueC-PD (leaky oracle),1.6270472860909422,0.9980972699696146
+RouterBench-0shot,GSM8K,mixed_uniform,0,LP-oracle (clairvoyant),23.772981206351794,0.25469343976220593
+RouterBench-0shot,GSM8K,mixed_uniform,1,Static-lambda0,-0.8095579518859779,0.9683929340679086
+RouterBench-0shot,GSM8K,mixed_uniform,1,RunAvg-PM,-0.5847106779994249,0.9957542514206595
+RouterBench-0shot,GSM8K,mixed_uniform,1,EWMA-PM,-0.13793201962887736,0.9989548826030837
+RouterBench-0shot,GSM8K,mixed_uniform,1,BiCaR-Shared,0.4215599253171831,0.9995157583013621
+RouterBench-0shot,GSM8K,mixed_uniform,1,BiCaR-PerModel,-0.10674122565028199,0.9993724161332769
+RouterBench-0shot,GSM8K,mixed_uniform,1,BiCaR-Hier,0.5941495500618288,0.9976463639919445
+RouterBench-0shot,GSM8K,mixed_uniform,1,BiCaR-Hier-InterceptOnly,0.5379134306071478,0.9975843468123238
+RouterBench-0shot,GSM8K,mixed_uniform,1,BiCaR-Hier-Clip,0.5941495500618288,0.9976463639919445
+RouterBench-0shot,GSM8K,mixed_uniform,1,Unbounded-RLS,0.4576478642194104,0.997271497973968
+RouterBench-0shot,GSM8K,mixed_uniform,1,BiCaR-Hier-NoCap,0.623134153308655,0.9986595461209885
+RouterBench-0shot,GSM8K,mixed_uniform,1,PD-Base-NoCap,0.0881189322671645,0.9982274329194207
+RouterBench-0shot,GSM8K,mixed_uniform,1,EMA-pacer,-0.5588457561516975,0.996548907083014
+RouterBench-0shot,GSM8K,mixed_uniform,1,BiCaR-Hier+EMA,-0.1161594735767153,0.996320150261234
+RouterBench-0shot,GSM8K,mixed_uniform,1,Pathwise,0.07163526210659654,0.9985882223784932
+RouterBench-0shot,GSM8K,mixed_uniform,1,BiCaR-Hier+Pathwise,0.374707956850159,0.998417764679589
+RouterBench-0shot,GSM8K,mixed_uniform,1,TrueC-PD (leaky oracle),1.036942707940753,0.9954200301169652
+RouterBench-0shot,GSM8K,mixed_uniform,1,LP-oracle (clairvoyant),22.793330098296856,0.24094772222820102
+RouterBench-0shot,GSM8K,mixed_uniform,2,Static-lambda0,-0.6815867326862559,0.9641162995456813
+RouterBench-0shot,GSM8K,mixed_uniform,2,RunAvg-PM,-0.12550635050727976,0.9985161926783932
+RouterBench-0shot,GSM8K,mixed_uniform,2,EWMA-PM,-0.1814452512597171,0.9993015759121746
+RouterBench-0shot,GSM8K,mixed_uniform,2,BiCaR-Shared,0.7845587952348154,0.9979045465384424
+RouterBench-0shot,GSM8K,mixed_uniform,2,BiCaR-PerModel,-0.15194294074193238,0.9994178840065912
+RouterBench-0shot,GSM8K,mixed_uniform,2,BiCaR-Hier,0.7717213213086893,0.9977200956367677
+RouterBench-0shot,GSM8K,mixed_uniform,2,BiCaR-Hier-InterceptOnly,0.8445938218360283,0.9979311427667134
+RouterBench-0shot,GSM8K,mixed_uniform,2,BiCaR-Hier-Clip,0.7717213213086893,0.9977200956367677
+RouterBench-0shot,GSM8K,mixed_uniform,2,Unbounded-RLS,0.5020177781725863,0.9955569073700187
+RouterBench-0shot,GSM8K,mixed_uniform,2,BiCaR-Hier-NoCap,0.7626890439612879,0.9976917678801026
+RouterBench-0shot,GSM8K,mixed_uniform,2,PD-Base-NoCap,-0.025561916232618387,0.9975866189885075
+RouterBench-0shot,GSM8K,mixed_uniform,2,EMA-pacer,-0.690260926558949,0.9955347086119178
+RouterBench-0shot,GSM8K,mixed_uniform,2,BiCaR-Hier+EMA,0.014721093939655816,0.9875208177815731
+RouterBench-0shot,GSM8K,mixed_uniform,2,Pathwise,0.24289443786402387,0.9975190169757631
+RouterBench-0shot,GSM8K,mixed_uniform,2,BiCaR-Hier+Pathwise,0.5724963783675889,0.995697627461873
+RouterBench-0shot,GSM8K,mixed_uniform,2,TrueC-PD (leaky oracle),1.0164325614127847,0.9943745294114411
+RouterBench-0shot,GSM8K,mixed_uniform,2,LP-oracle (clairvoyant),21.636678597557562,0.24919911732377395
+RouterBench-0shot,GSM8K,ood_front_burst,0,Static-lambda0,-3.5220486534174853,0.9573992966229943
+RouterBench-0shot,GSM8K,ood_front_burst,0,RunAvg-PM,0.18104215609164953,0.9963956202722448
+RouterBench-0shot,GSM8K,ood_front_burst,0,EWMA-PM,0.1754772243074143,0.9974659807087612
+RouterBench-0shot,GSM8K,ood_front_burst,0,BiCaR-Shared,-0.05835157581933004,0.9997800891298225
+RouterBench-0shot,GSM8K,ood_front_burst,0,BiCaR-PerModel,0.10322569338937626,0.996989690358951
+RouterBench-0shot,GSM8K,ood_front_burst,0,BiCaR-Hier,0.09693587860245145,0.9997356249711135
+RouterBench-0shot,GSM8K,ood_front_burst,0,BiCaR-Hier-InterceptOnly,0.05628457095102135,0.9997399302494255
+RouterBench-0shot,GSM8K,ood_front_burst,0,BiCaR-Hier-Clip,0.09693587860245145,0.9997356249711135
+RouterBench-0shot,GSM8K,ood_front_burst,0,Unbounded-RLS,-0.23918349335716016,0.9946300894900338
+RouterBench-0shot,GSM8K,ood_front_burst,0,BiCaR-Hier-NoCap,0.08221609607856806,0.9994426709626252
+RouterBench-0shot,GSM8K,ood_front_burst,0,PD-Base-NoCap,-0.031320590912272905,0.9996944297613259
+RouterBench-0shot,GSM8K,ood_front_burst,0,EMA-pacer,-0.4264348577628567,0.9941582229890614
+RouterBench-0shot,GSM8K,ood_front_burst,0,BiCaR-Hier+EMA,-0.7119382134463024,0.9940841819882296
+RouterBench-0shot,GSM8K,ood_front_burst,0,Pathwise,0.036861503961716835,0.9941222061810756
+RouterBench-0shot,GSM8K,ood_front_burst,0,BiCaR-Hier+Pathwise,-0.08552392372180861,0.9936800353874315
+RouterBench-0shot,GSM8K,ood_front_burst,0,TrueC-PD (leaky oracle),-0.04117919072763243,0.9995159234055391
+RouterBench-0shot,GSM8K,ood_front_burst,0,LP-oracle (clairvoyant),23.028717369510453,0.21423081702348487
+RouterBench-0shot,GSM8K,ood_front_burst,1,Static-lambda0,-2.9177765253636068,0.9701052567387791
+RouterBench-0shot,GSM8K,ood_front_burst,1,RunAvg-PM,-0.3558503188836113,0.9961960302802865
+RouterBench-0shot,GSM8K,ood_front_burst,1,EWMA-PM,0.02646531576951361,0.9990187422300366
+RouterBench-0shot,GSM8K,ood_front_burst,1,BiCaR-Shared,-0.02079716936800935,0.9994573855843043
+RouterBench-0shot,GSM8K,ood_front_burst,1,BiCaR-PerModel,-0.04664859334485527,0.9975361261468422
+RouterBench-0shot,GSM8K,ood_front_burst,1,BiCaR-Hier,-0.1939160983387751,0.99947065476944
+RouterBench-0shot,GSM8K,ood_front_burst,1,BiCaR-Hier-InterceptOnly,0.07935342194468831,0.9994694941253719
+RouterBench-0shot,GSM8K,ood_front_burst,1,BiCaR-Hier-Clip,-0.1939160983387751,0.99947065476944
+RouterBench-0shot,GSM8K,ood_front_burst,1,Unbounded-RLS,-0.0848493709716962,0.9999699624020575
+RouterBench-0shot,GSM8K,ood_front_burst,1,BiCaR-Hier-NoCap,-0.1941828421765308,0.9994061132364643
+RouterBench-0shot,GSM8K,ood_front_burst,1,PD-Base-NoCap,-0.003903117428919245,0.9999655343416565
+RouterBench-0shot,GSM8K,ood_front_burst,1,EMA-pacer,-0.7959652841622358,0.9935284291005221
+RouterBench-0shot,GSM8K,ood_front_burst,1,BiCaR-Hier+EMA,-0.32791123484848583,0.9947124562401445
+RouterBench-0shot,GSM8K,ood_front_burst,1,Pathwise,-0.009246602744738652,0.9961342496210269
+RouterBench-0shot,GSM8K,ood_front_burst,1,BiCaR-Hier+Pathwise,-0.0398549512523374,0.9962021206268715
+RouterBench-0shot,GSM8K,ood_front_burst,1,TrueC-PD (leaky oracle),0.2768766178780453,0.999215683805172
+RouterBench-0shot,GSM8K,ood_front_burst,1,LP-oracle (clairvoyant),23.62328182069203,0.26858349616846156
+RouterBench-0shot,GSM8K,ood_front_burst,2,Static-lambda0,-3.212183867329344,0.9657599487300512
+RouterBench-0shot,GSM8K,ood_front_burst,2,RunAvg-PM,-0.2446267841012002,0.9935439742239304
+RouterBench-0shot,GSM8K,ood_front_burst,2,EWMA-PM,-0.3245160153258837,0.9982099840877354
+RouterBench-0shot,GSM8K,ood_front_burst,2,BiCaR-Shared,0.14728238023987217,0.9999660569601253
+RouterBench-0shot,GSM8K,ood_front_burst,2,BiCaR-PerModel,-0.2478277504430224,0.9993100926731391
+RouterBench-0shot,GSM8K,ood_front_burst,2,BiCaR-Hier,-0.03335445690485983,0.9977897724007233
+RouterBench-0shot,GSM8K,ood_front_burst,2,BiCaR-Hier-InterceptOnly,-0.11871855210850413,0.9977848896429151
+RouterBench-0shot,GSM8K,ood_front_burst,2,BiCaR-Hier-Clip,-0.03335445690485983,0.9977897724007233
+RouterBench-0shot,GSM8K,ood_front_burst,2,Unbounded-RLS,-0.06789031379624078,0.9935950680215127
+RouterBench-0shot,GSM8K,ood_front_burst,2,BiCaR-Hier-NoCap,-0.045298187587277994,0.99766127061579
+RouterBench-0shot,GSM8K,ood_front_burst,2,PD-Base-NoCap,-0.002291430957129137,0.9997757031572327
+RouterBench-0shot,GSM8K,ood_front_burst,2,EMA-pacer,-0.35702519787972165,0.9911505393512869
+RouterBench-0shot,GSM8K,ood_front_burst,2,BiCaR-Hier+EMA,-0.32269747288867734,0.9951374273577781
+RouterBench-0shot,GSM8K,ood_front_burst,2,Pathwise,0.09824444388377174,0.9971076566586387
+RouterBench-0shot,GSM8K,ood_front_burst,2,BiCaR-Hier+Pathwise,-0.04674165723676538,0.997168134192162
+RouterBench-0shot,GSM8K,ood_front_burst,2,TrueC-PD (leaky oracle),-0.3054101788020631,0.9993228498466751
+RouterBench-0shot,GSM8K,ood_front_burst,2,LP-oracle (clairvoyant),23.827262052551617,0.24286944747726735
+RouterBench-0shot,GSM8K,ood_mid_burst,0,Static-lambda0,-2.5651757085515925,0.9537011220470804
+RouterBench-0shot,GSM8K,ood_mid_burst,0,RunAvg-PM,-0.0639399949823769,0.9983741617569566
+RouterBench-0shot,GSM8K,ood_mid_burst,0,EWMA-PM,0.04322104413597572,0.9969675523586107
+RouterBench-0shot,GSM8K,ood_mid_burst,0,BiCaR-Shared,0.19068428132591464,0.9987447124078033
+RouterBench-0shot,GSM8K,ood_mid_burst,0,BiCaR-PerModel,0.11690713837867861,0.9980919645816411
+RouterBench-0shot,GSM8K,ood_mid_burst,0,BiCaR-Hier,0.20288448865379394,0.9994290165108817
+RouterBench-0shot,GSM8K,ood_mid_burst,0,BiCaR-Hier-InterceptOnly,0.17747795163036528,0.9994369550407772
+RouterBench-0shot,GSM8K,ood_mid_burst,0,BiCaR-Hier-Clip,0.20288448865379394,0.9994290165108817
+RouterBench-0shot,GSM8K,ood_mid_burst,0,Unbounded-RLS,0.04502577628245774,0.9997303155026874
+RouterBench-0shot,GSM8K,ood_mid_burst,0,BiCaR-Hier-NoCap,0.20358269686801123,0.9991604700228586
+RouterBench-0shot,GSM8K,ood_mid_burst,0,PD-Base-NoCap,0.007341428678088846,0.9996945031407726
+RouterBench-0shot,GSM8K,ood_mid_burst,0,EMA-pacer,-0.4929794623597701,0.9949984433961648
+RouterBench-0shot,GSM8K,ood_mid_burst,0,BiCaR-Hier+EMA,-0.1203851249038621,0.9936634624845362
+RouterBench-0shot,GSM8K,ood_mid_burst,0,Pathwise,-0.1612799242080314,0.993939131788203
+RouterBench-0shot,GSM8K,ood_mid_burst,0,BiCaR-Hier+Pathwise,0.11260491483989199,0.9943222631778833
+RouterBench-0shot,GSM8K,ood_mid_burst,0,TrueC-PD (leaky oracle),-0.025415295256522086,0.9987659266307142
+RouterBench-0shot,GSM8K,ood_mid_burst,0,LP-oracle (clairvoyant),23.084581846355725,0.21417875352823826
+RouterBench-0shot,GSM8K,ood_mid_burst,1,Static-lambda0,-2.2158214622690693,0.958910138067483
+RouterBench-0shot,GSM8K,ood_mid_burst,1,RunAvg-PM,-0.29159591320235734,0.9988292029744974
+RouterBench-0shot,GSM8K,ood_mid_burst,1,EWMA-PM,-0.12586099318518507,0.9992463350859081
+RouterBench-0shot,GSM8K,ood_mid_burst,1,BiCaR-Shared,-0.04036583103626867,0.9997014907006343
+RouterBench-0shot,GSM8K,ood_mid_burst,1,BiCaR-PerModel,-0.22160236697234836,0.9981281898968963
+RouterBench-0shot,GSM8K,ood_mid_burst,1,BiCaR-Hier,0.09171141748127809,0.9995386035477591
+RouterBench-0shot,GSM8K,ood_mid_burst,1,BiCaR-Hier-InterceptOnly,0.050445501456962916,0.9995277419940609
+RouterBench-0shot,GSM8K,ood_mid_burst,1,BiCaR-Hier-Clip,0.09171141748127809,0.9995386035477591
+RouterBench-0shot,GSM8K,ood_mid_burst,1,Unbounded-RLS,0.1275230805720753,0.9996447558139812
+RouterBench-0shot,GSM8K,ood_mid_burst,1,BiCaR-Hier-NoCap,0.08799220572636557,0.9994235649302734
+RouterBench-0shot,GSM8K,ood_mid_burst,1,PD-Base-NoCap,-0.0038996823550547788,0.999965519127919
+RouterBench-0shot,GSM8K,ood_mid_burst,1,EMA-pacer,-0.43079602136279505,0.996366135694915
+RouterBench-0shot,GSM8K,ood_mid_burst,1,BiCaR-Hier+EMA,-0.5910965410488842,0.994330496538273
+RouterBench-0shot,GSM8K,ood_mid_burst,1,Pathwise,0.005496254996572247,0.9955257908840319
+RouterBench-0shot,GSM8K,ood_mid_burst,1,BiCaR-Hier+Pathwise,-0.038653426707909944,0.9958261791565975
+RouterBench-0shot,GSM8K,ood_mid_burst,1,TrueC-PD (leaky oracle),0.24959868872528546,0.9998600601652915
+RouterBench-0shot,GSM8K,ood_mid_burst,1,LP-oracle (clairvoyant),23.55754610612309,0.2686919723195333
+RouterBench-0shot,GSM8K,ood_mid_burst,2,Static-lambda0,-2.618993610452293,0.9564789751684986
+RouterBench-0shot,GSM8K,ood_mid_burst,2,RunAvg-PM,-0.1893448770902353,0.9987051881595194
+RouterBench-0shot,GSM8K,ood_mid_burst,2,EWMA-PM,-0.29398228327198694,0.9974240302248552
+RouterBench-0shot,GSM8K,ood_mid_burst,2,BiCaR-Shared,0.09806372130900343,0.9999544986942226
+RouterBench-0shot,GSM8K,ood_mid_burst,2,BiCaR-PerModel,0.020490201965813526,0.9987522716629171
+RouterBench-0shot,GSM8K,ood_mid_burst,2,BiCaR-Hier,0.04035752504957202,0.9984398436364758
+RouterBench-0shot,GSM8K,ood_mid_burst,2,BiCaR-Hier-InterceptOnly,-0.04449363467360001,0.9984347447316954
+RouterBench-0shot,GSM8K,ood_mid_burst,2,BiCaR-Hier-Clip,0.04035752504957202,0.9984398436364758
+RouterBench-0shot,GSM8K,ood_mid_burst,2,Unbounded-RLS,-0.08617598224365963,0.9995619932339613
+RouterBench-0shot,GSM8K,ood_mid_burst,2,BiCaR-Hier-NoCap,0.04147516167537901,0.9982907510418642
+RouterBench-0shot,GSM8K,ood_mid_burst,2,PD-Base-NoCap,-0.023943553825830577,0.9997757411805515
+RouterBench-0shot,GSM8K,ood_mid_burst,2,EMA-pacer,-0.24180705990094964,0.9916965994589072
+RouterBench-0shot,GSM8K,ood_mid_burst,2,BiCaR-Hier+EMA,-0.2984533772710307,0.9926203939129643
+RouterBench-0shot,GSM8K,ood_mid_burst,2,Pathwise,0.0727993566410845,0.9969624808215356
+RouterBench-0shot,GSM8K,ood_mid_burst,2,BiCaR-Hier+Pathwise,0.02277732137785904,0.9971685050235306
+RouterBench-0shot,GSM8K,ood_mid_burst,2,TrueC-PD (leaky oracle),-0.3978830540421967,0.9991281027874506
+RouterBench-0shot,GSM8K,ood_mid_burst,2,LP-oracle (clairvoyant),23.49606309832408,0.24282827568760035
+RouterBench-0shot,MBPP,mixed_uniform,0,Static-lambda0,-15.526607806975314,0.9917241954261824
+RouterBench-0shot,MBPP,mixed_uniform,0,RunAvg-PM,0.07518226459498578,0.9983663309185578
+RouterBench-0shot,MBPP,mixed_uniform,0,EWMA-PM,-0.15605563622968077,0.9929333176202154
+RouterBench-0shot,MBPP,mixed_uniform,0,BiCaR-Shared,2.212508330689076,0.9954797691258734
+RouterBench-0shot,MBPP,mixed_uniform,0,BiCaR-PerModel,-0.3295746916429607,0.9965039070711221
+RouterBench-0shot,MBPP,mixed_uniform,0,BiCaR-Hier,1.740816774148783,0.9900409812243472
+RouterBench-0shot,MBPP,mixed_uniform,0,BiCaR-Hier-InterceptOnly,1.9099771175612972,0.9907375507444014
+RouterBench-0shot,MBPP,mixed_uniform,0,BiCaR-Hier-Clip,1.835707020907975,0.9900409812243472
+RouterBench-0shot,MBPP,mixed_uniform,0,Unbounded-RLS,2.2064661764305242,0.9867667722722362
+RouterBench-0shot,MBPP,mixed_uniform,0,BiCaR-Hier-NoCap,1.7779771712434354,0.9897618659971398
+RouterBench-0shot,MBPP,mixed_uniform,0,PD-Base-NoCap,0.31213229625238625,0.9914462289407924
+RouterBench-0shot,MBPP,mixed_uniform,0,EMA-pacer,-0.41146965666935387,0.9997950046777065
+RouterBench-0shot,MBPP,mixed_uniform,0,BiCaR-Hier+EMA,0.6086995928396561,0.9876189956799939
+RouterBench-0shot,MBPP,mixed_uniform,0,Pathwise,0.14291071067768257,0.9968873775190179
+RouterBench-0shot,MBPP,mixed_uniform,0,BiCaR-Hier+Pathwise,1.725506546072566,0.9977741314682613
+RouterBench-0shot,MBPP,mixed_uniform,0,TrueC-PD (leaky oracle),2.5162106591254343,0.9778379557077196
+RouterBench-0shot,MBPP,mixed_uniform,0,LP-oracle (clairvoyant),30.739455269990707,0.05986726186186413
+RouterBench-0shot,MBPP,mixed_uniform,1,Static-lambda0,-14.974278947197,0.9956848373546167
+RouterBench-0shot,MBPP,mixed_uniform,1,RunAvg-PM,-0.44370655296985717,0.9926576101552701
+RouterBench-0shot,MBPP,mixed_uniform,1,EWMA-PM,-0.4623334321860213,0.9961064233488892
+RouterBench-0shot,MBPP,mixed_uniform,1,BiCaR-Shared,1.4565591443977368,0.992284241427631
+RouterBench-0shot,MBPP,mixed_uniform,1,BiCaR-PerModel,-0.4363393941244311,0.9948859145793081
+RouterBench-0shot,MBPP,mixed_uniform,1,BiCaR-Hier,1.1936147222890696,0.98865015542357
+RouterBench-0shot,MBPP,mixed_uniform,1,BiCaR-Hier-InterceptOnly,1.2453738335661981,0.986869431140746
+RouterBench-0shot,MBPP,mixed_uniform,1,BiCaR-Hier-Clip,1.1936147222890696,0.98865015542357
+RouterBench-0shot,MBPP,mixed_uniform,1,Unbounded-RLS,1.4528863467649629,0.9816356292767614
+RouterBench-0shot,MBPP,mixed_uniform,1,BiCaR-Hier-NoCap,1.222691366185714,0.98865015542357
+RouterBench-0shot,MBPP,mixed_uniform,1,PD-Base-NoCap,0.23840223021142037,0.9908342287562867
+RouterBench-0shot,MBPP,mixed_uniform,1,EMA-pacer,-0.29348268451155946,0.9975690976549014
+RouterBench-0shot,MBPP,mixed_uniform,1,BiCaR-Hier+EMA,0.3764932238409884,0.9876296721861101
+RouterBench-0shot,MBPP,mixed_uniform,1,Pathwise,0.10561638595627443,0.9944806045025527
+RouterBench-0shot,MBPP,mixed_uniform,1,BiCaR-Hier+Pathwise,1.149192649848061,0.9937260092286
+RouterBench-0shot,MBPP,mixed_uniform,1,TrueC-PD (leaky oracle),1.7908731804591511,0.972410974479894
+RouterBench-0shot,MBPP,mixed_uniform,1,LP-oracle (clairvoyant),31.014692837072644,0.06669024659883309
+RouterBench-0shot,MBPP,mixed_uniform,2,Static-lambda0,-13.080198093711097,0.9966527510028678
+RouterBench-0shot,MBPP,mixed_uniform,2,RunAvg-PM,0.03587118844132675,0.9895759091829404
+RouterBench-0shot,MBPP,mixed_uniform,2,EWMA-PM,0.4920166592781783,0.9917403980628178
+RouterBench-0shot,MBPP,mixed_uniform,2,BiCaR-Shared,2.1927468557745513,0.9853515216200023
+RouterBench-0shot,MBPP,mixed_uniform,2,BiCaR-PerModel,0.5139356767874261,0.9947335311090132
+RouterBench-0shot,MBPP,mixed_uniform,2,BiCaR-Hier,1.8603797178693071,0.9858019859228544
+RouterBench-0shot,MBPP,mixed_uniform,2,BiCaR-Hier-InterceptOnly,2.013899493397119,0.9857652768052818
+RouterBench-0shot,MBPP,mixed_uniform,2,BiCaR-Hier-Clip,1.8603797178693071,0.9858019859228544
+RouterBench-0shot,MBPP,mixed_uniform,2,Unbounded-RLS,1.7656207594402247,0.9841098356622587
+RouterBench-0shot,MBPP,mixed_uniform,2,BiCaR-Hier-NoCap,1.8743633826256243,0.9857671275252539
+RouterBench-0shot,MBPP,mixed_uniform,2,PD-Base-NoCap,0.30853512202953226,0.9921113497334725
+RouterBench-0shot,MBPP,mixed_uniform,2,EMA-pacer,-0.3976033412644,0.9943644763940247
+RouterBench-0shot,MBPP,mixed_uniform,2,BiCaR-Hier+EMA,0.6706788872883251,0.9760206165385165
+RouterBench-0shot,MBPP,mixed_uniform,2,Pathwise,0.22645209593193272,0.9965713690476535
+RouterBench-0shot,MBPP,mixed_uniform,2,BiCaR-Hier+Pathwise,1.7295364107108142,0.9964189723343756
+RouterBench-0shot,MBPP,mixed_uniform,2,TrueC-PD (leaky oracle),2.481677592400942,0.973054301419095
+RouterBench-0shot,MBPP,mixed_uniform,2,LP-oracle (clairvoyant),31.387907075271265,0.08970988381350445
+RouterBench-0shot,MBPP,ood_front_burst,0,Static-lambda0,-28.28113162103466,0.9533369886815221
+RouterBench-0shot,MBPP,ood_front_burst,0,RunAvg-PM,-1.6824020749028676,0.9773213978737008
+RouterBench-0shot,MBPP,ood_front_burst,0,EWMA-PM,-0.6716177029094865,0.9987052980585303
+RouterBench-0shot,MBPP,ood_front_burst,0,BiCaR-Shared,-0.8477326197541544,0.9973929821909832
+RouterBench-0shot,MBPP,ood_front_burst,0,BiCaR-PerModel,-0.6493697243459167,0.9918919780304006
+RouterBench-0shot,MBPP,ood_front_burst,0,BiCaR-Hier,-0.8718091884259138,0.9985985732004226
+RouterBench-0shot,MBPP,ood_front_burst,0,BiCaR-Hier-InterceptOnly,-0.8625223869349554,0.998599058364503
+RouterBench-0shot,MBPP,ood_front_burst,0,BiCaR-Hier-Clip,-0.9329656284528909,0.9985985732004226
+RouterBench-0shot,MBPP,ood_front_burst,0,Unbounded-RLS,-0.5407241656228479,0.9888566549825707
+RouterBench-0shot,MBPP,ood_front_burst,0,BiCaR-Hier-NoCap,-0.8719853475975015,0.9985985732004226
+RouterBench-0shot,MBPP,ood_front_burst,0,PD-Base-NoCap,-0.0012151501293686806,1.0
+RouterBench-0shot,MBPP,ood_front_burst,0,EMA-pacer,-0.6650574784495831,0.985150472301096
+RouterBench-0shot,MBPP,ood_front_burst,0,BiCaR-Hier+EMA,-2.0084209543048104,0.9846060330247395
+RouterBench-0shot,MBPP,ood_front_burst,0,Pathwise,0.09646622407153416,0.9588829767479671
+RouterBench-0shot,MBPP,ood_front_burst,0,BiCaR-Hier+Pathwise,-0.8877632198463772,0.9598968992242543
+RouterBench-0shot,MBPP,ood_front_burst,0,TrueC-PD (leaky oracle),-0.6787845744924255,0.993373057362347
+RouterBench-0shot,MBPP,ood_front_burst,0,LP-oracle (clairvoyant),27.567858171451874,0.11887619188380269
+RouterBench-0shot,MBPP,ood_front_burst,1,Static-lambda0,-27.544473709194158,0.9587134442834786
+RouterBench-0shot,MBPP,ood_front_burst,1,RunAvg-PM,-1.6452374469366333,0.9782367380194305
+RouterBench-0shot,MBPP,ood_front_burst,1,EWMA-PM,-1.1064418603781832,0.9987464582435978
+RouterBench-0shot,MBPP,ood_front_burst,1,BiCaR-Shared,-0.6567687723262594,0.9965201645718477
+RouterBench-0shot,MBPP,ood_front_burst,1,BiCaR-PerModel,-0.7757241226134965,0.9951747431509125
+RouterBench-0shot,MBPP,ood_front_burst,1,BiCaR-Hier,-0.929526683163445,0.9946423899518242
+RouterBench-0shot,MBPP,ood_front_burst,1,BiCaR-Hier-InterceptOnly,-0.8399461785340634,0.9951743629296509
+RouterBench-0shot,MBPP,ood_front_burst,1,BiCaR-Hier-Clip,-0.929526683163445,0.9946423899518242
+RouterBench-0shot,MBPP,ood_front_burst,1,Unbounded-RLS,-0.700502136060436,0.9938719517118242
+RouterBench-0shot,MBPP,ood_front_burst,1,BiCaR-Hier-NoCap,-0.9221737197916724,0.9946423899518242
+RouterBench-0shot,MBPP,ood_front_burst,1,PD-Base-NoCap,0.011411611998724425,0.9999089946061761
+RouterBench-0shot,MBPP,ood_front_burst,1,EMA-pacer,-0.7073039516626807,0.9828602055319446
+RouterBench-0shot,MBPP,ood_front_burst,1,BiCaR-Hier+EMA,-1.0837184311420316,0.9837469989905602
+RouterBench-0shot,MBPP,ood_front_burst,1,Pathwise,-0.13857152305111242,0.9625234499933704
+RouterBench-0shot,MBPP,ood_front_burst,1,BiCaR-Hier+Pathwise,-0.9296744904880683,0.9620550374758394
+RouterBench-0shot,MBPP,ood_front_burst,1,TrueC-PD (leaky oracle),-0.7846642529333394,0.9973780117536155
+RouterBench-0shot,MBPP,ood_front_burst,1,LP-oracle (clairvoyant),27.743213045617722,0.10289910131907169
+RouterBench-0shot,MBPP,ood_front_burst,2,Static-lambda0,-30.384909358450493,0.9548742514226767
+RouterBench-0shot,MBPP,ood_front_burst,2,RunAvg-PM,-1.3383440075387227,0.9792649255112844
+RouterBench-0shot,MBPP,ood_front_burst,2,EWMA-PM,-0.736651847015608,0.9967423404477178
+RouterBench-0shot,MBPP,ood_front_burst,2,BiCaR-Shared,-0.8065487795314681,0.9972931703136709
+RouterBench-0shot,MBPP,ood_front_burst,2,BiCaR-PerModel,-0.6980890803904174,0.9984699864078764
+RouterBench-0shot,MBPP,ood_front_burst,2,BiCaR-Hier,-0.8225741696663249,0.9980037552751051
+RouterBench-0shot,MBPP,ood_front_burst,2,BiCaR-Hier-InterceptOnly,-0.839115003881318,0.9979974644689262
+RouterBench-0shot,MBPP,ood_front_burst,2,BiCaR-Hier-Clip,-0.8225741696663249,0.9980037552751051
+RouterBench-0shot,MBPP,ood_front_burst,2,Unbounded-RLS,-0.646005298378654,0.9985524677722271
+RouterBench-0shot,MBPP,ood_front_burst,2,BiCaR-Hier-NoCap,-0.8185837552744175,0.9979793603930122
+RouterBench-0shot,MBPP,ood_front_burst,2,PD-Base-NoCap,0.007512042070544567,0.9999464080937225
+RouterBench-0shot,MBPP,ood_front_burst,2,EMA-pacer,-0.04475355829508487,0.9958438824245178
+RouterBench-0shot,MBPP,ood_front_burst,2,BiCaR-Hier+EMA,-1.4866878403590107,0.9931012823939105
+RouterBench-0shot,MBPP,ood_front_burst,2,Pathwise,0.09891440431140097,0.967319326130503
+RouterBench-0shot,MBPP,ood_front_burst,2,BiCaR-Hier+Pathwise,-0.8501575924181282,0.9667389282510996
+RouterBench-0shot,MBPP,ood_front_burst,2,TrueC-PD (leaky oracle),-0.6853456242509708,0.995417378042021
+RouterBench-0shot,MBPP,ood_front_burst,2,LP-oracle (clairvoyant),25.98675079557858,0.04516600509134898
+RouterBench-0shot,MBPP,ood_mid_burst,0,Static-lambda0,-17.684486864991193,0.9553320621346134
+RouterBench-0shot,MBPP,ood_mid_burst,0,RunAvg-PM,-0.5800618913791453,0.9900982277274636
+RouterBench-0shot,MBPP,ood_mid_burst,0,EWMA-PM,-0.5220130981652602,0.9950978102415172
+RouterBench-0shot,MBPP,ood_mid_burst,0,BiCaR-Shared,-0.7006089002207432,0.9946484582811919
+RouterBench-0shot,MBPP,ood_mid_burst,0,BiCaR-PerModel,-0.5438833857865575,0.992521473516595
+RouterBench-0shot,MBPP,ood_mid_burst,0,BiCaR-Hier,-0.6388318797406924,0.9900324951879076
+RouterBench-0shot,MBPP,ood_mid_burst,0,BiCaR-Hier-InterceptOnly,-0.6847289517249777,0.9900678142637195
+RouterBench-0shot,MBPP,ood_mid_burst,0,BiCaR-Hier-Clip,-0.6388318797406924,0.9900324951879076
+RouterBench-0shot,MBPP,ood_mid_burst,0,Unbounded-RLS,-0.45056004672932204,0.9920276954719096
+RouterBench-0shot,MBPP,ood_mid_burst,0,BiCaR-Hier-NoCap,-0.6388318797406924,0.9900324951879076
+RouterBench-0shot,MBPP,ood_mid_burst,0,PD-Base-NoCap,-0.001238029435839394,1.0
+RouterBench-0shot,MBPP,ood_mid_burst,0,EMA-pacer,-0.5490617304887877,0.9871847439526871
+RouterBench-0shot,MBPP,ood_mid_burst,0,BiCaR-Hier+EMA,-1.0730088719418518,0.992023192846994
+RouterBench-0shot,MBPP,ood_mid_burst,0,Pathwise,0.17675047534974908,0.9633428353494229
+RouterBench-0shot,MBPP,ood_mid_burst,0,BiCaR-Hier+Pathwise,-0.5345290654120447,0.9632862458133111
+RouterBench-0shot,MBPP,ood_mid_burst,0,TrueC-PD (leaky oracle),-0.32641133481928364,0.9888832991435235
+RouterBench-0shot,MBPP,ood_mid_burst,0,LP-oracle (clairvoyant),27.73919679785036,0.11835979432391731
+RouterBench-0shot,MBPP,ood_mid_burst,1,Static-lambda0,-16.724546879435408,0.9537096525030853
+RouterBench-0shot,MBPP,ood_mid_burst,1,RunAvg-PM,-0.3080196863076736,0.998457804802786
+RouterBench-0shot,MBPP,ood_mid_burst,1,EWMA-PM,-0.7666636763939039,0.9999358519530046
+RouterBench-0shot,MBPP,ood_mid_burst,1,BiCaR-Shared,-0.6687325690385819,0.9995055458409926
+RouterBench-0shot,MBPP,ood_mid_burst,1,BiCaR-PerModel,-0.3727777747794221,0.9986129929596963
+RouterBench-0shot,MBPP,ood_mid_burst,1,BiCaR-Hier,-0.8908893718556783,0.9979822274278916
+RouterBench-0shot,MBPP,ood_mid_burst,1,BiCaR-Hier-InterceptOnly,-0.9954046053220225,0.9963508589816175
+RouterBench-0shot,MBPP,ood_mid_burst,1,BiCaR-Hier-Clip,-0.8908893718556783,0.9979822274278916
+RouterBench-0shot,MBPP,ood_mid_burst,1,Unbounded-RLS,-0.7097237698989858,0.9962864976254351
+RouterBench-0shot,MBPP,ood_mid_burst,1,BiCaR-Hier-NoCap,-0.8908893718556783,0.9979822274278916
+RouterBench-0shot,MBPP,ood_mid_burst,1,PD-Base-NoCap,-0.005617842227692904,0.9999637328304043
+RouterBench-0shot,MBPP,ood_mid_burst,1,EMA-pacer,-0.1975227657987375,0.9766797335299737
+RouterBench-0shot,MBPP,ood_mid_burst,1,BiCaR-Hier+EMA,-1.453104044518554,0.9812646187380979
+RouterBench-0shot,MBPP,ood_mid_burst,1,Pathwise,-0.06993016757755299,0.9597081362801158
+RouterBench-0shot,MBPP,ood_mid_burst,1,BiCaR-Hier+Pathwise,-0.8994076070844841,0.9593611565056595
+RouterBench-0shot,MBPP,ood_mid_burst,1,TrueC-PD (leaky oracle),-0.9058865326790766,0.993847457305667
+RouterBench-0shot,MBPP,ood_mid_burst,1,LP-oracle (clairvoyant),27.488492260765945,0.10315822078145294
+RouterBench-0shot,MBPP,ood_mid_burst,2,Static-lambda0,-18.09647190183336,0.9620586206633339
+RouterBench-0shot,MBPP,ood_mid_burst,2,RunAvg-PM,-0.10613965381881485,0.9991534503137074
+RouterBench-0shot,MBPP,ood_mid_burst,2,EWMA-PM,-0.7109752339453479,0.996014707281054
+RouterBench-0shot,MBPP,ood_mid_burst,2,BiCaR-Shared,-0.8315045358036599,0.9943737093733817
+RouterBench-0shot,MBPP,ood_mid_burst,2,BiCaR-PerModel,-0.39257497390141793,0.9976988798491374
+RouterBench-0shot,MBPP,ood_mid_burst,2,BiCaR-Hier,-0.7774099961685863,0.9952198832439759
+RouterBench-0shot,MBPP,ood_mid_burst,2,BiCaR-Hier-InterceptOnly,-0.7787677972066973,0.9952198832439759
+RouterBench-0shot,MBPP,ood_mid_burst,2,BiCaR-Hier-Clip,-0.7774099961685863,0.9952198832439759
+RouterBench-0shot,MBPP,ood_mid_burst,2,Unbounded-RLS,-0.955690199941273,0.9975631134962297
+RouterBench-0shot,MBPP,ood_mid_burst,2,BiCaR-Hier-NoCap,-0.7609248723922377,0.9952198832439759
+RouterBench-0shot,MBPP,ood_mid_burst,2,PD-Base-NoCap,-0.025066917728508997,0.9999755919969662
+RouterBench-0shot,MBPP,ood_mid_burst,2,EMA-pacer,-0.2831991813919359,0.9993364717703125
+RouterBench-0shot,MBPP,ood_mid_burst,2,BiCaR-Hier+EMA,-1.4849133934758498,0.9885455538208417
+RouterBench-0shot,MBPP,ood_mid_burst,2,Pathwise,0.1243010388334227,0.9667734973934716
+RouterBench-0shot,MBPP,ood_mid_burst,2,BiCaR-Hier+Pathwise,-1.1110009345352125,0.9675103266648527
+RouterBench-0shot,MBPP,ood_mid_burst,2,TrueC-PD (leaky oracle),-0.5597137661362979,0.9987590324674188
+RouterBench-0shot,MBPP,ood_mid_burst,2,LP-oracle (clairvoyant),26.417364573804498,0.04518558258125504
+RouterBench-0shot,MMLU,mixed_uniform,0,Static-lambda0,-3.009265642663678,0.9727197070193966
+RouterBench-0shot,MMLU,mixed_uniform,0,RunAvg-PM,-0.2090411041171336,0.9880943752936577
+RouterBench-0shot,MMLU,mixed_uniform,0,EWMA-PM,-0.26589835079880686,0.988986510668111
+RouterBench-0shot,MMLU,mixed_uniform,0,BiCaR-Shared,0.015135978615788304,0.9988295047389382
+RouterBench-0shot,MMLU,mixed_uniform,0,BiCaR-PerModel,-0.0775630674811083,0.9915945137704161
+RouterBench-0shot,MMLU,mixed_uniform,0,BiCaR-Hier,0.16098737014743847,0.9987996244410872
+RouterBench-0shot,MMLU,mixed_uniform,0,BiCaR-Hier-InterceptOnly,0.10552567849995853,0.9987158756334432
+RouterBench-0shot,MMLU,mixed_uniform,0,BiCaR-Hier-Clip,0.16098737014743847,0.9987996244410872
+RouterBench-0shot,MMLU,mixed_uniform,0,Unbounded-RLS,-0.09900855769032546,0.9943003094901129
+RouterBench-0shot,MMLU,mixed_uniform,0,BiCaR-Hier-NoCap,0.16023396737725193,0.9988067164941042
+RouterBench-0shot,MMLU,mixed_uniform,0,PD-Base-NoCap,0.006030888542326807,0.9998430270265024
+RouterBench-0shot,MMLU,mixed_uniform,0,EMA-pacer,-0.749074384998309,0.9311535935249781
+RouterBench-0shot,MMLU,mixed_uniform,0,BiCaR-Hier+EMA,-0.4053649977175837,0.9329384035988869
+RouterBench-0shot,MMLU,mixed_uniform,0,Pathwise,-0.17781394841692588,0.8900047819259171
+RouterBench-0shot,MMLU,mixed_uniform,0,BiCaR-Hier+Pathwise,0.004293193387013616,0.8887439069079602
+RouterBench-0shot,MMLU,mixed_uniform,0,TrueC-PD (leaky oracle),0.050301637761819507,0.9953214831214858
+RouterBench-0shot,MMLU,mixed_uniform,0,LP-oracle (clairvoyant),,0.0
+RouterBench-0shot,MMLU,mixed_uniform,1,Static-lambda0,-2.793328808238286,0.9746710471348368
+RouterBench-0shot,MMLU,mixed_uniform,1,RunAvg-PM,-0.03571638385261622,0.9978446589216027
+RouterBench-0shot,MMLU,mixed_uniform,1,EWMA-PM,-0.09707345726796746,0.9984356554889635
+RouterBench-0shot,MMLU,mixed_uniform,1,BiCaR-Shared,-0.10715449285002876,0.9976912525280266
+RouterBench-0shot,MMLU,mixed_uniform,1,BiCaR-PerModel,-0.10596845494873719,0.9976417738935067
+RouterBench-0shot,MMLU,mixed_uniform,1,BiCaR-Hier,-0.13808075667692776,0.9954452715204981
+RouterBench-0shot,MMLU,mixed_uniform,1,BiCaR-Hier-InterceptOnly,-0.09144073181997214,0.9964502109442333
+RouterBench-0shot,MMLU,mixed_uniform,1,BiCaR-Hier-Clip,-0.13808075667692776,0.9954452715204981
+RouterBench-0shot,MMLU,mixed_uniform,1,Unbounded-RLS,-0.11970107673522534,0.996492989771328
+RouterBench-0shot,MMLU,mixed_uniform,1,BiCaR-Hier-NoCap,-0.14317619901638068,0.9954071565162095
+RouterBench-0shot,MMLU,mixed_uniform,1,PD-Base-NoCap,-0.018504290427685532,0.9997440791146136
+RouterBench-0shot,MMLU,mixed_uniform,1,EMA-pacer,-0.1918272024787484,0.9111809023867969
+RouterBench-0shot,MMLU,mixed_uniform,1,BiCaR-Hier+EMA,-0.3165038108045053,0.9127250713106042
+RouterBench-0shot,MMLU,mixed_uniform,1,Pathwise,0.011841275816692587,0.9041492325529568
+RouterBench-0shot,MMLU,mixed_uniform,1,BiCaR-Hier+Pathwise,0.019271357097196073,0.9000475483619528
+RouterBench-0shot,MMLU,mixed_uniform,1,TrueC-PD (leaky oracle),0.13070214391608204,0.9994600609536465
+RouterBench-0shot,MMLU,mixed_uniform,1,LP-oracle (clairvoyant),,0.0
+RouterBench-0shot,MMLU,mixed_uniform,2,Static-lambda0,-2.6722058899021874,0.9847189853314278
+RouterBench-0shot,MMLU,mixed_uniform,2,RunAvg-PM,-0.093042698675049,0.9983347291146419
+RouterBench-0shot,MMLU,mixed_uniform,2,EWMA-PM,-0.13424633217643134,0.9983348511089644
+RouterBench-0shot,MMLU,mixed_uniform,2,BiCaR-Shared,-0.12713336644928575,0.9940937968782717
+RouterBench-0shot,MMLU,mixed_uniform,2,BiCaR-PerModel,-0.11110581742006786,0.9984169911594372
+RouterBench-0shot,MMLU,mixed_uniform,2,BiCaR-Hier,-0.08606134990216674,0.9950850842611
+RouterBench-0shot,MMLU,mixed_uniform,2,BiCaR-Hier-InterceptOnly,-0.035246084458535165,0.9950160850480615
+RouterBench-0shot,MMLU,mixed_uniform,2,BiCaR-Hier-Clip,-0.08606134990216674,0.9950850842611
+RouterBench-0shot,MMLU,mixed_uniform,2,Unbounded-RLS,0.0043948688186929985,0.9913981292204201
+RouterBench-0shot,MMLU,mixed_uniform,2,BiCaR-Hier-NoCap,-0.07808108265413694,0.9950850842611
+RouterBench-0shot,MMLU,mixed_uniform,2,PD-Base-NoCap,0.016054809934033187,1.0
+RouterBench-0shot,MMLU,mixed_uniform,2,EMA-pacer,-0.5812199382632315,0.9289726783512465
+RouterBench-0shot,MMLU,mixed_uniform,2,BiCaR-Hier+EMA,-0.8234542818482566,0.9223082884205369
+RouterBench-0shot,MMLU,mixed_uniform,2,Pathwise,-0.011165939907840539,0.9007780234327333
+RouterBench-0shot,MMLU,mixed_uniform,2,BiCaR-Hier+Pathwise,-0.2099265873103917,0.896440318190088
+RouterBench-0shot,MMLU,mixed_uniform,2,TrueC-PD (leaky oracle),0.21289492712173796,0.99058635366129
+RouterBench-0shot,MMLU,mixed_uniform,2,LP-oracle (clairvoyant),,0.0
+RouterBench-0shot,MMLU,ood_front_burst,0,Static-lambda0,-4.395433530856181,0.9041877324478554
+RouterBench-0shot,MMLU,ood_front_burst,0,RunAvg-PM,-0.08829739750783006,0.9995092329758228
+RouterBench-0shot,MMLU,ood_front_burst,0,EWMA-PM,-0.14976718374447273,0.9988786877986329
+RouterBench-0shot,MMLU,ood_front_burst,0,BiCaR-Shared,0.029654321765050895,0.9992443689795159
+RouterBench-0shot,MMLU,ood_front_burst,0,BiCaR-PerModel,-0.09726332585314879,0.9995357437074985
+RouterBench-0shot,MMLU,ood_front_burst,0,BiCaR-Hier,-0.00036847567801601144,0.9966036960369458
+RouterBench-0shot,MMLU,ood_front_burst,0,BiCaR-Hier-InterceptOnly,0.09433325940331372,0.9985379825857973
+RouterBench-0shot,MMLU,ood_front_burst,0,BiCaR-Hier-Clip,-0.00036847567801601144,0.9966036960369458
+RouterBench-0shot,MMLU,ood_front_burst,0,Unbounded-RLS,-0.018384952626604445,0.9972292839178101
+RouterBench-0shot,MMLU,ood_front_burst,0,BiCaR-Hier-NoCap,-0.00036847567801601144,0.9966036960369458
+RouterBench-0shot,MMLU,ood_front_burst,0,PD-Base-NoCap,-0.00011929240990582457,0.9999392783290125
+RouterBench-0shot,MMLU,ood_front_burst,0,EMA-pacer,-0.32798695936021716,0.9606538667834666
+RouterBench-0shot,MMLU,ood_front_burst,0,BiCaR-Hier+EMA,-0.6911814173455895,0.9597384326795914
+RouterBench-0shot,MMLU,ood_front_burst,0,Pathwise,-0.036294184456437506,0.7978095698551795
+RouterBench-0shot,MMLU,ood_front_burst,0,BiCaR-Hier+Pathwise,-0.10351312592302975,0.7973856860260662
+RouterBench-0shot,MMLU,ood_front_burst,0,TrueC-PD (leaky oracle),0.06970837759743631,0.9990125968801699
+RouterBench-0shot,MMLU,ood_front_burst,0,LP-oracle (clairvoyant),,0.0
+RouterBench-0shot,MMLU,ood_front_burst,1,Static-lambda0,-3.4616581534920243,0.8520146672358028
+RouterBench-0shot,MMLU,ood_front_burst,1,RunAvg-PM,-0.05579188060882245,0.9987640193257433
+RouterBench-0shot,MMLU,ood_front_burst,1,EWMA-PM,-0.1622208791857105,0.9989056867407122
+RouterBench-0shot,MMLU,ood_front_burst,1,BiCaR-Shared,-0.009477547135432474,0.9973665557742367
+RouterBench-0shot,MMLU,ood_front_burst,1,BiCaR-PerModel,0.05743923532826045,0.9941997140416605
+RouterBench-0shot,MMLU,ood_front_burst,1,BiCaR-Hier,-0.08135409819445272,0.9977539621972048
+RouterBench-0shot,MMLU,ood_front_burst,1,BiCaR-Hier-InterceptOnly,-0.04314382425650365,0.9980625094133356
+RouterBench-0shot,MMLU,ood_front_burst,1,BiCaR-Hier-Clip,-0.08135409819445272,0.9977539621972048
+RouterBench-0shot,MMLU,ood_front_burst,1,Unbounded-RLS,0.13477642031328685,0.9971044643852113
+RouterBench-0shot,MMLU,ood_front_burst,1,BiCaR-Hier-NoCap,-0.08135409819445272,0.9977539621972048
+RouterBench-0shot,MMLU,ood_front_burst,1,PD-Base-NoCap,0.0,1.0
+RouterBench-0shot,MMLU,ood_front_burst,1,EMA-pacer,-1.005706112637796,0.9525268248833765
+RouterBench-0shot,MMLU,ood_front_burst,1,BiCaR-Hier+EMA,-0.7128142298388838,0.9537764445420903
+RouterBench-0shot,MMLU,ood_front_burst,1,Pathwise,-0.1278863334425182,0.7981216088425942
+RouterBench-0shot,MMLU,ood_front_burst,1,BiCaR-Hier+Pathwise,-0.3602319044594111,0.7984778702894052
+RouterBench-0shot,MMLU,ood_front_burst,1,TrueC-PD (leaky oracle),-0.11051844668941158,0.9960060698323324
+RouterBench-0shot,MMLU,ood_front_burst,1,LP-oracle (clairvoyant),,0.0
+RouterBench-0shot,MMLU,ood_front_burst,2,Static-lambda0,-4.165581859031491,0.9367614859202708
+RouterBench-0shot,MMLU,ood_front_burst,2,RunAvg-PM,0.07950319932372452,0.9987194955387317
+RouterBench-0shot,MMLU,ood_front_burst,2,EWMA-PM,0.19381885760668638,0.9977895679007114
+RouterBench-0shot,MMLU,ood_front_burst,2,BiCaR-Shared,0.12681019161375673,0.9987231831550402
+RouterBench-0shot,MMLU,ood_front_burst,2,BiCaR-PerModel,0.07619423866897534,0.9999647282929303
+RouterBench-0shot,MMLU,ood_front_burst,2,BiCaR-Hier,0.08909252617144148,0.9965348727327689
+RouterBench-0shot,MMLU,ood_front_burst,2,BiCaR-Hier-InterceptOnly,0.0819692480124985,0.9967303300147348
+RouterBench-0shot,MMLU,ood_front_burst,2,BiCaR-Hier-Clip,0.08909252617144148,0.9965348727327689
+RouterBench-0shot,MMLU,ood_front_burst,2,Unbounded-RLS,0.47559847503802644,0.9925572911077071
+RouterBench-0shot,MMLU,ood_front_burst,2,BiCaR-Hier-NoCap,0.08909252617144148,0.9965348727327689
+RouterBench-0shot,MMLU,ood_front_burst,2,PD-Base-NoCap,0.0,1.0
+RouterBench-0shot,MMLU,ood_front_burst,2,EMA-pacer,-0.4609719325537043,0.9602579467972597
+RouterBench-0shot,MMLU,ood_front_burst,2,BiCaR-Hier+EMA,-0.32030905770247386,0.9599373560822546
+RouterBench-0shot,MMLU,ood_front_burst,2,Pathwise,-0.15011062588784796,0.7911359811511907
+RouterBench-0shot,MMLU,ood_front_burst,2,BiCaR-Hier+Pathwise,-0.04153047506530072,0.7902358966994715
+RouterBench-0shot,MMLU,ood_front_burst,2,TrueC-PD (leaky oracle),0.3120028469754459,0.9948114192121197
+RouterBench-0shot,MMLU,ood_front_burst,2,LP-oracle (clairvoyant),,0.0
+RouterBench-0shot,MMLU,ood_mid_burst,0,Static-lambda0,-4.463796847873368,0.9036152785757988
+RouterBench-0shot,MMLU,ood_mid_burst,0,RunAvg-PM,-0.32761309378437886,0.9971905149557464
+RouterBench-0shot,MMLU,ood_mid_burst,0,EWMA-PM,-0.22564126740277857,0.9977063506378712
+RouterBench-0shot,MMLU,ood_mid_burst,0,BiCaR-Shared,-0.04818087532548532,0.9982044795156245
+RouterBench-0shot,MMLU,ood_mid_burst,0,BiCaR-PerModel,-0.20124837387453454,0.9992090824430576
+RouterBench-0shot,MMLU,ood_mid_burst,0,BiCaR-Hier,-0.18466029241692183,0.9994080216231656
+RouterBench-0shot,MMLU,ood_mid_burst,0,BiCaR-Hier-InterceptOnly,-0.16330036817525695,0.9994195112624991
+RouterBench-0shot,MMLU,ood_mid_burst,0,BiCaR-Hier-Clip,-0.18466029241692183,0.9994080216231656
+RouterBench-0shot,MMLU,ood_mid_burst,0,Unbounded-RLS,-0.23551839864100543,0.9976122426956631
+RouterBench-0shot,MMLU,ood_mid_burst,0,BiCaR-Hier-NoCap,-0.18466029241692183,0.9994080216231656
+RouterBench-0shot,MMLU,ood_mid_burst,0,PD-Base-NoCap,-0.0001157156697075834,0.9999392404261297
+RouterBench-0shot,MMLU,ood_mid_burst,0,EMA-pacer,-0.4962783110536151,0.9612431374219013
+RouterBench-0shot,MMLU,ood_mid_burst,0,BiCaR-Hier+EMA,-0.7904265507286823,0.9548233078506491
+RouterBench-0shot,MMLU,ood_mid_burst,0,Pathwise,-0.09673874043735964,0.8317222330846816
+RouterBench-0shot,MMLU,ood_mid_burst,0,BiCaR-Hier+Pathwise,-0.0593916592835626,0.8302692489536212
+RouterBench-0shot,MMLU,ood_mid_burst,0,TrueC-PD (leaky oracle),-0.01061370176343246,0.9998327575270007
+RouterBench-0shot,MMLU,ood_mid_burst,0,LP-oracle (clairvoyant),,0.0
+RouterBench-0shot,MMLU,ood_mid_burst,1,Static-lambda0,-3.478771029190696,0.8553763347732029
+RouterBench-0shot,MMLU,ood_mid_burst,1,RunAvg-PM,-0.05066141959670745,0.9969564285944141
+RouterBench-0shot,MMLU,ood_mid_burst,1,EWMA-PM,-0.0972649935356884,0.9987837649770593
+RouterBench-0shot,MMLU,ood_mid_burst,1,BiCaR-Shared,0.08920932459342623,0.9982675505623202
+RouterBench-0shot,MMLU,ood_mid_burst,1,BiCaR-PerModel,-0.09237276392265414,0.9996413784114506
+RouterBench-0shot,MMLU,ood_mid_burst,1,BiCaR-Hier,-0.101832114085596,0.9957568963413704
+RouterBench-0shot,MMLU,ood_mid_burst,1,BiCaR-Hier-InterceptOnly,-0.07401780103913325,0.9997443030483685
+RouterBench-0shot,MMLU,ood_mid_burst,1,BiCaR-Hier-Clip,-0.101832114085596,0.9957568963413704
+RouterBench-0shot,MMLU,ood_mid_burst,1,Unbounded-RLS,-0.08084972200573759,0.999406648164555
+RouterBench-0shot,MMLU,ood_mid_burst,1,BiCaR-Hier-NoCap,-0.10230361944407207,0.9957568963413704
+RouterBench-0shot,MMLU,ood_mid_burst,1,PD-Base-NoCap,0.0,1.0
+RouterBench-0shot,MMLU,ood_mid_burst,1,EMA-pacer,-0.444587617081595,0.9578211390663668
+RouterBench-0shot,MMLU,ood_mid_burst,1,BiCaR-Hier+EMA,-0.5250601814602049,0.9574733612344616
+RouterBench-0shot,MMLU,ood_mid_burst,1,Pathwise,-0.2082035956511703,0.8210948949294337
+RouterBench-0shot,MMLU,ood_mid_burst,1,BiCaR-Hier+Pathwise,-0.0045251219878537086,0.8213156869406096
+RouterBench-0shot,MMLU,ood_mid_burst,1,TrueC-PD (leaky oracle),-0.16160315562642324,0.9981639183161638
+RouterBench-0shot,MMLU,ood_mid_burst,1,LP-oracle (clairvoyant),,0.0
+RouterBench-0shot,MMLU,ood_mid_burst,2,Static-lambda0,-4.2395208235191575,0.9378754571361628
+RouterBench-0shot,MMLU,ood_mid_burst,2,RunAvg-PM,-0.10437650364293916,0.996952019209959
+RouterBench-0shot,MMLU,ood_mid_burst,2,EWMA-PM,-0.12699141631851774,0.9991246736196681
+RouterBench-0shot,MMLU,ood_mid_burst,2,BiCaR-Shared,0.03636800278361818,0.9993674003383785
+RouterBench-0shot,MMLU,ood_mid_burst,2,BiCaR-PerModel,-0.03265193642019426,0.9999328253372013
+RouterBench-0shot,MMLU,ood_mid_burst,2,BiCaR-Hier,0.025142441726515585,0.9982249656286407
+RouterBench-0shot,MMLU,ood_mid_burst,2,BiCaR-Hier-InterceptOnly,0.029580760196154188,0.9977728971434755
+RouterBench-0shot,MMLU,ood_mid_burst,2,BiCaR-Hier-Clip,0.025142441726515585,0.9982249656286407
+RouterBench-0shot,MMLU,ood_mid_burst,2,Unbounded-RLS,0.28079178229131685,0.9939981809194628
+RouterBench-0shot,MMLU,ood_mid_burst,2,BiCaR-Hier-NoCap,0.025142441726515585,0.9982249656286407
+RouterBench-0shot,MMLU,ood_mid_burst,2,PD-Base-NoCap,0.0,1.0
+RouterBench-0shot,MMLU,ood_mid_burst,2,EMA-pacer,-0.4451138864256876,0.9638530358718881
+RouterBench-0shot,MMLU,ood_mid_burst,2,BiCaR-Hier+EMA,-0.328303254069084,0.9618587728606736
+RouterBench-0shot,MMLU,ood_mid_burst,2,Pathwise,-0.1064590520778097,0.818844810053613
+RouterBench-0shot,MMLU,ood_mid_burst,2,BiCaR-Hier+Pathwise,-0.06975604682368441,0.8182178180500622
+RouterBench-0shot,MMLU,ood_mid_burst,2,TrueC-PD (leaky oracle),0.20383531868885996,0.9975553354155405
+RouterBench-0shot,MMLU,ood_mid_burst,2,LP-oracle (clairvoyant),,0.0
+SPROUT-o3mini,GPQA,mixed_uniform,0,Static-lambda0,-7.728603359788252,0.988640675411987
+SPROUT-o3mini,GPQA,mixed_uniform,0,RunAvg-PM,-0.3414806617080899,0.991724575252738
+SPROUT-o3mini,GPQA,mixed_uniform,0,EWMA-PM,-0.17331463890901944,0.9907520525133436
+SPROUT-o3mini,GPQA,mixed_uniform,0,BiCaR-Shared,0.18664220640562235,0.9994474756004484
+SPROUT-o3mini,GPQA,mixed_uniform,0,BiCaR-PerModel,-0.5049508249142605,0.9975755858992374
+SPROUT-o3mini,GPQA,mixed_uniform,0,BiCaR-Hier,-0.41788791112742274,0.9997917467809602
+SPROUT-o3mini,GPQA,mixed_uniform,0,BiCaR-Hier-InterceptOnly,0.1826482947557082,0.9990651139020698
+SPROUT-o3mini,GPQA,mixed_uniform,0,BiCaR-Hier-Clip,-0.4217684323289461,0.9997917467809602
+SPROUT-o3mini,GPQA,mixed_uniform,0,Unbounded-RLS,-0.24751593440680608,0.9943686590923883
+SPROUT-o3mini,GPQA,mixed_uniform,0,BiCaR-Hier-NoCap,-0.38692450128331757,0.9998453947762685
+SPROUT-o3mini,GPQA,mixed_uniform,0,PD-Base-NoCap,0.06375004384314309,0.9999195726943488
+SPROUT-o3mini,GPQA,mixed_uniform,0,EMA-pacer,-1.2397699089149654,0.9847153842153621
+SPROUT-o3mini,GPQA,mixed_uniform,0,BiCaR-Hier+EMA,-1.43336827248865,0.9874710124161152
+SPROUT-o3mini,GPQA,mixed_uniform,0,Pathwise,-0.03278523352223317,0.9981964841129614
+SPROUT-o3mini,GPQA,mixed_uniform,0,BiCaR-Hier+Pathwise,-0.22740593605089998,0.9985647959283845
+SPROUT-o3mini,GPQA,mixed_uniform,0,TrueC-PD (leaky oracle),2.262429726482182,0.9741226392873219
+SPROUT-o3mini,GPQA,mixed_uniform,0,LP-oracle (clairvoyant),32.463785548975935,0.1103468514449432
+SPROUT-o3mini,GPQA,mixed_uniform,1,Static-lambda0,-7.09008619580834,0.9918151499330013
+SPROUT-o3mini,GPQA,mixed_uniform,1,RunAvg-PM,-0.36932576051077604,0.9991770939435103
+SPROUT-o3mini,GPQA,mixed_uniform,1,EWMA-PM,-0.1013268174186237,0.9980167414221328
+SPROUT-o3mini,GPQA,mixed_uniform,1,BiCaR-Shared,-0.15669794057136244,0.9975156571590655
+SPROUT-o3mini,GPQA,mixed_uniform,1,BiCaR-PerModel,-0.014255549437521609,0.9996953289628701
+SPROUT-o3mini,GPQA,mixed_uniform,1,BiCaR-Hier,-0.06818663957236026,0.9998599782243015
+SPROUT-o3mini,GPQA,mixed_uniform,1,BiCaR-Hier-InterceptOnly,0.10752814781834275,0.9951348590367538
+SPROUT-o3mini,GPQA,mixed_uniform,1,BiCaR-Hier-Clip,-0.0901378200730818,0.9998599782243015
+SPROUT-o3mini,GPQA,mixed_uniform,1,Unbounded-RLS,-0.64507745049589,0.9966657570333572
+SPROUT-o3mini,GPQA,mixed_uniform,1,BiCaR-Hier-NoCap,0.0902605377107335,0.9972292223808454
+SPROUT-o3mini,GPQA,mixed_uniform,1,PD-Base-NoCap,0.11391843315054473,0.9969954215427097
+SPROUT-o3mini,GPQA,mixed_uniform,1,EMA-pacer,-1.1344383998957426,0.9905486544074152
+SPROUT-o3mini,GPQA,mixed_uniform,1,BiCaR-Hier+EMA,-1.4643827978381552,0.9915908039398513
+SPROUT-o3mini,GPQA,mixed_uniform,1,Pathwise,-0.02877235710823811,0.9997131500837954
+SPROUT-o3mini,GPQA,mixed_uniform,1,BiCaR-Hier+Pathwise,-0.241410328117027,0.9977009968896354
+SPROUT-o3mini,GPQA,mixed_uniform,1,TrueC-PD (leaky oracle),2.1817837986188238,0.9865213900106988
+SPROUT-o3mini,GPQA,mixed_uniform,1,LP-oracle (clairvoyant),31.447012313407086,0.13836438893630998
+SPROUT-o3mini,GPQA,mixed_uniform,2,Static-lambda0,-6.799432456055499,0.9866132415046226
+SPROUT-o3mini,GPQA,mixed_uniform,2,RunAvg-PM,0.21830706988835402,0.9922936395694697
+SPROUT-o3mini,GPQA,mixed_uniform,2,EWMA-PM,0.024255346380101628,0.9944629868473913
+SPROUT-o3mini,GPQA,mixed_uniform,2,BiCaR-Shared,0.6976819733396127,0.9947804829720551
+SPROUT-o3mini,GPQA,mixed_uniform,2,BiCaR-PerModel,-0.09345291395980837,0.9967533944528917
+SPROUT-o3mini,GPQA,mixed_uniform,2,BiCaR-Hier,0.4586188106844702,0.9959157178949112
+SPROUT-o3mini,GPQA,mixed_uniform,2,BiCaR-Hier-InterceptOnly,0.23277042969962736,0.9925185990228657
+SPROUT-o3mini,GPQA,mixed_uniform,2,BiCaR-Hier-Clip,0.4609660506338571,0.9959157178949112
+SPROUT-o3mini,GPQA,mixed_uniform,2,Unbounded-RLS,-0.14117858626255497,0.9947675737261793
+SPROUT-o3mini,GPQA,mixed_uniform,2,BiCaR-Hier-NoCap,0.4611424938545383,0.9956136539205057
+SPROUT-o3mini,GPQA,mixed_uniform,2,PD-Base-NoCap,0.013665430372583387,0.9996571621954277
+SPROUT-o3mini,GPQA,mixed_uniform,2,EMA-pacer,-0.6756572258216238,0.9975865731310531
+SPROUT-o3mini,GPQA,mixed_uniform,2,BiCaR-Hier+EMA,-0.9875225997763977,0.9883453827554363
+SPROUT-o3mini,GPQA,mixed_uniform,2,Pathwise,0.4074146236863214,0.9971446559245677
+SPROUT-o3mini,GPQA,mixed_uniform,2,BiCaR-Hier+Pathwise,0.3975981161176634,0.9973085019432958
+SPROUT-o3mini,GPQA,mixed_uniform,2,TrueC-PD (leaky oracle),1.9688180148668692,0.9880188631866202
+SPROUT-o3mini,GPQA,mixed_uniform,2,LP-oracle (clairvoyant),32.48492414526898,0.18251593448190748
+SPROUT-o3mini,GPQA,ood_front_burst,0,Static-lambda0,-9.787725908068516,0.9613967288959424
+SPROUT-o3mini,GPQA,ood_front_burst,0,RunAvg-PM,-0.8982532812833313,0.999188214115478
+SPROUT-o3mini,GPQA,ood_front_burst,0,EWMA-PM,-0.47788768895316025,0.991771624145475
+SPROUT-o3mini,GPQA,ood_front_burst,0,BiCaR-Shared,-0.13009637000196506,0.9937595228168342
+SPROUT-o3mini,GPQA,ood_front_burst,0,BiCaR-PerModel,-0.18221653278375527,0.9949873346112257
+SPROUT-o3mini,GPQA,ood_front_burst,0,BiCaR-Hier,-0.2864633005561785,0.9958173215616772
+SPROUT-o3mini,GPQA,ood_front_burst,0,BiCaR-Hier-InterceptOnly,-0.17181437543870004,0.9942828471333367
+SPROUT-o3mini,GPQA,ood_front_burst,0,BiCaR-Hier-Clip,-0.28961037062776995,0.9958173215616772
+SPROUT-o3mini,GPQA,ood_front_burst,0,Unbounded-RLS,-0.5065606095391075,0.9944740317414847
+SPROUT-o3mini,GPQA,ood_front_burst,0,BiCaR-Hier-NoCap,-0.28447414608692156,0.9957024705404544
+SPROUT-o3mini,GPQA,ood_front_burst,0,PD-Base-NoCap,0.0003197862979078536,0.999967973899155
+SPROUT-o3mini,GPQA,ood_front_burst,0,EMA-pacer,-0.8885385572803415,0.9927636090835947
+SPROUT-o3mini,GPQA,ood_front_burst,0,BiCaR-Hier+EMA,-1.43721072575363,0.9847880588990254
+SPROUT-o3mini,GPQA,ood_front_burst,0,Pathwise,0.020865314459229012,0.9661341993721648
+SPROUT-o3mini,GPQA,ood_front_burst,0,BiCaR-Hier+Pathwise,-0.13618914305234853,0.9656860941293678
+SPROUT-o3mini,GPQA,ood_front_burst,0,TrueC-PD (leaky oracle),1.9173440103154888,0.9955371041457517
+SPROUT-o3mini,GPQA,ood_front_burst,0,LP-oracle (clairvoyant),31.362116141210677,0.15474611008674194
+SPROUT-o3mini,GPQA,ood_front_burst,1,Static-lambda0,-12.60420616397154,0.9489439126833878
+SPROUT-o3mini,GPQA,ood_front_burst,1,RunAvg-PM,-0.5324434463077523,0.98887084737281
+SPROUT-o3mini,GPQA,ood_front_burst,1,EWMA-PM,-0.12537492415710005,0.9880259098103951
+SPROUT-o3mini,GPQA,ood_front_burst,1,BiCaR-Shared,-0.12840565985989372,0.9893945265798711
+SPROUT-o3mini,GPQA,ood_front_burst,1,BiCaR-PerModel,0.08650730321737399,0.9868312633936793
+SPROUT-o3mini,GPQA,ood_front_burst,1,BiCaR-Hier,-0.33739789410655874,0.9840705390042811
+SPROUT-o3mini,GPQA,ood_front_burst,1,BiCaR-Hier-InterceptOnly,-0.30036882779164387,0.9854997243104757
+SPROUT-o3mini,GPQA,ood_front_burst,1,BiCaR-Hier-Clip,-0.33810455068990564,0.9840960474223335
+SPROUT-o3mini,GPQA,ood_front_burst,1,Unbounded-RLS,-0.8630021091082654,0.9865134857404135
+SPROUT-o3mini,GPQA,ood_front_burst,1,BiCaR-Hier-NoCap,-0.3375631176729996,0.9840705390042811
+SPROUT-o3mini,GPQA,ood_front_burst,1,PD-Base-NoCap,0.0,1.0
+SPROUT-o3mini,GPQA,ood_front_burst,1,EMA-pacer,-0.8106367734370394,0.9864303407655518
+SPROUT-o3mini,GPQA,ood_front_burst,1,BiCaR-Hier+EMA,-1.7625261614962113,0.9847095131416449
+SPROUT-o3mini,GPQA,ood_front_burst,1,Pathwise,-0.2702360094935585,0.963871219173137
+SPROUT-o3mini,GPQA,ood_front_burst,1,BiCaR-Hier+Pathwise,-0.298005779401052,0.9618015157484014
+SPROUT-o3mini,GPQA,ood_front_burst,1,TrueC-PD (leaky oracle),2.3108870213816743,0.9910587664186267
+SPROUT-o3mini,GPQA,ood_front_burst,1,LP-oracle (clairvoyant),29.505065072052588,0.19862789172906858
+SPROUT-o3mini,GPQA,ood_front_burst,2,Static-lambda0,-13.688438334942248,0.9550107212676299
+SPROUT-o3mini,GPQA,ood_front_burst,2,RunAvg-PM,-0.181348633561754,0.9928022836669165
+SPROUT-o3mini,GPQA,ood_front_burst,2,EWMA-PM,-0.3814333334366893,0.9894170274731626
+SPROUT-o3mini,GPQA,ood_front_burst,2,BiCaR-Shared,0.12626560035269563,0.9934269350070222
+SPROUT-o3mini,GPQA,ood_front_burst,2,BiCaR-PerModel,-0.14065143524668144,0.9906600773248125
+SPROUT-o3mini,GPQA,ood_front_burst,2,BiCaR-Hier,-0.11270382064819273,0.9861918613050337
+SPROUT-o3mini,GPQA,ood_front_burst,2,BiCaR-Hier-InterceptOnly,-0.08911594945205081,0.9865231546053085
+SPROUT-o3mini,GPQA,ood_front_burst,2,BiCaR-Hier-Clip,-0.11270382064819273,0.9861918613050337
+SPROUT-o3mini,GPQA,ood_front_burst,2,Unbounded-RLS,-0.24923154832266903,0.9904932766143033
+SPROUT-o3mini,GPQA,ood_front_burst,2,BiCaR-Hier-NoCap,-0.11308654078094094,0.9860296962002884
+SPROUT-o3mini,GPQA,ood_front_burst,2,PD-Base-NoCap,0.008355865656199057,0.9996460287470208
+SPROUT-o3mini,GPQA,ood_front_burst,2,EMA-pacer,-0.700115940865544,0.9838990803209469
+SPROUT-o3mini,GPQA,ood_front_burst,2,BiCaR-Hier+EMA,-1.2152225809272181,0.9812017068850708
+SPROUT-o3mini,GPQA,ood_front_burst,2,Pathwise,0.057176108157449335,0.9629288071856318
+SPROUT-o3mini,GPQA,ood_front_burst,2,BiCaR-Hier+Pathwise,-0.4778417404129698,0.9615638385707527
+SPROUT-o3mini,GPQA,ood_front_burst,2,TrueC-PD (leaky oracle),2.266346436237967,0.9923018476713747
+SPROUT-o3mini,GPQA,ood_front_burst,2,LP-oracle (clairvoyant),28.456154281213188,0.12463960364719022
+SPROUT-o3mini,GPQA,ood_mid_burst,0,Static-lambda0,-9.159496000751489,0.9557118248128904
+SPROUT-o3mini,GPQA,ood_mid_burst,0,RunAvg-PM,-0.4837114424180413,0.9946703081528985
+SPROUT-o3mini,GPQA,ood_mid_burst,0,EWMA-PM,-0.05559534252941489,0.9997714551563468
+SPROUT-o3mini,GPQA,ood_mid_burst,0,BiCaR-Shared,0.00867155530090713,0.9973790373460221
+SPROUT-o3mini,GPQA,ood_mid_burst,0,BiCaR-PerModel,-0.1453508773149963,0.9995533635555091
+SPROUT-o3mini,GPQA,ood_mid_burst,0,BiCaR-Hier,-0.15410138371449023,0.9940118625673682
+SPROUT-o3mini,GPQA,ood_mid_burst,0,BiCaR-Hier-InterceptOnly,0.0925696945877661,0.9968832005893852
+SPROUT-o3mini,GPQA,ood_mid_burst,0,BiCaR-Hier-Clip,-0.15410138371449023,0.9940118625673682
+SPROUT-o3mini,GPQA,ood_mid_burst,0,Unbounded-RLS,-0.29403292828766325,0.9928476627817511
+SPROUT-o3mini,GPQA,ood_mid_burst,0,BiCaR-Hier-NoCap,-0.1525919563853222,0.9938763277565321
+SPROUT-o3mini,GPQA,ood_mid_burst,0,PD-Base-NoCap,-0.0005151419906042065,0.9999486777838441
+SPROUT-o3mini,GPQA,ood_mid_burst,0,EMA-pacer,-0.44537673447730697,0.9956820629903007
+SPROUT-o3mini,GPQA,ood_mid_burst,0,BiCaR-Hier+EMA,-1.7080181726817472,0.9832307428956599
+SPROUT-o3mini,GPQA,ood_mid_burst,0,Pathwise,0.1460548949074365,0.9675978731193989
+SPROUT-o3mini,GPQA,ood_mid_burst,0,BiCaR-Hier+Pathwise,-0.5999120668069651,0.9677706122618015
+SPROUT-o3mini,GPQA,ood_mid_burst,0,TrueC-PD (leaky oracle),1.702157587207438,0.9925906267365476
+SPROUT-o3mini,GPQA,ood_mid_burst,0,LP-oracle (clairvoyant),31.180094445296888,0.15443828485817795
+SPROUT-o3mini,GPQA,ood_mid_burst,1,Static-lambda0,-9.019064026887612,0.9448755518634218
+SPROUT-o3mini,GPQA,ood_mid_burst,1,RunAvg-PM,-0.6909436843750285,0.9936623363347643
+SPROUT-o3mini,GPQA,ood_mid_burst,1,EWMA-PM,-0.7657085375928432,0.9924764476686526
+SPROUT-o3mini,GPQA,ood_mid_burst,1,BiCaR-Shared,-0.5959080080019845,0.9887418166549752
+SPROUT-o3mini,GPQA,ood_mid_burst,1,BiCaR-PerModel,-0.2785728287183957,0.9895507187891496
+SPROUT-o3mini,GPQA,ood_mid_burst,1,BiCaR-Hier,-0.36754077932926066,0.9884886412812669
+SPROUT-o3mini,GPQA,ood_mid_burst,1,BiCaR-Hier-InterceptOnly,-0.5761719416555025,0.9885481569581694
+SPROUT-o3mini,GPQA,ood_mid_burst,1,BiCaR-Hier-Clip,-0.48700985913954753,0.9885185746844618
+SPROUT-o3mini,GPQA,ood_mid_burst,1,Unbounded-RLS,-1.0182447041675573,0.9897918216522709
+SPROUT-o3mini,GPQA,ood_mid_burst,1,BiCaR-Hier-NoCap,-0.36797957185135033,0.9883211165792943
+SPROUT-o3mini,GPQA,ood_mid_burst,1,PD-Base-NoCap,-0.00046566031173256306,0.9998305371049182
+SPROUT-o3mini,GPQA,ood_mid_burst,1,EMA-pacer,-1.6973482884757374,0.9873539656723718
+SPROUT-o3mini,GPQA,ood_mid_burst,1,BiCaR-Hier+EMA,-1.6186222230210348,0.984084243666887
+SPROUT-o3mini,GPQA,ood_mid_burst,1,Pathwise,-0.260566657050731,0.9616522127653424
+SPROUT-o3mini,GPQA,ood_mid_burst,1,BiCaR-Hier+Pathwise,-0.4717353699567184,0.9597606615709461
+SPROUT-o3mini,GPQA,ood_mid_burst,1,TrueC-PD (leaky oracle),2.2389010437739643,0.9935995749775282
+SPROUT-o3mini,GPQA,ood_mid_burst,1,LP-oracle (clairvoyant),29.53953591343732,0.19885186981685657
+SPROUT-o3mini,GPQA,ood_mid_burst,2,Static-lambda0,-10.330436455314619,0.945693254423969
+SPROUT-o3mini,GPQA,ood_mid_burst,2,RunAvg-PM,0.07394373671797894,0.988246844440206
+SPROUT-o3mini,GPQA,ood_mid_burst,2,EWMA-PM,-0.7442178057196713,0.9897442931907737
+SPROUT-o3mini,GPQA,ood_mid_burst,2,BiCaR-Shared,0.017412459328085106,0.9880469511228943
+SPROUT-o3mini,GPQA,ood_mid_burst,2,BiCaR-PerModel,-0.1688644941745565,0.9908592860094622
+SPROUT-o3mini,GPQA,ood_mid_burst,2,BiCaR-Hier,-0.30668610561885146,0.9906029740697259
+SPROUT-o3mini,GPQA,ood_mid_burst,2,BiCaR-Hier-InterceptOnly,-0.25245117014458174,0.9903369344885128
+SPROUT-o3mini,GPQA,ood_mid_burst,2,BiCaR-Hier-Clip,-0.30668610561885146,0.9906029740697259
+SPROUT-o3mini,GPQA,ood_mid_burst,2,Unbounded-RLS,-0.16945416346000286,0.9879273288272697
+SPROUT-o3mini,GPQA,ood_mid_burst,2,BiCaR-Hier-NoCap,-0.29473734232084325,0.9902280162238554
+SPROUT-o3mini,GPQA,ood_mid_burst,2,PD-Base-NoCap,0.01608163316501532,0.9996469240834104
+SPROUT-o3mini,GPQA,ood_mid_burst,2,EMA-pacer,-0.990849400845633,0.985305645469291
+SPROUT-o3mini,GPQA,ood_mid_burst,2,BiCaR-Hier+EMA,-1.6366557738783456,0.9841516420196248
+SPROUT-o3mini,GPQA,ood_mid_burst,2,Pathwise,-0.33676305165458587,0.9654754139110377
+SPROUT-o3mini,GPQA,ood_mid_burst,2,BiCaR-Hier+Pathwise,-0.5918601305886284,0.9628393865436363
+SPROUT-o3mini,GPQA,ood_mid_burst,2,TrueC-PD (leaky oracle),1.803415129689256,0.9906468290814728
+SPROUT-o3mini,GPQA,ood_mid_burst,2,LP-oracle (clairvoyant),28.386795413677206,0.12433613931422215
+SPROUT-o3mini,MATH,mixed_uniform,0,Static-lambda0,0.13568737772173733,0.9255423286962025
+SPROUT-o3mini,MATH,mixed_uniform,0,RunAvg-PM,0.021574919657922464,0.9739907054005329
+SPROUT-o3mini,MATH,mixed_uniform,0,EWMA-PM,-0.25561745287465953,0.9804764618380767
+SPROUT-o3mini,MATH,mixed_uniform,0,BiCaR-Shared,-0.021409179355060814,0.9836154968899667
+SPROUT-o3mini,MATH,mixed_uniform,0,BiCaR-PerModel,-0.30444216681821956,0.9829768062728624
+SPROUT-o3mini,MATH,mixed_uniform,0,BiCaR-Hier,-0.09538949554102771,0.9804369653023132
+SPROUT-o3mini,MATH,mixed_uniform,0,BiCaR-Hier-InterceptOnly,-0.1995217551691013,0.981776433096315
+SPROUT-o3mini,MATH,mixed_uniform,0,BiCaR-Hier-Clip,-0.09160299774951852,0.9803972017652187
+SPROUT-o3mini,MATH,mixed_uniform,0,Unbounded-RLS,-0.010592930836565984,0.976380346775294
+SPROUT-o3mini,MATH,mixed_uniform,0,BiCaR-Hier-NoCap,-0.09538949554102771,0.9804369653023132
+SPROUT-o3mini,MATH,mixed_uniform,0,PD-Base-NoCap,-0.00214612449603635,0.9997554403584314
+SPROUT-o3mini,MATH,mixed_uniform,0,EMA-pacer,-0.9835278842414681,0.9678095223621254
+SPROUT-o3mini,MATH,mixed_uniform,0,BiCaR-Hier+EMA,-1.0522748449542405,0.9623258389377409
+SPROUT-o3mini,MATH,mixed_uniform,0,Pathwise,-0.45574481831498304,0.9321624472931884
+SPROUT-o3mini,MATH,mixed_uniform,0,BiCaR-Hier+Pathwise,-0.012235432794810208,0.9305126249750555
+SPROUT-o3mini,MATH,mixed_uniform,0,TrueC-PD (leaky oracle),1.565402680237355,0.9914581397114612
+SPROUT-o3mini,MATH,mixed_uniform,0,LP-oracle (clairvoyant),19.725687942883965,0.07561812460173495
+SPROUT-o3mini,MATH,mixed_uniform,1,Static-lambda0,0.4549294443846179,0.9298851008858132
+SPROUT-o3mini,MATH,mixed_uniform,1,RunAvg-PM,-0.15612067689910702,0.9776417823744333
+SPROUT-o3mini,MATH,mixed_uniform,1,EWMA-PM,-0.4143388701269686,0.982906721420633
+SPROUT-o3mini,MATH,mixed_uniform,1,BiCaR-Shared,0.09288215044476544,0.9855756016585584
+SPROUT-o3mini,MATH,mixed_uniform,1,BiCaR-PerModel,0.11183114021527274,0.9831727628359201
+SPROUT-o3mini,MATH,mixed_uniform,1,BiCaR-Hier,0.0631675107570544,0.9822679107724458
+SPROUT-o3mini,MATH,mixed_uniform,1,BiCaR-Hier-InterceptOnly,0.04552366839084243,0.9798013319935353
+SPROUT-o3mini,MATH,mixed_uniform,1,BiCaR-Hier-Clip,0.0631675107570544,0.9822679107724458
+SPROUT-o3mini,MATH,mixed_uniform,1,Unbounded-RLS,-0.011991186437882106,0.9755071961697442
+SPROUT-o3mini,MATH,mixed_uniform,1,BiCaR-Hier-NoCap,0.0631675107570544,0.9822679107724458
+SPROUT-o3mini,MATH,mixed_uniform,1,PD-Base-NoCap,0.015809018005342068,0.9990721573460356
+SPROUT-o3mini,MATH,mixed_uniform,1,EMA-pacer,-0.9736465599212067,0.991005782845104
+SPROUT-o3mini,MATH,mixed_uniform,1,BiCaR-Hier+EMA,-1.063633934427827,0.9850366215469686
+SPROUT-o3mini,MATH,mixed_uniform,1,Pathwise,-0.042820366040146496,0.9362724509521811
+SPROUT-o3mini,MATH,mixed_uniform,1,BiCaR-Hier+Pathwise,0.17600967869290685,0.9313578471972038
+SPROUT-o3mini,MATH,mixed_uniform,1,TrueC-PD (leaky oracle),1.5206864950193761,0.9938102539767574
+SPROUT-o3mini,MATH,mixed_uniform,1,LP-oracle (clairvoyant),18.43832983099969,0.11696935393457153
+SPROUT-o3mini,MATH,mixed_uniform,2,Static-lambda0,0.47551679377320966,0.9274524074592282
+SPROUT-o3mini,MATH,mixed_uniform,2,RunAvg-PM,-0.5208105626475543,0.9737794534293553
+SPROUT-o3mini,MATH,mixed_uniform,2,EWMA-PM,-0.3831341573437612,0.978428465019174
+SPROUT-o3mini,MATH,mixed_uniform,2,BiCaR-Shared,0.2700689218686989,0.9902858302358228
+SPROUT-o3mini,MATH,mixed_uniform,2,BiCaR-PerModel,-0.4761282288065303,0.9778438846965055
+SPROUT-o3mini,MATH,mixed_uniform,2,BiCaR-Hier,-0.5008615183817398,0.9811880789712711
+SPROUT-o3mini,MATH,mixed_uniform,2,BiCaR-Hier-InterceptOnly,-0.3949618870231433,0.9811226316662095
+SPROUT-o3mini,MATH,mixed_uniform,2,BiCaR-Hier-Clip,-0.5008615183817398,0.9811880789712711
+SPROUT-o3mini,MATH,mixed_uniform,2,Unbounded-RLS,-0.060127171915297595,0.9765762011748206
+SPROUT-o3mini,MATH,mixed_uniform,2,BiCaR-Hier-NoCap,-0.47063251453560895,0.9809024470010095
+SPROUT-o3mini,MATH,mixed_uniform,2,PD-Base-NoCap,0.0,1.0
+SPROUT-o3mini,MATH,mixed_uniform,2,EMA-pacer,-1.2266032747016027,0.991985223597685
+SPROUT-o3mini,MATH,mixed_uniform,2,BiCaR-Hier+EMA,-1.2375378061174303,0.9763229967495147
+SPROUT-o3mini,MATH,mixed_uniform,2,Pathwise,-0.3806860532500451,0.9329264299877343
+SPROUT-o3mini,MATH,mixed_uniform,2,BiCaR-Hier+Pathwise,-0.2030105780697511,0.9310340358404798
+SPROUT-o3mini,MATH,mixed_uniform,2,TrueC-PD (leaky oracle),1.5492611976895176,0.9860262646900975
+SPROUT-o3mini,MATH,mixed_uniform,2,LP-oracle (clairvoyant),20.160891180355264,0.11382870467160054
+SPROUT-o3mini,MATH,ood_front_burst,0,Static-lambda0,0.5075992227820905,0.9408782983788395
+SPROUT-o3mini,MATH,ood_front_burst,0,RunAvg-PM,-0.2760980638711885,0.9799235314141508
+SPROUT-o3mini,MATH,ood_front_burst,0,EWMA-PM,-0.3605016495791631,0.9895986374804252
+SPROUT-o3mini,MATH,ood_front_burst,0,BiCaR-Shared,0.1187194138401253,0.9977959820226425
+SPROUT-o3mini,MATH,ood_front_burst,0,BiCaR-PerModel,-0.12428731361804068,0.9924469370716399
+SPROUT-o3mini,MATH,ood_front_burst,0,BiCaR-Hier,-0.15229282879576544,0.9901269596102577
+SPROUT-o3mini,MATH,ood_front_burst,0,BiCaR-Hier-InterceptOnly,-0.1988849342204162,0.9918086224493508
+SPROUT-o3mini,MATH,ood_front_burst,0,BiCaR-Hier-Clip,-0.15229282879576544,0.9901269596102577
+SPROUT-o3mini,MATH,ood_front_burst,0,Unbounded-RLS,-0.09295773152824438,0.9928764601988826
+SPROUT-o3mini,MATH,ood_front_burst,0,BiCaR-Hier-NoCap,-0.1269303888663984,0.9902068818841846
+SPROUT-o3mini,MATH,ood_front_burst,0,PD-Base-NoCap,0.02514030697945202,0.9999669486636575
+SPROUT-o3mini,MATH,ood_front_burst,0,EMA-pacer,-1.0859323327152595,0.9905745649604636
+SPROUT-o3mini,MATH,ood_front_burst,0,BiCaR-Hier+EMA,-1.2144036370596183,0.9791373870246937
+SPROUT-o3mini,MATH,ood_front_burst,0,Pathwise,-0.23589701116871709,0.9479655211205212
+SPROUT-o3mini,MATH,ood_front_burst,0,BiCaR-Hier+Pathwise,-0.11453944400867044,0.9482027818256105
+SPROUT-o3mini,MATH,ood_front_burst,0,TrueC-PD (leaky oracle),1.179940936298678,0.9759126938539053
+SPROUT-o3mini,MATH,ood_front_burst,0,LP-oracle (clairvoyant),20.02659978588899,0.08870546296564245
+SPROUT-o3mini,MATH,ood_front_burst,1,Static-lambda0,-0.11034272937638434,0.9317253899211351
+SPROUT-o3mini,MATH,ood_front_burst,1,RunAvg-PM,-1.272820471802163,0.9771550477134634
+SPROUT-o3mini,MATH,ood_front_burst,1,EWMA-PM,-0.6093047859027934,0.9774216082476013
+SPROUT-o3mini,MATH,ood_front_burst,1,BiCaR-Shared,-0.011115170872400881,0.9893963325950447
+SPROUT-o3mini,MATH,ood_front_burst,1,BiCaR-PerModel,-0.5404833430116582,0.9832660706542249
+SPROUT-o3mini,MATH,ood_front_burst,1,BiCaR-Hier,-0.26857117315219625,0.9849820150672869
+SPROUT-o3mini,MATH,ood_front_burst,1,BiCaR-Hier-InterceptOnly,-0.27741534019402536,0.983960971089986
+SPROUT-o3mini,MATH,ood_front_burst,1,BiCaR-Hier-Clip,-0.26857117315219625,0.9849820150672869
+SPROUT-o3mini,MATH,ood_front_burst,1,Unbounded-RLS,-0.6498080062547444,0.9789526159496132
+SPROUT-o3mini,MATH,ood_front_burst,1,BiCaR-Hier-NoCap,-0.1321081418694945,0.9849067218830937
+SPROUT-o3mini,MATH,ood_front_burst,1,PD-Base-NoCap,0.06657239337135934,1.0
+SPROUT-o3mini,MATH,ood_front_burst,1,EMA-pacer,-0.8053987845184025,0.978363147613966
+SPROUT-o3mini,MATH,ood_front_burst,1,BiCaR-Hier+EMA,-1.0034608016922135,0.9726920291992841
+SPROUT-o3mini,MATH,ood_front_burst,1,Pathwise,-0.2612992063721009,0.9408378080988007
+SPROUT-o3mini,MATH,ood_front_burst,1,BiCaR-Hier+Pathwise,-0.41760833312361,0.9377782129696832
+SPROUT-o3mini,MATH,ood_front_burst,1,TrueC-PD (leaky oracle),0.6051099051388888,0.9858944109303154
+SPROUT-o3mini,MATH,ood_front_burst,1,LP-oracle (clairvoyant),18.539633871492498,0.14993493069858968
+SPROUT-o3mini,MATH,ood_front_burst,2,Static-lambda0,0.9355600589130972,0.9397105172123628
+SPROUT-o3mini,MATH,ood_front_burst,2,RunAvg-PM,-0.8365173792302016,0.98095366923628
+SPROUT-o3mini,MATH,ood_front_burst,2,EWMA-PM,-0.37351509101306135,0.9891860347315915
+SPROUT-o3mini,MATH,ood_front_burst,2,BiCaR-Shared,0.258563785726281,0.9977892213119044
+SPROUT-o3mini,MATH,ood_front_burst,2,BiCaR-PerModel,-0.024734620924576234,0.9912230248309488
+SPROUT-o3mini,MATH,ood_front_burst,2,BiCaR-Hier,0.20749937400680096,0.9886962584661094
+SPROUT-o3mini,MATH,ood_front_burst,2,BiCaR-Hier-InterceptOnly,0.10028394556505305,0.9893430455645343
+SPROUT-o3mini,MATH,ood_front_burst,2,BiCaR-Hier-Clip,0.20749937400680096,0.9886962584661094
+SPROUT-o3mini,MATH,ood_front_burst,2,Unbounded-RLS,-0.3612378968398815,0.9940386362574701
+SPROUT-o3mini,MATH,ood_front_burst,2,BiCaR-Hier-NoCap,0.23212498036153306,0.988649060112934
+SPROUT-o3mini,MATH,ood_front_burst,2,PD-Base-NoCap,0.04958163304985419,1.0
+SPROUT-o3mini,MATH,ood_front_burst,2,EMA-pacer,-0.7701592042526926,0.9952445541103881
+SPROUT-o3mini,MATH,ood_front_burst,2,BiCaR-Hier+EMA,-1.1728351132406658,0.9837085416757431
+SPROUT-o3mini,MATH,ood_front_burst,2,Pathwise,-0.01758910458408991,0.9471916715060616
+SPROUT-o3mini,MATH,ood_front_burst,2,BiCaR-Hier+Pathwise,-0.14182357007888413,0.9464511403699364
+SPROUT-o3mini,MATH,ood_front_burst,2,TrueC-PD (leaky oracle),1.6390544104386322,0.9848816563732221
+SPROUT-o3mini,MATH,ood_front_burst,2,LP-oracle (clairvoyant),19.29351891158572,0.0692365192173542
+SPROUT-o3mini,MATH,ood_mid_burst,0,Static-lambda0,0.628733130843159,0.9394589173120251
+SPROUT-o3mini,MATH,ood_mid_burst,0,RunAvg-PM,-0.07539241822352949,0.9803639188673139
+SPROUT-o3mini,MATH,ood_mid_burst,0,EWMA-PM,-0.2584914129607796,0.9860549450822147
+SPROUT-o3mini,MATH,ood_mid_burst,0,BiCaR-Shared,0.07458245761716853,0.9938401877045797
+SPROUT-o3mini,MATH,ood_mid_burst,0,BiCaR-PerModel,0.07909651330768952,0.9865396442788202
+SPROUT-o3mini,MATH,ood_mid_burst,0,BiCaR-Hier,-0.15363443850263536,0.9878648653210437
+SPROUT-o3mini,MATH,ood_mid_burst,0,BiCaR-Hier-InterceptOnly,-0.15318940712276685,0.9885671844081074
+SPROUT-o3mini,MATH,ood_mid_burst,0,BiCaR-Hier-Clip,-0.24017977098215226,0.9878648653210437
+SPROUT-o3mini,MATH,ood_mid_burst,0,Unbounded-RLS,0.16605720760664155,0.9878065816279098
+SPROUT-o3mini,MATH,ood_mid_burst,0,BiCaR-Hier-NoCap,-0.12852573572111226,0.9878975672206599
+SPROUT-o3mini,MATH,ood_mid_burst,0,PD-Base-NoCap,0.025260895644805714,0.9999668988858821
+SPROUT-o3mini,MATH,ood_mid_burst,0,EMA-pacer,-1.0031110636908949,0.9901481515739915
+SPROUT-o3mini,MATH,ood_mid_burst,0,BiCaR-Hier+EMA,-1.043259290479142,0.9825091965838526
+SPROUT-o3mini,MATH,ood_mid_burst,0,Pathwise,-0.33003960855675984,0.9460288808904074
+SPROUT-o3mini,MATH,ood_mid_burst,0,BiCaR-Hier+Pathwise,-0.49351599339298957,0.9442411360442571
+SPROUT-o3mini,MATH,ood_mid_burst,0,TrueC-PD (leaky oracle),1.3010966757699975,0.9773334443371012
+SPROUT-o3mini,MATH,ood_mid_burst,0,LP-oracle (clairvoyant),20.24757827312935,0.08883906442551974
+SPROUT-o3mini,MATH,ood_mid_burst,1,Static-lambda0,-0.18679757831476707,0.931789671421558
+SPROUT-o3mini,MATH,ood_mid_burst,1,RunAvg-PM,-0.42156119761055777,0.9810347435540698
+SPROUT-o3mini,MATH,ood_mid_burst,1,EWMA-PM,-0.42401905074081014,0.9799725310473327
+SPROUT-o3mini,MATH,ood_mid_burst,1,BiCaR-Shared,-0.30454996504148824,0.9940618462400288
+SPROUT-o3mini,MATH,ood_mid_burst,1,BiCaR-PerModel,-0.5128789470062145,0.9847233387077237
+SPROUT-o3mini,MATH,ood_mid_burst,1,BiCaR-Hier,-0.5271267212490471,0.985508182720771
+SPROUT-o3mini,MATH,ood_mid_burst,1,BiCaR-Hier-InterceptOnly,-0.3437022339064981,0.9873819302817206
+SPROUT-o3mini,MATH,ood_mid_burst,1,BiCaR-Hier-Clip,-0.5271267212490471,0.985508182720771
+SPROUT-o3mini,MATH,ood_mid_burst,1,Unbounded-RLS,-0.08524397623612856,0.9843055766228737
+SPROUT-o3mini,MATH,ood_mid_burst,1,BiCaR-Hier-NoCap,-0.39397913946420715,0.9854182578158266
+SPROUT-o3mini,MATH,ood_mid_burst,1,PD-Base-NoCap,0.07417337330745966,1.0
+SPROUT-o3mini,MATH,ood_mid_burst,1,EMA-pacer,-1.1491816125904109,0.9828648872970075
+SPROUT-o3mini,MATH,ood_mid_burst,1,BiCaR-Hier+EMA,-1.181090002870917,0.9770660604678101
+SPROUT-o3mini,MATH,ood_mid_burst,1,Pathwise,-0.48822559228236173,0.9385991354886489
+SPROUT-o3mini,MATH,ood_mid_burst,1,BiCaR-Hier+Pathwise,-0.129037038877712,0.9379116139689242
+SPROUT-o3mini,MATH,ood_mid_burst,1,TrueC-PD (leaky oracle),0.4861447795675531,0.9868467742192607
+SPROUT-o3mini,MATH,ood_mid_burst,1,LP-oracle (clairvoyant),18.285892971750826,0.14993039762619828
+SPROUT-o3mini,MATH,ood_mid_burst,2,Static-lambda0,0.9007747462570848,0.939103605266357
+SPROUT-o3mini,MATH,ood_mid_burst,2,RunAvg-PM,0.06447910798210899,0.9886676279657054
+SPROUT-o3mini,MATH,ood_mid_burst,2,EWMA-PM,-0.14806499414517305,0.9939733888220497
+SPROUT-o3mini,MATH,ood_mid_burst,2,BiCaR-Shared,0.20001533102333724,0.9987206634510231
+SPROUT-o3mini,MATH,ood_mid_burst,2,BiCaR-PerModel,0.27911613629349574,0.990989210576566
+SPROUT-o3mini,MATH,ood_mid_burst,2,BiCaR-Hier,0.0003966312240493153,0.9905756027965037
+SPROUT-o3mini,MATH,ood_mid_burst,2,BiCaR-Hier-InterceptOnly,-0.03384297164647876,0.9918799523891386
+SPROUT-o3mini,MATH,ood_mid_burst,2,BiCaR-Hier-Clip,0.0003966312240493153,0.9905756027965037
+SPROUT-o3mini,MATH,ood_mid_burst,2,Unbounded-RLS,0.2338180143313764,0.9887470100079149
+SPROUT-o3mini,MATH,ood_mid_burst,2,BiCaR-Hier-NoCap,0.0003966312240493153,0.9905756027965037
+SPROUT-o3mini,MATH,ood_mid_burst,2,PD-Base-NoCap,0.02308465759078615,1.0
+SPROUT-o3mini,MATH,ood_mid_burst,2,EMA-pacer,-0.9363050487695403,0.9961932220185954
+SPROUT-o3mini,MATH,ood_mid_burst,2,BiCaR-Hier+EMA,-1.2486711498267908,0.981871406283831
+SPROUT-o3mini,MATH,ood_mid_burst,2,Pathwise,-0.2547379632437128,0.9472076567600805
+SPROUT-o3mini,MATH,ood_mid_burst,2,BiCaR-Hier+Pathwise,-0.12892893663038762,0.9452882806580066
+SPROUT-o3mini,MATH,ood_mid_burst,2,TrueC-PD (leaky oracle),1.6705567968278814,0.9882800893561619
+SPROUT-o3mini,MATH,ood_mid_burst,2,LP-oracle (clairvoyant),19.220921320871042,0.06928068384114142
+SPROUT-o3mini,MMLU-Pro,mixed_uniform,0,Static-lambda0,-3.743311504416212,0.9567717151740035
+SPROUT-o3mini,MMLU-Pro,mixed_uniform,0,RunAvg-PM,-0.03861568775360524,0.9928277034335583
+SPROUT-o3mini,MMLU-Pro,mixed_uniform,0,EWMA-PM,0.09171754434491675,0.9941718317269913
+SPROUT-o3mini,MMLU-Pro,mixed_uniform,0,BiCaR-Shared,0.2060098076769492,0.9930384497651671
+SPROUT-o3mini,MMLU-Pro,mixed_uniform,0,BiCaR-PerModel,-0.20798056313100233,0.9890938880835425
+SPROUT-o3mini,MMLU-Pro,mixed_uniform,0,BiCaR-Hier,-0.022944750828202132,0.993492448473382
+SPROUT-o3mini,MMLU-Pro,mixed_uniform,0,BiCaR-Hier-InterceptOnly,0.1341266440205544,0.9930210853229707
+SPROUT-o3mini,MMLU-Pro,mixed_uniform,0,BiCaR-Hier-Clip,-0.02218515915043895,0.993492448473382
+SPROUT-o3mini,MMLU-Pro,mixed_uniform,0,Unbounded-RLS,0.031954544788391104,0.9983987187543235
+SPROUT-o3mini,MMLU-Pro,mixed_uniform,0,BiCaR-Hier-NoCap,-0.023148540830561615,0.9934518442545008
+SPROUT-o3mini,MMLU-Pro,mixed_uniform,0,PD-Base-NoCap,0.01521745085982218,0.9999359409119679
+SPROUT-o3mini,MMLU-Pro,mixed_uniform,0,EMA-pacer,-1.472020502766057,0.999162879552519
+SPROUT-o3mini,MMLU-Pro,mixed_uniform,0,BiCaR-Hier+EMA,-0.5375108755837061,0.9988907408437306
+SPROUT-o3mini,MMLU-Pro,mixed_uniform,0,Pathwise,-0.3254385905621291,0.9604312348408962
+SPROUT-o3mini,MMLU-Pro,mixed_uniform,0,BiCaR-Hier+Pathwise,0.07800893997062985,0.9623724194801021
+SPROUT-o3mini,MMLU-Pro,mixed_uniform,0,TrueC-PD (leaky oracle),1.473273271689763,0.9856976104521681
+SPROUT-o3mini,MMLU-Pro,mixed_uniform,0,LP-oracle (clairvoyant),20.32095126109978,0.12682862520658075
+SPROUT-o3mini,MMLU-Pro,mixed_uniform,1,Static-lambda0,-3.872750636413926,0.957501631786594
+SPROUT-o3mini,MMLU-Pro,mixed_uniform,1,RunAvg-PM,-0.025130013013622943,0.99044342186438
+SPROUT-o3mini,MMLU-Pro,mixed_uniform,1,EWMA-PM,0.29391931648510194,0.9932528928997507
+SPROUT-o3mini,MMLU-Pro,mixed_uniform,1,BiCaR-Shared,0.373327252286046,0.9993309661964441
+SPROUT-o3mini,MMLU-Pro,mixed_uniform,1,BiCaR-PerModel,0.1770309163560455,0.9953750249439276
+SPROUT-o3mini,MMLU-Pro,mixed_uniform,1,BiCaR-Hier,0.18568685331904078,0.9959943811788388
+SPROUT-o3mini,MMLU-Pro,mixed_uniform,1,BiCaR-Hier-InterceptOnly,0.28303598655404016,0.9954567385988795
+SPROUT-o3mini,MMLU-Pro,mixed_uniform,1,BiCaR-Hier-Clip,0.17848587291207707,0.9959943811788388
+SPROUT-o3mini,MMLU-Pro,mixed_uniform,1,Unbounded-RLS,0.20030355425183188,0.9965174011307208
+SPROUT-o3mini,MMLU-Pro,mixed_uniform,1,BiCaR-Hier-NoCap,0.19336360195130453,0.9957789000330387
+SPROUT-o3mini,MMLU-Pro,mixed_uniform,1,PD-Base-NoCap,-0.00696259007405331,0.9997712103410504
+SPROUT-o3mini,MMLU-Pro,mixed_uniform,1,EMA-pacer,-1.230727362840625,0.9864298075415372
+SPROUT-o3mini,MMLU-Pro,mixed_uniform,1,BiCaR-Hier+EMA,-0.7895743665699797,0.9887663474794919
+SPROUT-o3mini,MMLU-Pro,mixed_uniform,1,Pathwise,-0.18523240844683642,0.9602543877031688
+SPROUT-o3mini,MMLU-Pro,mixed_uniform,1,BiCaR-Hier+Pathwise,-0.3125305346980696,0.9648263346072284
+SPROUT-o3mini,MMLU-Pro,mixed_uniform,1,TrueC-PD (leaky oracle),1.055063117774921,0.9715576548109149
+SPROUT-o3mini,MMLU-Pro,mixed_uniform,1,LP-oracle (clairvoyant),19.9508025754308,0.09250785934002388
+SPROUT-o3mini,MMLU-Pro,mixed_uniform,2,Static-lambda0,-4.43225989223798,0.9491944826119562
+SPROUT-o3mini,MMLU-Pro,mixed_uniform,2,RunAvg-PM,-0.01604753713820628,0.9829904520500911
+SPROUT-o3mini,MMLU-Pro,mixed_uniform,2,EWMA-PM,0.24584598298712024,0.9882491998875446
+SPROUT-o3mini,MMLU-Pro,mixed_uniform,2,BiCaR-Shared,0.5621499956793201,0.9909111632127521
+SPROUT-o3mini,MMLU-Pro,mixed_uniform,2,BiCaR-PerModel,-0.30902996228827817,0.9879060966491681
+SPROUT-o3mini,MMLU-Pro,mixed_uniform,2,BiCaR-Hier,0.5511977181897549,0.9910124174845725
+SPROUT-o3mini,MMLU-Pro,mixed_uniform,2,BiCaR-Hier-InterceptOnly,0.8797920874589096,0.9893724055321239
+SPROUT-o3mini,MMLU-Pro,mixed_uniform,2,BiCaR-Hier-Clip,0.5511977181897549,0.9910124174845725
+SPROUT-o3mini,MMLU-Pro,mixed_uniform,2,Unbounded-RLS,0.3935093581449536,0.9965651875992287
+SPROUT-o3mini,MMLU-Pro,mixed_uniform,2,BiCaR-Hier-NoCap,0.5511977181897549,0.9910124174845725
+SPROUT-o3mini,MMLU-Pro,mixed_uniform,2,PD-Base-NoCap,-0.0008499647207145244,1.0
+SPROUT-o3mini,MMLU-Pro,mixed_uniform,2,EMA-pacer,-1.4871979955872092,0.9944050645097703
+SPROUT-o3mini,MMLU-Pro,mixed_uniform,2,BiCaR-Hier+EMA,-1.0543130373767582,0.9881985362033101
+SPROUT-o3mini,MMLU-Pro,mixed_uniform,2,Pathwise,-0.2741354868639547,0.9626927212674613
+SPROUT-o3mini,MMLU-Pro,mixed_uniform,2,BiCaR-Hier+Pathwise,0.5069222822141484,0.9626632236985936
+SPROUT-o3mini,MMLU-Pro,mixed_uniform,2,TrueC-PD (leaky oracle),1.314763270819057,0.978724592752806
+SPROUT-o3mini,MMLU-Pro,mixed_uniform,2,LP-oracle (clairvoyant),19.5930210313161,0.14449978271234437
+SPROUT-o3mini,MMLU-Pro,ood_front_burst,0,Static-lambda0,-3.0147541187119486,0.9390486277422115
+SPROUT-o3mini,MMLU-Pro,ood_front_burst,0,RunAvg-PM,0.46381380894005986,0.9873663235589323
+SPROUT-o3mini,MMLU-Pro,ood_front_burst,0,EWMA-PM,0.2501955705700567,0.9903254056351729
+SPROUT-o3mini,MMLU-Pro,ood_front_burst,0,BiCaR-Shared,0.7796238378234932,0.9913048202614493
+SPROUT-o3mini,MMLU-Pro,ood_front_burst,0,BiCaR-PerModel,0.3540681611636103,0.9891392138222938
+SPROUT-o3mini,MMLU-Pro,ood_front_burst,0,BiCaR-Hier,0.587596756127212,0.9914185827011255
+SPROUT-o3mini,MMLU-Pro,ood_front_burst,0,BiCaR-Hier-InterceptOnly,0.5619498120310169,0.990971626201755
+SPROUT-o3mini,MMLU-Pro,ood_front_burst,0,BiCaR-Hier-Clip,0.6101917284990321,0.9914185827011255
+SPROUT-o3mini,MMLU-Pro,ood_front_burst,0,Unbounded-RLS,0.5522970742994744,0.9886777427517359
+SPROUT-o3mini,MMLU-Pro,ood_front_burst,0,BiCaR-Hier-NoCap,0.587596756127212,0.9914185827011255
+SPROUT-o3mini,MMLU-Pro,ood_front_burst,0,PD-Base-NoCap,0.0,1.0
+SPROUT-o3mini,MMLU-Pro,ood_front_burst,0,EMA-pacer,-0.9458395643632969,0.9777202377794243
+SPROUT-o3mini,MMLU-Pro,ood_front_burst,0,BiCaR-Hier+EMA,-0.3403574782945782,0.9753981869945348
+SPROUT-o3mini,MMLU-Pro,ood_front_burst,0,Pathwise,0.03791128455762305,0.948871474056254
+SPROUT-o3mini,MMLU-Pro,ood_front_burst,0,BiCaR-Hier+Pathwise,0.6228133714584203,0.9488480238689186
+SPROUT-o3mini,MMLU-Pro,ood_front_burst,0,TrueC-PD (leaky oracle),1.846080963271362,0.9942389126803551
+SPROUT-o3mini,MMLU-Pro,ood_front_burst,0,LP-oracle (clairvoyant),19.398684962933686,0.1385958425829704
+SPROUT-o3mini,MMLU-Pro,ood_front_burst,1,Static-lambda0,-3.057943990575609,0.9499641720525334
+SPROUT-o3mini,MMLU-Pro,ood_front_burst,1,RunAvg-PM,0.47259378234058147,0.9907468431837206
+SPROUT-o3mini,MMLU-Pro,ood_front_burst,1,EWMA-PM,0.10633668564834409,0.9906469875837367
+SPROUT-o3mini,MMLU-Pro,ood_front_burst,1,BiCaR-Shared,0.4121010248465353,0.9980089588031092
+SPROUT-o3mini,MMLU-Pro,ood_front_burst,1,BiCaR-PerModel,0.33867823568887445,0.9918932868485214
+SPROUT-o3mini,MMLU-Pro,ood_front_burst,1,BiCaR-Hier,0.5960195697801112,0.9931316550650519
+SPROUT-o3mini,MMLU-Pro,ood_front_burst,1,BiCaR-Hier-InterceptOnly,0.5805987686542835,0.9930598208229814
+SPROUT-o3mini,MMLU-Pro,ood_front_burst,1,BiCaR-Hier-Clip,0.5971943806336242,0.9931316550650519
+SPROUT-o3mini,MMLU-Pro,ood_front_burst,1,Unbounded-RLS,0.6657514966652087,0.9941966928886529
+SPROUT-o3mini,MMLU-Pro,ood_front_burst,1,BiCaR-Hier-NoCap,0.5958407586805805,0.9930405100644145
+SPROUT-o3mini,MMLU-Pro,ood_front_burst,1,PD-Base-NoCap,0.006985485190483587,0.9999082290324357
+SPROUT-o3mini,MMLU-Pro,ood_front_burst,1,EMA-pacer,-0.8313466237436842,0.9917384413140058
+SPROUT-o3mini,MMLU-Pro,ood_front_burst,1,BiCaR-Hier+EMA,-0.5569150153362727,0.9820931315968722
+SPROUT-o3mini,MMLU-Pro,ood_front_burst,1,Pathwise,0.26530498200752106,0.9564793233407356
+SPROUT-o3mini,MMLU-Pro,ood_front_burst,1,BiCaR-Hier+Pathwise,0.4052125331523371,0.9550192101708431
+SPROUT-o3mini,MMLU-Pro,ood_front_burst,1,TrueC-PD (leaky oracle),1.6009051112932013,0.985914277466969
+SPROUT-o3mini,MMLU-Pro,ood_front_burst,1,LP-oracle (clairvoyant),19.461757178669842,0.09269016475013556
+SPROUT-o3mini,MMLU-Pro,ood_front_burst,2,Static-lambda0,-3.620291070073762,0.94785029651633
+SPROUT-o3mini,MMLU-Pro,ood_front_burst,2,RunAvg-PM,0.5089254049859164,0.9888243750754463
+SPROUT-o3mini,MMLU-Pro,ood_front_burst,2,EWMA-PM,0.24004220286184363,0.9948527715332728
+SPROUT-o3mini,MMLU-Pro,ood_front_burst,2,BiCaR-Shared,0.2631221195367459,0.9944226784591848
+SPROUT-o3mini,MMLU-Pro,ood_front_burst,2,BiCaR-PerModel,0.38850973697088875,0.9910193782478826
+SPROUT-o3mini,MMLU-Pro,ood_front_burst,2,BiCaR-Hier,0.4904627084380877,0.995427782415148
+SPROUT-o3mini,MMLU-Pro,ood_front_burst,2,BiCaR-Hier-InterceptOnly,0.27840356412285416,0.9967635002649764
+SPROUT-o3mini,MMLU-Pro,ood_front_burst,2,BiCaR-Hier-Clip,0.4904627084380877,0.995427782415148
+SPROUT-o3mini,MMLU-Pro,ood_front_burst,2,Unbounded-RLS,0.14907256081778542,0.9953811117339341
+SPROUT-o3mini,MMLU-Pro,ood_front_burst,2,BiCaR-Hier-NoCap,0.4904559730189675,0.995427782415148
+SPROUT-o3mini,MMLU-Pro,ood_front_burst,2,PD-Base-NoCap,0.0,1.0
+SPROUT-o3mini,MMLU-Pro,ood_front_burst,2,EMA-pacer,-1.0250363959130482,0.9920152855241304
+SPROUT-o3mini,MMLU-Pro,ood_front_burst,2,BiCaR-Hier+EMA,-1.071417761459415,0.9827505227633656
+SPROUT-o3mini,MMLU-Pro,ood_front_burst,2,Pathwise,0.1201912298123915,0.9535203602933935
+SPROUT-o3mini,MMLU-Pro,ood_front_burst,2,BiCaR-Hier+Pathwise,0.054787810315303886,0.9530900160944783
+SPROUT-o3mini,MMLU-Pro,ood_front_burst,2,TrueC-PD (leaky oracle),1.2021178159905617,0.9834819221470436
+SPROUT-o3mini,MMLU-Pro,ood_front_burst,2,LP-oracle (clairvoyant),18.934850376694726,0.12152554203355674
+SPROUT-o3mini,MMLU-Pro,ood_mid_burst,0,Static-lambda0,-3.0174411483594383,0.9375228715318067
+SPROUT-o3mini,MMLU-Pro,ood_mid_burst,0,RunAvg-PM,0.2599905354444587,0.9853855816639855
+SPROUT-o3mini,MMLU-Pro,ood_mid_burst,0,EWMA-PM,0.20572113208719145,0.9866696293386907
+SPROUT-o3mini,MMLU-Pro,ood_mid_burst,0,BiCaR-Shared,0.5979933946444191,0.9876837727850113
+SPROUT-o3mini,MMLU-Pro,ood_mid_burst,0,BiCaR-PerModel,0.42636967884152455,0.9878471334214477
+SPROUT-o3mini,MMLU-Pro,ood_mid_burst,0,BiCaR-Hier,0.571966349086523,0.9908099210851093
+SPROUT-o3mini,MMLU-Pro,ood_mid_burst,0,BiCaR-Hier-InterceptOnly,0.4063461420071519,0.99019110045264
+SPROUT-o3mini,MMLU-Pro,ood_mid_burst,0,BiCaR-Hier-Clip,0.571966349086523,0.9908099210851093
+SPROUT-o3mini,MMLU-Pro,ood_mid_burst,0,Unbounded-RLS,0.6454658541124445,0.9861578201878985
+SPROUT-o3mini,MMLU-Pro,ood_mid_burst,0,BiCaR-Hier-NoCap,0.571966349086523,0.9908099210851093
+SPROUT-o3mini,MMLU-Pro,ood_mid_burst,0,PD-Base-NoCap,0.0,1.0
+SPROUT-o3mini,MMLU-Pro,ood_mid_burst,0,EMA-pacer,-0.8676568935366902,0.9736943659800766
+SPROUT-o3mini,MMLU-Pro,ood_mid_burst,0,BiCaR-Hier+EMA,-0.14219301664466855,0.9722786508663589
+SPROUT-o3mini,MMLU-Pro,ood_mid_burst,0,Pathwise,-0.22660837053024352,0.9449792951750475
+SPROUT-o3mini,MMLU-Pro,ood_mid_burst,0,BiCaR-Hier+Pathwise,0.30054202339501046,0.946025979606693
+SPROUT-o3mini,MMLU-Pro,ood_mid_burst,0,TrueC-PD (leaky oracle),1.8889468443251758,0.9938110096084869
+SPROUT-o3mini,MMLU-Pro,ood_mid_burst,0,LP-oracle (clairvoyant),18.64036556170055,0.1387669118852394
+SPROUT-o3mini,MMLU-Pro,ood_mid_burst,1,Static-lambda0,-3.2353249168277927,0.9490735152809024
+SPROUT-o3mini,MMLU-Pro,ood_mid_burst,1,RunAvg-PM,0.036151468249144614,0.9921809311077016
+SPROUT-o3mini,MMLU-Pro,ood_mid_burst,1,EWMA-PM,0.009724643715841808,0.9914006654484733
+SPROUT-o3mini,MMLU-Pro,ood_mid_burst,1,BiCaR-Shared,0.3253277967790922,0.9994838662895267
+SPROUT-o3mini,MMLU-Pro,ood_mid_burst,1,BiCaR-PerModel,-0.07235305111619539,0.9932862663877441
+SPROUT-o3mini,MMLU-Pro,ood_mid_burst,1,BiCaR-Hier,0.4426088498079679,0.9947291371134978
+SPROUT-o3mini,MMLU-Pro,ood_mid_burst,1,BiCaR-Hier-InterceptOnly,0.28446138452994774,0.9947081151752645
+SPROUT-o3mini,MMLU-Pro,ood_mid_burst,1,BiCaR-Hier-Clip,0.46366133416685784,0.9947656323096205
+SPROUT-o3mini,MMLU-Pro,ood_mid_burst,1,Unbounded-RLS,0.33006450261534326,0.9947746700591964
+SPROUT-o3mini,MMLU-Pro,ood_mid_burst,1,BiCaR-Hier-NoCap,0.4424283393800721,0.9946379287401534
+SPROUT-o3mini,MMLU-Pro,ood_mid_burst,1,PD-Base-NoCap,0.007541983268325225,0.9999083122922443
+SPROUT-o3mini,MMLU-Pro,ood_mid_burst,1,EMA-pacer,-0.9248815046061196,0.9880866117647089
+SPROUT-o3mini,MMLU-Pro,ood_mid_burst,1,BiCaR-Hier+EMA,-0.9050968043178216,0.981904146872791
+SPROUT-o3mini,MMLU-Pro,ood_mid_burst,1,Pathwise,-0.10736564567902462,0.9556524996014502
+SPROUT-o3mini,MMLU-Pro,ood_mid_burst,1,BiCaR-Hier+Pathwise,0.21509573766303447,0.95583508664134
+SPROUT-o3mini,MMLU-Pro,ood_mid_burst,1,TrueC-PD (leaky oracle),1.4913191025411834,0.9846373440476757
+SPROUT-o3mini,MMLU-Pro,ood_mid_burst,1,LP-oracle (clairvoyant),19.7462722397497,0.09260607095183478
+SPROUT-o3mini,MMLU-Pro,ood_mid_burst,2,Static-lambda0,-3.712133361809336,0.9481060640245906
+SPROUT-o3mini,MMLU-Pro,ood_mid_burst,2,RunAvg-PM,0.20949179394902728,0.9934514421708761
+SPROUT-o3mini,MMLU-Pro,ood_mid_burst,2,EWMA-PM,0.13014676092194577,0.9950982540985064
+SPROUT-o3mini,MMLU-Pro,ood_mid_burst,2,BiCaR-Shared,0.1876769637020459,0.9950603876090872
+SPROUT-o3mini,MMLU-Pro,ood_mid_burst,2,BiCaR-PerModel,0.13768368144626209,0.9959498702587338
+SPROUT-o3mini,MMLU-Pro,ood_mid_burst,2,BiCaR-Hier,0.1346440674191598,0.9992659401880765
+SPROUT-o3mini,MMLU-Pro,ood_mid_burst,2,BiCaR-Hier-InterceptOnly,0.09743167771422634,0.9986710243868054
+SPROUT-o3mini,MMLU-Pro,ood_mid_burst,2,BiCaR-Hier-Clip,0.1346440674191598,0.9992659401880765
+SPROUT-o3mini,MMLU-Pro,ood_mid_burst,2,Unbounded-RLS,0.29719307138725526,0.9971350289728427
+SPROUT-o3mini,MMLU-Pro,ood_mid_burst,2,BiCaR-Hier-NoCap,0.13463184221311053,0.9992659401880765
+SPROUT-o3mini,MMLU-Pro,ood_mid_burst,2,PD-Base-NoCap,0.0,1.0
+SPROUT-o3mini,MMLU-Pro,ood_mid_burst,2,EMA-pacer,-1.6627075658437178,0.9897959259165241
+SPROUT-o3mini,MMLU-Pro,ood_mid_burst,2,BiCaR-Hier+EMA,-0.7694777675285565,0.9845274644993391
+SPROUT-o3mini,MMLU-Pro,ood_mid_burst,2,Pathwise,-0.08067274052005757,0.9537841565529881
+SPROUT-o3mini,MMLU-Pro,ood_mid_burst,2,BiCaR-Hier+Pathwise,-0.05839514345893804,0.9530249314422748
+SPROUT-o3mini,MMLU-Pro,ood_mid_burst,2,TrueC-PD (leaky oracle),1.1418963854129203,0.9800522415898569
+SPROUT-o3mini,MMLU-Pro,ood_mid_burst,2,LP-oracle (clairvoyant),19.454093753285193,0.12149275848089808
+SPROUT-o3mini,MuSR,mixed_uniform,0,Static-lambda0,0.2872027689229668,0.9758861641687752
+SPROUT-o3mini,MuSR,mixed_uniform,0,RunAvg-PM,0.17111743190696416,0.9911846358750367
+SPROUT-o3mini,MuSR,mixed_uniform,0,EWMA-PM,0.2050926773749353,0.9986884852001685
+SPROUT-o3mini,MuSR,mixed_uniform,0,BiCaR-Shared,0.44922828871554543,0.9967357165953037
+SPROUT-o3mini,MuSR,mixed_uniform,0,BiCaR-PerModel,0.379818874957607,0.9975084367332373
+SPROUT-o3mini,MuSR,mixed_uniform,0,BiCaR-Hier,0.3768949035109017,0.9948503419686673
+SPROUT-o3mini,MuSR,mixed_uniform,0,BiCaR-Hier-InterceptOnly,0.46166548208304903,0.9948715821849677
+SPROUT-o3mini,MuSR,mixed_uniform,0,BiCaR-Hier-Clip,0.3768999854410282,0.9948503419686673
+SPROUT-o3mini,MuSR,mixed_uniform,0,Unbounded-RLS,0.09003180576273451,0.9976611539955128
+SPROUT-o3mini,MuSR,mixed_uniform,0,BiCaR-Hier-NoCap,0.37686807538297273,0.9948503419686673
+SPROUT-o3mini,MuSR,mixed_uniform,0,PD-Base-NoCap,0.0,1.0
+SPROUT-o3mini,MuSR,mixed_uniform,0,EMA-pacer,-0.9421793009206425,0.994828653089297
+SPROUT-o3mini,MuSR,mixed_uniform,0,BiCaR-Hier+EMA,-0.3504447557264996,0.9983477446726926
+SPROUT-o3mini,MuSR,mixed_uniform,0,Pathwise,-0.03465340464290989,0.9778126397738286
+SPROUT-o3mini,MuSR,mixed_uniform,0,BiCaR-Hier+Pathwise,0.4983242577415439,0.9774906561270194
+SPROUT-o3mini,MuSR,mixed_uniform,0,TrueC-PD (leaky oracle),-0.03887781475570762,0.9890747564106765
+SPROUT-o3mini,MuSR,mixed_uniform,0,LP-oracle (clairvoyant),26.047094621245137,0.04081483075223306
+SPROUT-o3mini,MuSR,mixed_uniform,1,Static-lambda0,0.5111002357938901,0.9703076886523984
+SPROUT-o3mini,MuSR,mixed_uniform,1,RunAvg-PM,0.4157923729291184,0.996721436278366
+SPROUT-o3mini,MuSR,mixed_uniform,1,EWMA-PM,0.4999582238308733,0.9983287121519154
+SPROUT-o3mini,MuSR,mixed_uniform,1,BiCaR-Shared,0.3488080008472991,0.9957043364092296
+SPROUT-o3mini,MuSR,mixed_uniform,1,BiCaR-PerModel,0.6166865765967486,0.9987691755121982
+SPROUT-o3mini,MuSR,mixed_uniform,1,BiCaR-Hier,0.210579575511872,0.9943343673335722
+SPROUT-o3mini,MuSR,mixed_uniform,1,BiCaR-Hier-InterceptOnly,0.2590437616635626,0.9942775408556543
+SPROUT-o3mini,MuSR,mixed_uniform,1,BiCaR-Hier-Clip,0.210579575511872,0.9943343673335722
+SPROUT-o3mini,MuSR,mixed_uniform,1,Unbounded-RLS,0.21169634323838693,0.995993238869915
+SPROUT-o3mini,MuSR,mixed_uniform,1,BiCaR-Hier-NoCap,0.210579575511872,0.9943343673335722
+SPROUT-o3mini,MuSR,mixed_uniform,1,PD-Base-NoCap,0.0,0.9999343630441997
+SPROUT-o3mini,MuSR,mixed_uniform,1,EMA-pacer,-0.30349725137378414,0.9910718499238851
+SPROUT-o3mini,MuSR,mixed_uniform,1,BiCaR-Hier+EMA,0.34268975439577787,0.9939019908385623
+SPROUT-o3mini,MuSR,mixed_uniform,1,Pathwise,0.12718220003417002,0.9715954516174531
+SPROUT-o3mini,MuSR,mixed_uniform,1,BiCaR-Hier+Pathwise,0.5445018740349781,0.9717701152490092
+SPROUT-o3mini,MuSR,mixed_uniform,1,TrueC-PD (leaky oracle),0.19204858543697867,0.9856931925037686
+SPROUT-o3mini,MuSR,mixed_uniform,1,LP-oracle (clairvoyant),24.651183101230345,0.06887189399152449
+SPROUT-o3mini,MuSR,mixed_uniform,2,Static-lambda0,0.2835847778207068,0.9842765643669007
+SPROUT-o3mini,MuSR,mixed_uniform,2,RunAvg-PM,0.022796069628441273,0.9983821490625951
+SPROUT-o3mini,MuSR,mixed_uniform,2,EWMA-PM,0.22757014693999622,0.9962534726667267
+SPROUT-o3mini,MuSR,mixed_uniform,2,BiCaR-Shared,0.4152703142831342,0.9930459254491538
+SPROUT-o3mini,MuSR,mixed_uniform,2,BiCaR-PerModel,0.37401502787044194,0.9982694830445608
+SPROUT-o3mini,MuSR,mixed_uniform,2,BiCaR-Hier,0.26886889625883725,0.9905474062009618
+SPROUT-o3mini,MuSR,mixed_uniform,2,BiCaR-Hier-InterceptOnly,0.5640024207234688,0.9918769877542236
+SPROUT-o3mini,MuSR,mixed_uniform,2,BiCaR-Hier-Clip,0.26886889625883725,0.9905474062009618
+SPROUT-o3mini,MuSR,mixed_uniform,2,Unbounded-RLS,0.20379292613266387,0.9929357121375656
+SPROUT-o3mini,MuSR,mixed_uniform,2,BiCaR-Hier-NoCap,0.26882769226293135,0.9905262135237036
+SPROUT-o3mini,MuSR,mixed_uniform,2,PD-Base-NoCap,0.003158192800938764,0.9998380847479771
+SPROUT-o3mini,MuSR,mixed_uniform,2,EMA-pacer,0.028438869628516272,0.9993780805189336
+SPROUT-o3mini,MuSR,mixed_uniform,2,BiCaR-Hier+EMA,0.4307024253771772,0.9960632432325156
+SPROUT-o3mini,MuSR,mixed_uniform,2,Pathwise,0.11924372728415733,0.9853145019480916
+SPROUT-o3mini,MuSR,mixed_uniform,2,BiCaR-Hier+Pathwise,0.1337393482972118,0.9847065435459872
+SPROUT-o3mini,MuSR,mixed_uniform,2,TrueC-PD (leaky oracle),0.20950138980410316,0.982188628027211
+SPROUT-o3mini,MuSR,mixed_uniform,2,LP-oracle (clairvoyant),25.76189899176447,0.10616559426405714
+SPROUT-o3mini,MuSR,ood_front_burst,0,Static-lambda0,-0.2865869296009862,0.9678807248318606
+SPROUT-o3mini,MuSR,ood_front_burst,0,RunAvg-PM,-0.6623946053173171,0.9956641942879749
+SPROUT-o3mini,MuSR,ood_front_burst,0,EWMA-PM,-0.5193195681348328,0.9960216819296596
+SPROUT-o3mini,MuSR,ood_front_burst,0,BiCaR-Shared,0.0020399077104542584,0.9970594627824719
+SPROUT-o3mini,MuSR,ood_front_burst,0,BiCaR-PerModel,-0.40520409915086475,0.9962913630111283
+SPROUT-o3mini,MuSR,ood_front_burst,0,BiCaR-Hier,-0.12361570537707678,0.9972213954795055
+SPROUT-o3mini,MuSR,ood_front_burst,0,BiCaR-Hier-InterceptOnly,-0.0822642274812182,0.9976104561396364
+SPROUT-o3mini,MuSR,ood_front_burst,0,BiCaR-Hier-Clip,-0.12361570537707678,0.9972213954795055
+SPROUT-o3mini,MuSR,ood_front_burst,0,Unbounded-RLS,-0.4434982160422152,0.997225809171045
+SPROUT-o3mini,MuSR,ood_front_burst,0,BiCaR-Hier-NoCap,-0.11860269952593683,0.997044595823424
+SPROUT-o3mini,MuSR,ood_front_burst,0,PD-Base-NoCap,0.001830980918597902,0.9998632058701178
+SPROUT-o3mini,MuSR,ood_front_burst,0,EMA-pacer,-0.9095970090857293,0.9959874471936382
+SPROUT-o3mini,MuSR,ood_front_burst,0,BiCaR-Hier+EMA,-1.0946596141397151,0.994433351236054
+SPROUT-o3mini,MuSR,ood_front_burst,0,Pathwise,-0.32494006045057233,0.9719852052551521
+SPROUT-o3mini,MuSR,ood_front_burst,0,BiCaR-Hier+Pathwise,-0.5214883595908759,0.9726558936921375
+SPROUT-o3mini,MuSR,ood_front_burst,0,TrueC-PD (leaky oracle),-0.010123756534710537,0.9893425331779485
+SPROUT-o3mini,MuSR,ood_front_burst,0,LP-oracle (clairvoyant),26.87082375773396,0.07742824996849935
+SPROUT-o3mini,MuSR,ood_front_burst,1,Static-lambda0,0.291406213400478,0.9600576471940524
+SPROUT-o3mini,MuSR,ood_front_burst,1,RunAvg-PM,-1.1953450091666014,0.9934737615362813
+SPROUT-o3mini,MuSR,ood_front_burst,1,EWMA-PM,-0.9587863395060054,0.9990925662619539
+SPROUT-o3mini,MuSR,ood_front_burst,1,BiCaR-Shared,0.09186573819715704,0.9984836138968861
+SPROUT-o3mini,MuSR,ood_front_burst,1,BiCaR-PerModel,-0.49717312362562893,0.9981711545828922
+SPROUT-o3mini,MuSR,ood_front_burst,1,BiCaR-Hier,-0.12166140250705837,0.9953824231920538
+SPROUT-o3mini,MuSR,ood_front_burst,1,BiCaR-Hier-InterceptOnly,-0.37546737412499454,0.9954065427231908
+SPROUT-o3mini,MuSR,ood_front_burst,1,BiCaR-Hier-Clip,-0.12166140250705837,0.9953824231920538
+SPROUT-o3mini,MuSR,ood_front_burst,1,Unbounded-RLS,-0.655796184650498,0.9930159441361394
+SPROUT-o3mini,MuSR,ood_front_burst,1,BiCaR-Hier-NoCap,-0.11625297945575142,0.9949968822345229
+SPROUT-o3mini,MuSR,ood_front_burst,1,PD-Base-NoCap,0.015867102195315397,1.0
+SPROUT-o3mini,MuSR,ood_front_burst,1,EMA-pacer,-0.7525658044981043,0.993740758946723
+SPROUT-o3mini,MuSR,ood_front_burst,1,BiCaR-Hier+EMA,-0.6550208618501472,0.9866713548887884
+SPROUT-o3mini,MuSR,ood_front_burst,1,Pathwise,-0.030171673016653244,0.9679931425937763
+SPROUT-o3mini,MuSR,ood_front_burst,1,BiCaR-Hier+Pathwise,-0.32737911315714996,0.9653137713991924
+SPROUT-o3mini,MuSR,ood_front_burst,1,TrueC-PD (leaky oracle),0.29740849477987297,0.9947944416486779
+SPROUT-o3mini,MuSR,ood_front_burst,1,LP-oracle (clairvoyant),26.77545779840173,0.10683450465089397
+SPROUT-o3mini,MuSR,ood_front_burst,2,Static-lambda0,0.7538706353931701,0.9764049352586646
+SPROUT-o3mini,MuSR,ood_front_burst,2,RunAvg-PM,-0.6289954179567019,0.9994935328533471
+SPROUT-o3mini,MuSR,ood_front_burst,2,EWMA-PM,-0.4085325260869439,0.9983234518788165
+SPROUT-o3mini,MuSR,ood_front_burst,2,BiCaR-Shared,0.18691474729722302,0.9984632618126074
+SPROUT-o3mini,MuSR,ood_front_burst,2,BiCaR-PerModel,-0.20074924585375697,0.9983119446437657
+SPROUT-o3mini,MuSR,ood_front_burst,2,BiCaR-Hier,-0.2258534465613593,0.9992067715766629
+SPROUT-o3mini,MuSR,ood_front_burst,2,BiCaR-Hier-InterceptOnly,-0.1986590479164363,0.9971601376303277
+SPROUT-o3mini,MuSR,ood_front_burst,2,BiCaR-Hier-Clip,-0.2258534465613593,0.9992067715766629
+SPROUT-o3mini,MuSR,ood_front_burst,2,Unbounded-RLS,-0.5344426279641254,0.9964754997511623
+SPROUT-o3mini,MuSR,ood_front_burst,2,BiCaR-Hier-NoCap,-0.21943932317282133,0.9992067715766629
+SPROUT-o3mini,MuSR,ood_front_burst,2,PD-Base-NoCap,-0.0007411892688651278,1.0
+SPROUT-o3mini,MuSR,ood_front_burst,2,EMA-pacer,-0.7553035888040682,0.9909672774585347
+SPROUT-o3mini,MuSR,ood_front_burst,2,BiCaR-Hier+EMA,-0.4315360402794681,0.9907528451671332
+SPROUT-o3mini,MuSR,ood_front_burst,2,Pathwise,-0.11208215652199272,0.9705091716781951
+SPROUT-o3mini,MuSR,ood_front_burst,2,BiCaR-Hier+Pathwise,-0.2596266534126812,0.9708246578574257
+SPROUT-o3mini,MuSR,ood_front_burst,2,TrueC-PD (leaky oracle),-0.29762020761191366,0.9785225322810212
+SPROUT-o3mini,MuSR,ood_front_burst,2,LP-oracle (clairvoyant),25.473721815085042,0.09318773871265902
+SPROUT-o3mini,MuSR,ood_mid_burst,0,Static-lambda0,-0.31390973779457454,0.9658641602049561
+SPROUT-o3mini,MuSR,ood_mid_burst,0,RunAvg-PM,-0.1425788560534471,0.9912957745702362
+SPROUT-o3mini,MuSR,ood_mid_burst,0,EWMA-PM,-0.42653454400735313,0.993681037705969
+SPROUT-o3mini,MuSR,ood_mid_burst,0,BiCaR-Shared,-0.17875076907326104,0.9980634412151854
+SPROUT-o3mini,MuSR,ood_mid_burst,0,BiCaR-PerModel,0.014141163265023238,0.9912490946131175
+SPROUT-o3mini,MuSR,ood_mid_burst,0,BiCaR-Hier,-0.20412864566583266,0.9959796388171673
+SPROUT-o3mini,MuSR,ood_mid_burst,0,BiCaR-Hier-InterceptOnly,-0.13425265146892684,0.9960711173330739
+SPROUT-o3mini,MuSR,ood_mid_burst,0,BiCaR-Hier-Clip,-0.20412864566583266,0.9959796388171673
+SPROUT-o3mini,MuSR,ood_mid_burst,0,Unbounded-RLS,-0.303173247232408,0.9960738371238013
+SPROUT-o3mini,MuSR,ood_mid_burst,0,BiCaR-Hier-NoCap,-0.20259511565289756,0.9959145574287124
+SPROUT-o3mini,MuSR,ood_mid_burst,0,PD-Base-NoCap,0.00014933818916063046,0.9998339142519376
+SPROUT-o3mini,MuSR,ood_mid_burst,0,EMA-pacer,-0.9832340094238248,0.9897907321144275
+SPROUT-o3mini,MuSR,ood_mid_burst,0,BiCaR-Hier+EMA,-1.1114709752827565,0.9942605748612586
+SPROUT-o3mini,MuSR,ood_mid_burst,0,Pathwise,-0.15991563991646274,0.969787664232228
+SPROUT-o3mini,MuSR,ood_mid_burst,0,BiCaR-Hier+Pathwise,-0.31150136604971124,0.9701440556341279
+SPROUT-o3mini,MuSR,ood_mid_burst,0,TrueC-PD (leaky oracle),-0.011910934148716024,0.9888807733815206
+SPROUT-o3mini,MuSR,ood_mid_burst,0,LP-oracle (clairvoyant),26.83082375773391,0.07759610695625443
+SPROUT-o3mini,MuSR,ood_mid_burst,1,Static-lambda0,0.3232672493514883,0.9591265438320332
+SPROUT-o3mini,MuSR,ood_mid_burst,1,RunAvg-PM,0.2690713892053509,0.9957802498721668
+SPROUT-o3mini,MuSR,ood_mid_burst,1,EWMA-PM,-0.2804578299211613,0.9990127680102352
+SPROUT-o3mini,MuSR,ood_mid_burst,1,BiCaR-Shared,0.07556764811373284,0.995818090495534
+SPROUT-o3mini,MuSR,ood_mid_burst,1,BiCaR-PerModel,-0.040632952642269515,0.9956170315845805
+SPROUT-o3mini,MuSR,ood_mid_burst,1,BiCaR-Hier,-0.11945041492667485,0.9950123903137178
+SPROUT-o3mini,MuSR,ood_mid_burst,1,BiCaR-Hier-InterceptOnly,-0.051007754864855315,0.9949054323780647
+SPROUT-o3mini,MuSR,ood_mid_burst,1,BiCaR-Hier-Clip,-0.10294100800726369,0.9950080052576654
+SPROUT-o3mini,MuSR,ood_mid_burst,1,Unbounded-RLS,-0.2709466691489979,0.9956121155623662
+SPROUT-o3mini,MuSR,ood_mid_burst,1,BiCaR-Hier-NoCap,-0.1179281386326636,0.9870196573269677
+SPROUT-o3mini,MuSR,ood_mid_burst,1,PD-Base-NoCap,0.013631186109805071,0.9997972104254536
+SPROUT-o3mini,MuSR,ood_mid_burst,1,EMA-pacer,-0.537653714862742,0.9938610034047642
+SPROUT-o3mini,MuSR,ood_mid_burst,1,BiCaR-Hier+EMA,-0.05680050489206678,0.9899123260204366
+SPROUT-o3mini,MuSR,ood_mid_burst,1,Pathwise,0.0015454964279939531,0.9666936868524522
+SPROUT-o3mini,MuSR,ood_mid_burst,1,BiCaR-Hier+Pathwise,-0.19846025936250555,0.9654617394125413
+SPROUT-o3mini,MuSR,ood_mid_burst,1,TrueC-PD (leaky oracle),0.2538876667341299,0.9939705627106006
+SPROUT-o3mini,MuSR,ood_mid_burst,1,LP-oracle (clairvoyant),26.748791131735103,0.10693785904195026
+SPROUT-o3mini,MuSR,ood_mid_burst,2,Static-lambda0,0.5410383466562365,0.9753610729335904
+SPROUT-o3mini,MuSR,ood_mid_burst,2,RunAvg-PM,-0.08848887058687183,0.9938229130962029
+SPROUT-o3mini,MuSR,ood_mid_burst,2,EWMA-PM,-0.507347036536558,0.9967987358227821
+SPROUT-o3mini,MuSR,ood_mid_burst,2,BiCaR-Shared,-0.24063155142219728,0.9998729026054435
+SPROUT-o3mini,MuSR,ood_mid_burst,2,BiCaR-PerModel,0.023765224381079975,0.9982259345344475
+SPROUT-o3mini,MuSR,ood_mid_burst,2,BiCaR-Hier,-0.22761374281397195,0.9979047078164918
+SPROUT-o3mini,MuSR,ood_mid_burst,2,BiCaR-Hier-InterceptOnly,-0.4224543175662774,0.9980265093085579
+SPROUT-o3mini,MuSR,ood_mid_burst,2,BiCaR-Hier-Clip,-0.22761374281397195,0.9979047078164918
+SPROUT-o3mini,MuSR,ood_mid_burst,2,Unbounded-RLS,-0.14138751992032894,0.9972396703314109
+SPROUT-o3mini,MuSR,ood_mid_burst,2,BiCaR-Hier-NoCap,-0.22992488784136356,0.9979047078164918
+SPROUT-o3mini,MuSR,ood_mid_burst,2,PD-Base-NoCap,-0.0009887805194495058,1.0
+SPROUT-o3mini,MuSR,ood_mid_burst,2,EMA-pacer,-0.9580611906940248,0.9900653316249021
+SPROUT-o3mini,MuSR,ood_mid_burst,2,BiCaR-Hier+EMA,-0.5367768667170338,0.9920132100092789
+SPROUT-o3mini,MuSR,ood_mid_burst,2,Pathwise,-0.2013161261424301,0.9691081398126186
+SPROUT-o3mini,MuSR,ood_mid_burst,2,BiCaR-Hier+Pathwise,-0.13958535336911382,0.9685355024174136
+SPROUT-o3mini,MuSR,ood_mid_burst,2,TrueC-PD (leaky oracle),-0.5790346634366585,0.982222117167394
+SPROUT-o3mini,MuSR,ood_mid_burst,2,LP-oracle (clairvoyant),25.287136839643466,0.09324395956569033
+SPROUT-o3mini,RAGBench,mixed_uniform,0,Static-lambda0,-0.11052305874112278,0.9743983397982408
+SPROUT-o3mini,RAGBench,mixed_uniform,0,RunAvg-PM,0.6163803482847499,0.975775542377937
+SPROUT-o3mini,RAGBench,mixed_uniform,0,EWMA-PM,0.5511700691442059,0.9768436308203011
+SPROUT-o3mini,RAGBench,mixed_uniform,0,BiCaR-Shared,0.23523266845103308,0.9780838475672264
+SPROUT-o3mini,RAGBench,mixed_uniform,0,BiCaR-PerModel,0.749430111142857,0.9797062647227838
+SPROUT-o3mini,RAGBench,mixed_uniform,0,BiCaR-Hier,0.6344410987842082,0.975742829140789
+SPROUT-o3mini,RAGBench,mixed_uniform,0,BiCaR-Hier-InterceptOnly,0.4308020040450202,0.976235930644546
+SPROUT-o3mini,RAGBench,mixed_uniform,0,BiCaR-Hier-Clip,0.6278592116827042,0.975742829140789
+SPROUT-o3mini,RAGBench,mixed_uniform,0,Unbounded-RLS,0.2522558544414437,0.9762273924116487
+SPROUT-o3mini,RAGBench,mixed_uniform,0,BiCaR-Hier-NoCap,0.633152774475235,0.9755206610356215
+SPROUT-o3mini,RAGBench,mixed_uniform,0,PD-Base-NoCap,0.00775183709201599,0.9998006909555739
+SPROUT-o3mini,RAGBench,mixed_uniform,0,EMA-pacer,-0.5752702943600099,0.9903441485742625
+SPROUT-o3mini,RAGBench,mixed_uniform,0,BiCaR-Hier+EMA,-0.199179608092507,0.9865585261195029
+SPROUT-o3mini,RAGBench,mixed_uniform,0,Pathwise,0.13133667432138907,0.9653255865095225
+SPROUT-o3mini,RAGBench,mixed_uniform,0,BiCaR-Hier+Pathwise,0.3652894484114739,0.9651675382124794
+SPROUT-o3mini,RAGBench,mixed_uniform,0,TrueC-PD (leaky oracle),0.9221440020618132,0.9976191052510012
+SPROUT-o3mini,RAGBench,mixed_uniform,0,LP-oracle (clairvoyant),14.156895565989643,0.1253430493828003
+SPROUT-o3mini,RAGBench,mixed_uniform,1,Static-lambda0,-0.8076021233259638,0.9524866006955949
+SPROUT-o3mini,RAGBench,mixed_uniform,1,RunAvg-PM,0.5412322452506544,0.979206099997214
+SPROUT-o3mini,RAGBench,mixed_uniform,1,EWMA-PM,0.37652834114410894,0.9799045794706172
+SPROUT-o3mini,RAGBench,mixed_uniform,1,BiCaR-Shared,0.18355740392776454,0.9904891252560429
+SPROUT-o3mini,RAGBench,mixed_uniform,1,BiCaR-PerModel,0.2999163164710126,0.9847006649291883
+SPROUT-o3mini,RAGBench,mixed_uniform,1,BiCaR-Hier,0.4342219620449299,0.9811977292142624
+SPROUT-o3mini,RAGBench,mixed_uniform,1,BiCaR-Hier-InterceptOnly,0.6100645773606885,0.9788561424795353
+SPROUT-o3mini,RAGBench,mixed_uniform,1,BiCaR-Hier-Clip,0.4342219620449299,0.9811977292142624
+SPROUT-o3mini,RAGBench,mixed_uniform,1,Unbounded-RLS,0.5189524961287759,0.979766653663497
+SPROUT-o3mini,RAGBench,mixed_uniform,1,BiCaR-Hier-NoCap,0.4356647061694474,0.9814531868098811
+SPROUT-o3mini,RAGBench,mixed_uniform,1,PD-Base-NoCap,-0.03682179899919902,0.9989203238870383
+SPROUT-o3mini,RAGBench,mixed_uniform,1,EMA-pacer,-0.39879836729028284,0.9975545663154612
+SPROUT-o3mini,RAGBench,mixed_uniform,1,BiCaR-Hier+EMA,-0.08261426078259149,0.9924578402959262
+SPROUT-o3mini,RAGBench,mixed_uniform,1,Pathwise,-0.04663017340796216,0.9665288831351279
+SPROUT-o3mini,RAGBench,mixed_uniform,1,BiCaR-Hier+Pathwise,0.6352263100224604,0.9680246306851049
+SPROUT-o3mini,RAGBench,mixed_uniform,1,TrueC-PD (leaky oracle),0.5010738125632486,0.9991334202891806
+SPROUT-o3mini,RAGBench,mixed_uniform,1,LP-oracle (clairvoyant),15.61698963336542,0.17735439774998527
+SPROUT-o3mini,RAGBench,mixed_uniform,2,Static-lambda0,-0.262556268372208,0.9566385079526143
+SPROUT-o3mini,RAGBench,mixed_uniform,2,RunAvg-PM,0.47680117999811955,0.9743195074338862
+SPROUT-o3mini,RAGBench,mixed_uniform,2,EWMA-PM,0.5569115240184601,0.9783366962895518
+SPROUT-o3mini,RAGBench,mixed_uniform,2,BiCaR-Shared,0.043257500770039314,0.9850877728160568
+SPROUT-o3mini,RAGBench,mixed_uniform,2,BiCaR-PerModel,0.6002613160880799,0.9810337538953279
+SPROUT-o3mini,RAGBench,mixed_uniform,2,BiCaR-Hier,0.3746030295691156,0.9770072922865932
+SPROUT-o3mini,RAGBench,mixed_uniform,2,BiCaR-Hier-InterceptOnly,0.5676828181639308,0.9775002466647508
+SPROUT-o3mini,RAGBench,mixed_uniform,2,BiCaR-Hier-Clip,0.41215307104153,0.9770072922865932
+SPROUT-o3mini,RAGBench,mixed_uniform,2,Unbounded-RLS,0.5047515609336557,0.971696718936588
+SPROUT-o3mini,RAGBench,mixed_uniform,2,BiCaR-Hier-NoCap,0.374116334314877,0.9769537684366152
+SPROUT-o3mini,RAGBench,mixed_uniform,2,PD-Base-NoCap,0.006122468129362346,1.0
+SPROUT-o3mini,RAGBench,mixed_uniform,2,EMA-pacer,-0.6100238629981902,0.9855243821755435
+SPROUT-o3mini,RAGBench,mixed_uniform,2,BiCaR-Hier+EMA,-0.0607594213820164,0.9752567942617357
+SPROUT-o3mini,RAGBench,mixed_uniform,2,Pathwise,-0.09048715873915114,0.9508815061578236
+SPROUT-o3mini,RAGBench,mixed_uniform,2,BiCaR-Hier+Pathwise,0.47607406115859874,0.950243338172288
+SPROUT-o3mini,RAGBench,mixed_uniform,2,TrueC-PD (leaky oracle),0.9878210601516599,0.9966155464583151
+SPROUT-o3mini,RAGBench,mixed_uniform,2,LP-oracle (clairvoyant),13.287581048232468,0.13308051272299498
+SPROUT-o3mini,RAGBench,ood_front_burst,0,Static-lambda0,-2.147348791827767,0.9601894504822891
+SPROUT-o3mini,RAGBench,ood_front_burst,0,RunAvg-PM,1.0010901227966826,0.9733315484355813
+SPROUT-o3mini,RAGBench,ood_front_burst,0,EWMA-PM,1.004253543970563,0.9945468614008919
+SPROUT-o3mini,RAGBench,ood_front_burst,0,BiCaR-Shared,0.29189479970621335,0.9952161438894569
+SPROUT-o3mini,RAGBench,ood_front_burst,0,BiCaR-PerModel,0.705762502390499,0.991862601241449
+SPROUT-o3mini,RAGBench,ood_front_burst,0,BiCaR-Hier,0.6998358145875017,0.9895481596871081
+SPROUT-o3mini,RAGBench,ood_front_burst,0,BiCaR-Hier-InterceptOnly,0.6250495184434897,0.9878805848536922
+SPROUT-o3mini,RAGBench,ood_front_burst,0,BiCaR-Hier-Clip,0.6998358145875017,0.9895481596871081
+SPROUT-o3mini,RAGBench,ood_front_burst,0,Unbounded-RLS,0.7482515308907836,0.9876784462528533
+SPROUT-o3mini,RAGBench,ood_front_burst,0,BiCaR-Hier-NoCap,0.7073261660192429,0.9895481596871081
+SPROUT-o3mini,RAGBench,ood_front_burst,0,PD-Base-NoCap,0.022848929836740695,1.0
+SPROUT-o3mini,RAGBench,ood_front_burst,0,EMA-pacer,-0.47685125869185185,0.9952707003339218
+SPROUT-o3mini,RAGBench,ood_front_burst,0,BiCaR-Hier+EMA,0.25374824527612816,0.9930536225496397
+SPROUT-o3mini,RAGBench,ood_front_burst,0,Pathwise,0.003483848932660294,0.9665630199714985
+SPROUT-o3mini,RAGBench,ood_front_burst,0,BiCaR-Hier+Pathwise,0.747234565693077,0.9641931655366347
+SPROUT-o3mini,RAGBench,ood_front_burst,0,TrueC-PD (leaky oracle),1.2417358244549348,0.9958146236911718
+SPROUT-o3mini,RAGBench,ood_front_burst,0,LP-oracle (clairvoyant),16.10363346770403,0.11413565771301812
+SPROUT-o3mini,RAGBench,ood_front_burst,1,Static-lambda0,-2.0647165378581462,0.9661274461300972
+SPROUT-o3mini,RAGBench,ood_front_burst,1,RunAvg-PM,0.6171669030242413,0.9817946543345877
+SPROUT-o3mini,RAGBench,ood_front_burst,1,EWMA-PM,0.5971849766242912,0.9918017540518451
+SPROUT-o3mini,RAGBench,ood_front_burst,1,BiCaR-Shared,0.17692327247449668,0.996754484866438
+SPROUT-o3mini,RAGBench,ood_front_burst,1,BiCaR-PerModel,0.6775958266662485,0.9902021316744913
+SPROUT-o3mini,RAGBench,ood_front_burst,1,BiCaR-Hier,0.8068578109144511,0.9936428744128363
+SPROUT-o3mini,RAGBench,ood_front_burst,1,BiCaR-Hier-InterceptOnly,0.7531482457391547,0.9949122432089327
+SPROUT-o3mini,RAGBench,ood_front_burst,1,BiCaR-Hier-Clip,0.8029185345237551,0.993786769591356
+SPROUT-o3mini,RAGBench,ood_front_burst,1,Unbounded-RLS,0.6415268114956376,0.9896121293396825
+SPROUT-o3mini,RAGBench,ood_front_burst,1,BiCaR-Hier-NoCap,0.806286112639043,0.9934553348174452
+SPROUT-o3mini,RAGBench,ood_front_burst,1,PD-Base-NoCap,-0.0009824576507497795,1.0
+SPROUT-o3mini,RAGBench,ood_front_burst,1,EMA-pacer,-0.42992220412737936,0.9990833632303006
+SPROUT-o3mini,RAGBench,ood_front_burst,1,BiCaR-Hier+EMA,0.022375764811243926,0.9900043118883871
+SPROUT-o3mini,RAGBench,ood_front_burst,1,Pathwise,0.020492700001796038,0.9722380141421395
+SPROUT-o3mini,RAGBench,ood_front_burst,1,BiCaR-Hier+Pathwise,0.9102410885273855,0.9709424344308578
+SPROUT-o3mini,RAGBench,ood_front_burst,1,TrueC-PD (leaky oracle),0.7825282983735633,0.9864498387123962
+SPROUT-o3mini,RAGBench,ood_front_burst,1,LP-oracle (clairvoyant),15.818074750067154,0.1343398479960801
+SPROUT-o3mini,RAGBench,ood_front_burst,2,Static-lambda0,-2.198618563021057,0.9889835024238702
+SPROUT-o3mini,RAGBench,ood_front_burst,2,RunAvg-PM,0.6530849299877417,0.9716449181844873
+SPROUT-o3mini,RAGBench,ood_front_burst,2,EWMA-PM,0.5587201859176361,0.9872692605742258
+SPROUT-o3mini,RAGBench,ood_front_burst,2,BiCaR-Shared,0.2723664959330847,0.9893439806803558
+SPROUT-o3mini,RAGBench,ood_front_burst,2,BiCaR-PerModel,0.18389041585803056,0.9869376308078127
+SPROUT-o3mini,RAGBench,ood_front_burst,2,BiCaR-Hier,0.3133135785397201,0.9874252693137168
+SPROUT-o3mini,RAGBench,ood_front_burst,2,BiCaR-Hier-InterceptOnly,0.3076489444109285,0.9878487173376775
+SPROUT-o3mini,RAGBench,ood_front_burst,2,BiCaR-Hier-Clip,0.32229294057951563,0.9874252693137168
+SPROUT-o3mini,RAGBench,ood_front_burst,2,Unbounded-RLS,0.18863364421869733,0.9897089178393171
+SPROUT-o3mini,RAGBench,ood_front_burst,2,BiCaR-Hier-NoCap,0.32234111466830484,0.9871762451121403
+SPROUT-o3mini,RAGBench,ood_front_burst,2,PD-Base-NoCap,0.00030215181705273153,0.9999280791733712
+SPROUT-o3mini,RAGBench,ood_front_burst,2,EMA-pacer,-0.7028566314257176,0.9954289906470946
+SPROUT-o3mini,RAGBench,ood_front_burst,2,BiCaR-Hier+EMA,-0.6563878292306242,0.9859877003488701
+SPROUT-o3mini,RAGBench,ood_front_burst,2,Pathwise,-0.09880418032736316,0.9579346772694274
+SPROUT-o3mini,RAGBench,ood_front_burst,2,BiCaR-Hier+Pathwise,0.15062914698637542,0.9592351858909169
+SPROUT-o3mini,RAGBench,ood_front_burst,2,TrueC-PD (leaky oracle),0.27506484573122236,0.9928736538245192
+SPROUT-o3mini,RAGBench,ood_front_burst,2,LP-oracle (clairvoyant),13.875737190224598,0.1438527457143124
+SPROUT-o3mini,RAGBench,ood_mid_burst,0,Static-lambda0,-2.105703283973085,0.9589957360065573
+SPROUT-o3mini,RAGBench,ood_mid_burst,0,RunAvg-PM,0.5071715071813827,0.9877138895391964
+SPROUT-o3mini,RAGBench,ood_mid_burst,0,EWMA-PM,0.7094634355989342,0.9896518100550846
+SPROUT-o3mini,RAGBench,ood_mid_burst,0,BiCaR-Shared,0.35869153213543825,0.996860614251179
+SPROUT-o3mini,RAGBench,ood_mid_burst,0,BiCaR-PerModel,0.4477547317977013,0.9908440392658392
+SPROUT-o3mini,RAGBench,ood_mid_burst,0,BiCaR-Hier,0.42617758291163454,0.9906809504961726
+SPROUT-o3mini,RAGBench,ood_mid_burst,0,BiCaR-Hier-InterceptOnly,0.5569902469379855,0.9927739780976692
+SPROUT-o3mini,RAGBench,ood_mid_burst,0,BiCaR-Hier-Clip,0.5217431039502429,0.9906809504961726
+SPROUT-o3mini,RAGBench,ood_mid_burst,0,Unbounded-RLS,0.5766063382209126,0.9880237050327687
+SPROUT-o3mini,RAGBench,ood_mid_burst,0,BiCaR-Hier-NoCap,0.45014849172351035,0.9906809504961726
+SPROUT-o3mini,RAGBench,ood_mid_burst,0,PD-Base-NoCap,0.014730333936995521,1.0
+SPROUT-o3mini,RAGBench,ood_mid_burst,0,EMA-pacer,-0.5986832211219024,0.9977549517211762
+SPROUT-o3mini,RAGBench,ood_mid_burst,0,BiCaR-Hier+EMA,-0.37981942634370114,0.9873761478927672
+SPROUT-o3mini,RAGBench,ood_mid_burst,0,Pathwise,-0.01902329828212146,0.9597466241274979
+SPROUT-o3mini,RAGBench,ood_mid_burst,0,BiCaR-Hier+Pathwise,0.37529004462724913,0.9576971254651359
+SPROUT-o3mini,RAGBench,ood_mid_burst,0,TrueC-PD (leaky oracle),1.2165542901286273,0.9923862168833412
+SPROUT-o3mini,RAGBench,ood_mid_burst,0,LP-oracle (clairvoyant),15.705326301384986,0.11431922794028003
+SPROUT-o3mini,RAGBench,ood_mid_burst,1,Static-lambda0,-2.1409422715904896,0.9667129960450365
+SPROUT-o3mini,RAGBench,ood_mid_burst,1,RunAvg-PM,0.46138393764285013,0.987693449686378
+SPROUT-o3mini,RAGBench,ood_mid_burst,1,EWMA-PM,0.745575621863594,0.9933391543651673
+SPROUT-o3mini,RAGBench,ood_mid_burst,1,BiCaR-Shared,0.10357321374917206,0.9978384173653342
+SPROUT-o3mini,RAGBench,ood_mid_burst,1,BiCaR-PerModel,0.5263157554807236,0.9900871978379763
+SPROUT-o3mini,RAGBench,ood_mid_burst,1,BiCaR-Hier,0.33938616549819756,0.9914131914394282
+SPROUT-o3mini,RAGBench,ood_mid_burst,1,BiCaR-Hier-InterceptOnly,0.24673868697571777,0.9929227073821018
+SPROUT-o3mini,RAGBench,ood_mid_burst,1,BiCaR-Hier-Clip,0.33938616549819756,0.9914131914394282
+SPROUT-o3mini,RAGBench,ood_mid_burst,1,Unbounded-RLS,0.39761255476909696,0.9937354960645081
+SPROUT-o3mini,RAGBench,ood_mid_burst,1,BiCaR-Hier-NoCap,0.33845415437983206,0.9910418846968228
+SPROUT-o3mini,RAGBench,ood_mid_burst,1,PD-Base-NoCap,-0.0012470723925730454,0.9996182800663133
+SPROUT-o3mini,RAGBench,ood_mid_burst,1,EMA-pacer,-0.7153711115982162,0.9971035585693181
+SPROUT-o3mini,RAGBench,ood_mid_burst,1,BiCaR-Hier+EMA,-0.1926517025551533,0.9963952486338001
+SPROUT-o3mini,RAGBench,ood_mid_burst,1,Pathwise,-0.18277195128200674,0.9717256654766528
+SPROUT-o3mini,RAGBench,ood_mid_burst,1,BiCaR-Hier+Pathwise,0.3179800979367542,0.9712633869447005
+SPROUT-o3mini,RAGBench,ood_mid_burst,1,TrueC-PD (leaky oracle),0.6937813215871813,0.9852795529963898
+SPROUT-o3mini,RAGBench,ood_mid_burst,1,LP-oracle (clairvoyant),15.262712161960536,0.13425508189834767
+SPROUT-o3mini,RAGBench,ood_mid_burst,2,Static-lambda0,-2.1018971836436577,0.9901820577608438
+SPROUT-o3mini,RAGBench,ood_mid_burst,2,RunAvg-PM,0.3651949616861714,0.9818293793060247
+SPROUT-o3mini,RAGBench,ood_mid_burst,2,EWMA-PM,0.5422391671018545,0.9836965095304092
+SPROUT-o3mini,RAGBench,ood_mid_burst,2,BiCaR-Shared,0.10950028591251737,0.9894384905605068
+SPROUT-o3mini,RAGBench,ood_mid_burst,2,BiCaR-PerModel,0.5447073722111355,0.9832520116650741
+SPROUT-o3mini,RAGBench,ood_mid_burst,2,BiCaR-Hier,0.42273463974304093,0.9850977709020681
+SPROUT-o3mini,RAGBench,ood_mid_burst,2,BiCaR-Hier-InterceptOnly,0.49418636332566734,0.985658042292718
+SPROUT-o3mini,RAGBench,ood_mid_burst,2,BiCaR-Hier-Clip,0.4280951652396965,0.9850977709020681
+SPROUT-o3mini,RAGBench,ood_mid_burst,2,Unbounded-RLS,0.5520098219579097,0.9876671330010289
+SPROUT-o3mini,RAGBench,ood_mid_burst,2,BiCaR-Hier-NoCap,0.4310914825373402,0.9848790713432338
+SPROUT-o3mini,RAGBench,ood_mid_burst,2,PD-Base-NoCap,0.009132678026460894,0.9997833048993681
+SPROUT-o3mini,RAGBench,ood_mid_burst,2,EMA-pacer,-0.9251136444787988,0.9957522211958586
+SPROUT-o3mini,RAGBench,ood_mid_burst,2,BiCaR-Hier+EMA,-0.4720275078816485,0.9824803717091414
+SPROUT-o3mini,RAGBench,ood_mid_burst,2,Pathwise,0.04976924255620929,0.960084777849898
+SPROUT-o3mini,RAGBench,ood_mid_burst,2,BiCaR-Hier+Pathwise,0.1866953769435753,0.9589068494324655
+SPROUT-o3mini,RAGBench,ood_mid_burst,2,TrueC-PD (leaky oracle),0.2729269451687486,0.9912365247716747
+SPROUT-o3mini,RAGBench,ood_mid_burst,2,LP-oracle (clairvoyant),14.04387053142868,0.1425421392827204
