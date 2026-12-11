@@ -1,0 +1,79 @@
+{"n_ref": 11700, "n_matched": 11700, "max_abs_q_diff": 0.0, "max_abs_cost_diff": 0.0, "n_hier_rows": 900}
+          regime                           policy  quality_pct    br  over105_pct
+   ID_Stationary       ExtraTrees|PD_Base002|None       70.364 0.866          NaN
+   ID_Stationary   ExtraTrees|ValTuned|BiCaR-Hier       70.380 0.901        5.778
+   ID_Stationary ExtraTrees|ValTuned|BiCaR-Shared       70.511 0.905        7.111
+   ID_Stationary      ExtraTrees|ValTuned|EWMA-PM       70.418 0.895          NaN
+   ID_Stationary         ExtraTrees|ValTuned|None       70.449 0.906          NaN
+  ID_TariffShift       ExtraTrees|PD_Base002|None       71.192 0.798          NaN
+  ID_TariffShift   ExtraTrees|ValTuned|BiCaR-Hier       72.420 0.802        9.333
+  ID_TariffShift ExtraTrees|ValTuned|BiCaR-Shared       71.343 0.825       17.778
+  ID_TariffShift      ExtraTrees|ValTuned|EWMA-PM       72.887 0.794          NaN
+  ID_TariffShift         ExtraTrees|ValTuned|None       71.241 0.829          NaN
+ LODO_Stationary       ExtraTrees|PD_Base002|None       65.428 0.872          NaN
+ LODO_Stationary   ExtraTrees|ValTuned|BiCaR-Hier       65.896 0.909        4.000
+ LODO_Stationary ExtraTrees|ValTuned|BiCaR-Shared       65.813 0.909        4.444
+ LODO_Stationary      ExtraTrees|ValTuned|EWMA-PM       65.586 0.905          NaN
+ LODO_Stationary         ExtraTrees|ValTuned|None       65.520 0.908          NaN
+LODO_TariffShift       ExtraTrees|PD_Base002|None       64.644 0.924          NaN
+LODO_TariffShift   ExtraTrees|ValTuned|BiCaR-Hier       64.879 0.774       11.556
+LODO_TariffShift ExtraTrees|ValTuned|BiCaR-Shared       65.100 0.934       20.000
+LODO_TariffShift      ExtraTrees|ValTuned|EWMA-PM       65.851 0.768          NaN
+LODO_TariffShift         ExtraTrees|ValTuned|None       65.022 0.921          NaN
+          regime        contrast    kind  n  mean_pp  median_pp  wins  mean_no_kandk  median_no_kandk  wins_no_kandk  n_no_kandk   kandk
+   ID_Stationary       Hier-None     raw 15   -0.069     -0.096     5         -0.022           -0.074              5          14  -0.730
+   ID_Stationary       Hier-None matched 14   -0.099     -0.095     6          0.001           -0.075              6          13  -1.399
+   ID_Stationary Hier-PD_Base002     raw 15    0.016      0.052     8         -0.046            0.026              7          14   0.889
+   ID_Stationary Hier-PD_Base002 matched 14   -0.289     -0.050     5         -0.310           -0.054              5          13  -0.013
+   ID_Stationary       Hier-EWMA     raw 15   -0.037      0.000     7         -0.108           -0.013              6          14   0.952
+   ID_Stationary       Hier-EWMA matched 14   -0.030      0.071     8         -0.140            0.071              7          13   1.397
+   ID_Stationary     Hier-Shared     raw 15   -0.131     -0.067     5         -0.124           -0.059              5          14  -0.222
+   ID_Stationary     Hier-Shared matched 14   -0.160     -0.106     5         -0.130           -0.052              5          13  -0.555
+   ID_Stationary     Shared-None     raw 15    0.062      0.000     6          0.103            0.000              6          14  -0.508
+   ID_Stationary     Shared-None matched 14    0.060      0.017     7          0.131            0.061              7          13  -0.859
+   ID_Stationary     Shared-EWMA     raw 15    0.093      0.096     9          0.016            0.095              8          14   1.175
+   ID_Stationary     Shared-EWMA matched 14    0.132      0.111     9         -0.014            0.065              8          13   2.028
+   ID_Stationary       EWMA-None     raw 15   -0.031     -0.038     5          0.086           -0.035              5          14  -1.683
+   ID_Stationary       EWMA-None matched 14   -0.070      0.000     7          0.145            0.036              7          13  -2.872
+  ID_TariffShift       Hier-None     raw 15    1.179      0.104     9          0.392            0.090              8          14  12.190
+  ID_TariffShift       Hier-None matched 14    1.720      0.794    11          0.806            0.792             10          13  13.598
+  ID_TariffShift Hier-PD_Base002     raw 15    1.228      0.260    10          0.347            0.233              9          14  13.556
+  ID_TariffShift Hier-PD_Base002 matched 15    1.064      0.418    10          0.111            0.304              9          14  14.416
+  ID_TariffShift       Hier-EWMA     raw 15   -0.467     -0.205     4         -0.340           -0.157              4          14  -2.254
+  ID_TariffShift       Hier-EWMA matched 15   -0.765     -0.614     3         -0.617           -0.563              3          14  -2.826
+  ID_TariffShift     Hier-Shared     raw 15    1.077      0.078    10          0.213            0.077              9          14  13.175
+  ID_TariffShift     Hier-Shared matched 14    1.558      0.537     9          0.510            0.322              8          13  15.185
+  ID_TariffShift     Shared-None     raw 15    0.101      0.000     7          0.179            0.013              7          14  -0.984
+  ID_TariffShift     Shared-None matched 14    0.290      0.173     9          0.434            0.293              9          13  -1.585
+  ID_TariffShift     Shared-EWMA     raw 15   -1.545     -0.153     4         -0.553           -0.128              4          14 -15.429
+  ID_TariffShift     Shared-EWMA matched 14   -2.293     -0.611     3         -1.080           -0.511              3          13 -18.065
+  ID_TariffShift       EWMA-None     raw 15    1.646      0.269    11          0.732            0.224             10          14  14.444
+  ID_TariffShift       EWMA-None matched 14    2.443      0.838    14          1.366            0.793             13          13  16.444
+ LODO_Stationary       Hier-None     raw 15    0.376      0.046    10          0.425            0.057             10          14  -0.322
+ LODO_Stationary       Hier-None matched 14    0.423      0.100    10          0.456            0.179              9          13   0.004
+ LODO_Stationary Hier-PD_Base002     raw 15    0.468      0.184    10          0.449            0.138              9          14   0.736
+ LODO_Stationary Hier-PD_Base002 matched 14    0.435      0.121     8          0.380            0.093              7          13   1.161
+ LODO_Stationary       Hier-EWMA     raw 15    0.310      0.069    10          0.429            0.092             10          14  -1.356
+ LODO_Stationary       Hier-EWMA matched 14    0.359      0.117    10          0.470            0.130             10          13  -1.087
+ LODO_Stationary     Hier-Shared     raw 15    0.083      0.000     7          0.048            0.000              6          14   0.575
+ LODO_Stationary     Hier-Shared matched 14    0.073      0.090     9          0.033            0.081              8          13   0.599
+ LODO_Stationary     Shared-None     raw 15    0.293      0.046     9          0.377            0.057              9          14  -0.897
+ LODO_Stationary     Shared-None matched 14    0.352      0.039     9          0.424            0.070              9          13  -0.577
+ LODO_Stationary     Shared-EWMA     raw 15    0.227      0.069     9          0.381            0.069              9          14  -1.931
+ LODO_Stationary     Shared-EWMA matched 14    0.289      0.098     9          0.438            0.120              9          13  -1.659
+ LODO_Stationary       EWMA-None     raw 15    0.066      0.000     7         -0.003            0.000              6          14   1.034
+ LODO_Stationary       EWMA-None matched 14    0.062      0.070     8         -0.015            0.064              7          13   1.070
+LODO_TariffShift       Hier-None     raw 15   -0.142     -0.069     6         -0.346           -0.080              5          14   2.713
+LODO_TariffShift       Hier-None matched 14    0.666     -0.060     5          0.458           -0.089              4          13   3.373
+LODO_TariffShift Hier-PD_Base002     raw 15    0.235      0.115     9          0.024            0.103              8          14   3.195
+LODO_TariffShift Hier-PD_Base002 matched 14    0.248     -0.069     5          0.014           -0.077              4          13   3.294
+LODO_TariffShift       Hier-EWMA     raw 15   -0.971     -0.023     7          0.215            0.000              7          14 -17.586
+LODO_TariffShift       Hier-EWMA matched 15   -0.861     -0.089     7          0.516           -0.009              7          14 -20.137
+LODO_TariffShift     Hier-Shared     raw 15   -0.221     -0.046     4         -0.480           -0.115              3          14   3.402
+LODO_TariffShift     Hier-Shared matched 14    0.339     -0.053     4          0.091           -0.063              3          13   3.557
+LODO_TariffShift     Shared-None     raw 15    0.078     -0.023     7          0.133            0.011              7          14  -0.690
+LODO_TariffShift     Shared-None matched 15    0.341      0.000     7          0.377            0.019              7          14  -0.156
+LODO_TariffShift     Shared-EWMA     raw 15   -0.751      0.023     9          0.695            0.034              9          14 -20.989
+LODO_TariffShift     Shared-EWMA matched 14   -1.779      0.017     8          0.658            0.024              8          13 -33.461
+LODO_TariffShift       EWMA-None     raw 15    0.829     -0.138     7         -0.562           -0.149              6          14  20.299
+LODO_TariffShift       EWMA-None matched 14    2.127     -0.109     6         -0.279           -0.131              5          13  33.408
