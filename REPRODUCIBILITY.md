@@ -68,6 +68,10 @@ LP_OUT_DIR=review_fixes_2026-12-09/results/lp_oracle_pinned $PY review_fixes_202
 # Analyses
 $PY review_fixes_2026-12-09/scripts/analyze_x4v2_e3.py <curves.csv> <out.json>
 $PY review_fixes_2026-12-09/scripts/analyze_164pp.py <suite5.csv> <suite1.csv> <out.json>
-# Tests
-$PY -m pytest tests/ PROJECT_OMEGA_INFINITY/02_SCIENTIFIC_REPAIRS/tests
+# Tests (data/raw/*.parquet is git-ignored: fetch it first, otherwise
+# tests/test_rescue_baselines.py::test_rescue_loaders_schema_and_token_exactness fails with
+# FileNotFoundError data/raw/sprout_o3mini_compact.parquet -> 31 passed, 1 failed on a bare clone)
+$PY data/acquisition/download_verify.py          # SPROUT, RouterBench, AutoBench parquets
+$PY rescue/acquire_external_benchmarks.py        # FusionBench parquet
+$PY -m pytest tests/ PROJECT_OMEGA_INFINITY/02_SCIENTIFIC_REPAIRS/tests   # 32 passed with the data present
 ```

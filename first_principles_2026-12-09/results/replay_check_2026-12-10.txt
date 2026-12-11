@@ -1,0 +1,9 @@
+Fresh re-execution of the 10-fold predictor benchmark (emb_check.py, folds 0-9), 10 Dec 2026, ~23:40 IST
+Interpreter: /workspace/repos/bicar-venv (the interpreter recorded in logs/runtimes.tsv for the archived emb_check runs)
+  Python 3.13.5, scikit-learn 1.9.1, NumPy 2.5.5, pandas 3.1.2, SciPy 1.18.1
+Run in a scratch mirror (/tmp/rp) so the archived results were not overwritten; src/ untouched.
+Compared with first_principles_2026-12-09/results/embeddings_check/route_*.csv:
+  2,700 / 2,700 route rows matched on keys (variant, dataset, domain, regime, bf, seed, method)
+  quality: 2,700 / 2,700 equal at 1e-10, max |diff| = 0.0 ; budget ratio max |diff| = 0.0
+TF-IDF Ridge contrasts (fresh = archived): tariff Hier-PD +1.6546 (10/10), EWMA-PM-PD +1.5218 (9/10), Hier-EWMA +0.1328 (7/10);
+  stationary Hier-PD +0.3397 (7/10), EWMA-PM-PD +0.0866 (6/10), Hier-EWMA +0.2531 (6/10).

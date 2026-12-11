@@ -1,0 +1,7 @@
+{'n': 1080, 'max_abs_quality_diff': 0.11210000000000009, 'n_identical': 527}
+                               sum  count
+variant     dataset                      
+emb_ridge   RouterBench-0shot  265    270
+            SPROUT-o3mini      258    270
+tfidf_ridge RouterBench-0shot    3    270
+            SPROUT-o3mini        1    270
